@@ -17,6 +17,8 @@ import json
 import time
 from pathlib import Path
 
+import openai
+
 PROMPT = ("This is one slide from a university course. Describe its educational content so a "
           "teacher could write exam questions from your text alone: name every entity, label, "
           "arrow, value and relationship in diagrams, and transcribe any text and formulas. "
@@ -68,7 +70,19 @@ def make_describer(client, model: str, cache_path: str | Path, scale: float = 1.
                     {"type": "text", "text": PROMPT},
                     {"type": "image_url", "image_url": {"url": url}}]}])
             text = resp.choices[0].message.content or ""
-        except Exception as e:  # timeout, bad page, server hiccup: skip this slide only
+        except openai.APIConnectionError as e:
+            if isinstance(e, openai.APITimeoutError):
+                pass  # the model got stuck on THIS slide: skip it (below)
+            else:
+                # tunnel or server is down: stop the run. Finished pages are already in the
+                # cache, so rerunning the same command resumes from here.
+                raise SystemExit(f"Lost connection to the LLM server at {key}: {e}. "
+                                 "Reopen the tunnel and rerun the same command to resume.")
+            stats["skipped"] += 1
+            print(f"    skipped (timeout) after {time.perf_counter() - t0:.0f}s", flush=True)
+            cache.put(key, "")  # remember it, so a rerun does not get stuck on it again
+            return ""
+        except Exception as e:  # a broken page or an odd server reply: skip this slide only
             stats["skipped"] += 1
             print(f"    skipped ({type(e).__name__}) after {time.perf_counter() - t0:.0f}s", flush=True)
             cache.put(key, "")  # remember it, so a rerun does not get stuck on it again
