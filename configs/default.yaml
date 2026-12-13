@@ -1,7 +1,8 @@
 # Which LLM server to talk to. Ollama exposes an OpenAI-compatible API at /v1.
-# On the lab GPU server this is http://127.0.0.1:11434/v1
+# Default = SSH tunnel from the laptop: ssh -N -L 11435:127.0.0.1:11434 <server>
+# (on the server itself use http://127.0.0.1:11434/v1)
 llm:
-  base_url: "http://127.0.0.1:11434/v1"
+  base_url: "http://127.0.0.1:11435/v1"
   api_key: "ollama"          # Ollama ignores the key, but the client needs one
   # One model per agent role. On a 24 GB GPU we use the same model for all
   # roles (only one large model fits in memory); roles differ by prompt and temperature.
