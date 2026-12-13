@@ -43,3 +43,12 @@ a paper, or an interview. Newest at the bottom of each section.
 - Long jobs must be resumable: per-page cache for vision (an 84-minute run once saved nothing).
 - Code on the laptop, model on the lab server through an SSH tunnel (port 11435 -> 11434).
 - Test with a 5-question run before every long run: each small run found a real bug cheaply.
+
+## Judge loop (exp30 finding)
+- **The in-loop judge did nothing.** In exp30 the Gemma judge accepted 30/30 on the first try (0 revisions)
+  and agreed with every marked answer, including "Which transform keeps parallel lines parallel? -> Affine"
+  where similarity and rigid transforms are also correct. The independent Qwen evaluator caught it.
+  So the measured gain came from RAG + planning, not from judge/revise.
+- Fix (next run): the judge must check every option on its own (true / false / unsupported) before solving
+  and scoring; if not exactly one option, the marked one, is true, correct_answer is capped at 2 and the
+  question goes to the reviser with the reason.

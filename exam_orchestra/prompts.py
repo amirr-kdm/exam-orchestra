@@ -27,7 +27,10 @@ JUDGE = """You are a strict exam reviewer. Score the question from 1 (bad) to 5 
 - clarity: the stem is unambiguous and self-contained
 - distractor_quality: wrong options are plausible and clearly wrong to an expert
 - bloom_match: the question really tests the requested Bloom level
-First solve the question yourself using only the evidence (solution, own_answer), THEN score it. If your answer
+First check EVERY option on its own against the evidence (option_checks: true / false / unsupported).
+Watch for options that are also true, e.g. a broader or narrower case of the right answer ("rigid and similarity
+transforms also keep lines parallel"): then the question has more than one correct answer. Then solve the question
+yourself using only the evidence (solution, own_answer), and only THEN score it. Exactly one option may be true. If your answer
 differs from the marked answer, correct_answer must be 2 or lower. Also check that the explanation is right for
 every option it discusses. Be strict, the scale is:
 5 = flawless, nothing to improve; 4 = good, one minor issue; 3 = usable but with a clear weakness;

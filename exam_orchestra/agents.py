@@ -49,9 +49,16 @@ def clean_explanation(text: str) -> str:
                   if 1 <= int(m.group(1)) <= 4 else m.group(0), text)
 
 
+class _OptionCheck(BaseModel):
+    option: str = Field(description="letter A-D")
+    verdict: str = Field(description="true, false or unsupported, judged only from the evidence")
+    reason: str = Field(description="one short sentence")
+
+
 class _JudgeOut(BaseModel):
-    # Field order matters: with structured output the model writes these in order, so it must
-    # SOLVE the question from the evidence before it is allowed to score it.
+    # Field order matters: with structured output the model writes these in order, so it must check
+    # EVERY option and SOLVE the question from the evidence before it is allowed to score it.
+    option_checks: list[_OptionCheck] = Field(min_length=4, max_length=4)
     solution: str = Field(description="2-4 sentences: solve the question using only the evidence")
     own_answer: str = Field(description="the letter A-D that the evidence supports")
     scores: RubricScores
@@ -159,6 +166,16 @@ class Judge:
         user = (f"Question:\n{json.dumps(lettered(q), ensure_ascii=False, indent=1)}\n\n"
                 f"Evidence chunks:\n{format_context(evidence)}")
         out = self.llm.chat_json(self.role, prompts.JUDGE, user, _JudgeOut)
+        marked = "ABCD"[q.answer_index]
+        true_opts = sorted({c.option.strip().upper()[:1] for c in out.option_checks
+                            if c.verdict.strip().lower().startswith("true")} & set("ABCD"))
+        if true_opts != [marked]:
+            # exactly one option may be true, and it must be the marked one
+            out.scores.correct_answer = min(out.scores.correct_answer, 2)
+            why = "; ".join(f"{c.option}: {c.reason}" for c in out.option_checks
+                            if c.option.strip().upper()[:1] in set(true_opts) ^ {marked})
+            out.feedback = (f"Options judged true from the evidence: {true_opts or 'none'}, but exactly one "
+                            f"(the marked {marked}) must be true. {why} " + out.feedback)
         own = out.own_answer.strip().upper()[:1]
         if own in "ABCD" and own and own != "ABCD"[q.answer_index]:
             # the judge solved it differently: the marked answer cannot count as correct
@@ -167,7 +184,7 @@ class Judge:
                             f"{'ABCD'[q.answer_index]}: {out.solution} " + out.feedback)
         passed = out.scores.mean >= self.threshold and out.scores.grounded >= 4 and out.scores.correct_answer >= 4
         return Judgement(question_id=q.id, scores=out.scores, feedback=out.feedback, passed=passed,
-                         own_answer=own, solution=out.solution)
+                         own_answer=own, solution=out.solution, true_options="".join(true_opts))
 
 
 class Reviser:

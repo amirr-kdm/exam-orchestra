@@ -20,7 +20,7 @@ def test_skeleton_hides_schema_keywords():
     from exam_orchestra.agents import _JudgeOut
     from exam_orchestra.llm import inline_refs, skeleton
     sk = skeleton(inline_refs(_JudgeOut.model_json_schema()))
-    assert list(sk) == ["solution", "own_answer", "scores", "feedback"]  # solve before scoring
+    assert list(sk) == ["option_checks", "solution", "own_answer", "scores", "feedback"]  # check + solve before scoring
     assert sk["scores"]["grounded"] == "<integer 1-5>"
     assert "description" not in sk and "$defs" not in str(sk)
 
@@ -61,3 +61,22 @@ def test_near_duplicate_and_topic_cap():
                                for i, n in enumerate([5, 4, 1, 1, 1, 1, 1, 1])])
     out = fix_total(bp, 15)
     assert sum(t.n_questions for t in out.topics) == 15 and max(t.n_questions for t in out.topics) <= 2
+
+
+def test_judge_fails_question_with_two_true_options():
+    import json as _json
+    from exam_orchestra.agents import Judge
+    from exam_orchestra.schemas import Question
+    from tests.fakes import FakeLLM
+
+    class TwoTrue(FakeLLM):
+        def chat(self, role, system, user, max_tokens=None, response_format=None):
+            return _json.dumps({"option_checks": [{"option": l, "verdict": "true" if l in "CD" else "false",
+                                                   "reason": "r"} for l in "ABCD"],
+                                "solution": "s", "own_answer": "D",
+                                "scores": dict(grounded=5, correct_answer=5, clarity=5,
+                                               distractor_quality=5, bloom_match=5), "feedback": "none"})
+    q = Question(id="q1", topic="t", bloom="remember", stem="s?", options=["a", "b", "c", "d"],
+                 answer_index=3, explanation="e", evidence_chunk_ids=[])
+    j = Judge(TwoTrue(), {}).run(q, [])
+    assert not j.passed and j.true_options == "CD" and "exactly one" in j.feedback

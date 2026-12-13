@@ -42,7 +42,7 @@ def build_question_graph(gen: Generator, judge: Judge, rev: Reviser, max_revisio
         j = judge.run(s["question"], s["context"])
         rec = {"revision": s["question"].revisions, "mean": j.scores.mean, "passed": j.passed,
                "scores": j.scores.model_dump(), "feedback": j.feedback,
-               "judge_answer": j.own_answer, "marked_answer": "ABCD"[s["question"].answer_index],
+               "judge_answer": j.own_answer, "true_options": j.true_options, "marked_answer": "ABCD"[s["question"].answer_index],
                "judge_solution": j.solution, "stem": s["question"].stem}
         return {"judgement": j, "history": s.get("history", []) + [rec]}
 
