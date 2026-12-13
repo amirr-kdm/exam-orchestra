@@ -6,6 +6,7 @@ small, testable on its own, and swappable.
 """
 from __future__ import annotations
 
+import difflib
 import json
 import re
 import uuid
@@ -25,6 +26,19 @@ class _QuestionDraft(BaseModel):
     answer_index: int
     explanation: str
     evidence_chunk_ids: list[str]
+
+
+def fix_evidence_ids(ids: list[str], ctx: list[Chunk]) -> list[str]:
+    """Models sometimes mistype chunk ids (a dropped letter, extra spaces). Map each id to the
+    closest id among the chunks it was actually shown; drop ids that match nothing."""
+    shown = [c.id for c in ctx]
+    out = []
+    for i in ids:
+        i = i.strip()
+        hit = i if i in shown else next(iter(difflib.get_close_matches(i, shown, n=1, cutoff=0.8)), None)
+        if hit and hit not in out:
+            out.append(hit)
+    return out or shown[:1]
 
 
 def clean_explanation(text: str) -> str:
@@ -125,7 +139,9 @@ class Generator:
         if avoid:
             user += "\n\nDo not repeat these existing questions:\n" + "\n".join(f"- {s}" for s in avoid[-8:])
         d = self.llm.chat_json(self.role, prompts.GENERATOR, user, _QuestionDraft)
-        q = Question(id=uuid.uuid4().hex[:8], topic=topic, bloom=bloom, **{**d.model_dump(), "explanation": clean_explanation(d.explanation)})
+        q = Question(id=uuid.uuid4().hex[:8], topic=topic, bloom=bloom,
+                     **{**d.model_dump(), "explanation": clean_explanation(d.explanation),
+                        "evidence_chunk_ids": fix_evidence_ids(d.evidence_chunk_ids, ctx)})
         return q, ctx
 
 
@@ -148,7 +164,8 @@ class Judge:
             out.feedback = (f"Solving from the evidence gives {own}, not the marked "
                             f"{'ABCD'[q.answer_index]}: {out.solution} " + out.feedback)
         passed = out.scores.mean >= self.threshold and out.scores.grounded >= 4 and out.scores.correct_answer >= 4
-        return Judgement(question_id=q.id, scores=out.scores, feedback=out.feedback, passed=passed)
+        return Judgement(question_id=q.id, scores=out.scores, feedback=out.feedback, passed=passed,
+                         own_answer=own, solution=out.solution)
 
 
 class Reviser:
@@ -163,4 +180,6 @@ class Reviser:
         user = (f"Question:\n{json.dumps(lettered(q), ensure_ascii=False, indent=1)}\n\n"
                 f"Reviewer feedback:\n{j.feedback}\n\nChunks:\n{format_context(ctx)}")
         d = self.llm.chat_json(self.role, prompts.REVISER, user, _QuestionDraft)
-        return Question(id=q.id, topic=q.topic, bloom=q.bloom, revisions=q.revisions + 1, **{**d.model_dump(), "explanation": clean_explanation(d.explanation)})
+        return Question(id=q.id, topic=q.topic, bloom=q.bloom, revisions=q.revisions + 1,
+                        **{**d.model_dump(), "explanation": clean_explanation(d.explanation),
+                           "evidence_chunk_ids": fix_evidence_ids(d.evidence_chunk_ids, ctx)})

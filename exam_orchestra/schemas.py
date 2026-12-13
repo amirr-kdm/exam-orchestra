@@ -64,3 +64,5 @@ class Judgement(BaseModel):
     scores: RubricScores
     feedback: str        # concrete instructions the reviser can act on
     passed: bool = False
+    own_answer: str = ""   # the letter the judge got when solving it from the evidence
+    solution: str = ""

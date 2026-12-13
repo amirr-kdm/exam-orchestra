@@ -41,7 +41,9 @@ def build_question_graph(gen: Generator, judge: Judge, rev: Reviser, max_revisio
     def do_judge(s: QState) -> QState:
         j = judge.run(s["question"], s["context"])
         rec = {"revision": s["question"].revisions, "mean": j.scores.mean, "passed": j.passed,
-               "scores": j.scores.model_dump(), "feedback": j.feedback, "stem": s["question"].stem}
+               "scores": j.scores.model_dump(), "feedback": j.feedback,
+               "judge_answer": j.own_answer, "marked_answer": "ABCD"[s["question"].answer_index],
+               "judge_solution": j.solution, "stem": s["question"].stem}
         return {"judgement": j, "history": s.get("history", []) + [rec]}
 
     def revise(s: QState) -> QState:
