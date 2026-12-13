@@ -33,7 +33,8 @@ class FigureCache:
         self.data: dict[str, str] = json.loads(self.path.read_text(encoding="utf-8")) if self.path.exists() else {}
 
     def get(self, key: str) -> str | None:
-        return self.data.get(key)
+        v = self.data.get(key)
+        return v if v else None  # empty entries are retried
 
     def put(self, key: str, value: str) -> None:
         self.data[key] = value
@@ -64,8 +65,11 @@ def make_describer(client, model: str, cache_path: str | Path, scale: float = 1.
             buf = io.BytesIO()
             img.save(buf, format="PNG")
             url = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+            # reasoning_effort="none": Gemma 4 "thinks" before answering and the thinking
+            # counts toward max_tokens; describing a slide needs no reasoning, and with
+            # thinking on, the cap was spent before any description was written.
             resp = fast.chat.completions.create(
-                model=model, temperature=0.0, max_tokens=max_tokens,
+                model=model, temperature=0.0, max_tokens=max_tokens, reasoning_effort="none",
                 messages=[{"role": "user", "content": [
                     {"type": "text", "text": PROMPT},
                     {"type": "image_url", "image_url": {"url": url}}]}])
@@ -80,15 +84,19 @@ def make_describer(client, model: str, cache_path: str | Path, scale: float = 1.
                                  "Reopen the tunnel and rerun the same command to resume.")
             stats["skipped"] += 1
             print(f"    skipped (timeout) after {time.perf_counter() - t0:.0f}s", flush=True)
-            cache.put(key, "")  # remember it, so a rerun does not get stuck on it again
+            cache.put(key, "")
             return ""
         except Exception as e:  # a broken page or an odd server reply: skip this slide only
             stats["skipped"] += 1
             print(f"    skipped ({type(e).__name__}) after {time.perf_counter() - t0:.0f}s", flush=True)
-            cache.put(key, "")  # remember it, so a rerun does not get stuck on it again
+            cache.put(key, "")  # recorded for the stats; empty entries are retried on a rerun
+            return ""
+        if not text.strip():  # empty answer: do not cache, so a rerun tries this slide again
+            stats["skipped"] += 1
+            print(f"    EMPTY answer after {time.perf_counter() - t0:.0f}s (not cached)", flush=True)
             return ""
         stats["done"] += 1
-        print(f"    ok in {time.perf_counter() - t0:.0f}s", flush=True)
+        print(f"    ok in {time.perf_counter() - t0:.0f}s, {len(text)} chars", flush=True)
         cache.put(key, text)
         return text
 
