@@ -10,6 +10,7 @@ import difflib
 import json
 import re
 import uuid
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -49,18 +50,26 @@ def clean_explanation(text: str) -> str:
                   if 1 <= int(m.group(1)) <= 4 else m.group(0), text)
 
 
-class _OptionCheck(BaseModel):
-    option: str = Field(description="letter A-D")
-    verdict: str = Field(description="true, false or unsupported, judged only from the evidence")
+class _Check(BaseModel):
+    verdict: Literal["true", "false", "unsupported"]   # an enum: structured output can only write these
     reason: str = Field(description="one short sentence")
+
+
+class _OptionChecks(BaseModel):
+    # One fixed key per option. (A free-text "option" field broke: the model sometimes wrote the option's
+    # text, and taking its first letter turned "as the ..." into "A".)
+    A: _Check
+    B: _Check
+    C: _Check
+    D: _Check
 
 
 class _JudgeOut(BaseModel):
     # Field order matters: with structured output the model writes these in order, so it must check
     # EVERY option and SOLVE the question from the evidence before it is allowed to score it.
-    option_checks: list[_OptionCheck] = Field(min_length=4, max_length=4)
+    option_checks: _OptionChecks
     solution: str = Field(description="2-4 sentences: solve the question using only the evidence")
-    own_answer: str = Field(description="the letter A-D that the evidence supports")
+    own_answer: Literal["A", "B", "C", "D"]
     scores: RubricScores
     feedback: str
 
@@ -167,16 +176,15 @@ class Judge:
                 f"Evidence chunks:\n{format_context(evidence)}")
         out = self.llm.chat_json(self.role, prompts.JUDGE, user, _JudgeOut)
         marked = "ABCD"[q.answer_index]
-        true_opts = sorted({c.option.strip().upper()[:1] for c in out.option_checks
-                            if c.verdict.strip().lower().startswith("true")} & set("ABCD"))
+        checks = out.option_checks.model_dump()
+        true_opts = [k for k in "ABCD" if checks[k]["verdict"] == "true"]
         if true_opts != [marked]:
             # exactly one option may be true, and it must be the marked one
             out.scores.correct_answer = min(out.scores.correct_answer, 2)
-            why = "; ".join(f"{c.option}: {c.reason}" for c in out.option_checks
-                            if c.option.strip().upper()[:1] in set(true_opts) ^ {marked})
+            why = "; ".join(f"{k}: {checks[k]['reason']}" for k in "ABCD" if k in set(true_opts) ^ {marked})
             out.feedback = (f"Options judged true from the evidence: {true_opts or 'none'}, but exactly one "
                             f"(the marked {marked}) must be true. {why} " + out.feedback)
-        own = out.own_answer.strip().upper()[:1]
+        own = out.own_answer
         if own in "ABCD" and own and own != "ABCD"[q.answer_index]:
             # the judge solved it differently: the marked answer cannot count as correct
             out.scores.correct_answer = min(out.scores.correct_answer, 2)
@@ -184,7 +192,8 @@ class Judge:
                             f"{'ABCD'[q.answer_index]}: {out.solution} " + out.feedback)
         passed = out.scores.mean >= self.threshold and out.scores.grounded >= 4 and out.scores.correct_answer >= 4
         return Judgement(question_id=q.id, scores=out.scores, feedback=out.feedback, passed=passed,
-                         own_answer=own, solution=out.solution, true_options="".join(true_opts))
+                         own_answer=own, solution=out.solution, true_options="".join(true_opts),
+                         option_checks=checks)
 
 
 class Reviser:

@@ -66,4 +66,5 @@ class Judgement(BaseModel):
     passed: bool = False
     own_answer: str = ""   # the letter the judge got when solving it from the evidence
     solution: str = ""
+    option_checks: dict = Field(default_factory=dict)  # per option: verdict + reason, for the trace
     true_options: str = ""  # options the judge found true, e.g. "C" (good) or "BC" (two correct answers)

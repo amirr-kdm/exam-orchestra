@@ -71,8 +71,8 @@ def test_judge_fails_question_with_two_true_options():
 
     class TwoTrue(FakeLLM):
         def chat(self, role, system, user, max_tokens=None, response_format=None):
-            return _json.dumps({"option_checks": [{"option": l, "verdict": "true" if l in "CD" else "false",
-                                                   "reason": "r"} for l in "ABCD"],
+            return _json.dumps({"option_checks": {l: {"verdict": "true" if l in "CD" else "false",
+                                                       "reason": "r"} for l in "ABCD"},
                                 "solution": "s", "own_answer": "D",
                                 "scores": dict(grounded=5, correct_answer=5, clarity=5,
                                                distractor_quality=5, bloom_match=5), "feedback": "none"})

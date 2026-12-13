@@ -114,6 +114,8 @@ def skeleton(schema: dict):
         return skeleton(next((x for x in schema["anyOf"] if x.get("type") != "null"), {}))
     if t == "integer" and "minimum" in schema and "maximum" in schema:
         return f"<integer {schema['minimum']}-{schema['maximum']}>"
+    if "enum" in schema:
+        return "<one of: " + " | ".join(map(str, schema["enum"])) + ">"
     if t == "string" and schema.get("description"):
         return f"<{schema['description']}>"
     return f"<{t or 'value'}>"

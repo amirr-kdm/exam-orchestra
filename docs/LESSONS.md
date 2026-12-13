@@ -52,3 +52,14 @@ a paper, or an interview. Newest at the bottom of each section.
 - Fix (next run): the judge must check every option on its own (true / false / unsupported) before solving
   and scoring; if not exactly one option, the marked one, is true, correct_answer is capped at 2 and the
   question goes to the reviser with the reason.
+- **Bug in the first version of that fix (exp30b).** The per-option checks were a list with a free-text
+  "option" field, and the code took its first letter. The model sometimes wrote the option's text instead of
+  its letter ("as the ..." -> "A"; "The ..." -> "T"), so correct questions were failed, "fixed" by unchanged
+  rewrites, and the evaluator (same Judge class) also penalised baseline questions wrongly
+  (single+RAG dropped from 87% to 70% pass). exp30b numbers are therefore not trusted.
+  Fix: fixed keys A/B/C/D with an enum verdict (true | false | unsupported) and an enum own_answer, enforced
+  by structured output; every verdict and reason is saved in the trace.
+- **Lesson:** never parse meaning out of free text the model writes when a schema field can force it
+  (enums, fixed keys). And read the trace of "caught" errors before believing a score improvement.
+- **Open caveat:** the evaluator uses the same rubric as the in-loop judge, so the multi-agent system is
+  partly optimised toward the evaluator's criteria; human evaluation is needed to confirm gains.
