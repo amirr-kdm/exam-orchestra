@@ -26,8 +26,8 @@ class LLMConfig(BaseModel):
 
 
 class EmbeddingConfig(BaseModel):
-    backend: str = "bm25"  # "bm25" or "ollama"
-    model: str = "nomic-embed-text"
+    backend: str = "bm25"  # "bm25", "dense" or "hybrid"
+    model: str = "embeddinggemma"
 
 
 class VisionConfig(BaseModel):

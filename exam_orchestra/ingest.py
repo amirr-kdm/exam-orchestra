@@ -21,6 +21,9 @@ from .schemas import Chunk
 MIN_TEXT = 80          # a slide with less clean text than this is a "picture slide"
 BOILERPLATE_RATIO = 0.3  # a line on >= 30% of a deck's slides is boilerplate
 WORD = re.compile(r"[^\W\d_]{3,}")  # 3+ letters in a row, any alphabet
+REPEAT_MIN = 6         # a short line seen on this many slides is a running header, even in a merged deck
+CREDIT = re.compile(r"(image courtesy|courtesy of|©|\(c\)\s*\d{4}|all rights reserved)", re.I)
+ARABIC = re.compile(r"[\u0600-\u06FF]")  # Persian/Arabic script (English-only corpus for now)
 
 
 def clean(text: str) -> str:
@@ -44,18 +47,20 @@ def extract_pages(path: Path) -> list[str]:
         return [p.extract_text() or "" for p in PdfReader(str(path)).pages]
 
 
-def strip_noise(pages: list[str]) -> list[str]:
+def is_noise(ln: str, count: int, limit: float, drop_arabic: bool) -> bool:
+    return (count >= limit                                  # boilerplate across the deck
+            or (count >= REPEAT_MIN and len(ln) < 60)       # running header of one lecture in a merged deck
+            or ln.isdigit()                                 # page numbers
+            or not WORD.search(ln)                          # formula debris: no real word in the line
+            or bool(CREDIT.search(ln))                      # image credits, copyright lines
+            or (drop_arabic and bool(ARABIC.search(ln))))   # garbled Persian from the PDF text layer
+
+
+def strip_noise(pages: list[str], drop_arabic: bool = True) -> list[str]:
     split = [[ln.strip() for ln in clean(p).split("\n") if ln.strip()] for p in pages]
     counts = Counter(ln for lines in split for ln in set(lines))
     limit = max(3, BOILERPLATE_RATIO * len(pages))
-    out = []
-    for lines in split:
-        keep = [ln for ln in lines
-                if counts[ln] < limit                 # boilerplate
-                and not ln.isdigit()                   # page numbers
-                and WORD.search(ln)]                   # formula debris: no real word in the line
-        out.append("\n".join(keep))
-    return out
+    return ["\n".join(ln for ln in lines if not is_noise(ln, counts[ln], limit, drop_arabic)) for lines in split]
 
 
 def read_pages(path: Path, describe_image=None) -> list[tuple[int, str]]:

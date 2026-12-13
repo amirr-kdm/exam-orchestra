@@ -35,3 +35,10 @@ def test_strip_noise_drops_boilerplate_and_formula_debris():
     pages = [f"Slide {i} about rotation matrices\nM.Teymourpour FUM 2026\n{i}\nR\nB" for i in range(10)]
     out = strip_noise(pages)
     assert "FUM" not in out[0] and "\nR" not in out[0] and "rotation" in out[0]
+
+
+def test_strip_noise_drops_credits_headers_and_persian():
+    from exam_orchestra.ingest import strip_noise
+    pages = [f"Topic {i} on sensors\n4a - Perception - Sensors\nImage Courtesy: Red.com\nشکل دوربین" for i in range(40)]
+    out = strip_noise(pages)
+    assert out[0] == "Topic 0 on sensors"

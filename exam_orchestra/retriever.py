@@ -21,8 +21,16 @@ TOKEN = re.compile(r"[A-Za-z0-9_]+")
 STOP = set("the a an of to in and or is are be for on with as by that this it from at which".split())
 
 
+def stem(w: str) -> str:
+    """Tiny suffix stripper so 'intrinsics' matches 'intrinsic' and 'cameras' matches 'camera'."""
+    for suf in ("ations", "ation", "ings", "ing", "ies", "es", "s", "ed"):
+        if len(w) > len(suf) + 3 and w.endswith(suf):
+            return w[: -len(suf)] + ("y" if suf == "ies" else "")
+    return w
+
+
 def tokenize(text: str) -> list[str]:
-    return [t for t in (w.lower() for w in TOKEN.findall(text)) if t not in STOP]
+    return [stem(t) for t in (w.lower() for w in TOKEN.findall(text)) if t not in STOP]
 
 
 class Retriever(Protocol):
@@ -64,8 +72,11 @@ class DenseRetriever:
         self.matrix = self._embed([c.text for c in chunks])
 
     def _embed(self, texts: list[str]) -> np.ndarray:
-        resp = self.client.embeddings.create(model=self.model, input=texts)
-        m = np.array([d.embedding for d in resp.data], dtype=np.float32)
+        rows = []
+        for i in range(0, len(texts), 32):  # batches keep each request small
+            resp = self.client.embeddings.create(model=self.model, input=texts[i:i + 32])
+            rows += [d.embedding for d in resp.data]
+        m = np.array(rows, dtype=np.float32)
         return m / (np.linalg.norm(m, axis=1, keepdims=True) + 1e-9)
 
     def search(self, query: str, k: int = 4) -> list[Chunk]:
@@ -74,11 +85,30 @@ class DenseRetriever:
         return [self.chunks[i] for i in np.argsort(-sims)[:k]]
 
 
+class HybridRetriever:
+    """BM25 (exact terms, formulas, names) + dense (meaning, paraphrases), merged with
+    reciprocal rank fusion: score = sum over rankers of 1 / (60 + rank)."""
+
+    def __init__(self, chunks: list[Chunk], client, model: str):
+        self.bm25, self.dense = BM25Retriever(chunks), DenseRetriever(chunks, client, model)
+
+    def search(self, query: str, k: int = 4) -> list[Chunk]:
+        fused: dict[str, float] = {}
+        by_id: dict[str, Chunk] = {}
+        for ranker in (self.bm25, self.dense):
+            for rank, c in enumerate(ranker.search(query, 20)):
+                fused[c.id] = fused.get(c.id, 0.0) + 1.0 / (60 + rank)
+                by_id[c.id] = c
+        return [by_id[i] for i in sorted(fused, key=fused.get, reverse=True)[:k]]
+
+
 def build_retriever(chunks: list[Chunk], backend: str = "bm25", client=None, model: str = "") -> Retriever:
     if backend == "bm25":
         return BM25Retriever(chunks)
-    if backend == "ollama":
+    if backend in ("ollama", "dense"):
         return DenseRetriever(chunks, client, model)
+    if backend == "hybrid":
+        return HybridRetriever(chunks, client, model)
     raise ValueError(f"unknown retriever backend: {backend}")
 
 

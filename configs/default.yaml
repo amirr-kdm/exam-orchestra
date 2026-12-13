@@ -26,9 +26,10 @@ vision:
   model: "gemma4:26b"
 
 embeddings:
-  # "ollama" uses an embedding model on the same server; "bm25" needs no model.
+  # "bm25": keywords, no model. "dense": embedding model on the server.
+  # "hybrid": both, fused (best on slides: exact terms + paraphrases).
   backend: "bm25"
-  model: "nomic-embed-text"
+  model: "embeddinggemma"
 
 pipeline:
   questions_total: 10       # size of the exam
