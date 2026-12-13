@@ -1,0 +1,30 @@
+# Which LLM server to talk to. Ollama exposes an OpenAI-compatible API at /v1.
+# On the lab GPU server this is http://127.0.0.1:11434/v1
+llm:
+  base_url: "http://127.0.0.1:11434/v1"
+  api_key: "ollama"          # Ollama ignores the key, but the client needs one
+  # One model per agent role. On a 24 GB GPU we use the same model for all
+  # roles (only one large model fits in memory); roles differ by prompt and temperature.
+  models:
+    planner: "gemma4:26b"
+    generator: "gemma4:26b"
+    judge: "gemma4:26b"
+    reviser: "gemma4:26b"
+  temperature:
+    planner: 0.2
+    generator: 0.7    # some creativity for diverse questions
+    judge: 0.0        # the judge must be deterministic
+    reviser: 0.3
+  timeout_s: 300
+
+embeddings:
+  # "ollama" uses an embedding model on the same server; "bm25" needs no model.
+  backend: "bm25"
+  model: "nomic-embed-text"
+
+pipeline:
+  questions_total: 10       # size of the exam
+  max_revisions: 2          # how many times the judge may send a question back
+  pass_threshold: 4.0       # mean rubric score (1-5) needed to accept a question
+  top_k: 4                  # chunks retrieved per question
+  chunk_chars: 1200

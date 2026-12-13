@@ -1,0 +1,49 @@
+"""Load settings from a YAML file into typed objects.
+
+Every agent reads its model name and temperature from here, so swapping
+models (local Gemma, a bigger server model, an API) never touches agent code.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import yaml
+from pydantic import BaseModel, Field
+
+
+class LLMConfig(BaseModel):
+    base_url: str = "http://127.0.0.1:11434/v1"
+    api_key: str = "ollama"
+    models: dict[str, str] = Field(default_factory=dict)
+    temperature: dict[str, float] = Field(default_factory=dict)
+    timeout_s: int = 300
+
+    def model_for(self, role: str) -> str:
+        return self.models[role]
+
+    def temperature_for(self, role: str) -> float:
+        return self.temperature.get(role, 0.2)
+
+
+class EmbeddingConfig(BaseModel):
+    backend: str = "bm25"  # "bm25" or "ollama"
+    model: str = "nomic-embed-text"
+
+
+class PipelineConfig(BaseModel):
+    questions_total: int = 10
+    max_revisions: int = 2
+    pass_threshold: float = 4.0
+    top_k: int = 4
+    chunk_chars: int = 1200
+
+
+class Settings(BaseModel):
+    llm: LLMConfig = Field(default_factory=LLMConfig)
+    embeddings: EmbeddingConfig = Field(default_factory=EmbeddingConfig)
+    pipeline: PipelineConfig = Field(default_factory=PipelineConfig)
+
+
+def load_settings(path: str | Path = "configs/default.yaml") -> Settings:
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    return Settings.model_validate(data)
