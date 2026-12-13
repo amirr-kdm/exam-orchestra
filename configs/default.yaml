@@ -11,7 +11,7 @@ llm:
     generator: "gemma4:26b"
     judge: "gemma4:26b"
     reviser: "gemma4:26b"
-    evaluator: "gemma4:26b"   # scores the FINAL exams of all systems (set to another model if you can)
+    evaluator: "qwen3.8:27b"  # independent judge for the FINAL exams (a different model family than the generator)
   temperature:
     planner: 0.2
     generator: 0.7    # some creativity for diverse questions
@@ -28,7 +28,7 @@ vision:
 embeddings:
   # "bm25": keywords, no model. "dense": embedding model on the server.
   # "hybrid": both, fused (best on slides: exact terms + paraphrases).
-  backend: "bm25"
+  backend: "hybrid"
   model: "embeddinggemma"
 
 pipeline:
