@@ -26,11 +26,15 @@ def cmd_ingest(a, s):
     describe = None
     if a.vision or s.vision.enabled:
         from .vision import make_describer
-        describe = make_describer(LLM(s.llm).client, s.vision.model)
+        cache = Path(a.out).with_name("figures_cache.json")
+        describe = make_describer(LLM(s.llm).client, s.vision.model, cache)
+        print(f"vision on: descriptions cached in {cache} (safe to stop and rerun)", flush=True)
     chunks = load_corpus(files, s.pipeline.chunk_chars, describe)
     save_chunks(chunks, a.out)
     figures = sum(c.text.count("[figure]") for c in chunks)
     print(f"{len(files)} files -> {len(chunks)} chunks ({figures} figure descriptions) -> {a.out}")
+    if describe is not None:
+        print(f"vision stats: {describe.stats}")
 
 
 def build(s, chunks, llm):

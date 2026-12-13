@@ -62,6 +62,7 @@ def read_pages(path: Path, describe_image=None) -> list[tuple[int, str]]:
     """Clean text of every slide. If `describe_image` is given (vision.py), picture
     slides are described by the vision model instead of being skipped."""
     pages = []
+    print(f"{path.name}", flush=True)
     for i, text in enumerate(strip_noise(extract_pages(path)), start=1):
         if len(text) < MIN_TEXT and describe_image is not None and path.suffix.lower() == ".pdf":
             print(f"  {path.name} p.{i}: describing picture slide", flush=True)
