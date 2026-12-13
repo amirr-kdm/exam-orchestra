@@ -11,7 +11,7 @@ llm:
     generator: "gemma4:26b"
     judge: "gemma4:26b"
     reviser: "gemma4:26b"
-    evaluator: "qwen3.8:27b"  # independent judge for the FINAL exams (a different model family than the generator)
+    evaluator: "Qwen3.8:27b"  # independent judge for the FINAL exams (a different model family than the generator)
   temperature:
     planner: 0.2
     generator: 0.7    # some creativity for diverse questions
