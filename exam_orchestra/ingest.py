@@ -1,48 +1,79 @@
 """Step 1 of the pipeline: turn slide PDFs into retrievable chunks.
 
-Slides are short and scattered, so we keep each page's text, then merge small
-neighbouring pages into chunks of about `chunk_chars` characters. Every chunk
-remembers its file and first page, which is how a question later cites its source.
+Real slides are noisy, so text goes through three cleaning passes before chunking:
+1. Extraction with pdfium (keeps word spacing better than pure-Python parsers).
+2. Boilerplate removal: lines repeated on many slides (lecturer name, course name,
+   navigation breadcrumbs, page numbers) are dropped; they would pollute retrieval.
+3. Formula debris removal: math typeset in PDFs often comes out as 1-2 character
+   lines ("R", "B", "A", "ˆ"). Such lines are dropped; slides that lose most of their
+   text this way are treated as picture slides and can be described by a vision model.
+Each chunk remembers its file and first page so every question can cite its source.
 """
 from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from pathlib import Path
-
-from pypdf import PdfReader
 
 from .schemas import Chunk
 
+MIN_TEXT = 80          # a slide with less clean text than this is a "picture slide"
+BOILERPLATE_RATIO = 0.3  # a line on >= 30% of a deck's slides is boilerplate
+WORD = re.compile(r"[^\W\d_]{3,}")  # 3+ letters in a row, any alphabet
+
 
 def clean(text: str) -> str:
-    text = text.replace(" ", " ")
+    text = text.replace(" ", " ").replace("\r", "\n")
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n{2,}", "\n", text)
     return text.strip()
 
 
-MIN_TEXT = 80  # a slide with less text than this is treated as a picture slide
+def extract_pages(path: Path) -> list[str]:
+    """Raw text per page: pdfium if installed, pypdf as a fallback; .txt/.md split on blank lines."""
+    if path.suffix.lower() != ".pdf":
+        raw = path.read_text(encoding="utf-8")
+        return [b for b in re.split(r"\n\s*\n", raw) if b.strip()]
+    try:
+        import pypdfium2 as pdfium
+        pdf = pdfium.PdfDocument(str(path))
+        return [pdf[i].get_textpage().get_text_range() for i in range(len(pdf))]
+    except ImportError:
+        from pypdf import PdfReader
+        return [p.extract_text() or "" for p in PdfReader(str(path)).pages]
 
 
-def read_pdf_pages(path: Path, describe_image=None) -> list[tuple[int, str]]:
-    """Text of every slide. If `describe_image` is given (a vision model, see vision.py),
-    slides with almost no text are rendered and described instead of skipped."""
-    reader = PdfReader(str(path))
+def strip_noise(pages: list[str]) -> list[str]:
+    split = [[ln.strip() for ln in clean(p).split("\n") if ln.strip()] for p in pages]
+    counts = Counter(ln for lines in split for ln in set(lines))
+    limit = max(3, BOILERPLATE_RATIO * len(pages))
+    out = []
+    for lines in split:
+        keep = [ln for ln in lines
+                if counts[ln] < limit                 # boilerplate
+                and not ln.isdigit()                   # page numbers
+                and WORD.search(ln)]                   # formula debris: no real word in the line
+        out.append("\n".join(keep))
+    return out
+
+
+def read_pages(path: Path, describe_image=None) -> list[tuple[int, str]]:
+    """Clean text of every slide. If `describe_image` is given (vision.py), picture
+    slides are described by the vision model instead of being skipped."""
     pages = []
-    for i, page in enumerate(reader.pages, start=1):
-        text = clean(page.extract_text() or "")
-        if len(text) < MIN_TEXT and describe_image is not None:
+    for i, text in enumerate(strip_noise(extract_pages(path)), start=1):
+        if len(text) < MIN_TEXT and describe_image is not None and path.suffix.lower() == ".pdf":
             desc = describe_image(path, i)
             if desc:
                 text = f"{text}\n[figure] {clean(desc)}".strip()
-        if len(text) > 30:  # skip title-only slides
+        if len(text) > 30:
             pages.append((i, text))
     return pages
 
 
 def chunk_pages(source: str, pages: list[tuple[int, str]], chunk_chars: int = 1200) -> list[Chunk]:
-    """Greedy merge of consecutive pages until the chunk is big enough."""
+    """Greedy merge of consecutive slides until the chunk is big enough."""
     chunks: list[Chunk] = []
     buf, start_page = "", None
     for page_no, text in pages:
@@ -58,15 +89,9 @@ def chunk_pages(source: str, pages: list[tuple[int, str]], chunk_chars: int = 12
 
 
 def load_corpus(paths: list[str | Path], chunk_chars: int = 1200, describe_image=None) -> list[Chunk]:
-    """Load PDFs (or .txt/.md files, handy for tests) into one list of chunks."""
     chunks: list[Chunk] = []
     for p in map(Path, paths):
-        if p.suffix.lower() == ".pdf":
-            pages = read_pdf_pages(p, describe_image)
-        else:  # plain text: blank-line separated blocks act as "pages"
-            blocks = [clean(b) for b in p.read_text(encoding="utf-8").split("\n\n")]
-            pages = [(i, b) for i, b in enumerate(blocks, start=1) if b]
-        chunks.extend(chunk_pages(p.stem, pages, chunk_chars))
+        chunks.extend(chunk_pages(p.stem, read_pages(p, describe_image), chunk_chars))
     return chunks
 
 

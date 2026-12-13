@@ -9,12 +9,13 @@ dependencies = [
     "pydantic>=2.6",
     "pyyaml>=6.0",
     "pypdf>=4.0",
+    "pypdfium2>=4.0",
     "numpy>=1.26",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
-vision = ["pypdfium2>=4.0", "pillow>=10.0"]
+vision = ["pillow>=10.0"]
 
 [build-system]
 requires = ["setuptools>=68"]

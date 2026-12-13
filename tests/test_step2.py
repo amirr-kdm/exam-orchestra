@@ -28,3 +28,10 @@ def test_chunk_cache_roundtrip(tmp_path):
     chunks = corpus()
     save_chunks(chunks, tmp_path / "chunks.json")
     assert load_chunks(tmp_path / "chunks.json") == chunks
+
+
+def test_strip_noise_drops_boilerplate_and_formula_debris():
+    from exam_orchestra.ingest import strip_noise
+    pages = [f"Slide {i} about rotation matrices\nM.Teymourpour FUM 2026\n{i}\nR\nB" for i in range(10)]
+    out = strip_noise(pages)
+    assert "FUM" not in out[0] and "\nR" not in out[0] and "rotation" in out[0]
