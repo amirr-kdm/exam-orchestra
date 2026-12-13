@@ -31,15 +31,27 @@ class _JudgeOut(BaseModel):
     feedback: str
 
 
-def overview(chunks: list[Chunk], max_chars: int = 6000) -> str:
-    """A cheap overview for the planner: the first lines of every chunk, cut to a budget."""
-    lines, used = [], 0
+def overview(chunks: list[Chunk], max_chars: int = 8000, head_chars: int = 200) -> str:
+    """A cheap overview for the planner that covers EVERY source file.
+
+    The budget is split equally between files, and inside a file the chunks are sampled
+    evenly from start to end. (Taking only the first chunks made the planner see just
+    the first slide deck, so every question came from one file.)
+    """
+    by_source: dict[str, list[Chunk]] = {}
     for c in chunks:
-        head = c.text[:300].replace("\n", " ")
-        if used + len(head) > max_chars:
-            break
-        lines.append(f"- ({c.source} p.{c.page}) {head}")
-        used += len(head)
+        by_source.setdefault(c.source, []).append(c)
+    if not by_source:
+        return ""
+    per_source = max(1, (max_chars // len(by_source)) // head_chars)
+    lines = []
+    for source, group in by_source.items():
+        k = min(per_source, len(group))
+        idx = sorted({round(i * (len(group) - 1) / max(k - 1, 1)) for i in range(k)})
+        lines.append(f"## {source} ({len(group)} chunks)")
+        for c in (group[j] for j in idx):
+            head = c.text[:head_chars].replace("\n", " ")
+            lines.append(f"- (p.{c.page}) {head}")
     return "\n".join(lines)
 
 
@@ -82,9 +94,15 @@ class Generator:
     def __init__(self, llm: LLM, retriever: Retriever, top_k: int = 4):
         self.llm, self.retriever, self.top_k = llm, retriever, top_k
 
-    def run(self, topic: str, bloom: str, avoid: list[str] | None = None) -> tuple[Question, list[Chunk]]:
+    def run(self, topic: str, bloom: str, avoid: list[str] | None = None,
+            part: tuple[int, int] | None = None) -> tuple[Question, list[Chunk]]:
         ctx = self.retriever.search(topic, self.top_k)
         user = f"Topic: {topic}\nBloom level: {bloom}\n\nChunks:\n{format_context(ctx)}"
+        if part and part[1] > 1:
+            # sibling questions on this topic are written in parallel and cannot see each other
+            user += (f"\n\nThis is question {part[0]} of {part[1]} on this topic, written in parallel with the "
+                     f"others. Test sub-point number {part[0]} of the topic (in the order the chunks present it), "
+                     "not the same fact as the other questions.")
         if avoid:
             user += "\n\nDo not repeat these existing questions:\n" + "\n".join(f"- {s}" for s in avoid[-8:])
         d = self.llm.chat_json(self.role, prompts.GENERATOR, user, _QuestionDraft)

@@ -26,6 +26,7 @@ class QState(TypedDict, total=False):
     topic: str
     bloom: str
     avoid: list[str]
+    part: tuple[int, int]        # (i, n): this is question i of n on the same topic
     question: Question
     context: list[Chunk]
     judgement: Judgement
@@ -34,7 +35,7 @@ class QState(TypedDict, total=False):
 
 def build_question_graph(gen: Generator, judge: Judge, rev: Reviser, max_revisions: int):
     def generate(s: QState) -> QState:
-        q, ctx = gen.run(s["topic"], s["bloom"], s.get("avoid"))
+        q, ctx = gen.run(s["topic"], s["bloom"], s.get("avoid"), s.get("part"))
         return {"question": q, "context": ctx, "history": []}
 
     def do_judge(s: QState) -> QState:
@@ -88,7 +89,8 @@ def build_exam_graph(chunks: list[Chunk], planner: Planner, gen: Generator, judg
         for t in s["blueprint"].topics:
             for i in range(t.n_questions):
                 bloom = t.bloom_levels[i % len(t.bloom_levels)]
-                sends.append(Send("question_worker", {"topic": t.topic, "bloom": bloom, "avoid": avoid}))
+                sends.append(Send("question_worker", {"topic": t.topic, "bloom": bloom, "avoid": avoid,
+                                                       "part": (i + 1, t.n_questions)}))
         return sends
 
     def question_worker(s: QState) -> ExamState:
