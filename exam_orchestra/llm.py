@@ -38,9 +38,12 @@ class LLM:
                              max_retries=cfg.max_retries)
         self.usage = Usage()
 
-    def chat(self, role: str, system: str, user: str, max_tokens: int | None = None) -> str:
+    def chat(self, role: str, system: str, user: str, max_tokens: int | None = None,
+             response_format: dict | None = None) -> str:
         start = time.perf_counter()
         extra = {}
+        if response_format:
+            extra["response_format"] = response_format
         if self.cfg.reasoning_effort is not None:
             extra["reasoning_effort"] = self.cfg.reasoning_effort
         resp = self.client.chat.completions.create(
@@ -63,18 +66,55 @@ class LLM:
 
     def chat_json(self, role: str, system: str, user: str, schema: type[T], retries: int = 2,
                   max_tokens: int | None = None) -> T:
-        system = (system + "\n\nReply with ONE JSON object only, no prose, matching this JSON schema:\n"
-                  + json.dumps(schema.model_json_schema()))
+        js = inline_refs(schema.model_json_schema())
+        # Show the model a filled-in SHAPE, not the raw schema: given the raw schema, models
+        # sometimes copy it back ("description": ...) instead of answering.
+        system = (system + "\n\nReply with ONE JSON object only, no prose, with exactly this shape "
+                  "(replace every <...> with real content):\n" + json.dumps(skeleton(js), ensure_ascii=False))
+        fmt = None
+        if self.cfg.structured_output:
+            # The server constrains decoding to this schema (Ollama/vLLM "structured outputs"),
+            # so the reply is always valid JSON with the right keys.
+            fmt = {"type": "json_schema", "json_schema": {"name": schema.__name__, "schema": js}}
         last_err = ""
         for _ in range(retries + 1):
             prompt = user if not last_err else (
                 f"{user}\n\nYour previous reply was invalid: {last_err}\nReturn corrected JSON only.")
-            raw = self.chat(role, system, prompt, max_tokens)
+            raw = self.chat(role, system, prompt, max_tokens, response_format=fmt)
             try:
                 return schema.model_validate(extract_json(raw))
             except (ValueError, ValidationError) as e:
                 last_err = str(e)[:500]
         raise RuntimeError(f"{role}: model did not return valid {schema.__name__}: {last_err}")
+
+
+def inline_refs(schema: dict) -> dict:
+    """Replace every {"$ref": "#/$defs/X"} with the definition itself (simpler for local servers)."""
+    defs = schema.get("$defs", {})
+
+    def walk(node):
+        if isinstance(node, dict):
+            if "$ref" in node:
+                return walk(defs[node["$ref"].split("/")[-1]])
+            return {k: walk(v) for k, v in node.items() if k != "$defs"}
+        if isinstance(node, list):
+            return [walk(v) for v in node]
+        return node
+    return walk(schema)
+
+
+def skeleton(schema: dict):
+    """A JSON example of the expected shape, e.g. {"stem": "<string>", "options": ["<string>", "..."]}."""
+    t = schema.get("type")
+    if t == "object" or "properties" in schema:
+        return {k: skeleton(v) for k, v in schema.get("properties", {}).items()}
+    if t == "array":
+        return [skeleton(schema.get("items", {})), "..."]
+    if "anyOf" in schema:
+        return skeleton(next((x for x in schema["anyOf"] if x.get("type") != "null"), {}))
+    if t == "integer" and "minimum" in schema and "maximum" in schema:
+        return f"<integer {schema['minimum']}-{schema['maximum']}>"
+    return f"<{t or 'value'}>"
 
 
 def extract_json(text: str) -> dict:
@@ -89,13 +129,26 @@ def extract_json(text: str) -> dict:
     return json.loads(fix_latex_escapes(text[start:end + 1]))
 
 
-# LaTeX commands whose backslash JSON would misread (\text -> TAB + "ext", \frac -> form feed + "rac", ...)
-# or reject (\alpha). Only these are doubled, so a real "\n" newline in the JSON stays a newline.
-_LATEX = ("text|textbf|mathrm|mathbf|frac|times|theta|tau|beta|nu|rho|alpha|gamma|delta|lambda|mu|sigma|phi|psi|"
-          "omega|pi|cdot|sqrt|sum|int|begin|end|left|right|nabla|neq|leq|geq|approx|infty|partial|vec|hat|bar|"
-          "dot|ddot|top|matrix|bmatrix|pmatrix|quad|in|sin|cos|tan|arctan|atan|exp|log|det|operatorname")
-_LATEX_RE = re.compile(r"(?<!\\)\\(" + _LATEX + r")(?![A-Za-z])")
+# LaTeX inside JSON strings breaks parsing: "\\text" is read as TAB + "ext", "\\mathbb" is an invalid escape.
+# Rule: a backslash that starts a known LaTeX command, or that is not a valid JSON escape, is doubled.
+# Valid escapes that are not LaTeX (a real "\\n" newline, "\\u00e9") are left alone.
+_LATEX = set("text textbf textit mathrm mathbf mathbb mathcal frac dfrac times theta tau beta nu rho alpha gamma "
+             "delta lambda mu sigma phi psi omega pi cdot cdots ldots sqrt sum int begin end left right nabla neq "
+             "leq geq approx infty partial vec hat bar dot ddot top matrix bmatrix pmatrix quad qquad in notin "
+             "sin cos tan arctan atan exp log det operatorname boldsymbol tilde forall exists to rightarrow "
+             "leftarrow mapsto subset subseteq cup cap prime perp parallel circ deg underline overline".split())
+_ESC_RE = re.compile(r"\\(u[0-9a-fA-F]{4}|[A-Za-z]+|.)", re.S)
+
+
+def _fix_escape(m: re.Match) -> str:
+    word = m.group(1)
+    if word in _LATEX:
+        return "\\\\" + word                   # LaTeX command -> keep the backslash literally
+    c = word[0]
+    if c in '"\\/bfnrt' or (c == "u" and re.fullmatch(r"u[0-9a-fA-F]{4}", word)):
+        return m.group(0)                      # a real JSON escape
+    return "\\\\" + word                       # anything else (\\R, \\mathscr, \\%) -> literal backslash
 
 
 def fix_latex_escapes(s: str) -> str:
-    return _LATEX_RE.sub(r"\\\\\1", s)
+    return _ESC_RE.sub(_fix_escape, s)

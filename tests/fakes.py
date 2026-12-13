@@ -1,17 +1,19 @@
 """A scripted stand-in for the LLM so the whole system can be tested offline, without a GPU."""
 import json
 
+from exam_orchestra.config import LLMConfig
 from exam_orchestra.llm import LLM, Usage, extract_json  # noqa: F401
 
 
 class FakeLLM(LLM):
     def __init__(self, judge_scores=None):
         self.usage = Usage()
+        self.cfg = LLMConfig()
         self.client = None
         # judge_scores: list of score dicts returned in order (lets a test force fail -> pass)
         self.judge_scores = list(judge_scores or [])
 
-    def chat(self, role, system, user, max_tokens=None):
+    def chat(self, role, system, user, max_tokens=None, response_format=None):
         self.usage.calls += 1
         self.usage.by_role[role] = self.usage.by_role.get(role, 0) + 1
         if role == "planner":

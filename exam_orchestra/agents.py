@@ -7,6 +7,7 @@ small, testable on its own, and swappable.
 from __future__ import annotations
 
 import json
+import re
 import uuid
 
 from pydantic import BaseModel
@@ -24,6 +25,14 @@ class _QuestionDraft(BaseModel):
     answer_index: int
     explanation: str
     evidence_chunk_ids: list[str]
+
+
+def clean_explanation(text: str) -> str:
+    """Safety net for what students see: drop chunk ids ("Slides#161" -> "Slides")
+    and turn 1-based "Option 3" into "Option C" (options are shown as A-D)."""
+    text = re.sub(r"#\d+", "", text)
+    return re.sub(r"\b[Oo]ption (\d)\b", lambda m: f"Option {'ABCD'[int(m.group(1)) - 1]}"
+                  if 1 <= int(m.group(1)) <= 4 else m.group(0), text)
 
 
 class _JudgeOut(BaseModel):
@@ -106,7 +115,7 @@ class Generator:
         if avoid:
             user += "\n\nDo not repeat these existing questions:\n" + "\n".join(f"- {s}" for s in avoid[-8:])
         d = self.llm.chat_json(self.role, prompts.GENERATOR, user, _QuestionDraft)
-        q = Question(id=uuid.uuid4().hex[:8], topic=topic, bloom=bloom, **d.model_dump())
+        q = Question(id=uuid.uuid4().hex[:8], topic=topic, bloom=bloom, **{**d.model_dump(), "explanation": clean_explanation(d.explanation)})
         return q, ctx
 
 
@@ -139,4 +148,4 @@ class Reviser:
         user = (f"Question:\n{json.dumps(shown, ensure_ascii=False, indent=1)}\n\n"
                 f"Reviewer feedback:\n{j.feedback}\n\nChunks:\n{format_context(ctx)}")
         d = self.llm.chat_json(self.role, prompts.REVISER, user, _QuestionDraft)
-        return Question(id=q.id, topic=q.topic, bloom=q.bloom, revisions=q.revisions + 1, **d.model_dump())
+        return Question(id=q.id, topic=q.topic, bloom=q.bloom, revisions=q.revisions + 1, **{**d.model_dump(), "explanation": clean_explanation(d.explanation)})

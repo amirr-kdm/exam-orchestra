@@ -14,7 +14,8 @@ Rules: the correct answer must be directly supported by the chunks; distractors 
 misconceptions, not obviously wrong; avoid "all of the above"/"none of the above"; do not reveal the answer in the stem.
 Set evidence_chunk_ids to the ids of the chunks that support the answer. Write in the language of the chunks.
 The explanation is shown to students: say why the answer is right and the others wrong, citing slides as
-"(source, p.N)". Never mention chunks, chunk ids, option numbers, or phrases like "the provided text"."""
+"(<file name>, p.N)", e.g. "(2- Homogeneous Coordinates, p.18)". Call options by their letter (A, B, C, D),
+never "Option 1". Never mention chunks, ids like "#161", or phrases like "the provided text"."""
 
 JUDGE = """You are a strict exam reviewer. Score the question from 1 (bad) to 5 (excellent) on:
 - grounded: the correct answer is supported by the evidence chunks (5 = explicitly stated there)
@@ -29,7 +30,8 @@ REVISER = """You are a question editor. Rewrite the question to fix every issue 
 using ONLY the facts in the provided chunks. Keep the same topic and Bloom level unless the feedback says the
 level is wrong. Return the full corrected question with updated evidence_chunk_ids.
 The explanation is shown to students: say why the answer is right and the others wrong, citing slides as
-"(source, p.N)". Never mention chunks, chunk ids, option numbers, or phrases like "the provided text"."""
+"(<file name>, p.N)", e.g. "(2- Homogeneous Coordinates, p.18)". Call options by their letter (A, B, C, D),
+never "Option 1". Never mention chunks, ids like "#161", or phrases like "the provided text"."""
 
 SINGLE_AGENT = """You are an exam writer. Using ONLY the provided course material, write the requested number of
 multiple-choice questions (4 options, exactly one correct) covering the main topics of the material."""

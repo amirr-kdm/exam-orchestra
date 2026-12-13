@@ -21,6 +21,7 @@ llm:
   timeout_s: 180            # seconds per request
   max_retries: 0            # no silent client retries (a stuck request would wait 3x)
   max_tokens: 2048          # cap per reply (one question is ~400 tokens)
+  structured_output: true   # server forces every reply to match the expected JSON (no broken/copied schemas)
   reasoning_effort: "none"  # turn off hidden "thinking": it can run for minutes and eat the cap
 
 vision:
