@@ -42,3 +42,22 @@ def test_fix_evidence_ids_maps_typos_to_shown_chunks():
            Chunk(id="Lecture-Slides (1)#98", source="y", page=2, text="t")]
     got = fix_evidence_ids([" 3- Camera Parameters Extrinsict and Intrinsic#18", "Lecture-Slides (1)#98", "nope"], ctx)
     assert got == [c.id for c in ctx]
+
+
+def test_near_duplicate_and_topic_cap():
+    from exam_orchestra.agents import fix_total
+    from exam_orchestra.graph import near_duplicate
+    from exam_orchestra.schemas import ExamBlueprint, Question, TopicPlan
+
+    def q(stem, ans):
+        return Question(id="x", topic="t", bloom="apply", stem=stem, options=[ans, "o1", "o2", "o3"],
+                        answer_index=0, explanation="e", evidence_chunk_ids=[])
+    a = q("How many equations and unknowns does inverse kinematics of a 6-DOF arm have?", "12 equations, 6 unknowns")
+    b = q("For a 6-DOF arm, inverse kinematics gives how many equations and unknowns?", "12 equations and 6 unknowns")
+    c = q("Where do parallel lines meet under central projection?", "At a vanishing point")
+    assert near_duplicate(a, b) and not near_duplicate(a, c)
+
+    bp = ExamBlueprint(topics=[TopicPlan(topic=f"t{i}", n_questions=n, bloom_levels=["apply"])
+                               for i, n in enumerate([5, 4, 1, 1, 1, 1, 1, 1])])
+    out = fix_total(bp, 15)
+    assert sum(t.n_questions for t in out.topics) == 15 and max(t.n_questions for t in out.topics) <= 2

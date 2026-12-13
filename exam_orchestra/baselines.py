@@ -30,13 +30,23 @@ class _Exam(BaseModel):
     questions: list[_Draft]
 
 
-def single_agent(llm: LLM, chunks: list[Chunk], n: int) -> list[Question]:
+def single_agent(llm: LLM, chunks: list[Chunk], n: int, blueprint: ExamBlueprint | None = None) -> list[Question]:
+    """With a blueprint, the baseline must write the same topics at the same Bloom levels as the
+    other systems, so all three are compared on equally hard exams."""
     user = f"Course material:\n{overview(chunks, max_chars=12000)}\n\nWrite {n} questions."
+    if blueprint is not None:
+        rows = [f"- {t.topic} | {t.bloom_levels[i % len(t.bloom_levels)]}"
+                for t in blueprint.topics for i in range(t.n_questions)]
+        user += "\nBlueprint (topic | Bloom level), one question per line:\n" + "\n".join(rows)
     exam = llm.chat_json("generator", prompts.SINGLE_AGENT, user, _Exam,
                          max_tokens=600 * n + 500)  # one call writes the whole exam
+    planned = ([(t.topic, t.bloom_levels[i % len(t.bloom_levels)]) for t in blueprint.topics
+                for i in range(t.n_questions)] if blueprint is not None else [])
     out = []
-    for d in exam.questions[:n]:
+    for k, d in enumerate(exam.questions[:n]):
         bloom = d.bloom if d.bloom in ("remember", "understand", "apply", "analyze") else "understand"
+        if k < len(planned):  # judged against the level it was ASKED for, like the other systems
+            bloom = planned[k][1]
         try:
             out.append(Question(id=uuid.uuid4().hex[:8], topic=d.topic, bloom=bloom, stem=d.stem,
                                 options=d.options, answer_index=d.answer_index, explanation=d.explanation))

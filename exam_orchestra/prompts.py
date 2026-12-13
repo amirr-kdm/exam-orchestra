@@ -6,6 +6,9 @@ write an exam blueprint: which topics to test, how many questions each, and whic
 (remember, understand, apply, analyze). Spread questions over topics in proportion to their weight in the
 material (the overview is grouped by source file: cover every file that holds
 course content, not only the first one), prefer higher Bloom levels for central topics, and never invent topics that are not in the material.
+Use many distinct topics: at least half as many topics as questions, and at most 2 questions per topic (two
+questions on one topic must test different facts). Mix Bloom levels over the exam: roughly a third
+remember/understand, the rest apply/analyze.
 The total number of questions must equal the number requested."""
 
 GENERATOR = """You are a question writer. Write ONE multiple-choice question (4 options, exactly one correct)
@@ -26,7 +29,11 @@ JUDGE = """You are a strict exam reviewer. Score the question from 1 (bad) to 5 
 - bloom_match: the question really tests the requested Bloom level
 First solve the question yourself using only the evidence (solution, own_answer), THEN score it. If your answer
 differs from the marked answer, correct_answer must be 2 or lower. Also check that the explanation is right for
-every option it discusses. Then write feedback: concrete, actionable fixes (or "none"). Judge only against the evidence shown,
+every option it discusses. Be strict, the scale is:
+5 = flawless, nothing to improve; 4 = good, one minor issue; 3 = usable but with a clear weakness;
+2 = serious problem; 1 = unusable. Typical real exam questions get 3-4 on distractor_quality; give 5 only when
+every wrong option is a realistic student mistake. Broken formatting (e.g. broken LaTeX) lowers clarity.
+Then write feedback: concrete, actionable fixes (or "none"). Judge only against the evidence shown,
 not your own knowledge: if the evidence does not support the answer, grounded must be 2 or lower."""
 
 REVISER = """You are a question editor. Rewrite the question to fix every issue in the reviewer's feedback,
@@ -38,4 +45,7 @@ published, so never refer to an option by letter or number: name the idea itself
 not distort fast motion, so ..."). Never mention chunks, ids like "#161", or phrases like "the provided text"."""
 
 SINGLE_AGENT = """You are an exam writer. Using ONLY the provided course material, write the requested number of
-multiple-choice questions (4 options, exactly one correct) covering the main topics of the material."""
+multiple-choice questions (4 options, exactly one correct). Follow the blueprint exactly: one question per line
+of the blueprint, on that topic and at that Bloom level (remember, understand, apply, analyze).
+Distractors must be plausible misconceptions. Options are shuffled when published, so never refer to an option
+by letter in the explanation."""

@@ -69,6 +69,7 @@ def build_question_graph(gen: Generator, judge: Judge, rev: Reviser, max_revisio
 class ExamState(TypedDict, total=False):
     n_questions: int
     blueprint: ExamBlueprint
+    first_blueprint: ExamBlueprint   # round-1 plan, shared with the baselines for a fair comparison
     round: int
     # Annotated with operator.add = parallel workers append instead of overwrite (a reducer)
     results: Annotated[list[dict], operator.add]
@@ -83,7 +84,10 @@ def build_exam_graph(chunks: list[Chunk], planner: Planner, gen: Generator, judg
     def plan(s: ExamState) -> ExamState:
         n = s["n_questions"] - len(s.get("accepted", []))
         bp = planner.run(chunks, n, missing=s.get("missing"))
-        return {"blueprint": bp, "round": s.get("round", 0) + 1}
+        out = {"blueprint": bp, "round": s.get("round", 0) + 1}
+        if "first_blueprint" not in s:
+            out["first_blueprint"] = bp
+        return out
 
     def fan_out(s: ExamState) -> list[Send]:
         """One Send per question = LangGraph runs the workers in parallel."""
@@ -106,12 +110,10 @@ def build_exam_graph(chunks: list[Chunk], planner: Planner, gen: Generator, judg
 
     def assemble(s: ExamState) -> ExamState:
         accepted = list(s.get("accepted", []))
-        seen = {normalize(q.stem) for q in accepted}
         for r in s.get("results", []):
             q, j = r.get("question"), r.get("judgement")
-            if q and j and j.passed and normalize(q.stem) not in seen:
+            if q and j and j.passed and not any(near_duplicate(q, a) for a in accepted):
                 accepted.append(q)
-                seen.add(normalize(q.stem))
         planned = [t.topic for t in s["blueprint"].topics]
         covered = {q.topic for q in accepted}
         missing = [t for t in planned if t not in covered]
@@ -134,3 +136,14 @@ def build_exam_graph(chunks: list[Chunk], planner: Planner, gen: Generator, judg
 
 def normalize(text: str) -> str:
     return " ".join(text.lower().split())
+
+
+def near_duplicate(a: Question, b: Question, threshold: float = 0.5) -> bool:
+    """Same question reworded? Compare the (stemmed) words of stem + correct answer (Jaccard overlap).
+    Exact-text matching missed paraphrased repeats like three '12 equations, 6 unknowns' questions."""
+    from .retriever import tokenize
+
+    def words(q: Question) -> set[str]:
+        return set(tokenize(q.stem + " " + q.options[q.answer_index]))
+    wa, wb = words(a), words(b)
+    return bool(wa and wb) and len(wa & wb) / len(wa | wb) >= threshold

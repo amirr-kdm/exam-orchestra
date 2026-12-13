@@ -91,7 +91,10 @@ def evaluate(s, chunks, questions, by_id):
     for q in questions:
         try:
             ctx = retr.search(f"{q.topic} {q.stem}", s.pipeline.top_k)
-            j = ev.run(q, ctx)
+            try:
+                j = ev.run(q, ctx)
+            except Exception:  # one retry: a single timeout should not drop a question from the score
+                j = ev.run(q, ctx)
             rows.append({"id": q.id, **j.scores.model_dump(), "mean": j.scores.mean, "passed": j.passed})
         except Exception as e:
             rows.append({"id": q.id, "error": str(e)})
@@ -104,6 +107,9 @@ def summarize(name, n, questions, rows, usage: Usage, secs):
     return {"system": name, "requested": n, "delivered": len(questions),
             "mean_score": avg("mean"), "grounded": avg("grounded"), "correct_answer": avg("correct_answer"),
             "distractors": avg("distractor_quality"), "bloom_match": avg("bloom_match"),
+            "bloom_mix": " ".join(f"{b[:2]}{sum(q.bloom == b for q in questions)}"
+                                  for b in ("remember", "understand", "apply", "analyze")),
+            "topics": len({q.topic for q in questions}),
             "pass_rate": round(sum(r["passed"] for r in ok) / len(ok), 2) if ok else 0,
             "topics": len({q.topic for q in questions}), "llm_calls": usage.calls,
             "tokens": usage.prompt_tokens + usage.completion_tokens, "seconds": round(secs)}
@@ -126,7 +132,8 @@ def cmd_experiment(a, s):
     llm = LLM(s.llm)
     _, gen, _, _, _, _ = build(s, chunks, llm)
     t0 = time.perf_counter()
-    qs = single_rag(gen, state["blueprint"] if state.get("round", 1) == 1 else Planner(llm).run(chunks, a.n))
+    blueprint = state.get("first_blueprint") or state["blueprint"]  # same plan for every system
+    qs = single_rag(gen, blueprint)
     write_exam(qs, out, "exam_single_rag", by_id)
     runs.append(("single agent + RAG", qs, llm.usage, time.perf_counter() - t0))
     print(f"single+RAG: {len(qs)} questions", flush=True)
@@ -134,7 +141,7 @@ def cmd_experiment(a, s):
     llm = LLM(s.llm)
     t0 = time.perf_counter()
     try:
-        qs = single_agent(llm, chunks, a.n)
+        qs = single_agent(llm, chunks, a.n, blueprint)
     except Exception as e:
         print("single agent failed:", e, flush=True)
         qs = []

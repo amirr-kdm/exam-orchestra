@@ -103,20 +103,22 @@ class Planner:
         return fix_total(bp, n_questions)
 
 
-def fix_total(bp: ExamBlueprint, n: int) -> ExamBlueprint:
-    """Models miscount. Force the blueprint to sum to exactly n questions."""
+def fix_total(bp: ExamBlueprint, n: int, max_per_topic: int = 2) -> ExamBlueprint:
+    """Models miscount. Force the blueprint to sum to exactly n questions, with at most
+    max_per_topic per topic where possible (many questions on one topic came out as near-duplicates)."""
     topics = [t for t in bp.topics if t.n_questions > 0] or [TopicPlan(topic="general", n_questions=n, bloom_levels=["understand"])]
+    if len(topics) * max_per_topic >= n:
+        for t in topics:
+            t.n_questions = min(t.n_questions, max_per_topic)
     total = sum(t.n_questions for t in topics)
     while total > n:
         biggest = max(topics, key=lambda t: t.n_questions)
         biggest.n_questions -= 1
         total -= 1
         topics = [t for t in topics if t.n_questions > 0]
-    i = 0
-    while total < n:
-        topics[i % len(topics)].n_questions += 1
+    while total < n:  # top up the topics with the fewest questions first
+        min(topics, key=lambda t: t.n_questions).n_questions += 1
         total += 1
-        i += 1
     return ExamBlueprint(topics=topics)
 
 
