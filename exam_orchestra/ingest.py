@@ -64,6 +64,7 @@ def read_pages(path: Path, describe_image=None) -> list[tuple[int, str]]:
     pages = []
     for i, text in enumerate(strip_noise(extract_pages(path)), start=1):
         if len(text) < MIN_TEXT and describe_image is not None and path.suffix.lower() == ".pdf":
+            print(f"  {path.name} p.{i}: describing picture slide", flush=True)
             desc = describe_image(path, i)
             if desc:
                 text = f"{text}\n[figure] {clean(desc)}".strip()

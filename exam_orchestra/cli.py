@@ -86,39 +86,47 @@ def summarize(name, n, questions, rows, usage: Usage, secs):
 
 
 def cmd_experiment(a, s):
+    """Generate with all three systems first, then score everything in one evaluation pass.
+    Grouping by model avoids swapping two large models in and out of one GPU."""
     chunks = load_chunks(a.chunks)
     out = Path(a.out)
-    results = []
     by_id = {c.id: c for c in chunks}
+    runs = []  # (name, questions, usage, seconds)
 
-    # 1) full multi-agent system
     qs, usage, secs, state = run_multi(s, chunks, a.n)
     write_exam(qs, out, "exam_multi")
-    results.append(summarize("multi-agent (ours)", a.n, qs, evaluate(s, chunks, qs, by_id), usage, secs))
-    print(results[-1])
+    runs.append(("multi-agent (ours)", qs, usage, secs))
+    print(f"multi-agent: {len(qs)} questions, {usage.calls} calls, {secs:.0f}s", flush=True)
 
-    # 2) same blueprint, generator only (no judge, no revise, no replanning)
     llm = LLM(s.llm)
     _, gen, _, _, _, _ = build(s, chunks, llm)
     t0 = time.perf_counter()
     qs = single_rag(gen, state["blueprint"] if state.get("round", 1) == 1 else Planner(llm).run(chunks, a.n))
     write_exam(qs, out, "exam_single_rag")
-    results.append(summarize("single agent + RAG", a.n, qs, evaluate(s, chunks, qs, by_id), llm.usage, time.perf_counter() - t0))
-    print(results[-1])
+    runs.append(("single agent + RAG", qs, llm.usage, time.perf_counter() - t0))
+    print(f"single+RAG: {len(qs)} questions", flush=True)
 
-    # 3) one call, no retrieval
     llm = LLM(s.llm)
     t0 = time.perf_counter()
     try:
         qs = single_agent(llm, chunks, a.n)
     except Exception as e:
-        print("single agent failed:", e)
+        print("single agent failed:", e, flush=True)
         qs = []
     write_exam(qs, out, "exam_single")
-    results.append(summarize("single agent, no RAG", a.n, qs, evaluate(s, chunks, qs, by_id), llm.usage, time.perf_counter() - t0))
-    print(results[-1])
+    runs.append(("single agent, no RAG", qs, llm.usage, time.perf_counter() - t0))
+    print(f"single no-RAG: {len(qs)} questions", flush=True)
+
+    print(f"evaluating with {s.llm.model_for('evaluator')} ...", flush=True)
+    results, scores = [], {}
+    for name, qs, usage, secs in runs:
+        rows = evaluate(s, chunks, qs, by_id)
+        scores[name] = rows
+        results.append(summarize(name, a.n, qs, rows, usage, secs))
+        print(results[-1], flush=True)
 
     (out / "results.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
+    (out / "scores.json").write_text(json.dumps(scores, indent=1), encoding="utf-8")
     cols = list(results[0])
     md = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
     md += ["| " + " | ".join(str(r[c]) for c in cols) + " |" for r in results]
