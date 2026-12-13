@@ -41,6 +41,7 @@ class PipelineConfig(BaseModel):
     pass_threshold: float = 4.0
     top_k: int = 4
     chunk_chars: int = 1200
+    max_concurrency: int = 2
 
 
 class Settings(BaseModel):

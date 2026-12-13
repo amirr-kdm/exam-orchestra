@@ -7,6 +7,7 @@ from exam_orchestra.llm import LLM, Usage, extract_json  # noqa: F401
 class FakeLLM(LLM):
     def __init__(self, judge_scores=None):
         self.usage = Usage()
+        self.client = None
         # judge_scores: list of score dicts returned in order (lets a test force fail -> pass)
         self.judge_scores = list(judge_scores or [])
 
@@ -23,7 +24,7 @@ class FakeLLM(LLM):
                 "options": ["1NF", "2NF", "3NF", "BCNF"], "answer_index": 3,
                 "explanation": "BCNF: for every X -> Y, X is a superkey.",
                 "evidence_chunk_ids": ["databases#0"]}) + "\n```"
-        if role == "judge":
+        if role in ("judge", "evaluator"):
             s = self.judge_scores.pop(0) if self.judge_scores else dict(
                 grounded=5, correct_answer=5, clarity=5, distractor_quality=4, bloom_match=4)
             return json.dumps({"scores": s, "feedback": "none"})

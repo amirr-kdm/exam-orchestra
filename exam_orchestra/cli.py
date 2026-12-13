@@ -1,0 +1,142 @@
+"""Command line entry point.
+
+  python -m exam_orchestra ingest  data/slides/robotics --out runs/robotics/chunks.json [--vision]
+  python -m exam_orchestra generate runs/robotics/chunks.json --n 10 --out runs/robotics
+  python -m exam_orchestra experiment runs/robotics/chunks.json --n 10 --out runs/robotics
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+from .agents import Generator, Judge, Planner, Reviser
+from .baselines import single_agent, single_rag
+from .config import load_settings
+from .export import write_exam
+from .graph import build_exam_graph
+from .ingest import load_chunks, load_corpus, save_chunks
+from .llm import LLM, Usage
+from .retriever import build_retriever
+
+
+def cmd_ingest(a, s):
+    files = sorted(p for p in Path(a.slides).iterdir() if p.suffix.lower() in (".pdf", ".txt", ".md"))
+    describe = None
+    if a.vision or s.vision.enabled:
+        from .vision import make_describer
+        describe = make_describer(LLM(s.llm).client, s.vision.model)
+    chunks = load_corpus(files, s.pipeline.chunk_chars, describe)
+    save_chunks(chunks, a.out)
+    figures = sum(c.text.count("[figure]") for c in chunks)
+    print(f"{len(files)} files -> {len(chunks)} chunks ({figures} figure descriptions) -> {a.out}")
+
+
+def build(s, chunks, llm):
+    retr = build_retriever(chunks, s.embeddings.backend, llm.client, s.embeddings.model)
+    by_id = {c.id: c for c in chunks}
+    p = s.pipeline
+    return (Planner(llm), Generator(llm, retr, p.top_k), Judge(llm, by_id, p.pass_threshold),
+            Reviser(llm, retr, p.top_k), retr, by_id)
+
+
+def run_multi(s, chunks, n):
+    llm = LLM(s.llm)
+    planner, gen, judge, rev, _, _ = build(s, chunks, llm)
+    g = build_exam_graph(chunks, planner, gen, judge, rev, s.pipeline.max_revisions)
+    t0 = time.perf_counter()
+    out = g.invoke({"n_questions": n}, {"max_concurrency": s.pipeline.max_concurrency})
+    return out["accepted"], llm.usage, time.perf_counter() - t0, out
+
+
+def cmd_generate(a, s):
+    chunks = load_chunks(a.chunks)
+    qs, usage, secs, _ = run_multi(s, chunks, a.n)
+    write_exam(qs, a.out, "exam_multi")
+    print(f"{len(qs)} questions in {secs:.0f}s, {usage.calls} LLM calls -> {a.out}")
+
+
+def evaluate(s, chunks, questions, by_id):
+    """Score every final question with ONE shared evaluator, so systems are compared fairly."""
+    llm = LLM(s.llm)
+    ev = Judge(llm, by_id, s.pipeline.pass_threshold)
+    ev.role = "evaluator"
+    retr = build_retriever(chunks, s.embeddings.backend, llm.client, s.embeddings.model)
+    rows = []
+    for q in questions:
+        try:
+            ctx = retr.search(f"{q.topic} {q.stem}", s.pipeline.top_k)
+            j = ev.run(q, ctx)
+            rows.append({"id": q.id, **j.scores.model_dump(), "mean": j.scores.mean, "passed": j.passed})
+        except Exception as e:
+            rows.append({"id": q.id, "error": str(e)})
+    return rows
+
+
+def summarize(name, n, questions, rows, usage: Usage, secs):
+    ok = [r for r in rows if "error" not in r]
+    avg = lambda k: round(sum(r[k] for r in ok) / len(ok), 2) if ok else 0  # noqa: E731
+    return {"system": name, "requested": n, "delivered": len(questions),
+            "mean_score": avg("mean"), "grounded": avg("grounded"), "correct_answer": avg("correct_answer"),
+            "distractors": avg("distractor_quality"), "bloom_match": avg("bloom_match"),
+            "pass_rate": round(sum(r["passed"] for r in ok) / len(ok), 2) if ok else 0,
+            "topics": len({q.topic for q in questions}), "llm_calls": usage.calls,
+            "tokens": usage.prompt_tokens + usage.completion_tokens, "seconds": round(secs)}
+
+
+def cmd_experiment(a, s):
+    chunks = load_chunks(a.chunks)
+    out = Path(a.out)
+    results = []
+    by_id = {c.id: c for c in chunks}
+
+    # 1) full multi-agent system
+    qs, usage, secs, state = run_multi(s, chunks, a.n)
+    write_exam(qs, out, "exam_multi")
+    results.append(summarize("multi-agent (ours)", a.n, qs, evaluate(s, chunks, qs, by_id), usage, secs))
+    print(results[-1])
+
+    # 2) same blueprint, generator only (no judge, no revise, no replanning)
+    llm = LLM(s.llm)
+    _, gen, _, _, _, _ = build(s, chunks, llm)
+    t0 = time.perf_counter()
+    qs = single_rag(gen, state["blueprint"] if state.get("round", 1) == 1 else Planner(llm).run(chunks, a.n))
+    write_exam(qs, out, "exam_single_rag")
+    results.append(summarize("single agent + RAG", a.n, qs, evaluate(s, chunks, qs, by_id), llm.usage, time.perf_counter() - t0))
+    print(results[-1])
+
+    # 3) one call, no retrieval
+    llm = LLM(s.llm)
+    t0 = time.perf_counter()
+    try:
+        qs = single_agent(llm, chunks, a.n)
+    except Exception as e:
+        print("single agent failed:", e)
+        qs = []
+    write_exam(qs, out, "exam_single")
+    results.append(summarize("single agent, no RAG", a.n, qs, evaluate(s, chunks, qs, by_id), llm.usage, time.perf_counter() - t0))
+    print(results[-1])
+
+    (out / "results.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
+    cols = list(results[0])
+    md = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
+    md += ["| " + " | ".join(str(r[c]) for c in cols) + " |" for r in results]
+    (out / "results.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("\n".join(md))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="exam_orchestra")
+    ap.add_argument("--config", default="configs/default.yaml")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("ingest"); p.add_argument("slides"); p.add_argument("--out", required=True); p.add_argument("--vision", action="store_true")
+    for name in ("generate", "experiment"):
+        p = sub.add_parser(name); p.add_argument("chunks"); p.add_argument("--n", type=int, default=10); p.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+    s = load_settings(a.config)
+    {"ingest": cmd_ingest, "generate": cmd_generate, "experiment": cmd_experiment}[a.cmd](a, s)
+
+
+if __name__ == "__main__":
+    main()

@@ -10,11 +10,13 @@ llm:
     generator: "gemma4:26b"
     judge: "gemma4:26b"
     reviser: "gemma4:26b"
+    evaluator: "gemma4:26b"   # scores the FINAL exams of all systems (set to another model if you can)
   temperature:
     planner: 0.2
     generator: 0.7    # some creativity for diverse questions
     judge: 0.0        # the judge must be deterministic
     reviser: 0.3
+    evaluator: 0.0
   timeout_s: 300
 
 vision:
@@ -33,3 +35,4 @@ pipeline:
   pass_threshold: 4.0       # mean rubric score (1-5) needed to accept a question
   top_k: 4                  # chunks retrieved per question
   chunk_chars: 1200
+  max_concurrency: 2        # parallel question workers (one GPU: keep small)
