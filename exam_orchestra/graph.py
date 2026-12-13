@@ -40,7 +40,8 @@ def build_question_graph(gen: Generator, judge: Judge, rev: Reviser, max_revisio
 
     def do_judge(s: QState) -> QState:
         j = judge.run(s["question"], s["context"])
-        rec = {"revision": s["question"].revisions, "mean": j.scores.mean, "passed": j.passed, "feedback": j.feedback}
+        rec = {"revision": s["question"].revisions, "mean": j.scores.mean, "passed": j.passed,
+               "scores": j.scores.model_dump(), "feedback": j.feedback, "stem": s["question"].stem}
         return {"judgement": j, "history": s.get("history", []) + [rec]}
 
     def revise(s: QState) -> QState:
@@ -99,7 +100,7 @@ def build_exam_graph(chunks: list[Chunk], planner: Planner, gen: Generator, judg
             return {"results": [{"question": out["question"], "judgement": out["judgement"],
                                  "history": out["history"], "round": None}]}
         except Exception as e:  # one broken question must not kill the exam
-            return {"results": [{"error": str(e), "topic": s["topic"]}]}
+            return {"results": [{"error": f"{type(e).__name__}: {e}"[:1000], "topic": s["topic"]}]}
 
     def assemble(s: ExamState) -> ExamState:
         accepted = list(s.get("accepted", []))

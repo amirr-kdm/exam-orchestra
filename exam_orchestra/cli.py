@@ -54,11 +54,31 @@ def run_multi(s, chunks, n):
     return out["accepted"], llm.usage, time.perf_counter() - t0, out
 
 
+def write_trace(state: dict, out_dir, name: str = "multi") -> None:
+    """Save what happened to EVERY question, including rejected ones and crashes,
+    so we can see why a question was dropped (judge feedback per attempt, or the error)."""
+    rows = []
+    for r in state.get("results", []):
+        q = r.get("question")
+        rows.append({"topic": r.get("topic") or (q.topic if q else None),
+                     "status": "error" if "error" in r else ("accepted" if r["judgement"].passed else "rejected"),
+                     "error": r.get("error"),
+                     "final_stem": q.stem if q else None,
+                     "attempts": r.get("history", [])})
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"trace_{name}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    counts = {k: sum(x["status"] == k for x in rows) for k in ("accepted", "rejected", "error")}
+    print(f"trace: {counts} -> {out / f'trace_{name}.json'}", flush=True)
+
+
 def cmd_generate(a, s):
     chunks = load_chunks(a.chunks)
-    qs, usage, secs, _ = run_multi(s, chunks, a.n)
+    qs, usage, secs, state = run_multi(s, chunks, a.n)
     write_exam(qs, a.out, "exam_multi")
-    print(f"{len(qs)} questions in {secs:.0f}s, {usage.calls} LLM calls -> {a.out}")
+    write_trace(state, a.out)
+    print(f"{len(qs)} questions in {secs:.0f}s, {usage.calls} LLM calls, "
+          f"{usage.truncated} replies hit max_tokens -> {a.out}")
 
 
 def evaluate(s, chunks, questions, by_id):
@@ -99,6 +119,7 @@ def cmd_experiment(a, s):
 
     qs, usage, secs, state = run_multi(s, chunks, a.n)
     write_exam(qs, out, "exam_multi")
+    write_trace(state, out)
     runs.append(("multi-agent (ours)", qs, usage, secs))
     print(f"multi-agent: {len(qs)} questions, {usage.calls} calls, {secs:.0f}s", flush=True)
 

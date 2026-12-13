@@ -27,6 +27,7 @@ class Usage:
     prompt_tokens: int = 0
     completion_tokens: int = 0
     seconds: float = 0.0
+    truncated: int = 0               # replies cut off by max_tokens
     by_role: dict[str, int] = field(default_factory=dict)
 
 
@@ -56,6 +57,8 @@ class LLM:
         if resp.usage:
             self.usage.prompt_tokens += resp.usage.prompt_tokens or 0
             self.usage.completion_tokens += resp.usage.completion_tokens or 0
+        if resp.choices[0].finish_reason == "length":
+            self.usage.truncated += 1
         return resp.choices[0].message.content or ""
 
     def chat_json(self, role: str, system: str, user: str, schema: type[T], retries: int = 2,
@@ -83,4 +86,16 @@ def extract_json(text: str) -> dict:
     start, end = text.find("{"), text.rfind("}")
     if start == -1 or end == -1:
         raise ValueError("no JSON object found")
-    return json.loads(text[start:end + 1])
+    return json.loads(fix_latex_escapes(text[start:end + 1]))
+
+
+# LaTeX commands whose backslash JSON would misread (\text -> TAB + "ext", \frac -> form feed + "rac", ...)
+# or reject (\alpha). Only these are doubled, so a real "\n" newline in the JSON stays a newline.
+_LATEX = ("text|textbf|mathrm|mathbf|frac|times|theta|tau|beta|nu|rho|alpha|gamma|delta|lambda|mu|sigma|phi|psi|"
+          "omega|pi|cdot|sqrt|sum|int|begin|end|left|right|nabla|neq|leq|geq|approx|infty|partial|vec|hat|bar|"
+          "dot|ddot|top|matrix|bmatrix|pmatrix|quad|in|sin|cos|tan|arctan|atan|exp|log|det|operatorname")
+_LATEX_RE = re.compile(r"(?<!\\)\\(" + _LATEX + r")(?![A-Za-z])")
+
+
+def fix_latex_escapes(s: str) -> str:
+    return _LATEX_RE.sub(r"\\\\\1", s)
