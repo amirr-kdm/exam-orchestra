@@ -6,3 +6,4 @@ runs/
 data/slides/*
 !data/slides/.gitkeep
 .pytest_cache/
+*.egg-info/
