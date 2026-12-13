@@ -63,3 +63,13 @@ a paper, or an interview. Newest at the bottom of each section.
   (enums, fixed keys). And read the trace of "caught" errors before believing a score improvement.
 - **Open caveat:** the evaluator uses the same rubric as the in-loop judge, so the multi-agent system is
   partly optimised toward the evaluator's criteria; human evaluation is needed to confirm gains.
+- **exp30c (valid run, bug fixed):** multi 4.49/87%, single+RAG 4.53/80%, no-RAG 4.34/73%. Run-to-run noise
+  (~0.1-0.15 on the same code) is as large as the gaps between systems: averages from one run of 30 questions
+  cannot rank the systems. Stable signals over runs: multi-agent is best grounded (4.97), covers more topics
+  (18 vs 15), and has fewer questions with a wrong/double answer (3 vs 5 for single+RAG).
+- **Judge loop: 3 real catches, 3 false rejections, 2 misses.** Caught: a wrong marked answer (fixed), a
+  two-answer question (fixed), an answer not in the slides (fixed). False rejections: the judge marked all 4
+  options "true" because each was a true sentence from the slides, even though only one answered the question.
+  The per-option question was ambiguous. Fix: ask "is this option a correct ANSWER to the question as asked?".
+- **Methodology note:** the in-loop judge and the evaluator share one prompt, so every judge change also changes
+  the evaluator and makes runs incomparable. Next step: freeze a separate evaluator prompt.

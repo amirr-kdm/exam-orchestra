@@ -51,8 +51,9 @@ def clean_explanation(text: str) -> str:
 
 
 class _Check(BaseModel):
-    verdict: Literal["true", "false", "unsupported"]   # an enum: structured output can only write these
-    reason: str = Field(description="one short sentence")
+    # an enum: structured output can only write these. "true" = this option correctly ANSWERS the question.
+    verdict: Literal["true", "false", "unsupported"]
+    reason: str = Field(description="one short sentence: does this option answer the question as asked?")
 
 
 class _OptionChecks(BaseModel):
