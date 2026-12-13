@@ -6,6 +6,7 @@ remembers its file and first page, which is how a question later cites its sourc
 """
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -21,12 +22,21 @@ def clean(text: str) -> str:
     return text.strip()
 
 
-def read_pdf_pages(path: Path) -> list[tuple[int, str]]:
+MIN_TEXT = 80  # a slide with less text than this is treated as a picture slide
+
+
+def read_pdf_pages(path: Path, describe_image=None) -> list[tuple[int, str]]:
+    """Text of every slide. If `describe_image` is given (a vision model, see vision.py),
+    slides with almost no text are rendered and described instead of skipped."""
     reader = PdfReader(str(path))
     pages = []
     for i, page in enumerate(reader.pages, start=1):
         text = clean(page.extract_text() or "")
-        if len(text) > 30:  # skip title-only or image-only slides
+        if len(text) < MIN_TEXT and describe_image is not None:
+            desc = describe_image(path, i)
+            if desc:
+                text = f"{text}\n[figure] {clean(desc)}".strip()
+        if len(text) > 30:  # skip title-only slides
             pages.append((i, text))
     return pages
 
@@ -47,14 +57,24 @@ def chunk_pages(source: str, pages: list[tuple[int, str]], chunk_chars: int = 12
     return chunks
 
 
-def load_corpus(paths: list[str | Path], chunk_chars: int = 1200) -> list[Chunk]:
+def load_corpus(paths: list[str | Path], chunk_chars: int = 1200, describe_image=None) -> list[Chunk]:
     """Load PDFs (or .txt/.md files, handy for tests) into one list of chunks."""
     chunks: list[Chunk] = []
     for p in map(Path, paths):
         if p.suffix.lower() == ".pdf":
-            pages = read_pdf_pages(p)
+            pages = read_pdf_pages(p, describe_image)
         else:  # plain text: blank-line separated blocks act as "pages"
             blocks = [clean(b) for b in p.read_text(encoding="utf-8").split("\n\n")]
             pages = [(i, b) for i, b in enumerate(blocks, start=1) if b]
         chunks.extend(chunk_pages(p.stem, pages, chunk_chars))
     return chunks
+
+
+def save_chunks(chunks: list[Chunk], path: str | Path) -> None:
+    """Cache: run the (slow, GPU) ingestion once, then every experiment reads this file."""
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps([c.model_dump() for c in chunks], ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def load_chunks(path: str | Path) -> list[Chunk]:
+    return [Chunk.model_validate(d) for d in json.loads(Path(path).read_text(encoding="utf-8"))]

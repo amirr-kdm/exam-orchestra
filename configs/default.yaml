@@ -17,6 +17,11 @@ llm:
     reviser: 0.3
   timeout_s: 300
 
+vision:
+  # Describe picture-only slides with a vision model (GPU server only). false = skip them.
+  enabled: false
+  model: "gemma4:26b"
+
 embeddings:
   # "ollama" uses an embedding model on the same server; "bm25" needs no model.
   backend: "bm25"

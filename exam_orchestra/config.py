@@ -30,6 +30,11 @@ class EmbeddingConfig(BaseModel):
     model: str = "nomic-embed-text"
 
 
+class VisionConfig(BaseModel):
+    enabled: bool = False
+    model: str = "gemma4:26b"
+
+
 class PipelineConfig(BaseModel):
     questions_total: int = 10
     max_revisions: int = 2
@@ -40,6 +45,7 @@ class PipelineConfig(BaseModel):
 
 class Settings(BaseModel):
     llm: LLMConfig = Field(default_factory=LLMConfig)
+    vision: VisionConfig = Field(default_factory=VisionConfig)
     embeddings: EmbeddingConfig = Field(default_factory=EmbeddingConfig)
     pipeline: PipelineConfig = Field(default_factory=PipelineConfig)
 

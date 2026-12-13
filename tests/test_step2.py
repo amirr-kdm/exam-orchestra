@@ -21,3 +21,10 @@ def test_bm25_finds_the_right_chunk():
 def test_context_is_tagged_with_ids():
     ctx = format_context(corpus()[:1])
     assert 'id="databases#0"' in ctx
+
+
+def test_chunk_cache_roundtrip(tmp_path):
+    from exam_orchestra.ingest import load_chunks, save_chunks
+    chunks = corpus()
+    save_chunks(chunks, tmp_path / "chunks.json")
+    assert load_chunks(tmp_path / "chunks.json") == chunks
