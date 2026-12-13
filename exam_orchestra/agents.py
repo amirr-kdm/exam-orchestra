@@ -10,7 +10,7 @@ import json
 import re
 import uuid
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from . import prompts
 from .llm import LLM
@@ -21,7 +21,7 @@ from .schemas import Chunk, ExamBlueprint, Judgement, Question, RubricScores, To
 class _QuestionDraft(BaseModel):
     """What the model fills in; id/topic/bloom are set by code, not trusted to the model."""
     stem: str
-    options: list[str]
+    options: list[str] = Field(min_length=4, max_length=4)
     answer_index: int
     explanation: str
     evidence_chunk_ids: list[str]
@@ -36,8 +36,18 @@ def clean_explanation(text: str) -> str:
 
 
 class _JudgeOut(BaseModel):
+    # Field order matters: with structured output the model writes these in order, so it must
+    # SOLVE the question from the evidence before it is allowed to score it.
+    solution: str = Field(description="2-4 sentences: solve the question using only the evidence")
+    own_answer: str = Field(description="the letter A-D that the evidence supports")
     scores: RubricScores
     feedback: str
+
+
+def lettered(q: Question) -> dict:
+    """How agents see a question: options as A-D and the marked answer as a letter (no 0-based index)."""
+    return {"stem": q.stem, "options": {"ABCD"[i]: o for i, o in enumerate(q.options)},
+            "marked_answer": "ABCD"[q.answer_index], "explanation": q.explanation, "bloom": q.bloom}
 
 
 def overview(chunks: list[Chunk], max_chars: int = 8000, head_chars: int = 200) -> str:
@@ -128,9 +138,15 @@ class Judge:
 
     def run(self, q: Question, fallback_ctx: list[Chunk]) -> Judgement:
         evidence = [self.chunks_by_id[i] for i in q.evidence_chunk_ids if i in self.chunks_by_id] or fallback_ctx
-        shown = q.model_dump(include={"stem", "options", "answer_index", "explanation", "bloom"})
-        user = f"Question:\n{json.dumps(shown, ensure_ascii=False, indent=1)}\n\nEvidence chunks:\n{format_context(evidence)}"
+        user = (f"Question:\n{json.dumps(lettered(q), ensure_ascii=False, indent=1)}\n\n"
+                f"Evidence chunks:\n{format_context(evidence)}")
         out = self.llm.chat_json(self.role, prompts.JUDGE, user, _JudgeOut)
+        own = out.own_answer.strip().upper()[:1]
+        if own in "ABCD" and own and own != "ABCD"[q.answer_index]:
+            # the judge solved it differently: the marked answer cannot count as correct
+            out.scores.correct_answer = min(out.scores.correct_answer, 2)
+            out.feedback = (f"Solving from the evidence gives {own}, not the marked "
+                            f"{'ABCD'[q.answer_index]}: {out.solution} " + out.feedback)
         passed = out.scores.mean >= self.threshold and out.scores.grounded >= 4 and out.scores.correct_answer >= 4
         return Judgement(question_id=q.id, scores=out.scores, feedback=out.feedback, passed=passed)
 
@@ -144,8 +160,7 @@ class Reviser:
 
     def run(self, q: Question, j: Judgement) -> Question:
         ctx = self.retriever.search(f"{q.topic} {q.stem}", self.top_k)
-        shown = q.model_dump(include={"stem", "options", "answer_index", "explanation", "bloom"})
-        user = (f"Question:\n{json.dumps(shown, ensure_ascii=False, indent=1)}\n\n"
+        user = (f"Question:\n{json.dumps(lettered(q), ensure_ascii=False, indent=1)}\n\n"
                 f"Reviewer feedback:\n{j.feedback}\n\nChunks:\n{format_context(ctx)}")
         d = self.llm.chat_json(self.role, prompts.REVISER, user, _QuestionDraft)
         return Question(id=q.id, topic=q.topic, bloom=q.bloom, revisions=q.revisions + 1, **{**d.model_dump(), "explanation": clean_explanation(d.explanation)})

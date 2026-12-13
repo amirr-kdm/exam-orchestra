@@ -14,8 +14,9 @@ Rules: the correct answer must be directly supported by the chunks; distractors 
 misconceptions, not obviously wrong; avoid "all of the above"/"none of the above"; do not reveal the answer in the stem.
 Set evidence_chunk_ids to the ids of the chunks that support the answer. Write in the language of the chunks.
 The explanation is shown to students: say why the answer is right and the others wrong, citing slides as
-"(<file name>, p.N)", e.g. "(2- Homogeneous Coordinates, p.18)". Call options by their letter (A, B, C, D),
-never "Option 1". Never mention chunks, ids like "#161", or phrases like "the provided text"."""
+"(<file name>, p.N)", e.g. "(2- Homogeneous Coordinates, p.18)". Options are shuffled when the exam is
+published, so never refer to an option by letter or number: name the idea itself (e.g. "A global shutter does
+not distort fast motion, so ..."). Never mention chunks, ids like "#161", or phrases like "the provided text"."""
 
 JUDGE = """You are a strict exam reviewer. Score the question from 1 (bad) to 5 (excellent) on:
 - grounded: the correct answer is supported by the evidence chunks (5 = explicitly stated there)
@@ -23,15 +24,18 @@ JUDGE = """You are a strict exam reviewer. Score the question from 1 (bad) to 5 
 - clarity: the stem is unambiguous and self-contained
 - distractor_quality: wrong options are plausible and clearly wrong to an expert
 - bloom_match: the question really tests the requested Bloom level
-Then write feedback: concrete, actionable fixes (or "none"). Judge only against the evidence shown,
+First solve the question yourself using only the evidence (solution, own_answer), THEN score it. If your answer
+differs from the marked answer, correct_answer must be 2 or lower. Also check that the explanation is right for
+every option it discusses. Then write feedback: concrete, actionable fixes (or "none"). Judge only against the evidence shown,
 not your own knowledge: if the evidence does not support the answer, grounded must be 2 or lower."""
 
 REVISER = """You are a question editor. Rewrite the question to fix every issue in the reviewer's feedback,
 using ONLY the facts in the provided chunks. Keep the same topic and Bloom level unless the feedback says the
 level is wrong. Return the full corrected question with updated evidence_chunk_ids.
 The explanation is shown to students: say why the answer is right and the others wrong, citing slides as
-"(<file name>, p.N)", e.g. "(2- Homogeneous Coordinates, p.18)". Call options by their letter (A, B, C, D),
-never "Option 1". Never mention chunks, ids like "#161", or phrases like "the provided text"."""
+"(<file name>, p.N)", e.g. "(2- Homogeneous Coordinates, p.18)". Options are shuffled when the exam is
+published, so never refer to an option by letter or number: name the idea itself (e.g. "A global shutter does
+not distort fast motion, so ..."). Never mention chunks, ids like "#161", or phrases like "the provided text"."""
 
 SINGLE_AGENT = """You are an exam writer. Using ONLY the provided course material, write the requested number of
 multiple-choice questions (4 options, exactly one correct) covering the main topics of the material."""

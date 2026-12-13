@@ -20,6 +20,16 @@ def test_skeleton_hides_schema_keywords():
     from exam_orchestra.agents import _JudgeOut
     from exam_orchestra.llm import inline_refs, skeleton
     sk = skeleton(inline_refs(_JudgeOut.model_json_schema()))
-    assert set(sk) == {"scores", "feedback"}
+    assert list(sk) == ["solution", "own_answer", "scores", "feedback"]  # solve before scoring
     assert sk["scores"]["grounded"] == "<integer 1-5>"
-    assert "description" not in str(sk)
+    assert "description" not in sk and "$defs" not in str(sk)
+
+
+def test_judge_disagreement_fails_question():
+    from exam_orchestra.agents import Judge
+    from exam_orchestra.schemas import Question
+    from tests.fakes import FakeLLM
+    q = Question(id="q1", topic="t", bloom="remember", stem="s?", options=["a", "b", "c", "d"],
+                 answer_index=0, explanation="e", evidence_chunk_ids=[])
+    j = Judge(FakeLLM(), {}).run(q, [])  # the fake judge solves it as D, marked answer is A
+    assert not j.passed and j.scores.correct_answer <= 2

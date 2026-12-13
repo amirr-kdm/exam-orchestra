@@ -29,5 +29,6 @@ class FakeLLM(LLM):
         if role in ("judge", "evaluator"):
             s = self.judge_scores.pop(0) if self.judge_scores else dict(
                 grounded=5, correct_answer=5, clarity=5, distractor_quality=4, bloom_match=4)
-            return json.dumps({"scores": s, "feedback": "none"})
+            return json.dumps({"solution": "BCNF needs every determinant to be a superkey.", "own_answer": "D",
+                               "scores": s, "feedback": "none"})
         raise ValueError(role)

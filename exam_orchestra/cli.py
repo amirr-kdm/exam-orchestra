@@ -75,7 +75,7 @@ def write_trace(state: dict, out_dir, name: str = "multi") -> None:
 def cmd_generate(a, s):
     chunks = load_chunks(a.chunks)
     qs, usage, secs, state = run_multi(s, chunks, a.n)
-    write_exam(qs, a.out, "exam_multi")
+    write_exam(qs, a.out, "exam_multi", {c.id: c for c in chunks})
     write_trace(state, a.out)
     print(f"{len(qs)} questions in {secs:.0f}s, {usage.calls} LLM calls, "
           f"{usage.truncated} replies hit max_tokens -> {a.out}")
@@ -118,7 +118,7 @@ def cmd_experiment(a, s):
     runs = []  # (name, questions, usage, seconds)
 
     qs, usage, secs, state = run_multi(s, chunks, a.n)
-    write_exam(qs, out, "exam_multi")
+    write_exam(qs, out, "exam_multi", by_id)
     write_trace(state, out)
     runs.append(("multi-agent (ours)", qs, usage, secs))
     print(f"multi-agent: {len(qs)} questions, {usage.calls} calls, {secs:.0f}s", flush=True)
@@ -127,7 +127,7 @@ def cmd_experiment(a, s):
     _, gen, _, _, _, _ = build(s, chunks, llm)
     t0 = time.perf_counter()
     qs = single_rag(gen, state["blueprint"] if state.get("round", 1) == 1 else Planner(llm).run(chunks, a.n))
-    write_exam(qs, out, "exam_single_rag")
+    write_exam(qs, out, "exam_single_rag", by_id)
     runs.append(("single agent + RAG", qs, llm.usage, time.perf_counter() - t0))
     print(f"single+RAG: {len(qs)} questions", flush=True)
 
@@ -138,7 +138,7 @@ def cmd_experiment(a, s):
     except Exception as e:
         print("single agent failed:", e, flush=True)
         qs = []
-    write_exam(qs, out, "exam_single")
+    write_exam(qs, out, "exam_single", by_id)
     runs.append(("single agent, no RAG", qs, llm.usage, time.perf_counter() - t0))
     print(f"single no-RAG: {len(qs)} questions", flush=True)
 
