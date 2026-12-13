@@ -1,0 +1,124 @@
+"""The four agents. Each one = a role prompt + typed input/output + the tools it may use.
+
+They share one LLM client and one retriever, but never call each other directly:
+the LangGraph orchestrator (graph.py) decides who runs next. This keeps every agent
+small, testable on its own, and swappable.
+"""
+from __future__ import annotations
+
+import json
+import uuid
+
+from pydantic import BaseModel
+
+from . import prompts
+from .llm import LLM
+from .retriever import Retriever, format_context
+from .schemas import Chunk, ExamBlueprint, Judgement, Question, RubricScores, TopicPlan
+
+
+class _QuestionDraft(BaseModel):
+    """What the model fills in; id/topic/bloom are set by code, not trusted to the model."""
+    stem: str
+    options: list[str]
+    answer_index: int
+    explanation: str
+    evidence_chunk_ids: list[str]
+
+
+class _JudgeOut(BaseModel):
+    scores: RubricScores
+    feedback: str
+
+
+def overview(chunks: list[Chunk], max_chars: int = 6000) -> str:
+    """A cheap overview for the planner: the first lines of every chunk, cut to a budget."""
+    lines, used = [], 0
+    for c in chunks:
+        head = c.text[:300].replace("\n", " ")
+        if used + len(head) > max_chars:
+            break
+        lines.append(f"- ({c.source} p.{c.page}) {head}")
+        used += len(head)
+    return "\n".join(lines)
+
+
+class Planner:
+    """Orchestrator brain: reads the material and decides WHAT the exam should test."""
+    role = "planner"
+
+    def __init__(self, llm: LLM):
+        self.llm = llm
+
+    def run(self, chunks: list[Chunk], n_questions: int, missing: list[str] | None = None) -> ExamBlueprint:
+        user = f"Course material overview:\n{overview(chunks)}\n\nNumber of questions: {n_questions}"
+        if missing:
+            user += f"\nThe previous exam left these topics under-covered, plan only for them: {missing}"
+        bp = self.llm.chat_json(self.role, prompts.PLANNER, user, ExamBlueprint)
+        return fix_total(bp, n_questions)
+
+
+def fix_total(bp: ExamBlueprint, n: int) -> ExamBlueprint:
+    """Models miscount. Force the blueprint to sum to exactly n questions."""
+    topics = [t for t in bp.topics if t.n_questions > 0] or [TopicPlan(topic="general", n_questions=n, bloom_levels=["understand"])]
+    total = sum(t.n_questions for t in topics)
+    while total > n:
+        biggest = max(topics, key=lambda t: t.n_questions)
+        biggest.n_questions -= 1
+        total -= 1
+        topics = [t for t in topics if t.n_questions > 0]
+    i = 0
+    while total < n:
+        topics[i % len(topics)].n_questions += 1
+        total += 1
+        i += 1
+    return ExamBlueprint(topics=topics)
+
+
+class Generator:
+    """Writes one question per task, grounded in chunks it retrieves itself (agentic RAG)."""
+    role = "generator"
+
+    def __init__(self, llm: LLM, retriever: Retriever, top_k: int = 4):
+        self.llm, self.retriever, self.top_k = llm, retriever, top_k
+
+    def run(self, topic: str, bloom: str, avoid: list[str] | None = None) -> tuple[Question, list[Chunk]]:
+        ctx = self.retriever.search(topic, self.top_k)
+        user = f"Topic: {topic}\nBloom level: {bloom}\n\nChunks:\n{format_context(ctx)}"
+        if avoid:
+            user += "\n\nDo not repeat these existing questions:\n" + "\n".join(f"- {s}" for s in avoid[-8:])
+        d = self.llm.chat_json(self.role, prompts.GENERATOR, user, _QuestionDraft)
+        q = Question(id=uuid.uuid4().hex[:8], topic=topic, bloom=bloom, **d.model_dump())
+        return q, ctx
+
+
+class Judge:
+    """Scores a question against a rubric, seeing ONLY the evidence chunks (grounding check)."""
+    role = "judge"
+
+    def __init__(self, llm: LLM, chunks_by_id: dict[str, Chunk], threshold: float = 4.0):
+        self.llm, self.chunks_by_id, self.threshold = llm, chunks_by_id, threshold
+
+    def run(self, q: Question, fallback_ctx: list[Chunk]) -> Judgement:
+        evidence = [self.chunks_by_id[i] for i in q.evidence_chunk_ids if i in self.chunks_by_id] or fallback_ctx
+        shown = q.model_dump(include={"stem", "options", "answer_index", "explanation", "bloom"})
+        user = f"Question:\n{json.dumps(shown, ensure_ascii=False, indent=1)}\n\nEvidence chunks:\n{format_context(evidence)}"
+        out = self.llm.chat_json(self.role, prompts.JUDGE, user, _JudgeOut)
+        passed = out.scores.mean >= self.threshold and out.scores.grounded >= 4 and out.scores.correct_answer >= 4
+        return Judgement(question_id=q.id, scores=out.scores, feedback=out.feedback, passed=passed)
+
+
+class Reviser:
+    """Fixes a rejected question using the judge's feedback and the same evidence."""
+    role = "reviser"
+
+    def __init__(self, llm: LLM, retriever: Retriever, top_k: int = 4):
+        self.llm, self.retriever, self.top_k = llm, retriever, top_k
+
+    def run(self, q: Question, j: Judgement) -> Question:
+        ctx = self.retriever.search(f"{q.topic} {q.stem}", self.top_k)
+        shown = q.model_dump(include={"stem", "options", "answer_index", "explanation", "bloom"})
+        user = (f"Question:\n{json.dumps(shown, ensure_ascii=False, indent=1)}\n\n"
+                f"Reviewer feedback:\n{j.feedback}\n\nChunks:\n{format_context(ctx)}")
+        d = self.llm.chat_json(self.role, prompts.REVISER, user, _QuestionDraft)
+        return Question(id=q.id, topic=q.topic, bloom=q.bloom, revisions=q.revisions + 1, **d.model_dump())

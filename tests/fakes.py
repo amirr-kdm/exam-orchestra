@@ -1,0 +1,30 @@
+"""A scripted stand-in for the LLM so the whole system can be tested offline, without a GPU."""
+import json
+
+from exam_orchestra.llm import LLM, Usage, extract_json  # noqa: F401
+
+
+class FakeLLM(LLM):
+    def __init__(self, judge_scores=None):
+        self.usage = Usage()
+        # judge_scores: list of score dicts returned in order (lets a test force fail -> pass)
+        self.judge_scores = list(judge_scores or [])
+
+    def chat(self, role, system, user):
+        self.usage.calls += 1
+        self.usage.by_role[role] = self.usage.by_role.get(role, 0) + 1
+        if role == "planner":
+            return json.dumps({"topics": [
+                {"topic": "normalization", "n_questions": 2, "bloom_levels": ["apply"]},
+                {"topic": "transactions", "n_questions": 1, "bloom_levels": ["understand"]}]})
+        if role in ("generator", "reviser", "single"):
+            return "```json\n" + json.dumps({
+                "stem": "Which normal form requires every determinant to be a superkey?",
+                "options": ["1NF", "2NF", "3NF", "BCNF"], "answer_index": 3,
+                "explanation": "BCNF: for every X -> Y, X is a superkey.",
+                "evidence_chunk_ids": ["databases#0"]}) + "\n```"
+        if role == "judge":
+            s = self.judge_scores.pop(0) if self.judge_scores else dict(
+                grounded=5, correct_answer=5, clarity=5, distractor_quality=4, bloom_match=4)
+            return json.dumps({"scores": s, "feedback": "none"})
+        raise ValueError(role)
