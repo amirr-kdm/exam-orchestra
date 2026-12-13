@@ -33,16 +33,22 @@ class Usage:
 class LLM:
     def __init__(self, cfg: LLMConfig):
         self.cfg = cfg
-        self.client = OpenAI(base_url=cfg.base_url, api_key=cfg.api_key, timeout=cfg.timeout_s)
+        self.client = OpenAI(base_url=cfg.base_url, api_key=cfg.api_key, timeout=cfg.timeout_s,
+                             max_retries=cfg.max_retries)
         self.usage = Usage()
 
-    def chat(self, role: str, system: str, user: str) -> str:
+    def chat(self, role: str, system: str, user: str, max_tokens: int | None = None) -> str:
         start = time.perf_counter()
+        extra = {}
+        if self.cfg.reasoning_effort is not None:
+            extra["reasoning_effort"] = self.cfg.reasoning_effort
         resp = self.client.chat.completions.create(
             model=self.cfg.model_for(role),
             temperature=self.cfg.temperature_for(role),
+            max_tokens=max_tokens or self.cfg.max_tokens,
             messages=[{"role": "system", "content": system},
                       {"role": "user", "content": user}],
+            **extra,
         )
         self.usage.calls += 1
         self.usage.seconds += time.perf_counter() - start
@@ -52,14 +58,15 @@ class LLM:
             self.usage.completion_tokens += resp.usage.completion_tokens or 0
         return resp.choices[0].message.content or ""
 
-    def chat_json(self, role: str, system: str, user: str, schema: type[T], retries: int = 2) -> T:
+    def chat_json(self, role: str, system: str, user: str, schema: type[T], retries: int = 2,
+                  max_tokens: int | None = None) -> T:
         system = (system + "\n\nReply with ONE JSON object only, no prose, matching this JSON schema:\n"
                   + json.dumps(schema.model_json_schema()))
         last_err = ""
         for _ in range(retries + 1):
             prompt = user if not last_err else (
                 f"{user}\n\nYour previous reply was invalid: {last_err}\nReturn corrected JSON only.")
-            raw = self.chat(role, system, prompt)
+            raw = self.chat(role, system, prompt, max_tokens)
             try:
                 return schema.model_validate(extract_json(raw))
             except (ValueError, ValidationError) as e:

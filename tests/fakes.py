@@ -11,7 +11,7 @@ class FakeLLM(LLM):
         # judge_scores: list of score dicts returned in order (lets a test force fail -> pass)
         self.judge_scores = list(judge_scores or [])
 
-    def chat(self, role, system, user):
+    def chat(self, role, system, user, max_tokens=None):
         self.usage.calls += 1
         self.usage.by_role[role] = self.usage.by_role.get(role, 0) + 1
         if role == "planner":

@@ -16,7 +16,10 @@ class LLMConfig(BaseModel):
     api_key: str = "ollama"
     models: dict[str, str] = Field(default_factory=dict)
     temperature: dict[str, float] = Field(default_factory=dict)
-    timeout_s: int = 300
+    timeout_s: int = 180
+    max_retries: int = 0             # client-side retries on timeout; chat_json already retries bad JSON
+    max_tokens: int = 2048           # cap per reply: stops a model that loops forever
+    reasoning_effort: str | None = "none"  # "none" = no hidden thinking (it ate the token budget); null = model default
 
     def model_for(self, role: str) -> str:
         return self.models[role]

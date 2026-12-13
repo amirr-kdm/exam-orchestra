@@ -32,7 +32,8 @@ class _Exam(BaseModel):
 
 def single_agent(llm: LLM, chunks: list[Chunk], n: int) -> list[Question]:
     user = f"Course material:\n{overview(chunks, max_chars=12000)}\n\nWrite {n} questions."
-    exam = llm.chat_json("generator", prompts.SINGLE_AGENT, user, _Exam)
+    exam = llm.chat_json("generator", prompts.SINGLE_AGENT, user, _Exam,
+                         max_tokens=600 * n + 500)  # one call writes the whole exam
     out = []
     for d in exam.questions[:n]:
         bloom = d.bloom if d.bloom in ("remember", "understand", "apply", "analyze") else "understand"

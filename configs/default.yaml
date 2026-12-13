@@ -18,7 +18,10 @@ llm:
     judge: 0.0        # the judge must be deterministic
     reviser: 0.3
     evaluator: 0.0
-  timeout_s: 300
+  timeout_s: 180            # seconds per request
+  max_retries: 0            # no silent client retries (a stuck request would wait 3x)
+  max_tokens: 2048          # cap per reply (one question is ~400 tokens)
+  reasoning_effort: "none"  # turn off hidden "thinking": it can run for minutes and eat the cap
 
 vision:
   # Describe picture-only slides with a vision model (GPU server only). false = skip them.
