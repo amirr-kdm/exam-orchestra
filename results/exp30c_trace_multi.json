@@ -1,0 +1,1850 @@
+[
+ {
+  "topic": "Camera Optics and Light Propagation",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following are the three models used to describe light propagation in physics?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly lists these three models: geometric or ray optics, wave optics, and particle/quantum optics."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "Electromagnetic induction is not listed as one of the three models in the text."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Thermal radiation is not listed as one of the three models in the text."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Atmospheric refraction is not listed as one of the three models in the text."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to page 27 of the provided evidence, there are three models used to describe light propagation: Geometric or ray optics, Wave optics based on Maxwell’s equations, and Particle/quantum optics based on wave-particle duality. Option A matches this list exactly.",
+    "stem": "Which of the following are the three models used to describe light propagation in physics?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Optics and Light Propagation",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "According to the principles of geometric optics, what occurs when a light ray reaches the boundary between two different homogenous materials?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "None. The question is well-constructed and directly supported by the provided axiom in the text.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that at the border between two homogenous materials, light is reflected or refracted."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "While the explanation mentions this describes how light travels generally, the provided text chunk does not contain information about the 'fastest path' (Fermat's Principle)."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states a light ray is a straight line specifically within a homogenous material, implying it changes direction at boundaries."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence explicitly states that intersecting light rays do not influence each other."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the second axiom of geometric optics provided in the text, when light reaches the border between two homogenous materials, it is either reflected (Fresnel reflection) or refracted (Snell's law). Therefore, option A is the correct description of what occurs at the boundary.",
+    "stem": "According to the principles of geometric optics, what occurs when a light ray reaches the boundary between two different homogenous materials?"
+   }
+  ]
+ },
+ {
+  "topic": "Sensor Characteristics and Demosaicing",
+  "status": "rejected",
+  "error": null,
+  "final_stem": "Which of the following best describes the sensor characteristic known as resolution?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B', 'C', 'D'], but exactly one (the marked C) must be true. A: The evidence states drift is the deviation from null reading when input is kept constant long enough.; B: The evidence defines linearity as the closeness of the characteristic curve to a straight line.; D: The evidence defines sensitivity as the ratio of output change to unit change of input (or input change). none",
+    "judge_answer": "C",
+    "true_options": "ABCD",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence states drift is the deviation from null reading when input is kept constant long enough."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence defines linearity as the closeness of the characteristic curve to a straight line."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence explicitly defines resolution as the smallest detectable change of input."
+     },
+     "D": {
+      "verdict": "true",
+      "reason": "The evidence defines sensitivity as the ratio of output change to unit change of input (or input change)."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "According to the provided lecture slides, resolution is defined as the 'smallest detectable change of input' (p.475) or the 'minimum difference between two values' (p.504). Option A describes drift, option B describes linearity, and option D describes sensitivity.",
+    "stem": "Which of the following best describes the sensor characteristic known as resolution?"
+   },
+   {
+    "revision": 1,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B', 'C', 'D'], but exactly one (the marked C) must be true. A: The evidence states sensitivity is the ratio of output change to input change (p.506) or change in output for unit change of input (p.475).; B: The evidence defines linearity as the closeness of the characteristic curve to a straight line (p.475).; D: The evidence defines drift as the deviation from a null reading when input is kept constant long enough (p.475). none",
+    "judge_answer": "C",
+    "true_options": "ABCD",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence states sensitivity is the ratio of output change to input change (p.506) or change in output for unit change of input (p.475)."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence defines linearity as the closeness of the characteristic curve to a straight line (p.475)."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence explicitly defines resolution as the smallest detectable change of input (p.475) and the minimum difference between two values (p.504)."
+     },
+     "D": {
+      "verdict": "true",
+      "reason": "The evidence defines drift as the deviation from a null reading when input is kept constant long enough (p.475)."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "According to the provided lecture slides, resolution is defined as the 'smallest detectable change of input' (p.475) or the 'minimum difference between two values' (p.504). Option A describes sensitivity, Option B describes linearity, and Option D describes drift.",
+    "stem": "Which of the following best describes the sensor characteristic known as resolution?"
+   },
+   {
+    "revision": 2,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B', 'C', 'D'], but exactly one (the marked D) must be true. A: The evidence states sensitivity is the ratio of output change to input change (p.506).; B: The evidence defines drift as deviation from a null reading when input is kept constant long enough (p.475).; C: The evidence defines linearity as the closeness of characteristic curve to a straight line (p.475). none",
+    "judge_answer": "D",
+    "true_options": "ABCD",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence states sensitivity is the ratio of output change to input change (p.506)."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence defines drift as deviation from a null reading when input is kept constant long enough (p.475)."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence defines linearity as the closeness of characteristic curve to a straight line (p.475)."
+     },
+     "D": {
+      "verdict": "true",
+      "reason": "The evidence explicitly defines resolution as the smallest detectable change of input (p.475) and minimum difference between two values (p.504)."
+     }
+    },
+    "marked_answer": "D",
+    "judge_solution": "According to the provided lecture slides, resolution is defined as the 'smallest detectable change of input' (p. 475) or the 'minimum difference between two values' (p. 504). Therefore, option D is the correct definition.",
+    "stem": "Which of the following best describes the sensor characteristic known as resolution?"
+   }
+  ]
+ },
+ {
+  "topic": "Sensor Characteristics and Demosaicing",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A technician is evaluating a new ultrasonic sensor for a robotic application and observes that while the sensor's output can distinguish changes as small as 2 cm, its measurements become increasingly unreliable when the temperature of the environment fluctuates significantly. Which sensor characteristic is being most directly affected by these temperature fluctuations?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The prompt states the sensor can distinguish 2 cm changes, which is explicitly defined as resolution in the evidence."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "Temperature affects the speed of sound, causing a difference between measured and true values, which defines accuracy error."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Precision refers to reproducibility/random error, whereas temperature-induced speed changes create systematic errors affecting accuracy."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Bandwidth is defined as the speed of providing a stream of readings, not affected by temperature in this context."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "The sensor's ability to distinguish 2 cm changes refers to its resolution. The prompt states that temperature fluctuations make measurements 'unreliable'. According to the evidence, the speed of sound (c) depends on temperature (T). Since distance is calculated using the speed of sound, a change in temperature introduces an error between the measured value and the true value, which is the definition of accuracy.",
+    "stem": "A technician is evaluating a new ultrasonic sensor for a robotic application and observes that while the sensor's output can distinguish changes as small as 2 cm, its measurements become increasingly unreliable when the temperature of the environment fluctuates significantly. Which sensor characteristic is being most directly affected by these temperature fluctuations?"
+   }
+  ]
+ },
+ {
+  "topic": "Lens Aberrations and Artifacts",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following best describes the phenomenon of chromatic aberration in a lens?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that the index of refraction varies with wavelength and light at different wavelengths is focused with a different focal length."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence identifies this phenomenon as vignetting, not chromatic aberration."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence describes comatic aberration (though the specific wording for coma isn't in the text, it correctly attributes the description to something other than chromatic aberration) and does not link this specific definition to chromatic aberration."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence identifies the failure to keep straight lines as distortion, not chromatic aberration."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the provided text, chromatic aberration occurs because the index of refraction for glass varies slightly as a function of wavelength, which causes light at different wavelengths to be focused with different focal lengths. Therefore, option A is the correct description.",
+    "stem": "Which of the following best describes the phenomenon of chromatic aberration in a lens?"
+   }
+  ]
+ },
+ {
+  "topic": "Lens Aberrations and Artifacts",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A photographer notices that when light rays strike a lens at an angle to the optical axis, they experience both spherical aberration and astigmatism simultaneously. Which type of aberration is being observed?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "Chunk 1 explicitly defines Comatic Aberration as a combination of spherical aberration and astigmatism when rays strike at an angle to the optical axis."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence does not define chromatic aberration, though it mentions wavelength-dependent properties in other contexts; however, it is clearly not the answer based on the definition provided for Coma."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Chunk 1 defines vignetting as brightness fall-off at the edges, which does not match the description in the stem."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence does not provide a definition for distortion, so it cannot be confirmed as the correct answer based on the text provided."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to chunk 1 (p.59), Comatic Aberration (Coma) is defined as the combination of spherical aberration and astigmatism occurring when incoming rays strike the lens at an angle to the optical axis. This matches the scenario described in the stem exactly.",
+    "stem": "A photographer notices that when light rays strike a lens at an angle to the optical axis, they experience both spherical aberration and astigmatism simultaneously. Which type of aberration is being observed?"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Coordinates and Conversions",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "How are homogeneous coordinates used to represent an n-dimensional Euclidean point?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence explicitly states that homogeneous coordinates use an n+1 dimensional vector for an n-dimensional point."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "Chunk 2, page 14 explicitly states: 'H.C. use a n+1 dimensional vector to represent the n-dimensional Euclidian point'."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states the dimension is n+1, not n-1."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "While an example shows a 3-dim vector for a plane (n=2), the general rule provided is n+1 dimensions, which varies with n."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the evidence in chunk '2- Homogeneous Coordinates', homogeneous coordinates use an n+1 dimensional vector to represent an n-dimensional Euclidean point.",
+    "stem": "How are homogeneous coordinates used to represent an n-dimensional Euclidean point?"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Coordinates and Conversions",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A point in 3D space is represented by the homogeneous vector $\\mathbf{X} = [4, 8, 12, 2]^T$. What are its corresponding Euclidean coordinates?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "This option represents the first three components without dividing by the fourth component (T=2)."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "Dividing each of the first three components [4, 8, 12] by the fourth component [2] yields [2, 4, 6]."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "This option represents multiplying the first three components by the fourth component instead of dividing."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This option represents dividing the fourth component by the first three components (2/4, 2/8, 2/12) or an incorrect scaling."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "To convert from homogeneous coordinates $[U, V, W, T]^T$ to Euclidean coordinates, one must divide the first three components by the fourth component $T$. Given $\\mathbf{X} = [4, 8, 12, 2]^T$, we calculate $4/2=2$, $8/2=4$, and $12/2=6$. Therefore, the Euclidean coordinates are $[2, 4, 6]$.",
+    "stem": "A point in 3D space is represented by the homogeneous vector $\\mathbf{X} = [4, 8, 12, 2]^T$. What are its corresponding Euclidean coordinates?"
+   }
+  ]
+ },
+ {
+  "topic": "Projective Geometry and Vanishing Points",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the context of perspective projection through a pinhole camera, how do parallel lines behave when they are mapped?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states that parallel lines may not remain parallel in a pinhole camera projection."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that all mapped parallel lines intersect at a vanishing point."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states that the pinhole camera is not angle-preserving and angles between lines change."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence states that the pinhole camera is line-preserving, meaning straight lines stay straight."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the provided text on Pinhole Camera properties (p.6, p.7) and Vanishing Points (p.9), a pinhole camera projection is line-preserving (straight lines remain straight) but not angle-preserving. Specifically, parallel lines may no longer be parallel in the projected image; instead, all mapped parallel lines intersect at a single point known as the vanishing point.",
+    "stem": "In the context of perspective projection through a pinhole camera, how do parallel lines behave when they are mapped?"
+   }
+  ]
+ },
+ {
+  "topic": "Projective Geometry and Vanishing Points",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When analyzing the geometric properties of a pinhole camera's projection, which of the following best describes the relationship between parallel lines in the 3D world and their appearance in the projected image?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states the camera is not angle-preserving, so angles do not maintain their values."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states straight lines are mapped to straight lines and parallel lines may not remain parallel."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states the camera is not length-preserving (size is inversely proportional to distance)."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "While parallel lines may intersect, they do so at a vanishing point, which contradicts the second half of the option."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the provided evidence on Pinhole Camera Properties, the camera is 'Line-preserving' (straight lines stay straight) but 'Not angle-preserving' (angles change). Additionally, it explicitly states that 'Parallel lines may not remain parallel'. Therefore, option B correctly describes these properties.",
+    "stem": "When analyzing the geometric properties of a pinhole camera's projection, which of the following best describes the relationship between parallel lines in the 3D world and their appearance in the projected image?"
+   }
+  ]
+ },
+ {
+  "topic": "2D/3D Transformations and Line Equations",
+  "status": "rejected",
+  "error": null,
+  "final_stem": "A researcher is analyzing a 3D transformation that preserves parallel lines but does not preserve angles. Based on the properties of 3D transformations, how many parameters are required to fully describe this specific type of transformation?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B', 'C', 'D'], but exactly one (the marked C) must be true. A: The text states a rigid body transformation uses 6 parameters.; B: The text states a similarity transformation uses 7 parameters.; D: The text states a projective transformation uses 15 parameters. none",
+    "judge_answer": "C",
+    "true_options": "ABCD",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The text states a rigid body transformation uses 6 parameters."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The text states a similarity transformation uses 7 parameters."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The text explicitly states an affine transformation (not angle-preserving but parallel lines remain parallel) requires 12 parameters."
+     },
+     "D": {
+      "verdict": "true",
+      "reason": "The text states a projective transformation uses 15 parameters."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "The problem describes a transformation that preserves parallel lines but does not preserve angles. According to the evidence, this is an affine transformation. The text explicitly states that an affine transformation requires 12 parameters (3 translation + 3 rotation + 3 scale + 3 shear).",
+    "stem": "A researcher is analyzing a transformation that preserves parallel lines but does not preserve angles. Based on the properties of 3D transformations, how many parameters are required to fully describe this specific type of transformation?"
+   },
+   {
+    "revision": 1,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B', 'C', 'D'], but exactly one (the marked D) must be true. A: The evidence states a rigid body transformation has 6 parameters.; B: The evidence states a similarity transformation has 7 parameters.; C: The evidence states a projective transformation has 15 parameters. none",
+    "judge_answer": "D",
+    "true_options": "ABCD",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence states a rigid body transformation has 6 parameters."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence states a similarity transformation has 7 parameters."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence states a projective transformation has 15 parameters."
+     },
+     "D": {
+      "verdict": "true",
+      "reason": "The evidence states an affine transformation (not angle-preserving but parallel lines remain parallel) has 12 parameters."
+     }
+    },
+    "marked_answer": "D",
+    "judge_solution": "The problem describes a transformation that preserves parallel lines but does not preserve angles. According to the evidence, this is an 'Affine transformation'. The evidence explicitly states that an Affine transformation requires 12 parameters (3 translation + 3 rotation + 3 scale + 3 sheer).",
+    "stem": "A researcher is analyzing a 3D transformation that preserves parallel lines but does not preserve angles. Based on the properties of 3D transformations, how many parameters are required to fully describe this specific type of transformation?"
+   },
+   {
+    "revision": 2,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B', 'C', 'D'], but exactly one (the marked D) must be true. A: The evidence states rigid body transformation has 6 parameters.; B: The evidence states similarity transformation has 7 parameters.; C: The evidence states projective transformation has 15 parameters. none",
+    "judge_answer": "D",
+    "true_options": "ABCD",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence states rigid body transformation has 6 parameters."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence states similarity transformation has 7 parameters."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence states projective transformation has 15 parameters."
+     },
+     "D": {
+      "verdict": "true",
+      "reason": "The evidence states affine transformation (not angle-preserving but parallel lines remain parallel) has 12 parameters."
+     }
+    },
+    "marked_answer": "D",
+    "judge_solution": "The problem describes a transformation that preserves parallel lines but does not preserve angles. According to the evidence, this is an 'Affine transformation'. The evidence explicitly states that an Affine transformation requires 12 parameters.",
+    "stem": "A researcher is analyzing a 3D transformation that preserves parallel lines but does not preserve angles. Based on the properties of 3D transformations, how many parameters are required to fully describe this specific type of transformation?"
+   }
+  ]
+ },
+ {
+  "topic": "2D/3D Transformations and Line Equations",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Based on the properties of transformations in projective and affine spaces, which of the following best describes the relationship between a transformation's parameter count and its geometric constraints?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "None. The question is well-constructed and directly tests the relationship between parameters and geometric properties as described in the text.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "While an affine transformation has 12 parameters, the evidence does not state it must preserve parallel lines 'through 3 scale and 3 shear components'; it simply states they remain parallel."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states a projective transformation has 15 parameters and that the additional 3 parameters are why parallel lines may not stay parallel."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "While similarity transformations use 7 parameters, the evidence does not state this is 'to ensure all angles are preserved', though it notes they are angle-preserving."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence states a rigid body transformation has 6 parameters but explicitly excludes scale change (scale is in similarity/affine)."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the provided text, a projective transformation has 15 parameters, which includes an affine transformation plus 3 additional parameters that allow parallel lines to no longer stay parallel. Option B correctly identifies this relationship between parameter count and geometric constraints.",
+    "stem": "Based on the properties of transformations in projective and affine spaces, which of the following best describes the relationship between a transformation's parameter count and its geometric constraints?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Intrinsic and Extrinsic Parameters",
+  "status": "rejected",
+  "error": null,
+  "final_stem": "Which of the following best describes the role of intrinsic parameters in a camera model?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B', 'C', 'D'], but exactly one (the marked B) must be true. A: The evidence states extrinsic parameters describe the pose (rotation and translation) of the camera in the world.; C: The evidence shows extrinsic parameters include rotation/orientation values like omega, phi, and kappa.; D: The evidence implies extrinsic parameters relate the camera pose (which includes origin/center) to the world coordinate system. none",
+    "judge_answer": "B",
+    "true_options": "ABCD",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence states extrinsic parameters describe the pose (rotation and translation) of the camera in the world."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states intrinsic parameters describe the mapping of the scene to pixels on the sensor."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence shows extrinsic parameters include rotation/orientation values like omega, phi, and kappa."
+     },
+     "D": {
+      "verdict": "true",
+      "reason": "The evidence implies extrinsic parameters relate the camera pose (which includes origin/center) to the world coordinate system."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the provided text, intrinsic parameters are defined as those that 'describe the mapping of the scene in front of the camera to the pixels in the final image (sensor)' (p.10). Options A, C, and D describe extrinsic parameters, which relate the camera's pose, orientation, and position to the world coordinate system.",
+    "stem": "Which of the following best describes the role of intrinsic parameters in a camera model?"
+   },
+   {
+    "revision": 1,
+    "mean": 3.8,
+    "passed": false,
+    "scores": {
+     "grounded": 2,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B', 'C'], but exactly one (the marked D) must be true. A: The evidence states extrinsic parameters include $X_0$ (coordinates X, Y, Z), which represents the center of projection.; B: The evidence defines extrinsic parameters as including rotation and translation components ($X_0$ and $R$).; C: The evidence explicitly states that rotation/orientation values are $\\omega, \\phi, \\kappa$ and are part of extrinsic parameters.; D: While the explanation claims intrinsic parameters describe projecting points to the sensor, the provided evidence chunks only list the components of intrinsic parameters (c, xH, yH, m, s) without explicitly defining their functional role as 'the process of projecting points'. The question is well-constructed as a 'negative' identification task (identifying the one that isn't extrinsic), which makes for good distractors. However, the 'grounded' score is low because the specific functional definition in option D ('describing the process of projecting...') is not present in the provided evidence chunks; the chunks only list the components of intrinsic parameters. To improve, ensure the text explicitly defines the role/function of the parameters, not just their names.",
+    "judge_answer": "D",
+    "true_options": "ABC",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence states extrinsic parameters include $X_0$ (coordinates X, Y, Z), which represents the center of projection."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence defines extrinsic parameters as including rotation and translation components ($X_0$ and $R$)."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that rotation/orientation values are $\\omega, \\phi, \\kappa$ and are part of extrinsic parameters."
+     },
+     "D": {
+      "verdict": "unsupported",
+      "reason": "While the explanation claims intrinsic parameters describe projecting points to the sensor, the provided evidence chunks only list the components of intrinsic parameters (c, xH, yH, m, s) without explicitly defining their functional role as 'the process of projecting points'."
+     }
+    },
+    "marked_answer": "D",
+    "judge_solution": "Based on the provided evidence, extrinsic parameters include $X_0$ (center of projection/coordinates) and $R$ (rotation $\\omega, \\phi, \\kappa$). Intrinsic parameters consist of $c$, $(x_H, y_H)$, $m$, $s$, and distortion coefficients. While the explanation asserts that intrinsic parameters describe the projection process to the sensor, this specific functional definition is not explicitly stated in the provided text chunks; however, within the context of the options provided, D is the only one that does not describe extrinsic parameters.",
+    "stem": "Which of the following best describes the role of intrinsic parameters in a camera model?"
+   },
+   {
+    "revision": 2,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B', 'C', 'D'], but exactly one (the marked D) must be true. A: Page 14 states extrinsic parameters include the center of projection (origin of camera coordinate system) in world coordinates.; B: Page 15 states extrinsic parameters describe rotation and translation between world and camera coordinate systems.; C: Page 62 and 67 state extrinsic parameters include rotation values such as omega, phi, and kappa. none",
+    "judge_answer": "D",
+    "true_options": "ABCD",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "Page 14 states extrinsic parameters include the center of projection (origin of camera coordinate system) in world coordinates."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "Page 15 states extrinsic parameters describe rotation and translation between world and camera coordinate systems."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "Page 62 and 67 state extrinsic parameters include rotation values such as omega, phi, and kappa."
+     },
+     "D": {
+      "verdict": "true",
+      "reason": "Page 18 explicitly states intrinsic parameters are the process of projecting points from the camera c.s. to the sensor."
+     }
+    },
+    "marked_answer": "D",
+    "judge_solution": "According to page 18 of the provided evidence, intrinsic parameters represent 'the process of projecting points from the camera c.s. to the sensor'. Options A, B, and C describe extrinsic parameters: A refers to the center of projection (p. 14), B refers to rotation and translation (p. 15), and C refers to rotation values like omega, phi, and kappa (p. 62).",
+    "stem": "Which of the following best describes the role of intrinsic parameters in a camera model?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Intrinsic and Extrinsic Parameters",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following best describes the relationship between intrinsic parameters and central projection?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states that transformations from image plane to sensor are invertible, but it does not state that intrinsic parameters *represent* this transformation; rather, they describe the process of projecting points from camera c.s. to the sensor."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence explicitly states that central projection is 'Not invertible' and we cannot reconstruct 3D points directly (only the ray)."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "Chunk p.10 explicitly states: 'Intrinsic parameters describe the mapping of the scene in front of the camera to the pixels in the final image (sensor)'."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence explicitly states that central projection is 'Not invertible'."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "According to chunk p.10, intrinsic parameters describe the mapping of the scene in front of the camera to the pixels on the sensor. Chunk p.18 clarifies that while some transformations like image plane to sensor are invertible, central projection itself is not invertible. Therefore, option C is the only correct description supported by the text.",
+    "stem": "Which of the following best describes the relationship between intrinsic parameters and central projection?"
+   }
+  ]
+ },
+ {
+  "topic": "Pinhole Camera Model and Projection Mapping",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the context of the pinhole camera model, which of the following best describes the relationship between the size of the aperture hole and the resulting image quality?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B'], but exactly one (the marked B) must be true. A: Chunk 1, p.37 explicitly states a large hole allows for short exposure times but produces blurry images. none",
+    "judge_answer": "B",
+    "true_options": "AB",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "Chunk 1, p.37 explicitly states a large hole allows for short exposure times but produces blurry images."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "Chunk 1, p.37 explicitly states a small hole results in a sharp image but requires large exposure times."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states a larger hole produces blurry images, not sharper ones."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence states a smaller hole requires large (longer) exposure times, not decreased time."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "Based on page 37 of the provided evidence, a small hole in a pinhole camera model results in a sharp image but necessitates large exposure times. Conversely, a large hole allows for shorter exposure times but produces blurry images. Option B correctly captures the relationship for a smaller hole.",
+    "stem": "In the context of the pinhole camera model, which of the following best describes the relationship between the size of the aperture hole and the resulting image quality?"
+   },
+   {
+    "revision": 1,
+    "mean": 4.2,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B'], but exactly one (the marked A) must be true. B: Chunk 1, p.37 explicitly states: 'Large hole: short exposure times but blurry images.' The question is excellent and directly grounded in the text. Note that Option B is also technically a correct description of the inverse relationship described in the text; however, in multiple-choice design, A is the primary intended answer as it matches the first bullet point of the source exactly. To make this 'flawless', one could slightly rephrase B to be clearly incorrect (e.g., by swapping the exposure/blur relationship) to avoid having two true statements.",
+    "judge_answer": "A",
+    "true_options": "AB",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "Chunk 1, p.37 explicitly states: 'Small hole: sharp image but requires large exposure times.'"
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "Chunk 1, p.37 explicitly states: 'Large hole: short exposure times but blurry images.'"
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states a larger hole results in blurry images, not sharper ones."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence states a smaller hole requires large (longer) exposure times, not decreased time."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "Based on the provided text in Chunk 1 (p.37), a small hole produces a sharp image but necessitates large exposure times, while a large hole allows for short exposure times but results in blurry images. Option A correctly describes the first part of this relationship.",
+    "stem": "In the context of the pinhole camera model, which of the following best describes the relationship between the size of the aperture hole and the resulting image quality?"
+   },
+   {
+    "revision": 2,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "Chunk 1, p.37 explicitly states: 'Small hole: sharp image but requires large exposure times.'"
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "Chunk 1, p.37 states a large hole results in blurry images, not a sharp one."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Chunk 1, p.37 states a large hole produces blurry images, which is the opposite of producing a sharper image."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Chunk 1, p.37 states a small hole requires large exposure times, not decreased time."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "Based on page 37 of the provided evidence, a small hole in a pinhole camera model produces a sharp image but necessitates large exposure times. Conversely, a large hole allows for shorter exposure times but results in blurry images.",
+    "stem": "In the context of the pinhole camera model, which of the following best describes the relationship between the size of the aperture hole and the resulting image quality?"
+   }
+  ]
+ },
+ {
+  "topic": "Pinhole Camera Model and Projection Mapping",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A camera is set up using a pinhole model where the distance between the camera center and the image plane (the camera constant) is known to be 50 mm. If an object with a height of 200 mm is placed at a distance of 1000 mm from the camera center, what will be the height of its projection on the image plane?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 3.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 1,
+     "clarity": 5,
+     "distractor_quality": 3,
+     "bloom_match": 5
+    },
+    "feedback": "Solving from the evidence gives A, not the marked B: Using the pinhole camera model principle of similar triangles: (height_image / focal_length) = (height_object / distance_to_object). Given height_object = 200 mm, distance_to_object = 1000 mm, and focal_length (camera constant) = 50 mm, the calculation is (height_image / 50) = (200 / 1000). This simplifies to height_image = 50 * 0.2 = 10 mm. Options judged true from the evidence: ['A'], but exactly one (the marked B) must be true. A: Using the similar triangles formula (height_image / focal_length = height_object / distance), 200 * 50 / 1000 = 10 mm.; B: The calculation results in 10 mm, not 20 mm. The question is well-constructed and tests the correct concept (application of similar triangles), but the marked answer is incorrect. The calculation clearly leads to 10 mm (Option A). The explanation even acknowledges this error internally but fails to update the 'marked_answer' field from B to A.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "Using the similar triangles formula (height_image / focal_length = height_object / distance), 200 * 50 / 1000 = 10 mm."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The calculation results in 10 mm, not 20 mm."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The calculation results in 10 mm, not 40 mm."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The calculation results in 10 mm, not 50 mm."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "Using the pinhole camera model principle of similar triangles: (height_image / focal_length) = (height_object / distance_to_object). Given height_object = 200 mm, distance_to_object = 1000 mm, and focal_length (camera constant) = 50 mm, the calculation is (height_image / 50) = (200 / 1000). This simplifies to height_image = 50 * 0.2 = 10 mm.",
+    "stem": "A camera is set up using a pinhole model where the distance between the camera center and the image plane is known to be 50 mm. If an object with a height of 200 mm is placed at a distance of 1000 mm from the camera center, what will be the height of its projection on the image plane?"
+   },
+   {
+    "revision": 1,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "None. The question is well-constructed, uses the provided evidence correctly, and tests the application of a specific formula accurately.",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "This value is obtained if one incorrectly uses 200 mm as the distance instead of 1000 mm or makes a calculation error."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "This value does not follow from the provided formula and values."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "Using the intercept theorem (X/Z = x/z) with X=200, Z=1000, and z=50 yields x=10."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This value is equal to the camera constant itself and does not represent the projected height calculation result."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "Using the pinhole camera model's intercept theorem (similarity of triangles) provided in the evidence: X/Z = x/z, where X is object height (200 mm), Z is object distance (1000 mm), and z is the camera constant/distance to image plane (50 mm). Plugging in the values: 200/1000 = x/50 => 0.2 = x/50 => x = 0.2 * 50 = 10 mm.",
+    "stem": "A camera is set up using a pinhole model where the distance between the camera center and the image plane (the camera constant) is known to be 50 mm. If an object with a height of 200 mm is placed at a distance of 1000 mm from the camera center, what will be the height of its projection on the image plane?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Calibration and DLT",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A researcher is performing camera calibration using an affine camera model and needs to determine the total number of parameters involved in its intrinsic matrix.",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states the calibration matrix contains 5 parameters."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "9 is not mentioned as a parameter count for intrinsic or extrinsic matrices in the text."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "11 refers to the total homogeneous projection matrix, not just the intrinsic matrix."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "6 refers to the number of extrinsic parameters, not intrinsic parameters."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to page 40 and 42 of the provided evidence, the calibration (intrinsic) matrix for an affine camera contains 5 parameters. The total homogeneous projection matrix contains 11 parameters, which is composed of 6 extrinsic and 5 intrinsic parameters.",
+    "stem": "A researcher is performing camera calibration using an affine camera model and needs to determine the total number of parameters involved in its intrinsic matrix."
+   }
+  ]
+ },
+ {
+  "topic": "Camera Calibration and DLT",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When evaluating different camera models based on their calibration matrices, which of the following best describes the relationship between the parameter count and the complexity of the model?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence (p.42/p.69) explicitly states the affine camera has 11 parameters, consisting of 6 extrinsic and 5 intrinsic."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence (p.69) states the Euclidean model uses 9 parameters, while the ideal model uses 7."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence (p.69) shows the general camera model has $11+N$ parameters, which is more than the affine model's 11."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence (p.69) states the unit camera model uses only 6 parameters, making it the simplest, not most complex, model."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "Based on the provided calibration matrix table (p.69), the affine camera model is defined by a matrix with 11 parameters, which are split into 6 extrinsic and 5 intrinsic parameters. The Euclidean model uses 9 parameters, the ideal model uses 7, and the general model uses $11+N$ parameters. Therefore, option A is the only correct description.",
+    "stem": "When evaluating different camera models based on their calibration matrices, which of the following best describes the relationship between the parameter count and the complexity of the model?"
+   }
+  ]
+ },
+ {
+  "topic": "Robotic Kinematics and DH Parameters",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the context of Denavit-Hartenberg parameters for robotic manipulators, which parameter is considered a variable for a prismatic joint?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states that link twist ($\\alpha_i$) is a link parameter, not the variable for a prismatic joint."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence explicitly states that $\\theta_i$ is the variable for a revolute joint, not a prismatic joint."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states 'Prismatic: variable $d_i$'."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence identifies $a_i$ as a link parameter, not the variable for a prismatic joint."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "According to the provided lecture slides, DH parameters are divided into Link Parameters and Joint Parameters. For a prismatic joint, the slide explicitly states that the variable parameter is the offset ($d_i$).",
+    "stem": "In the context of Denavit-Hartenberg parameters for robotic manipulators, which parameter is considered a variable for a prismatic joint?"
+   }
+  ]
+ },
+ {
+  "topic": "Robotic Kinematics and DH Parameters",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In a robotic manipulator where the fourth joint is prismatic and performs translation along the $x_2$ axis, which parameter in the Denavit-Hartenberg table will be the variable component for this joint?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The link twist $\\alpha_4$ is a constant parameter (0) in the provided DH table for joint 4."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "According to the lecture slides, for a prismatic joint, the variable parameter is $d_i$, and specifically for joint 4 in Example 3, $d_4 = q_4$."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The joint angle $\\theta_4$ is a constant parameter (0) in the provided DH table for joint 4."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The link length $a_4$ is a constant parameter (0) in the provided DH table for joint 4."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the lecture slides, a prismatic joint's variable parameter is the link offset $d_i$. In Example 3 (p.170), the fourth joint is explicitly defined as a prismatic joint where the DH parameter $d_4$ is equal to the joint variable $q_4$, making it the variable component.",
+    "stem": "In a robotic manipulator where the fourth joint is prismatic and performs translation along the $x_2$ axis, which parameter in the Denavit-Hartenberg table will be the variable component for this joint?"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Transformations in Robotics",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A robotic manipulator consists of three successive links where the transformation from frame 0 to frame 1 is given by $^0T_1$, from frame 1 to frame 2 is $^1T_2$, and from frame 2 to frame 3 is $^2T_3$. Which matrix represents the total transformation from the base frame (0) to the end-effector frame (3)?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The formula matches the composition equation provided in the evidence (p.137 and p.138)."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The indices are incorrect and do not represent a valid chain from 0 to 3."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "This represents the inverse order of transformations (from end-effector back to base)."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The indices are mathematically inconsistent for a forward transformation chain."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the provided evidence in Lecture-Slides (1) p.137 and p.138, the composition equation for the total transformation from frame 0 to frame 3 is $^0T_3 = {}^0T_1 \\times {}^1T_2 \\times {}^2T_3$. This represents the sequential multiplication of transformations between successive links.",
+    "stem": "A robotic manipulator consists of three successive links where the transformation from frame 0 to frame 1 is given by $^0T_1$, from frame 1 to frame 2 is $^1T_2$, and from frame 2 to frame 3 is $^2T_3$. Which matrix represents the total transformation from the base frame (0) to the end-effector frame (3)?"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Transformations in Robotics",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A robotic manipulator consists of a chain of three links connected by joints, where the transformation from frame 0 to frame 1 is given by $^0T_1$, from frame 1 to frame 2 by $^1T_2$, and from frame 2 to frame 3 by $^2T_3$. If you need to determine the position and orientation of the end-effector (frame 3) relative to the base (frame 0), which mathematical operation correctly represents this relationship?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that the composition equation is $^0T_3 = ^0T_1 \\text{ } ^1T_2 \\text{ } ^2T_3$."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "Matrix addition is not used for composing homogeneous transformations in forward kinematics."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The difference between matrices does not represent the transformation from base to end-effector."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The inverse of a product would represent the transformation from frame 3 back to frame 0, not 0 to 3 (and the expression provided is also mathematically incomplete/incorrectly formatted)."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "To find the position and orientation of the end-effector (frame 3) relative to the base (frame 0), one must compose the individual transformations between successive links. According to the provided evidence, the forward kinematics equation for this chain is $^0T_3 = ^0T_1 \\text{ } ^1T_2 \\text{ } ^2T_3$.",
+    "stem": "A robotic manipulator consists of a chain of three links connected by joints, where the transformation from frame 0 to frame 1 is given by $^0T_1$, from frame 1 to frame 2 by $^1T_2$, and from frame 2 to frame 3 by $^2T_3$. If you need to determine the position and orientation of the end-effector (frame 3) relative to the base (frame 0), which mathematical operation correctly represents this relationship?"
+   }
+  ]
+ },
+ {
+  "topic": "Jacobian Matrices and Robot Motion",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When using direct differentiation to determine the components of the Jacobian matrix $J_v$, how is a specific scalar component $\\dot{x}_P$ of the velocity vector expressed in terms of the generalized coordinates $q$? ",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that $\\dot{x}_P$ is expressed via the chain rule as the sum of partial derivatives multiplied by the time derivative of each coordinate."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The formula requires a sum over all coordinates, not just a single partial derivative with respect to the first coordinate."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence defines $J_v$ as containing the partial derivatives, but does not state that $\\dot{x}_P$ is the product of the entire velocity vector and the transpose of $J_v$."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The formula involves a sum of products, not a difference between derivatives and velocities."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "Based on the provided evidence from Lecture-Slides (1), page 234, the scalar component $\\dot{x}_P$ of the velocity vector is expressed using the chain rule as the sum: $\\dot{x}_P = \\frac{\\partial x_P}{\\partial q_1} \\cdot \\dot{q}_1 + \\frac{\\partial x_P}{\\partial q_2} \\cdot \\dot{q}_2 + \\dots + \\frac{\\partial x_P}{\\partial q_n} \\cdot \\dot{q}_n$. This matches option A.",
+    "stem": "When using direct differentiation to determine the components of the Jacobian matrix $J_v$, how is a specific scalar component $\\dot{x}_P$ of the velocity vector expressed in terms of the generalized coordinates $q$? "
+   }
+  ]
+ },
+ {
+  "topic": "Jacobian Matrices and Robot Motion",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A robotic manipulator has a kinematic chain where the wrist point position is determined by $x = l_1c_1 + l_2c_{12}$ and $y = l_1s_1 + l_2s_{12}$. If we consider the Jacobian for the wrist ($J_W$), how does the first row of this matrix specifically relate to the velocities of the joints?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states Row 1 of $J_W$ is $[-l_1s_1 - l_2s_{12}, -l_2s_{12}, 0]$ and that rows represent partial derivatives of position components."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence shows Row 1 contains terms related to the $x$-coordinate (linear velocity), not angular velocity components."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states that the second row, not the first, corresponds to the $y$ component $[l_1c_1 + l_2c_{12}, l_2c_{12}, 0]$."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence shows Row 6 is $[1, 1, 1]$, not the first row of $J_W$ (which contains sine terms)."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "Based on the provided lecture slides, the Jacobian for the wrist ($J_W$) has its first row defined as $[-l_1s_1 - l_2s_{12}, -l_2s_{12}, 0]$. This row represents the partial derivatives of the $x$-coordinate ($x = l_1c_1 + l_2c_{12}$) with respect to the joint angles $\\theta_1$ and $\\theta_{12}$. Therefore, option A is correct.",
+    "stem": "A robotic manipulator has a kinematic chain where the wrist point position is determined by $x = l_1c_1 + l_2c_{12}$ and $y = l_1s_1 + l_2s_{12}$. If we consider the Jacobian for the wrist ($J_W$), how does the first row of this matrix specifically relate to the velocities of the joints?"
+   }
+  ]
+ },
+ {
+  "topic": "Robot Navigation and Path Planning",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the context of multi-step planning for legged robots navigating rough terrain, what is being planned in terms of their movement?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states that grasps are planned for object manipulation, not legged robot navigation."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states 'Navigation of legged robots on rough terrain (stances -> foot placements)'."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence associates tool paths with automatic robot programming/industrial simulation, not legged navigation."
+     },
+     "D": {
+      "verdict": "unsupported",
+      "reason": "The provided evidence does not mention end-effector frames in the context of legged robot navigation."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the evidence on page 379, for the 'Navigation of legged robots on rough terrain', the planning process involves determining foot placements. The other options (grasps and tool paths) are explicitly linked to different tasks like object manipulation and automatic robot programming respectively.",
+    "stem": "In the context of multi-step planning for legged robots navigating rough terrain, what is being planned in terms of their movement?"
+   }
+  ]
+ },
+ {
+  "topic": "Robot Navigation and Path Planning",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A researcher is designing a motion planning algorithm for a complex humanoid robot model that requires high-dimensional state representation. If the robot's configuration is represented in C-space, how does the dimensionality of the space change as the complexity of the robot increases from a 12D quadrupedal robot to a 40D humanoid-like robot?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states that different robots correspond to points in high-dimensional spaces of their respective dimensionalities (e.g., 12D vs 40D), not a constant dimension."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly lists a 12D quadrupedal robot and a ~40D humanoid-like robot, showing dimensionality increases with complexity."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence shows that increasing complexity (from 12D to 40D) corresponds to an increase in dimensionality, not a decrease."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence provides specific finite dimensions (12D, 40D, etc.) for robots, not infinite dimensions."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "Based on the provided lecture slides, a quadrupedal robot is represented in 12D and a humanoid-like robot is represented in approximately 40D. Therefore, as the complexity of the robot increases from the 12D model to the 40D model, the dimensionality of its C-space increases.",
+    "stem": "A researcher is designing a motion planning algorithm for a complex humanoid robot model that requires high-dimensional state representation. If the robot's configuration is represented in C-space, how does the dimensionality of the space change as the complexity of the robot increases from a 12D quadrupedal robot to a 40D humanoid-like robot?"
+   }
+  ]
+ },
+ {
+  "topic": "Sensor Technologies (Laser/Lidar)",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following best describes the fundamental physical principle used by a Lidar sensor to determine distance?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence states Lidar uses time of flight of electromagnetic waves, which involves measuring propagation speed over time."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence explicitly links acoustic waves to ultrasonic/sonar sensors, not Lidar."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states RADAR uses radio waves, and does not mention interference patterns for Lidar."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence defines passive sensors as measuring energy from the environment, whereas Lidar is an active sensor."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "Lidar (Light Detection And Ranging) is a laser range sensor that uses the time of flight (TOF) of electromagnetic waves to measure distance. According to the evidence, it detects the time needed for a round-trip of the transmitted beam, effectively measuring the propagation speed of electromagnetic waves over time.",
+    "stem": "Which of the following best describes the fundamental physical principle used by a Lidar sensor to determine distance?"
+   }
+  ]
+ },
+ {
+  "topic": "Sensor Technologies (Laser/Lidar)",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following best describes how a laser range sensor (Lidar) determines the distance to an object?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B'], but exactly one (the marked A) must be true. B: The evidence describes dGPS as calculating the difference between a base station and a roving receiver's satellite signals. none",
+    "judge_answer": "A",
+    "true_options": "AB",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence states laser range sensors use time of flight of electromagnetic waves for round-trip measurement."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence describes dGPS as calculating the difference between a base station and a roving receiver's satellite signals."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states ultrasonic sensors use acoustic/sound waves, not laser sensors."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence defines passive sensors as measuring ambient light energy, whereas laser sensors are active sensors."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the lecture slides, Laser Range Sensors (Lidar) operate on the principle of time-of-flight using electromagnetic waves. Specifically, the transmitter illuminates a target with a collimated beam, and the receiver detects the time needed for the round-trip of these electromagnetic waves.",
+    "stem": "Which of the following best describes how a laser range sensor (Lidar) determines the distance to an object?"
+   },
+   {
+    "revision": 1,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence states Lidar uses time of flight for electromagnetic waves and detects the time needed for a round-trip."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The explanation correctly identifies this as dGPS, which is not mentioned in the provided evidence chunks (though it is common knowledge)."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states ultrasonic sensors use acoustic/sound waves, distinguishing them from Lidar."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence describes Lidar as an active sensor that transmits a beam, not a passive sensor measuring ambient light."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the evidence, Laser Range Sensors (Lidar) operate on the principle of time-of-flight using electromagnetic waves. The transmitter illuminates a target with a laser beam, and the receiver detects the time required for the round-trip of these waves. Option A accurately describes this process.",
+    "stem": "Which of the following best describes how a laser range sensor (Lidar) determines the distance to an object?"
+   }
+  ]
+ },
+ {
+  "topic": "Map Representation and Feature Extraction",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the context of the feature extraction process, what does the mapping from image points or regions to the descriptors space represent?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "None. The question is well-constructed, the distractors are plausible based on other concepts mentioned in the slides (like vocabulary trees), and the answer is directly supported by the text.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that feature extraction involves mapping image points/regions to a descriptor space where dots represent numerical descriptors or feature vectors."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "While clustering is mentioned for building a vocabulary tree, it is not what the 'mapping from image points to descriptor space' represents."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence does not link the mapping of image points to descriptors with topological nodes and metric distances."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence describes the mapping as transforming features into numerical descriptors, not converting continuous maps into probability distributions."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the provided lecture slides (p. 591, 592, and 590), the feature extraction process involves a functional mapping where spatial elements from an image (such as keypoints or local patches) are transformed into high-dimensional numerical descriptors represented as points in a 'Descriptors Space'. Therefore, the mapping represents the transformation of local image features into numerical descriptors.",
+    "stem": "In the context of the feature extraction process, what does the mapping from image points or regions to the descriptors space represent?"
+   }
+  ]
+ },
+ {
+  "topic": "Map Representation and Feature Extraction",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the context of building a visual vocabulary for efficient place or object recognition, how does the transformation of image features into descriptors space facilitate large-scale database searching?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that for large databases, one builds a Vocabulary Tree via hierarchical clustering and uses an Inverted File system to associate nodes with images."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence does not mention mapping pixels to a continuous line-map as a method for visual vocabulary search."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence describes the process as discretizing descriptors into words/nodes, not using a single continuous probability distribution."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence does not mention converting spatial connectivity to metric distance in the context of visual vocabulary construction."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "To facilitate large-scale database searching (millions of images), the process involves building a Vocabulary Tree using hierarchical clustering and implementing an Inverted File system, which links tree nodes to lists of images containing those specific visual words.",
+    "stem": "In the context of building a visual vocabulary for efficient place or object recognition, how does the transformation of image features into descriptors space facilitate large-scale database searching?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Models and Light Propagation",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the context of light propagation and camera models, which of the following best describes an assumption made in the pinhole camera model?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states that intersecting light rays do not influence each other."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence explicitly states that all image points lie on a plane, not a curved surface."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence explicitly lists 'the ray from the object point to the image point is a straight line' as one of the three assumptions."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence states that a light ray is a straight line in homogenous material, not a curved path."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "According to the provided text on the Pinhole Camera Model (p.41), there are three specific assumptions: 1) all rays from an object point intersect at a single point, 2) all image points lie on a plane, and 3) the ray from the object point to its corresponding image point is a straight line. Option C directly matches the third assumption.",
+    "stem": "In the context of light propagation and camera models, which of the following best describes an assumption made in the pinhole camera model?"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Coordinates and Projective Geometry",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A computer vision system is processing a 2D image and identifies a point represented by the homogeneous coordinate vector [4, 8, 2]. Using the relationship where a homogeneous vector $\\begin{bmatrix} u \\ v \\ w \\ \\end{bmatrix}$ is equal to the normalized vector $\\begin{bmatrix} u/w \\ v/w \\ 1 \\end{bmatrix}$, which corresponds to the Euclidean coordinates $\\begin{bmatrix} x \\ y \\end{bmatrix} = [x, y]$, what are the corresponding coordinates in the Euclidean plane?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 2,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "The question is excellent and tests the application of homogeneous coordinate conversion. However, the 'grounded' score is low (2) because the specific rule for converting homogeneous to Euclidean coordinates (dividing by w) is not explicitly stated in the provided evidence chunks; the chunks only discuss rotation matrices and projective transformations. The student must rely on external knowledge or an unprovided part of the text to solve this.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "This option fails to divide by the third component (w=2)."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "Dividing [4, 8, 2] by 2 yields [2, 4, 1], which corresponds to Euclidean coordinates [2, 4]."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "This option represents the inverse operation (dividing by the first component)."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This option swaps the x and y components incorrectly."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "To convert a homogeneous coordinate vector [u, v, w] to Euclidean coordinates, one must divide the first two components by the third component (w). For the vector [4, 8, 2], we calculate 4/2 = 2 and 8/2 = 4. Therefore, the Euclidean coordinates are [2, 4].",
+    "stem": "A computer vision system is processing a 2D image and identifies a point represented by the homogeneous coordinate vector [4, 8, 2]. What are the corresponding coordinates in the Euclidean plane?"
+   },
+   {
+    "revision": 1,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "This option represents the original homogeneous components without dividing by w."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "Dividing the first two components [4, 8] by the third component (w=2) yields [2, 4]."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "This option results from dividing w by u and v (2/4, 2/8) instead of dividing u and v by w."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This option results from multiplying the components by w instead of dividing."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "Given the homogeneous vector [u, v, w] = [4, 8, 2], the transformation to Euclidean coordinates [x, y] is defined as [u/w, v/w]. Calculating this gives [4/2, 8/2] = [2, 4].",
+    "stem": "A computer vision system is processing a 2D image and identifies a point represented by the homogeneous coordinate vector [4, 8, 2]. Using the relationship where a homogeneous vector $\\begin{bmatrix} u \\ v \\ w \\ \\end{bmatrix}$ is equal to the normalized vector $\\begin{bmatrix} u/w \\ v/w \\ 1 \\end{bmatrix}$, which corresponds to the Euclidean coordinates $\\begin{bmatrix} x \\ y \\end{bmatrix} = [x, y]$, what are the corresponding coordinates in the Euclidean plane?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Parameters: Extrinsics and Intrinsics",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When analyzing the mathematical properties of camera transformations, which of the following statements correctly distinguishes between the nature of extrinsic and intrinsic parameter mappings?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "D",
+    "true_options": "D",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "While intrinsic parameters are non-invertible due to central projection, the evidence does not explicitly state that extrinsic parameters can be reversed specifically to find the camera center (though it implies they define pose)."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence states intrinsic parameters map scene to pixels (sensor), and extrinsic parameters transform world to camera; the statement swaps or misrepresents the direction/nature of invertibility described in the text."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence explicitly states that central projection (part of intrinsics) is not invertible, contradicting this option."
+     },
+     "D": {
+      "verdict": "true",
+      "reason": "The evidence states intrinsic parameters involve non-invertible central projection (p.18) and extrinsic parameters involve rotation and translation (p.15)."
+     }
+    },
+    "marked_answer": "D",
+    "judge_solution": "According to the evidence, intrinsic parameters include a process of central projection which is 'Not invertible' (p.18). Extrinsic parameters are defined by a transformation involving rotation and translation between the world coordinate system and the camera coordinate system (p.15). Therefore, option D correctly identifies that intrinsics involve non-invertible central projection while extrinsics involve translation and rotation.",
+    "stem": "When analyzing the mathematical properties of camera transformations, which of the following statements correctly distinguishes between the nature of extrinsic and intrinsic parameter mappings?"
+   }
+  ]
+ }
+]

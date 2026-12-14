@@ -1,0 +1,50 @@
+[
+ {
+  "system": "multi-agent (ours)",
+  "requested": 30,
+  "delivered": 30,
+  "mean_score": 4.68,
+  "grounded": 4.97,
+  "correct_answer": 4.9,
+  "distractors": 3.97,
+  "bloom_match": 4.8,
+  "bloom_mix": "re4 un10 ap10 an6",
+  "topics": 18,
+  "pass_rate": 0.97,
+  "llm_calls": 80,
+  "tokens": 183434,
+  "seconds": 312
+ },
+ {
+  "system": "single agent + RAG",
+  "requested": 30,
+  "delivered": 30,
+  "mean_score": 4.17,
+  "grounded": 4.23,
+  "correct_answer": 4.07,
+  "distractors": 3.6,
+  "bloom_match": 4.5,
+  "bloom_mix": "re5 un10 ap9 an6",
+  "topics": 15,
+  "pass_rate": 0.7,
+  "llm_calls": 31,
+  "tokens": 92630,
+  "seconds": 174
+ },
+ {
+  "system": "single agent, no RAG",
+  "requested": 30,
+  "delivered": 18,
+  "mean_score": 4.61,
+  "grounded": 4.83,
+  "correct_answer": 5.0,
+  "distractors": 3.89,
+  "bloom_match": 4.67,
+  "bloom_mix": "re3 un6 ap6 an3",
+  "topics": 9,
+  "pass_rate": 1.0,
+  "llm_calls": 1,
+  "tokens": 6322,
+  "seconds": 25
+ }
+]

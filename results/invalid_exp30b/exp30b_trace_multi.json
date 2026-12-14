@@ -1,0 +1,968 @@
+[
+ {
+  "topic": "Camera Sensor & Light Properties",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following best describes the relationship between light intensity and photons at a camera sensor?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "marked_answer": "B",
+    "judge_solution": "According to the provided text in chunk 1 (p.71), 'Intensity is proportional to the number of photons reaching the sensor (pixel)'. This directly supports option B and invalidates the other options which suggest wavelength dependence or inverse proportionality.",
+    "stem": "Which of the following best describes the relationship between light intensity and photons at a camera sensor?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Sensor & Light Properties",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following best describes how a camera sensor captures light intensity?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "marked_answer": "A",
+    "judge_solution": "According to the provided text, every sensor element of a camera chip turns photons into electric charge and each pixel acts as a photon counter. Therefore, intensity is determined by the number of photons reaching the sensor.",
+    "stem": "Which of the following best describes how a camera sensor captures light intensity?"
+   }
+  ]
+ },
+ {
+  "topic": "Image Formation & Demosaicing",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the context of image processing, what is the primary purpose of the demosaicing process?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "marked_answer": "B",
+    "judge_solution": "According to the provided text in Chunk 1, demosaicing is defined as the process of interpolating missing color values to obtain RGB values for all pixels. Therefore, option B is the only correct definition based on the evidence.",
+    "stem": "In the context of image processing, what is the primary purpose of the demosaicing process?"
+   }
+  ]
+ },
+ {
+  "topic": "Image Formation & Demosaicing",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When considering the effects of demosaicing on an image containing high-contrast boundaries, where are errors most likely to be observed?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "marked_answer": "B",
+    "judge_solution": "According to the provided text in 'Errors from Demosaicing', interpolating color values leads to errors, and these errors typically occur around edges.",
+    "stem": "When considering the effects of demosaicing on an image containing high-contrast boundaries, where are errors most likely to be observed?"
+   }
+  ]
+ },
+ {
+  "topic": "Optical Aberrations & Effects",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following describes a characteristic of astigmatism in an optical system?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "marked_answer": "C",
+    "judge_solution": "According to the provided text, astigmatism is defined as having a different focus point in the vertical and horizontal directions. Option A describes vignetting, option B describes chromatic aberration, and option D relates to comatic aberration.",
+    "stem": "Which of the following describes a characteristic of astigmatism in an optical system?"
+   }
+  ]
+ },
+ {
+  "topic": "Optical Aberrations & Effects",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following aberrations is characterized by a combination of spherical aberration and astigmatism when incoming light rays strike the lens at an angle to the optical axis?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 2,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "The definition of Comatic aberration as a 'combination of spherical aberration and astigmatism' is not explicitly stated in the provided evidence chunks (the chunks only list it as one of several types). Therefore, the groundedness score is low because the student must rely on external knowledge to verify the specific mechanism described in the stem. However, the distractors are perfectly grounded in the text, making it a good question for testing knowledge if the definition were included in the source material.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "marked_answer": "B",
+    "judge_solution": "The question asks to identify an aberration characterized by a combination of astigmatism and spherical aberration when rays strike at an angle. While the provided evidence chunks list 'Comatic aberrations' as a type of aberration but do not explicitly define its internal composition (spherical + astigmatism), the explanation provided in the question correctly identifies it based on standard optical definitions, and the other options are clearly defined otherwise in the text.",
+    "stem": "An optical system is experiencing a specific aberration where incoming light rays strike the lens at an angle to the optical axis, resulting in a complex effect that combines both astigmatism and spherical aberration. Which of the following terms describes this phenomenon?"
+   },
+   {
+    "revision": 1,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "marked_answer": "B",
+    "judge_solution": "According to page 59 of the provided text, Comatic Aberration (or coma) is defined as a 'Combination of spherical aberration and astigmatism in case of incoming rays striking the lens at an angle to the optical axis'. Therefore, option B is the only correct answer.",
+    "stem": "Which of the following aberrations is characterized by a combination of spherical aberration and astigmatism when incoming light rays strike the lens at an angle to the optical axis?"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Coordinates & Conversions",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "How are homogeneous coordinates used to represent an n-dimensional Euclidean point?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "None. The question is well-constructed and directly supported by the text.",
+    "judge_answer": "C",
+    "true_options": "C",
+    "marked_answer": "C",
+    "judge_solution": "According to the provided text (p.14), homogeneous coordinates use an $(n+1)$-dimensional vector to represent an $n$-dimensional Euclidean point. Specifically, it mentions setting the $(n+1)$-th dimension to the value 1.",
+    "stem": "How are homogeneous coordinates used to represent an n-dimensional Euclidean point?"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Coordinates & Conversions",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A point in 3D space is represented by the homogeneous vector $\\mathbf{X} = [4, 8, 12, 2]^T$. What are its corresponding Euclidean coordinates?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "marked_answer": "B",
+    "judge_solution": "To convert a 4D homogeneous vector $[U, V, W, T]^T$ to its 3D Euclidean coordinates, one must divide the first three components by the fourth component $T$. Given $\\mathbf{X} = [4, 8, 12, 2]^T$, we calculate $4/2=2$, $8/2=4$, and $12/2=6$. Thus, the Euclidean coordinates are $[2, 4, 6]$.",
+    "stem": "A point in 3D space is represented by the homogeneous vector $\\mathbf{X} = [4, 8, 12, 2]^T$. What are its corresponding Euclidean coordinates?"
+   }
+  ]
+ },
+ {
+  "topic": "Projective Geometry & Vanishing Points",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the context of perspective projection through a pinhole camera, how does the relationship between parallel lines change?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "marked_answer": "C",
+    "judge_solution": "According to the provided text on Pinhole Camera properties and Vanishing Points, parallel lines in a pinhole camera projection may no longer remain parallel and instead intersect at a vanishing point. This is supported by the statements 'Parallel lines may not remain parallel' (p.7) and 'All mapped parallel lines intersect in a vanishing point' (p.9).",
+    "stem": "In the context of perspective projection through a pinhole camera, how does the relationship between parallel lines change?"
+   }
+  ]
+ },
+ {
+  "topic": "Projective Geometry & Vanishing Points",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Based on the properties of a pinhole camera and perspective projection, what can be concluded about the relationship between lines that are parallel in 3D space when they are mapped via central projection?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "marked_answer": "B",
+    "judge_solution": "According to the provided text, a pinhole camera/perspective projection is line-preserving but not length-preserving or angle-preserving. Specifically, page 7 and page 9 state that parallel lines may no longer remain parallel and instead intersect at a vanishing point, which represents the 'point at infinity' for those lines.",
+    "stem": "Based on the properties of a pinhole camera and perspective projection, what can be concluded about the relationship between lines that are parallel in 3D space when they are mapped via central projection?"
+   }
+  ]
+ },
+ {
+  "topic": "2D/3D Transformations & Line Equations",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A transformation is applied to a 3D object that maintains the parallelism of lines but changes the angles between them, while also introducing scale and shearing. How many parameters are required to fully describe this specific type of transformation?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "marked_answer": "C",
+    "judge_solution": "The question describes a transformation that maintains parallelism but changes angles (implying shearing) and includes scale. According to the evidence, an affine transformation is defined as one where 'parallel lines remain parallel' but it is 'not angle-preserving', and it requires 12 parameters (3 translation + 3 rotation + 3 scale + 3 sheer).",
+    "stem": "A transformation is applied to a 3D object that maintains the parallelism of lines but changes the angles between them, while also introducing scale and shearing. How many parameters are required to fully describe this specific type of transformation?"
+   }
+  ]
+ },
+ {
+  "topic": "2D/3D Transformations & Line Equations",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Considering the relationship between different types of transformations and their degrees of freedom, which of the following best analyzes why a projective transformation is more complex than an affine transformation in 3D space?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "marked_answer": "A",
+    "judge_solution": "According to the evidence, an affine transformation in 3D has 12 parameters and preserves parallelism. A projective transformation has 15 parameters, which consists of the affine transformation plus 3 additional 'projective part' parameters that allow parallel lines to no longer remain parallel.",
+    "stem": "Considering the relationship between different types of transformations and their degrees of freedom, which of the following best analyzes why a projective transformation is more complex than an affine transformation in 3D space?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Calibration: Intrinsics & Extrinsics",
+  "status": "rejected",
+  "error": null,
+  "final_stem": "In the context of camera calibration, what is the term used to describe a camera when its intrinsic parameters are known and do not change?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B'], but exactly one (the marked B) must be true. A: The evidence states that if intrinsics are unknown, it is an uncalibrated camera, which contradicts the stem's premise of known parameters. none",
+    "judge_answer": "B",
+    "true_options": "AB",
+    "marked_answer": "B",
+    "judge_solution": "According to the provided text in chunk 3- Camera Parameters Extrinsics and Intrinsic (p.70), if the intrinsics of a camera are known and do not change, it is specifically referred to as a 'metric camera'.",
+    "stem": "In the context of camera calibration, what is the term used to describe a camera when its intrinsic parameters are known and do not change?"
+   },
+   {
+    "revision": 1,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B'], but exactly one (the marked B) must be true. A: The evidence states that if intrinsics are unknown, the camera is called uncalibrated. none",
+    "judge_answer": "B",
+    "true_options": "AB",
+    "marked_answer": "B",
+    "judge_solution": "According to page 70 of the provided evidence, if the intrinsic parameters are known and do not change, the camera is specifically referred to as a 'metric camera'.",
+    "stem": "In the context of camera calibration, what is the term used to describe a camera when its intrinsic parameters are known and do not change?"
+   },
+   {
+    "revision": 2,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B'], but exactly one (the marked B) must be true. A: The evidence states that if intrinsics are unknown, the camera is called uncalibrated. none",
+    "judge_answer": "B",
+    "true_options": "AB",
+    "marked_answer": "B",
+    "judge_solution": "According to page 70 of the provided evidence, if the intrinsic parameters are known and do not change, the camera is specifically referred to as a 'metric camera'.",
+    "stem": "In the context of camera calibration, what is the term used to describe a camera when its intrinsic parameters are known and do not change?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Calibration: Intrinsics & Extrinsics",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A researcher is analyzing a camera model where the intrinsic parameters include a scaling factor $c$, shear $s$, scale difference $m$, and the principal point coordinates $x_H$ and $y_H$. Based on the provided calibration matrix definitions, which of the following best describes this camera type?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "marked_answer": "A",
+    "judge_solution": "The stem specifies a camera model containing scaling factor $c$, shear $s$, scale difference $m$, and principal point coordinates $x_H$ and $y_H$. Looking at the provided calibration matrices: the 'affine' matrix contains elements $c, cs, x_H, c(1+m),$ and $y_H$, which matches all the parameters listed in the stem. Therefore, the camera is an affine camera.",
+    "stem": "A researcher is analyzing a camera model where the intrinsic parameters include a scaling factor $c$, shear $s$, scale difference $m$, and the principal point coordinates $x_H$ and $y_H$. Based on the provided calibration matrix definitions, which of the following best describes this camera type?"
+   }
+  ]
+ },
+ {
+  "topic": "Pinhole Camera Model & Projection",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When considering the trade-offs involved in the size of a pinhole in a camera obscura model, which of the following statements is true?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "marked_answer": "C",
+    "judge_solution": "Based on page 37 of the evidence, a small hole in a pinhole camera model produces a sharp image but requires large exposure times because less light reaches the sensor. Conversely, a large hole allows for shorter exposure times but leads to blurry images.",
+    "stem": "When considering the trade-offs involved in the size of a pinhole in a camera obscura model, which of the following statements is true?"
+   }
+  ]
+ },
+ {
+  "topic": "Pinhole Camera Model & Projection",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A photographer is using a camera lens to approximate a pinhole camera model and notices that light rays are passing far from the center of the lens. Based on the principles of lens approximation, what is the most likely consequence of this occurrence?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "marked_answer": "B",
+    "judge_solution": "According to Chunk 1, a lens approximates a pinhole camera where the object point, image point, and lens center should lie on one line. The text explicitly states that 'The further away a beam passes the center of the lens, the larger the error'. Therefore, light rays passing far from the center increase the projection error.",
+    "stem": "A photographer is using a camera lens to approximate a pinhole camera model and notices that light rays are passing far from the center of the lens. Based on the principles of lens approximation, what is the most likely consequence of this occurrence?"
+   }
+  ]
+ },
+ {
+  "topic": "Robotic Kinematics & DH Parameters",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the Denavit-Hartenberg parameterization of a robotic manipulator, which of the following best describes how joint parameters behave for different types of joints?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "marked_answer": "A",
+    "judge_solution": "Based on the provided lecture slides, DH parameterization distinguishes between link parameters (length $a_i$ and twist $\\alpha_i$) and joint parameters. For a revolute joint, the variable parameter is the angle $\\theta_i$, whereas for a prismatic joint, the variable parameter is the offset $d_i$. Therefore, option A is correct.",
+    "stem": "In the Denavit-Hartenberg parameterization of a robotic manipulator, which of the following best describes how joint parameters behave for different types of joints?"
+   }
+  ]
+ },
+ {
+  "topic": "Robotic Kinematics & DH Parameters",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A robotic manipulator contains a prismatic joint at link 4. Based on the principles of Denavit-Hartenberg parameterization, which parameter is considered the variable for this joint?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "marked_answer": "C",
+    "judge_solution": "According to the provided lecture slides, DH parameters are divided into link parameters and joint parameters. For a prismatic joint, the variable parameter is specifically identified as the offset ($d_i$).",
+    "stem": "A robotic manipulator contains a prismatic joint at link 4. Based on the principles of Denavit-Hartenberg parameterization, which parameter is considered the variable for this joint?"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Transformations in Robotics",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A roboticist needs to find the transformation from frame A to frame C, given that they have already determined the transformation from frame A to frame B ($^A_BT$) and the transformation from frame B to frame C ($^B_CT$). Which mathematical operation should be performed to calculate $^A_CT$?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "marked_answer": "A",
+    "judge_solution": "According to the provided lecture slides, the composition of homogeneous transformations follows the rule that to find the transformation from an initial frame to a final frame through intermediate frames, one must multiply the individual transformation matrices in sequence. Specifically, $^0T_3 = ^0T_1 \\times ^1T_2 \\times ^2T_3$. Therefore, for frames A, B, and C, $^A_CT = ^A_BT \\times ^B_CT$.",
+    "stem": "A roboticist needs to find the transformation from frame A to frame C, given that they have already determined the transformation from frame A to frame B ($^A_BT$) and the transformation from frame B to frame C ($^B_CT$). Which mathematical operation should be performed to calculate $^A_CT$?"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Transformations in Robotics",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Given a sequence of coordinate frames where frame $A$ is transformed to frame $B$ by operator $^A_BT$, and frame $B$ is transformed to frame $C$ by operator $^B_CT$, which mathematical relationship correctly represents the composition required to find the transformation from frame $C$ expressed in frame $A$?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "marked_answer": "A",
+    "judge_solution": "According to the provided evidence (Lecture-Slides (1) p. 137/138), the composition of homogeneous transformations is performed by multiplying successive operators in order: $^0T_3 = ^0T_1 \\times ^1T_2 \\times ^2T_3$. Applying this logic to the general frames A, B, and C, the transformation from frame C to frame A is found by $^A_CT = ^A_BT \\times ^B_CT$.",
+    "stem": "Given a sequence of coordinate frames where frame $A$ is transformed to frame $B$ by operator $^A_BT$, and frame $B$ is transformed to frame $C$ by operator $^B_CT$, which mathematical relationship correctly represents the composition required to find the transformation from frame $C$ expressed in frame $A$?"
+   }
+  ]
+ },
+ {
+  "topic": "Jacobian Matrices & Vector Representation",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Given a representation $x$ composed of two components $x_P$ and $x_R$, where the derivative relationship to generalized coordinates $\\dot{q}$ is expressed as $\\dot{x} = J_x(q) \\dot{q}$, how can the Jacobian matrix $J_x(q)$ be decomposed if an error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$ are known?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "marked_answer": "B",
+    "judge_solution": "According to the provided lecture slides (p. 202 and p. 208), the Jacobian $J_x(q)$ for a representation $x$ can be decomposed into the product of an error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$, specifically formulated as $J_x(q) = E(x) J_0(q)$.",
+    "stem": "Given a representation $x$ composed of two components $x_P$ and $x_R$, where the derivative relationship to generalized coordinates $\\dot{q}$ is expressed as $\\dot{x} = J_x(q) \\dot{q}$, how can the Jacobian matrix $J_x(q)$ be decomposed if an error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$ are known?"
+   }
+  ]
+ },
+ {
+  "topic": "Jacobian Matrices & Vector Representation",
+  "status": "rejected",
+  "error": null,
+  "final_stem": "Given a representation $x$ composed of components $x_P$ and $x_R$, if the relationship between the derivative of this representation $\\dot{x}$ and the generalized velocities $\\dot{q}$ is known to be $\\dot{x} = J_x(q) \\dot{q}$, how can the Jacobian matrix $J_x(q)$ be decomposed?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A'], but exactly one (the marked C) must be true. as the product of a base Jacobian $J_0(q)$ and an error/transformation matrix $E(x)$: The formula is $J_x(q) = E(x) J_0(q)$, which means the transformation matrix is on the left, not the right.; as the sum of the transformation matrix $E(x)$ and the basic Jacobian $J_0(q)$: The relationship is a product, not a sum.; as the product of the error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$: The evidence explicitly states $J_x(q) = E(x) J_0(q)$.; as the ratio between the transformation matrix $E(x)$ and the basic Jacobian $J_0(q)$: The relationship is a product, not a ratio/division. none",
+    "judge_answer": "C",
+    "true_options": "A",
+    "marked_answer": "C",
+    "judge_solution": "According to the provided lecture slides (p. 202 and p. 208), the Jacobian matrix $J_x(q)$ can be decomposed as the product of an error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$, expressed by the formula $J_x(q) = E(x) J_0(q)$.",
+    "stem": "Given a representation $x$ composed of components $x_P$ and $x_R$, if the relationship between the derivative of this representation $\\dot{x}$ and the generalized velocities $\\dot{q}$ is known to be $\\dot{x} = J_x(q) \\dot{q}$, how can the Jacobian matrix $J_x(q)$ be decomposed?"
+   },
+   {
+    "revision": 1,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A'], but exactly one (the marked C) must be true. as the product of a base Jacobian $J_0(q)$ and an error/transformation matrix $E(x)$: The formula is $J_x(q) = E(x) J_0(q)$, which means $E(x)$ is the left factor, not $J_0(q)$.; as the sum of the transformation matrix $E(x)$ and the basic Jacobian $J_0(q)$: The relationship is a product, not a sum.; as the product of the error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$: This matches the formula $J_x(q) = E(x) J_0(q)$ explicitly stated in the evidence.; as the ratio between the transformation matrix $E(x)$ and the basic Jacobian $J_0(q)$: The relationship is a product, not a ratio. none",
+    "judge_answer": "C",
+    "true_options": "A",
+    "marked_answer": "C",
+    "judge_solution": "According to the provided lecture slides (p. 208 and p. 202), the Jacobian matrix $J_x(q)$ for a representation $x$ can be decomposed as the product of an error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$, expressed mathematically as $J_x(q) = E(x) J_0(q)$.",
+    "stem": "Given a representation $x$ composed of components $x_P$ and $x_R$, if the relationship between the derivative of this representation $\\dot{x}$ and the generalized velocities $\\dot{q}$ is known to be $\\dot{x} = J_x(q) \\dot{q}$, how can the Jacobian matrix $J_x(q)$ be decomposed?"
+   },
+   {
+    "revision": 2,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A'], but exactly one (the marked C) must be true. as the product of a base Jacobian $J_0(q)$ and an error/transformation matrix $E(x)$: The evidence states $J_x(q) = E(x) J_0(q)$, meaning $E(x)$ is the left factor, not $J_0(q)$.; as the sum of the transformation matrix $E(x)$ and the basic Jacobian $J_0(q)$: The evidence explicitly states it is a product, not a sum.; as the product of the error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$: This matches the formula $J_x(q) = E(x) J_0(q)$ provided in the evidence.; as the ratio between the transformation matrix $E(x)$ and the basic Jacobian $J_0(q)$: The relationship is a product, not a ratio. none",
+    "judge_answer": "C",
+    "true_options": "A",
+    "marked_answer": "C",
+    "judge_solution": "According to the lecture slides (p. 208 and p. 202), the Jacobian $J_x(q)$ for a representation $x$ can be decomposed as the product of an error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$, specifically formulated as $J_x(q) = E(x) J_0(q)$.",
+    "stem": "Given a representation $x$ composed of components $x_P$ and $x_R$, if the relationship between the derivative of this representation $\\dot{x}$ and the generalized velocities $\\dot{q}$ is known to be $\\dot{x} = J_x(q) \\dot{q}$, how can the Jacobian matrix $J_x(q)$ be decomposed?"
+   }
+  ]
+ },
+ {
+  "topic": "Robot Motion Control & Architecture",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the functional architecture of an autonomous mobile robot, what information does the Localization module provide to the Cognition module?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "marked_answer": "C",
+    "judge_solution": "According to the functional architecture described in the lecture slides (p.461 and p.580), the Localization module receives data from Perception and outputs 'Position' and a 'Global Map' to the Cognition module.",
+    "stem": "In the functional architecture of an autonomous mobile robot, what information does the Localization module provide to the Cognition module?"
+   }
+  ]
+ },
+ {
+  "topic": "Robot Motion Control & Architecture",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the functional architecture of an autonomous mobile robot, what information is provided by the Localization module to the Cognition module?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Options judged true from the evidence: ['A', 'B', 'C', 'D'], but exactly one (the marked C) must be true. A: The evidence states that the Environment Model / Local Map is an output of the Perception module to the Localization module.; B: The evidence states that a Path is an output from Cognition to Motion Control.; D: The evidence states that physical action/movement represents the interaction of Motion Control with the Real World Environment. none",
+    "judge_answer": "C",
+    "true_options": "ABCD",
+    "marked_answer": "C",
+    "judge_solution": "Based on the functional architecture described in the lecture slides, the Localization module receives data from Perception and outputs 'Position' / Global Map to the Cognition module. Therefore, option C is the correct answer.",
+    "stem": "In the functional architecture of an autonomous mobile robot, what information is provided by the Localization module to the Cognition module?"
+   },
+   {
+    "revision": 1,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "marked_answer": "C",
+    "judge_solution": "Based on the functional architecture diagrams provided in the lecture slides (e.g., p.461, p.483, p.428, and p.580), the Localization module receives data from Perception and outputs 'Position' / Global Map to the Cognition module.",
+    "stem": "In the functional architecture of an autonomous mobile robot, what information is provided by the Localization module to the Cognition module?"
+   }
+  ]
+ },
+ {
+  "topic": "Laser Range Sensors & TOF",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following best describes a characteristic aspect of laser range sensors using the time of flight principle?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "marked_answer": "C",
+    "judge_solution": "According to the evidence (p. 542), laser range sensors using time of flight can operate via pulsed laser measurement or through phase shift measurement. Option A describes ultrasonic sensors, option B refers to radar characteristics mentioned in the explanation, and option D incorrectly states a direct proportionality when the relationship is inverse.",
+    "stem": "Which of the following best describes a characteristic aspect of laser range sensors using the time of flight principle?"
+   }
+  ]
+ },
+ {
+  "topic": "Laser Range Sensors & TOF",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Regarding the measurement of distance using phase-shift modulation in laser range sensors, which of the following statements is true?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "marked_answer": "A",
+    "judge_solution": "According to the lecture slides, phase-shift measurement can result in 'theoretically ambiguous range estimates' because different distances can correspond to the same phase difference (e.g., 5m and 35m for a 60m wavelength). Option B is false because lower amplitude increases uncertainty. Option C is false because phase shift is technically easier than direct time measurement. Option D is false because it contradicts the provided example of ambiguity.",
+    "stem": "Regarding the measurement of distance using phase-shift modulation in laser range sensors, which of the following statements is true?"
+   }
+  ]
+ },
+ {
+  "topic": "Map Representation & Topological Decomposition",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In a topological decomposition map, what do the nodes and edges fundamentally represent?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "marked_answer": "C",
+    "judge_solution": "According to the lecture slides (p. 694), in a topological decomposition map, a node represents a location and an edge represents connectivity.",
+    "stem": "In a topological decomposition map, what do the nodes and edges fundamentally represent?"
+   }
+  ]
+ },
+ {
+  "topic": "Map Representation & Topological Decomposition",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When considering a hybrid map representation that combines topological decomposition with metric information, how does the structure of the edges function in relation to the nodes?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "marked_answer": "A",
+    "judge_solution": "Based on the evidence from Lecture-Slides (1) p.697, a hybrid representation combines topological decomposition with metric information. In this structure, nodes represent specific entities or locations (e.g., Eiffel Tower), and the edges connecting these nodes represent both connectivity and the metric distance between them (e.g., an edge representing ~400m).",
+    "stem": "When considering a hybrid map representation that combines topological decomposition with metric information, how does the structure of the edges function in relation to the nodes?"
+   }
+  ]
+ },
+ {
+  "topic": "Feature Extraction & Object Recognition",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the context of building a visual vocabulary for efficient object or scene recognition, how is a Vocabulary Tree constructed and utilized?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "marked_answer": "A",
+    "judge_solution": "According to the evidence, a Vocabulary Tree is built via hierarchical clustering for efficient recognition. To handle large databases (millions of images), an Inverted File system is utilized, where each node in the hierarchy is associated with a list of images that contain an instance of that specific node.",
+    "stem": "In the context of building a visual vocabulary for efficient object or scene recognition, how is a Vocabulary Tree constructed and utilized?"
+   }
+  ]
+ },
+ {
+  "topic": "Feature Extraction & Object Recognition",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A robot is attempting to identify if a previously visited location is present in its database using a 'Bag of Words' approach. If the robot finds two different images that contain the exact same collection of visual words but arranged in completely different spatial configurations, how will the Bag of Words technique classify the similarity between these two images?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "marked_answer": "A",
+    "judge_solution": "According to the evidence, the Bag of Words (Visual Vocabulary) approach holds appearance information but discards the spatial relationships between features. Therefore, if two images contain the exact same collection of visual words regardless of their arrangement, the technique will consider them a 100% match.",
+    "stem": "A robot is attempting to identify if a previously visited location is present in its database using a 'Bag of Words' approach. If the robot finds two different images that contain the exact same collection of visual words but arranged in completely different spatial configurations, how will the Bag of Words technique classify the similarity between these two images?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Models and Light Propagation",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following statements correctly describes a principle or assumption regarding the pinhole camera model and lenses?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "marked_answer": "C",
+    "judge_solution": "According to the provided text, a lens is an approximation of the pinhole camera model. Specifically, it states that 'The further away a beam passes the center of the lens, the larger the error,' which directly supports option C. Option A is false because the lens is an approximation; Option B is false because rays must intersect at a single point; and Option D is incorrect as the aperture is used to limit error at the cost of usable light.",
+    "stem": "Which of the following statements correctly describes a principle or assumption regarding the pinhole camera model and lenses?"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Coordinates and Projective Geometry",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A camera captures a set of parallel lines in a scene and projects them onto an image plane. Using homogeneous coordinates to represent this projection, what can be concluded about the behavior of these lines in the projective plane?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "marked_answer": "B",
+    "judge_solution": "According to the provided text on Vanishing Points (p.9), in projective geometry, parallel lines are no longer considered parallel; instead, all mapped parallel lines intersect at a specific point called a vanishing point.",
+    "stem": "A camera captures a set of parallel lines in a scene and projects them onto an image plane. Using homogeneous coordinates to represent this projection, what can be concluded about the behavior of these lines in the projective plane?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Parameters (Extrinsics and Intrinsics)",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When analyzing the complexity of a camera model based on its parameter set, which of the following correctly identifies a property of the 'affine camera' compared to an 'ideal camera'?",
+  "attempts": [
+   {
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "marked_answer": "B",
+    "judge_solution": "Based on the classification table in chunk 68, an 'ideal camera' includes extrinsic parameters ($X_0, R$) and intrinsic parameters ($c, x_H, y_H, m, s$). An 'affine camera' includes $X_0, R, m,$ and $s$, but specifically excludes $c$ and $(x_H, y_H)$. Therefore, option B correctly identifies that the affine camera lacks certain intrinsic parameters like $c$ and $(x_H, y_H)$ while retaining scaling/skew factors $m$ and $s$.",
+    "stem": "When analyzing the complexity of a camera model based on its parameter set, which of the following correctly identifies a property of the 'affine camera' compared to an 'ideal camera'?"
+   }
+  ]
+ }
+]
