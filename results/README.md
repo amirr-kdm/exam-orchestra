@@ -2,7 +2,7 @@
 
 | File | What it is |
 |---|---|
-| `exp15_results.md` | First run (15 questions), not a fair comparison: systems did not get the same plan. Kept for history. |
+| `exp15_results.md` | First run (15 questions); not a fair comparison (see docs/EXPERIMENTS.md). Kept for history. |
 | `exp30_results.md`, `exp30_results.json` | Fair run 1 (30 questions per system): summary table as scored at run time. |
 | `exp30_scores.json` | Fair run 1: per-question scores. |
 | `exp30c_results.md`, `exp30c_results.json` | Fair run 2, after the judge fix: summary table as scored at run time. |
