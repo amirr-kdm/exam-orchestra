@@ -76,3 +76,24 @@ a paper, or an interview. Newest at the bottom of each section.
 - **Fixed (14 Dec):** the evaluator now has its own frozen prompt (prompts.EVALUATOR); the in-loop judge can keep
   changing. New `rescore` command re-scores saved exams from earlier runs with the frozen evaluator, so runs made
   with different judge versions become comparable and can be pooled (e.g. exp30 + exp30c = 60 questions/system).
+
+## Rescore with the frozen evaluator (14 Dec, runs/rescore1)
+exp30 + exp30c pooled, 60 questions per system, all scored by Qwen with the same frozen rubric:
+
+| system | mean | grounded | correct answer | distractors | Bloom | pass |
+|---|---|---|---|---|---|---|
+| multi-agent | 4.60 | 4.92 | 4.80 | 3.97 | 4.77 | 93% |
+| single + RAG | 4.58 | 4.78 | 4.75 | 3.90 | 4.80 | 92% |
+| single, no RAG | 4.50 | 4.67 | 4.77 | 3.77 | 4.63 | 88% |
+
+Bootstrap 95% CI of the difference (10,000 resamples): multi vs single+RAG mean +0.02 [-0.14, +0.19];
+multi vs no-RAG mean +0.10 [-0.07, +0.28], grounded +0.25 [0.00, +0.53] (the only borderline effect).
+
+- **Honest conclusion:** with 60 questions per system and an LLM evaluator, the multi-agent system is not
+  measurably better than a single agent with the same RAG and the same blueprint. The ranking flips between
+  runs (exp30: multi first; exp30c: single+RAG first). Most of the measurable gain over a no-RAG baseline comes
+  from retrieval (grounding), not from multi-agent orchestration.
+- **Ceiling effect:** scores sit at 4.5-5 out of 5, so the evaluator cannot separate good from very good
+  questions; only distractor quality (~3.8-4.0) has room. A harder or human evaluation is needed.
+- What the orchestration demonstrably adds (from traces, not averages): topic coverage control, catching wrong
+  or double answers before output, and per-question evidence/trace for auditing.
