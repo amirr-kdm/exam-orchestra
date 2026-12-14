@@ -168,14 +168,15 @@ class Judge:
     """Scores a question against a rubric, seeing ONLY the evidence chunks (grounding check)."""
     role = "judge"
 
-    def __init__(self, llm: LLM, chunks_by_id: dict[str, Chunk], threshold: float = 4.0):
-        self.llm, self.chunks_by_id, self.threshold = llm, chunks_by_id, threshold
+    def __init__(self, llm: LLM, chunks_by_id: dict[str, Chunk], threshold: float = 4.0,
+                 prompt: str = prompts.JUDGE):
+        self.llm, self.chunks_by_id, self.threshold, self.prompt = llm, chunks_by_id, threshold, prompt
 
     def run(self, q: Question, fallback_ctx: list[Chunk]) -> Judgement:
         evidence = [self.chunks_by_id[i] for i in q.evidence_chunk_ids if i in self.chunks_by_id] or fallback_ctx
         user = (f"Question:\n{json.dumps(lettered(q), ensure_ascii=False, indent=1)}\n\n"
                 f"Evidence chunks:\n{format_context(evidence)}")
-        out = self.llm.chat_json(self.role, prompts.JUDGE, user, _JudgeOut)
+        out = self.llm.chat_json(self.role, self.prompt, user, _JudgeOut)
         marked = "ABCD"[q.answer_index]
         checks = out.option_checks.model_dump()
         true_opts = [k for k in "ABCD" if checks[k]["verdict"] == "true"]

@@ -80,3 +80,9 @@ def test_judge_fails_question_with_two_true_options():
                  answer_index=3, explanation="e", evidence_chunk_ids=[])
     j = Judge(TwoTrue(), {}).run(q, [])
     assert not j.passed and j.true_options == "CD" and "exactly one" in j.feedback
+
+
+def test_evaluator_prompt_is_separate_and_frozen():
+    from exam_orchestra import prompts
+    assert prompts.EVALUATOR != prompts.JUDGE
+    assert "correct\nANSWER to the question" in prompts.EVALUATOR  # the rubric as frozen after exp30c

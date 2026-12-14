@@ -11,6 +11,7 @@ import json
 import time
 from pathlib import Path
 
+from . import prompts
 from .agents import Generator, Judge, Planner, Reviser
 from .baselines import single_agent, single_rag
 from .config import load_settings
@@ -19,6 +20,7 @@ from .graph import build_exam_graph
 from .ingest import load_chunks, load_corpus, save_chunks
 from .llm import LLM, Usage
 from .retriever import build_retriever
+from .schemas import Question
 
 
 def cmd_ingest(a, s):
@@ -84,7 +86,7 @@ def cmd_generate(a, s):
 def evaluate(s, chunks, questions, by_id):
     """Score every final question with ONE shared evaluator, so systems are compared fairly."""
     llm = LLM(s.llm)
-    ev = Judge(llm, by_id, s.pipeline.pass_threshold)
+    ev = Judge(llm, by_id, s.pipeline.pass_threshold, prompt=prompts.EVALUATOR)  # frozen rubric
     ev.role = "evaluator"
     retr = build_retriever(chunks, s.embeddings.backend, llm.client, s.embeddings.model)
     rows = []
@@ -166,6 +168,43 @@ def cmd_experiment(a, s):
     print("\n".join(md))
 
 
+SYSTEMS = {"exam_multi": "multi-agent (ours)", "exam_single_rag": "single agent + RAG",
+           "exam_single": "single agent, no RAG"}
+
+
+def cmd_rescore(a, s):
+    """Re-score saved exams from earlier runs with the CURRENT (frozen) evaluator rubric, so runs made
+    with different judge versions can be compared, and pooled into one larger sample per system."""
+    chunks = load_chunks(a.chunks)
+    by_id = {c.id: c for c in chunks}
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    pooled: dict[str, list] = {}
+    results, all_rows = [], {}
+    for run in a.runs:
+        for stem, name in SYSTEMS.items():
+            f = Path(run) / f"{stem}.json"
+            if not f.exists():
+                continue
+            qs = [Question.model_validate(x) for x in json.loads(f.read_text(encoding="utf-8"))]
+            rows = evaluate(s, chunks, qs, by_id)
+            all_rows[f"{Path(run).name}/{name}"] = rows
+            pooled.setdefault(name, []).append((qs, rows))
+            results.append(summarize(f"{name} [{Path(run).name}]", len(qs), qs, rows, Usage(), 0))
+            print(results[-1], flush=True)
+    for name, parts in pooled.items():  # all runs together = one bigger sample per system
+        qs = [q for p, _ in parts for q in p]
+        rows = [r for _, r in parts for r in r]
+        results.append(summarize(f"{name} [pooled]", len(qs), qs, rows, Usage(), 0))
+    (out / "rescore_results.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
+    (out / "rescore_scores.json").write_text(json.dumps(all_rows, indent=1), encoding="utf-8")
+    cols = [c for c in results[0] if c not in ("calls", "tokens", "seconds")]
+    md = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
+    md += ["| " + " | ".join(str(r[c]) for c in cols) + " |" for r in results]
+    (out / "rescore_results.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("\n".join(md))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="exam_orchestra")
     ap.add_argument("--config", default="configs/default.yaml")
@@ -173,9 +212,10 @@ def main(argv=None):
     p = sub.add_parser("ingest"); p.add_argument("slides"); p.add_argument("--out", required=True); p.add_argument("--vision", action="store_true")
     for name in ("generate", "experiment"):
         p = sub.add_parser(name); p.add_argument("chunks"); p.add_argument("--n", type=int, default=10); p.add_argument("--out", required=True)
+    p = sub.add_parser("rescore"); p.add_argument("chunks"); p.add_argument("--runs", nargs="+", required=True); p.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     s = load_settings(a.config)
-    {"ingest": cmd_ingest, "generate": cmd_generate, "experiment": cmd_experiment}[a.cmd](a, s)
+    {"ingest": cmd_ingest, "generate": cmd_generate, "experiment": cmd_experiment, "rescore": cmd_rescore}[a.cmd](a, s)
 
 
 if __name__ == "__main__":

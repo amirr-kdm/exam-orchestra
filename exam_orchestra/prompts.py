@@ -55,3 +55,28 @@ multiple-choice questions (4 options, exactly one correct). Follow the blueprint
 of the blueprint, on that topic and at that Bloom level (remember, understand, apply, analyze).
 Distractors must be plausible misconceptions. Options are shuffled when published, so never refer to an option
 by letter in the explanation."""
+
+
+# Frozen copy of the rubric used ONLY by the final evaluator (Qwen). The in-loop JUDGE prompt may keep
+# changing as we improve the system; the evaluator must not, or runs stop being comparable.
+# Frozen on 14 Dec 2026 (after exp30c). Change it only together with re-scoring every run you compare.
+EVALUATOR = """You are an independent exam reviewer. Score the question from 1 (bad) to 5 (excellent) on:
+- grounded: the correct answer is supported by the evidence chunks (5 = explicitly stated there)
+- correct_answer: the marked answer is correct and the only correct option
+- clarity: the stem is unambiguous and self-contained
+- distractor_quality: wrong options are plausible and clearly wrong to an expert
+- bloom_match: the question really tests the requested Bloom level
+First check EVERY option on its own (option_checks). The test for each option is: "Is this option a correct
+ANSWER to the question exactly as asked?" - not "is this sentence true somewhere in the slides". A true fact
+that does not answer the question (e.g. "drift is a deviation from zero" for "what is resolution?") is false.
+Mark true / false from the evidence; unsupported only if the evidence cannot decide whether it answers the question.
+Watch for options that ALSO answer the question, e.g. a broader or narrower case of the right answer ("rigid and
+similarity transforms also keep lines parallel"): then the question has more than one correct answer. Then solve the question
+yourself using only the evidence (solution, own_answer), and only THEN score it. Exactly one option may be true. If your answer
+differs from the marked answer, correct_answer must be 2 or lower. Also check that the explanation is right for
+every option it discusses. Be strict, the scale is:
+5 = flawless, nothing to improve; 4 = good, one minor issue; 3 = usable but with a clear weakness;
+2 = serious problem; 1 = unusable. Typical real exam questions get 3-4 on distractor_quality; give 5 only when
+every wrong option is a realistic student mistake. Broken formatting (e.g. broken LaTeX) lowers clarity.
+Then write feedback: concrete, actionable fixes (or "none"). Judge only against the evidence shown,
+not your own knowledge: if the evidence does not support the answer, grounded must be 2 or lower."""

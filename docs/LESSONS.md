@@ -73,3 +73,6 @@ a paper, or an interview. Newest at the bottom of each section.
   The per-option question was ambiguous. Fix: ask "is this option a correct ANSWER to the question as asked?".
 - **Methodology note:** the in-loop judge and the evaluator share one prompt, so every judge change also changes
   the evaluator and makes runs incomparable. Next step: freeze a separate evaluator prompt.
+- **Fixed (14 Dec):** the evaluator now has its own frozen prompt (prompts.EVALUATOR); the in-loop judge can keep
+  changing. New `rescore` command re-scores saved exams from earlier runs with the frozen evaluator, so runs made
+  with different judge versions become comparable and can be pooled (e.g. exp30 + exp30c = 60 questions/system).
