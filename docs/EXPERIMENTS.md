@@ -33,6 +33,30 @@ topics at the same Bloom levels. Otherwise the baseline that writes easier quest
 2 questions per topic; paraphrase-aware deduplication (word overlap of stem + answer); stricter rubric
 anchors (5 = flawless); the results table reports Bloom mix and topic count; n raised to 30.
 
+## Run 2: exp30 (30 per system, shared blueprint), 13 Dec 2026
+
+| system | delivered | mean | grounded | correct | distractors | Bloom | Bloom mix (re/un/ap/an) | topics | pass | calls | s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| multi-agent | 30 | 4.60 | 5.00 | 4.83 | 3.83 | 4.67 | 4/7/9/10 | 18 | 93% | 61 | 350 |
+| single + RAG | 30 | 4.49 | 4.53 | 4.63 | 3.90 | 4.77 | 4/7/9/10 | 18 | 87% | 30 | 169 |
+| single, no RAG | 30 | 4.49 | 4.87 | 4.97 | 3.53 | 4.37 | 4/7/9/10 | 18 | 93% | 1 | 36 |
+
+Fair now (same topics and Bloom mix). The Gemma judge rejected 0/30, including a question with three correct
+answers ("which transform keeps parallel lines parallel? -> affine"), so the judge was strengthened.
+
+## Run 3: exp30b - INVALID
+The judge's per-option check had a parsing bug (free-text option field, first letter taken), which also hit
+the evaluator. Numbers discarded; see LESSONS.md.
+
+## Run 4: exp30c (bug fixed), 13-14 Dec 2026
+multi 4.49 / 87%, single+RAG 4.53 / 80%, no-RAG 4.34 / 73% (evaluator rubric at that time).
+Judge loop: 3 real catches (all fixed by the reviser), 3 false rejections ("every option is a true fact"),
+2 misses. Judge question reworded to "does this option ANSWER the question?".
+
+## Rescore: exp30 + exp30c with the frozen evaluator (rescore1), 14 Dec 2026
+See the Results section of the README: pooled 60 questions per system, multi 4.60 / 93%,
+single+RAG 4.58 / 92%, no-RAG 4.50 / 88%; no significant difference.
+
 ## Earlier pipeline bugs found by small 5-question tests
 
 | test | problem | fix |
