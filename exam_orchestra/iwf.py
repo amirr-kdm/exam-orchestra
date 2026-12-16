@@ -35,7 +35,7 @@ FLAWS = {
     "word_repeat": "A content word from the stem appears in the correct option and in no distractor (clang clue).",
     "convergence": "The correct option shares the most words with the other options (convergence cue).",
     "lost_sequence": "Numeric options are not in ascending or descending order.",
-    "duplicate_options": "Two options are identical or nearly identical.",
+    "duplicate_options": "Two options are identical (after normalising case, spaces and a final full stop).",
     "answer_in_stem": "The correct option appears word for word in the stem.",
 }
 
@@ -72,13 +72,11 @@ def check(q: Question) -> dict[str, bool]:
     lost = all(n is not None for n in nums) and nums != sorted(nums) and nums != sorted(nums, reverse=True)
 
     norm = [" ".join(WORD.findall(o.lower())) for o in opts]
-    # duplicates are judged on ALL tokens (numbers and short symbols too), so '1 units' vs '2 units'
-    # or 'n' vs 'n+1' are not flagged as near-identical
-    toks = [set(WORD.findall(o.lower())) | set(re.findall(r"[^\w\s]", o)) for o in opts]
+    # Only options that are identical after normalising case, spaces and a final full stop count as
+    # duplicates. Word-overlap tests gave false alarms on deliberate distractors such as [4,8] vs [8,4],
+    # '1 units' vs '2 units' or 'proportional' vs 'inversely proportional'.
     exact = [re.sub(r"\s+", " ", o.lower()).strip(" .") for o in opts]
-    dup = len(set(exact)) < len(exact) or any(
-        len(toks[i] | toks[j]) >= 3 and len(toks[i] & toks[j]) / len(toks[i] | toks[j]) >= 0.9
-        for i in range(len(opts)) for j in range(i + 1, len(opts)))
+    dup = len(set(exact)) < len(exact)
 
     return {
         "all_or_none_of_the_above": any(ALL_NONE.search(o) for o in opts),

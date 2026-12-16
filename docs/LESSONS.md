@@ -97,3 +97,22 @@ multi vs no-RAG mean +0.10 [-0.07, +0.28], grounded +0.25 [0.00, +0.53] (the onl
   questions; only distractor quality (~3.8-4.0) has room. A harder or human evaluation is needed.
 - What the orchestration demonstrably adds (from traces, not averages): topic coverage control, catching wrong
   or double answers before output, and per-question evidence/trace for auditing.
+
+## Rule-based item-writing flaws + blind human-eval form (16-17 Dec)
+Idea from related work (Calgary ASEE 2026: 19-item IWF rubric; Wang et al. SIGCSE 2025: expert rating form).
+`exam_orchestra/iwf.py` counts 10 objective flaws without an LLM; `scripts/iwf_report.py` pools runs;
+`scripts/human_eval.py` makes a blind, shuffled Excel form (30 questions, 10 per system) and scores filled forms.
+
+- **Two parallel versions.** A second local version of the same task was started on the Mac while the pushed one
+  was written; `git pull` was blocked by untracked files with the same names. Nothing was deleted: the local
+  version was moved to exam-orchestra-local-notes/iwf_parallel_2026-12-17/. Both versions agreed: no significant
+  difference in flaws between systems, but the exact ranking changed with the rule thresholds.
+  Lesson: rule-based metrics are sensitive to thresholds; report the rules and treat small rank changes as noise.
+- **False alarms in "duplicate options".** First version ignored numbers and short tokens ('1 units' = '2 units');
+  second version compared bags of words ([4,8] = [8,4], 'EM faster than sound' = 'sound faster than EM').
+  All 15 flagged questions were checked by hand: all false alarms, they were deliberate distractors.
+  Fix: only options identical after normalisation count. Lesson: hand-check every flagged example before
+  trusting a new automatic metric.
+- **Excel drop-downs split on commas**, so 'Yes, as is' became two choices. Fix: no commas in choices (asserted).
+- **Blinding:** explanations and slide citations are hidden in the form, because the no-RAG baseline has none and
+  would be recognised; the target Bloom level is hidden so raters classify it themselves.

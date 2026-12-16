@@ -21,6 +21,7 @@ def test_iwf_flags():
     assert summarize([q("a?", ["x", "y", "z", "w"])])["acceptable_pct"] == 100
     assert not check(q("Image height?", ["1 units", "2 units", "5 units", "10 units"]))["duplicate_options"]
     assert not check(q("Size?", ["n", "n+1", "n-1", "2n"]))["duplicate_options"]
+    assert not check(q("Range?", ["[4,8]", "[2,4]", "[0.5,1]", "[8,4]"]))["duplicate_options"]
     assert check(q("Pick", ["The primary key", "The primary key.", "A foreign key", "An index"]))["duplicate_options"]
 
 
