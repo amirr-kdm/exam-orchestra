@@ -72,8 +72,12 @@ def check(q: Question) -> dict[str, bool]:
     lost = all(n is not None for n in nums) and nums != sorted(nums) and nums != sorted(nums, reverse=True)
 
     norm = [" ".join(WORD.findall(o.lower())) for o in opts]
-    dup = len(set(norm)) < len(norm) or any(
-        words[i] and words[j] and len(words[i] & words[j]) / len(words[i] | words[j]) >= 0.9
+    # duplicates are judged on ALL tokens (numbers and short symbols too), so '1 units' vs '2 units'
+    # or 'n' vs 'n+1' are not flagged as near-identical
+    toks = [set(WORD.findall(o.lower())) | set(re.findall(r"[^\w\s]", o)) for o in opts]
+    exact = [re.sub(r"\s+", " ", o.lower()).strip(" .") for o in opts]
+    dup = len(set(exact)) < len(exact) or any(
+        len(toks[i] | toks[j]) >= 3 and len(toks[i] & toks[j]) / len(toks[i] | toks[j]) >= 0.9
         for i in range(len(opts)) for j in range(i + 1, len(opts)))
 
     return {

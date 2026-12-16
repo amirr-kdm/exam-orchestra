@@ -27,7 +27,7 @@ from exam_orchestra.schemas import Question  # noqa: E402
 KEY_CHOICES = ["Yes", "No - another option is correct", "More than one option is correct",
                "No option is correct", "Cannot tell"]
 BLOOM = ["remember", "understand", "apply", "analyze"]
-USE = ["Yes, as is", "Yes, with small edits", "No"]
+USE = ["Yes - as is", "Yes - with small edits", "No"]  # no commas: Excel lists split on them
 SCALE = ["1", "2", "3", "4", "5"]
 # (header, allowed values, width)
 RATING_COLS = [
@@ -129,6 +129,7 @@ def cmd_make(a) -> None:
                     "target_bloom": q.bloom, "marked": "ABCD"[q.answer_index]})
     last = len(chosen) + 1
     for i, (_, choices, _) in enumerate(RATING_COLS):
+        assert not choices or all("," not in c for c in choices)
         if not choices:
             continue
         col = ws.cell(row=1, column=len(FIXED_COLS) + 1 + i).column_letter

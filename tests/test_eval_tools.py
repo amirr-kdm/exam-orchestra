@@ -19,6 +19,9 @@ def test_iwf_flags():
     assert sum(clean.values()) == 0
     assert check(q("Pick the number", ["3", "1", "2", "4"]))["lost_sequence"]
     assert summarize([q("a?", ["x", "y", "z", "w"])])["acceptable_pct"] == 100
+    assert not check(q("Image height?", ["1 units", "2 units", "5 units", "10 units"]))["duplicate_options"]
+    assert not check(q("Size?", ["n", "n+1", "n-1", "2n"]))["duplicate_options"]
+    assert check(q("Pick", ["The primary key", "The primary key.", "A foreign key", "An index"]))["duplicate_options"]
 
 
 def _exams(run, n):
@@ -42,7 +45,7 @@ def test_human_eval_roundtrip(tmp_path):
         wb["Instructions"]["B1"] = name
         ws = wb["Rate"]
         for r in range(2, 14):
-            for c, v in zip(range(9, 14), ["Yes", 4, 5, "remember", "Yes, as is"]):
+            for c, v in zip(range(9, 14), ["Yes", 4, 5, "remember", "Yes - as is"]):
                 ws.cell(row=r, column=c, value=v)
         wb.save(tmp_path / f"{name}.xlsx")
     out = subprocess.run(py + ["score", str(tmp_path / "he" / "human_eval_key.json"),
