@@ -16,6 +16,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 vision = ["pillow>=10.0"]
+eval = ["openpyxl>=3.1"]
 
 [build-system]
 requires = ["setuptools>=68"]

@@ -105,6 +105,15 @@ python -m exam_orchestra experiment runs/robotics/chunks.json --n 30 --out runs/
 python -m exam_orchestra rescore    runs/robotics/chunks.json --runs runs/exp30 runs/exp30c --out runs/rescore1
 ```
 
+Evaluation tools that need no LLM (`pip install -e ".[eval]"` for the Excel form):
+
+```bash
+python scripts/iwf_report.py runs/exp30 runs/exp30c --out results/iwf1     # rule-based item-writing flaws
+python scripts/human_eval.py make  runs/exp30 runs/exp30c --per-system 10   # blind rating form + private key
+python scripts/human_eval.py score human_eval/human_eval_key.json rater1.xlsx rater2.xlsx \
+       --scores results/rescore1_rescore_scores.json --out results/human1
+```
+
 Outputs per run: `exam_*.json`, `exam_*.md` (human-readable), `exam_*.moodle.xml` (import into Moodle),
 `trace_multi.json` (every judge verdict), `results.md`, `results.json`, `scores.json`.
 

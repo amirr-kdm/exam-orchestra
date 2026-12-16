@@ -7,3 +7,6 @@ data/slides/*
 !data/slides/.gitkeep
 .pytest_cache/
 *.egg-info/
+
+# human evaluation forms and the private answer key (never commit the key)
+human_eval/
