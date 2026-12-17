@@ -47,10 +47,11 @@ def build(s, chunks, llm):
             Reviser(llm, retr, p.top_k), retr, by_id)
 
 
-def run_multi(s, chunks, n):
+def run_multi(s, chunks, n, iwf_critic: bool = False, first_blueprint=None):
     llm = LLM(s.llm)
     planner, gen, judge, rev, _, _ = build(s, chunks, llm)
-    g = build_exam_graph(chunks, planner, gen, judge, rev, s.pipeline.max_revisions)
+    g = build_exam_graph(chunks, planner, gen, judge, rev, s.pipeline.max_revisions,
+                         iwf_critic=iwf_critic, first_blueprint=first_blueprint)
     t0 = time.perf_counter()
     out = g.invoke({"n_questions": n}, {"max_concurrency": s.pipeline.max_concurrency})
     return out["accepted"], llm.usage, time.perf_counter() - t0, out
@@ -169,7 +170,7 @@ def cmd_experiment(a, s):
 
 
 SYSTEMS = {"exam_multi": "multi-agent (ours)", "exam_single_rag": "single agent + RAG",
-           "exam_single": "single agent, no RAG"}
+           "exam_single": "single agent, no RAG", "exam_multi_iwf": "multi-agent + IWF critic"}
 
 
 def cmd_rescore(a, s):
@@ -205,6 +206,49 @@ def cmd_rescore(a, s):
     print("\n".join(md))
 
 
+def write_results(results, out: Path, name: str = "results") -> None:
+    cols = [c for c in results[0]]
+    md = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
+    md += ["| " + " | ".join(str(r[c]) for c in cols) + " |" for r in results]
+    (out / f"{name}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (out / f"{name}.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
+    print("\n".join(md))
+
+
+def cmd_ablation(a, s):
+    """Controlled ablation of the rule-based IWF critic: the multi-agent system with and without it,
+    on the SAME round-1 blueprint, both scored by the frozen evaluator."""
+    chunks = load_chunks(a.chunks)
+    out = Path(a.out)
+    by_id = {c.id: c for c in chunks}
+    runs = []
+    qs, usage, secs, state = run_multi(s, chunks, a.n)
+    write_exam(qs, out, "exam_multi", by_id)
+    write_trace(state, out, "multi")
+    runs.append(("multi-agent (ours)", qs, usage, secs))
+    print(f"multi-agent: {len(qs)} questions, {usage.calls} calls, {secs:.0f}s", flush=True)
+    blueprint = state.get("first_blueprint") or state["blueprint"]
+    qs, usage, secs, state = run_multi(s, chunks, a.n, iwf_critic=True, first_blueprint=blueprint)
+    write_exam(qs, out, "exam_multi_iwf", by_id)
+    write_trace(state, out, "multi_iwf")
+    runs.append(("multi-agent + IWF critic", qs, usage, secs))
+    print(f"multi-agent + IWF critic: {len(qs)} questions, {usage.calls} calls, {secs:.0f}s", flush=True)
+    print(f"evaluating with {s.llm.model_for('evaluator')} ...", flush=True)
+    results, scores = [], {}
+    for name, qs, usage, secs in runs:
+        rows = evaluate(s, chunks, qs, by_id)
+        scores[name] = rows
+        results.append(summarize(name, a.n, qs, rows, usage, secs))
+        print(results[-1], flush=True)
+    (out / "scores.json").write_text(json.dumps(scores, indent=1), encoding="utf-8")
+    write_results(results, out)
+
+
+def cmd_pairwise(a, s):
+    from .pairwise import run_pairwise
+    run_pairwise(s, load_chunks(a.chunks), a.runs, Path(a.out), a.systems)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="exam_orchestra")
     ap.add_argument("--config", default="configs/default.yaml")
@@ -213,9 +257,13 @@ def main(argv=None):
     for name in ("generate", "experiment"):
         p = sub.add_parser(name); p.add_argument("chunks"); p.add_argument("--n", type=int, default=10); p.add_argument("--out", required=True)
     p = sub.add_parser("rescore"); p.add_argument("chunks"); p.add_argument("--runs", nargs="+", required=True); p.add_argument("--out", required=True)
+    p = sub.add_parser("ablation"); p.add_argument("chunks"); p.add_argument("--n", type=int, default=30); p.add_argument("--out", required=True)
+    p = sub.add_parser("pairwise"); p.add_argument("chunks"); p.add_argument("--runs", nargs="+", required=True); p.add_argument("--out", required=True)
+    p.add_argument("--systems", nargs="+", default=["exam_multi", "exam_single_rag", "exam_single"])
     a = ap.parse_args(argv)
     s = load_settings(a.config)
-    {"ingest": cmd_ingest, "generate": cmd_generate, "experiment": cmd_experiment, "rescore": cmd_rescore}[a.cmd](a, s)
+    {"ingest": cmd_ingest, "generate": cmd_generate, "experiment": cmd_experiment, "rescore": cmd_rescore,
+     "ablation": cmd_ablation, "pairwise": cmd_pairwise}[a.cmd](a, s)
 
 
 if __name__ == "__main__":

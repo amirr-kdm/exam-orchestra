@@ -17,6 +17,7 @@ from typing import Annotated, Literal, TypedDict
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 
+from . import iwf
 from .agents import Generator, Judge, Planner, Reviser
 from .schemas import Chunk, ExamBlueprint, Judgement, Question
 
@@ -33,14 +34,24 @@ class QState(TypedDict, total=False):
     history: list[dict]          # every judge verdict, for the trace / analysis
 
 
-def build_question_graph(gen: Generator, judge: Judge, rev: Reviser, max_revisions: int):
+def build_question_graph(gen: Generator, judge: Judge, rev: Reviser, max_revisions: int,
+                         iwf_critic: bool = False):
     def generate(s: QState) -> QState:
         q, ctx = gen.run(s["topic"], s["bloom"], s.get("avoid"), s.get("part"))
         return {"question": q, "context": ctx, "history": []}
 
     def do_judge(s: QState) -> QState:
-        j = judge.run(s["question"], s["context"])
-        rec = {"revision": s["question"].revisions, "mean": j.scores.mean, "passed": j.passed,
+        q = s["question"]
+        j = judge.run(q, s["context"])
+        flaws = [f for f, v in iwf.check(q).items() if v]  # logged for every system: per-round analysis
+        critic_fired = False
+        if iwf_critic and j.passed and q.revisions < max_revisions:
+            fixes = iwf.critique(q)
+            if fixes:  # the judge accepted it, but the rule-based critic sends it back once more
+                critic_fired = True
+                j = j.model_copy(update={"passed": False, "feedback": "Item-writing flaws to fix (keep the "
+                                         "same correct answer and evidence):\n- " + "\n- ".join(fixes)})
+        rec = {"iwf_flaws": flaws, "critic_fired": critic_fired, "revision": s["question"].revisions, "mean": j.scores.mean, "passed": j.passed,
                "scores": j.scores.model_dump(), "feedback": j.feedback,
                "judge_answer": j.own_answer, "true_options": j.true_options, "option_checks": j.option_checks, "marked_answer": "ABCD"[s["question"].answer_index],
                "judge_solution": j.solution, "stem": s["question"].stem}
@@ -78,12 +89,18 @@ class ExamState(TypedDict, total=False):
 
 
 def build_exam_graph(chunks: list[Chunk], planner: Planner, gen: Generator, judge: Judge, rev: Reviser,
-                     max_revisions: int = 2, max_rounds: int = 2):
-    qgraph = build_question_graph(gen, judge, rev, max_revisions)
+                     max_revisions: int = 2, max_rounds: int = 2, iwf_critic: bool = False,
+                     first_blueprint: ExamBlueprint | None = None):
+    """iwf_critic: add the rule-based item-writing-flaw critic to the judge -> revise loop.
+    first_blueprint: use this plan in round 1 instead of asking the planner (for a controlled comparison)."""
+    qgraph = build_question_graph(gen, judge, rev, max_revisions, iwf_critic)
 
     def plan(s: ExamState) -> ExamState:
         n = s["n_questions"] - len(s.get("accepted", []))
-        bp = planner.run(chunks, n, missing=s.get("missing"))
+        if first_blueprint is not None and "first_blueprint" not in s:
+            bp = first_blueprint.model_copy(deep=True)
+        else:
+            bp = planner.run(chunks, n, missing=s.get("missing"))
         out = {"blueprint": bp, "round": s.get("round", 0) + 1}
         if "first_blueprint" not in s:
             out["first_blueprint"] = bp

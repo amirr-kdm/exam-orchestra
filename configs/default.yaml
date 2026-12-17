@@ -11,6 +11,7 @@ llm:
     generator: "gemma4:26b"
     judge: "gemma4:26b"
     reviser: "gemma4:26b"
+    pairwise: "Qwen3.8:27b"   # evaluation only: "which of two questions is better?"
     evaluator: "Qwen3.8:27b"  # independent judge for the FINAL exams (a different model family than the generator)
   temperature:
     planner: 0.2
@@ -18,6 +19,7 @@ llm:
     judge: 0.0        # the judge must be deterministic
     reviser: 0.3
     evaluator: 0.0
+    pairwise: 0.0
   timeout_s: 180            # seconds per request
   max_retries: 0            # no silent client retries (a stuck request would wait 3x)
   max_tokens: 2048          # cap per reply (one question is ~400 tokens)

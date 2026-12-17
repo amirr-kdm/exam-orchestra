@@ -23,10 +23,12 @@ class LLMConfig(BaseModel):
     reasoning_effort: str | None = "none"  # "none" = no hidden thinking (it ate the token budget); null = model default
 
     def model_for(self, role: str) -> str:
+        if role == "pairwise" and role not in self.models:  # older configs: use the evaluator model
+            return self.models["evaluator"]
         return self.models[role]
 
     def temperature_for(self, role: str) -> float:
-        return self.temperature.get(role, 0.2)
+        return self.temperature.get(role, 0.0 if role in ("judge", "evaluator", "pairwise") else 0.2)
 
 
 class EmbeddingConfig(BaseModel):

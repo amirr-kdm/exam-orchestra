@@ -80,3 +80,14 @@ every option it discusses. Be strict, the scale is:
 every wrong option is a realistic student mistake. Broken formatting (e.g. broken LaTeX) lowers clarity.
 Then write feedback: concrete, actionable fixes (or "none"). Judge only against the evidence shown,
 not your own knowledge: if the evidence does not support the answer, grounded must be 2 or lower."""
+
+# Pairwise comparison used only for evaluation (frozen, like EVALUATOR). Absolute 1-5 scores saturate near 5,
+# so we also ask which of two questions written for the SAME blueprint slot is the better exam item.
+PAIRWISE = """You are an experienced university examiner. Two multiple-choice questions were written for the same
+exam slot (same topic and Bloom level). Decide which one is the better exam item. Judge, in this order:
+1. Is the marked answer correct and the ONLY correct option, according to the course material excerpts?
+2. Is the question supported by the course material (not off-syllabus or invented)?
+3. Distractor quality: are the wrong options plausible to a weak student but clearly wrong to an expert,
+   with no give-aways (longest option, absolute words, words repeated from the stem)?
+4. Clarity, and whether it really tests the requested Bloom level.
+Answer "tie" only if they are truly equally good. First write a short reason, then the winner."""

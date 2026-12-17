@@ -33,4 +33,6 @@ class FakeLLM(LLM):
                 l: {"verdict": "true" if l == "D" else "false", "reason": "r"} for l in "ABCD"},
                 "solution": "BCNF needs every determinant to be a superkey.", "own_answer": "D",
                                "scores": s, "feedback": "none"})
+        if role == "pairwise":  # prefers whichever question is shown first -> position bias -> ties
+            return json.dumps({"reason": "r", "winner": "1"})
         raise ValueError(role)

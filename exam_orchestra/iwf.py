@@ -104,3 +104,41 @@ def summarize(questions: list[Question]) -> dict:
         "acceptable_pct": 100 * sum(c < 2 for c in counts) / n,
         "per_flaw_pct": {f: 100 * per_flaw[f] / n for f in FLAWS},
     }
+
+
+# ---------- the IWF critic: a rule-based agent in the judge -> revise loop ----------
+# Flags the critic acts on. 'convergence' is left out: it is a weak statistical cue and its fix
+# ("make the options share fewer words") tends to make distractors less plausible.
+CRITIC_FLAGS = [f for f in FLAWS if f != "convergence"]
+
+FIX = {
+    "all_or_none_of_the_above": "Replace the 'all/none of the above' option with a specific, plausible wrong answer.",
+    "absolute_terms": "Remove absolute words ({words}) from the options; a test-wise student rules such options out.",
+    "vague_terms": "Remove vague frequency words ({words}) from the options; make each option precise.",
+    "negative_stem": "Rewrite the stem positively (avoid NOT/EXCEPT/LEAST); ask for the correct statement instead.",
+    "longest_option_correct": "The correct option is much longer than the others; shorten it or make the "
+                              "distractors equally detailed so length does not give the answer away.",
+    "word_repeat": "The word(s) {words} appear in the stem and only in the correct option, which gives the answer "
+                   "away; rephrase the correct option or use them in distractors too.",
+    "lost_sequence": "Put the numeric options in ascending order.",
+    "duplicate_options": "Two options are identical; replace one with a different plausible wrong answer.",
+    "answer_in_stem": "The stem contains the correct option word for word; rephrase the stem.",
+}
+
+
+def critique(q: Question, flags: list[str] | None = None) -> list[str]:
+    """Concrete fix instructions for the flaws found (empty list = no flaw the critic acts on)."""
+    flags = CRITIC_FLAGS if flags is None else flags
+    found = [f for f, v in check(q).items() if v and f in flags]
+    msgs = []
+    for f in found:
+        words = ""
+        if f == "absolute_terms":
+            words = ", ".join(sorted({m.group(0).lower() for o in q.options for m in ABSOLUTE.finditer(o)}))
+        elif f == "vague_terms":
+            words = ", ".join(sorted({m.group(0).lower() for o in q.options for m in VAGUE.finditer(o)}))
+        elif f == "word_repeat":
+            others = set().union(*(_words(o) for i, o in enumerate(q.options) if i != q.answer_index))
+            words = ", ".join(sorted((_words(q.stem) & _words(q.options[q.answer_index])) - others))
+        msgs.append(FIX[f].format(words=words))
+    return msgs
