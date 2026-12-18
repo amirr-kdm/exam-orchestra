@@ -50,3 +50,43 @@ def test_gives_up_after_max_wait():
     client = httpx.Client(transport=WaitForServer(max_wait_s=0.4, poll_s=0.2))
     with pytest.raises(httpx.ConnectError):
         client.post(f"http://127.0.0.1:{free_port()}/x", content=b"x")
+
+
+def test_hung_link_is_treated_as_down_and_request_resent():
+    """Tunnel process alive but link dead: the server accepts, then never answers (a timeout)."""
+    port = free_port()
+    hang = socket.socket()
+    hang.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    hang.bind(("127.0.0.1", port))
+    hang.listen()
+    t = WaitForServer(max_wait_s=20, poll_s=0.2, probe_timeout_s=0.3)
+    state = {"probes": 0}
+    real_alive = t._alive
+
+    def alive(req):
+        state["probes"] += 1
+        if state["probes"] < 3:
+            return False
+        hang.close()  # link comes back: a real server takes over the port
+        srv = HTTPServer(("127.0.0.1", port), Ok)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        state["srv"] = srv
+        return real_alive(req)
+
+    t._alive = alive
+    client = httpx.Client(transport=t, timeout=0.5)
+    r = client.post(f"http://127.0.0.1:{port}/x", content=b"same request")
+    assert r.content == b"same request" and state["probes"] >= 3
+    state["srv"].shutdown()
+
+
+def test_slow_but_alive_server_still_raises_timeout():
+    port = free_port()
+    hang = socket.socket()
+    hang.bind(("127.0.0.1", port))
+    hang.listen()
+    t = WaitForServer(max_wait_s=20, poll_s=0.2)
+    t._alive = lambda req: True
+    with pytest.raises(httpx.TimeoutException):
+        httpx.Client(transport=t, timeout=0.3).post(f"http://127.0.0.1:{port}/x", content=b"x")
+    hang.close()

@@ -28,27 +28,46 @@ _DOWN = (httpx.ConnectError, httpx.ReadError, httpx.WriteError, httpx.RemoteProt
 class WaitForServer(httpx.HTTPTransport):
     """Transport that, when the server is unreachable, waits and resends the SAME request instead of
     failing. A long run whose tunnel or internet drops therefore pauses at the exact call it was on and
-    continues from there once the connection is back: no finished work is lost and nothing is rerun."""
+    continues from there once the connection is back: no finished work is lost and nothing is rerun.
 
-    def __init__(self, max_wait_s: float = 12 * 3600, poll_s: float = 30, **kw):
+    Two ways a drop shows up: the connection is refused/reset (the tunnel process died), or the request
+    just hangs until it times out (the tunnel process is alive but its link is dead). A timeout is only
+    treated as a drop if a short health probe of the server also fails, so a genuinely slow reply still
+    raises a timeout as before. While down, the server is probed every poll_s seconds and the request is
+    resent only once a probe succeeds."""
+
+    def __init__(self, max_wait_s: float = 12 * 3600, poll_s: float = 30, probe_timeout_s: float = 10, **kw):
         super().__init__(**kw)
-        self.max_wait_s, self.poll_s = max_wait_s, poll_s
+        self.max_wait_s, self.poll_s, self.probe_timeout_s = max_wait_s, poll_s, probe_timeout_s
+
+    def _alive(self, request: httpx.Request) -> bool:
+        try:
+            httpx.get(str(request.url.copy_with(path="/", query=None)), timeout=self.probe_timeout_s)
+            return True
+        except httpx.HTTPError:
+            return False
 
     def handle_request(self, request: httpx.Request) -> httpx.Response:
         waited = 0.0
         while True:
             try:
                 return super().handle_request(request)
-            except _DOWN as e:
-                if waited >= self.max_wait_s:
-                    raise
-                if waited == 0:
-                    print(f"[llm] server unreachable ({type(e).__name__}); waiting for it to come back ...",
-                          file=sys.stderr, flush=True)
-                time.sleep(self.poll_s)
-                waited += self.poll_s
-                if waited % 600 < self.poll_s:
-                    print(f"[llm] still waiting ({waited / 60:.0f} min)", file=sys.stderr, flush=True)
+            except (*_DOWN, httpx.TimeoutException) as e:
+                if isinstance(e, httpx.TimeoutException) and self._alive(request):
+                    raise                                  # server is up, the reply is just slow
+                print(f"[llm] server unreachable ({type(e).__name__}); waiting for it to come back ...",
+                      file=sys.stderr, flush=True)
+                while True:
+                    if waited >= self.max_wait_s:
+                        raise
+                    time.sleep(self.poll_s)
+                    waited += self.poll_s
+                    if self._alive(request):
+                        print(f"[llm] server is back after {waited / 60:.1f} min; resending the same request",
+                              file=sys.stderr, flush=True)
+                        break
+                    if waited % 600 < self.poll_s:
+                        print(f"[llm] still waiting ({waited / 60:.0f} min)", file=sys.stderr, flush=True)
 
 
 @dataclass
