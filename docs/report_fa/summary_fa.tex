@@ -1,0 +1,260 @@
+% گزارش کوتاه فارسی برای ارائه (exam-orchestra). ساخت: xelatex summary_fa.tex (دو بار).
+% جدول‌ها و عددها همان فایل‌های generated/ گزارش کامل‌اند.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,longtable,tabularx,array,colortbl,float,caption,fancyvrb,fancyhdr,enumitem}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\usepackage{xepersian}
+% Vazir/Helvetica on macOS; Vazirmatn/DejaVu Sans elsewhere
+\IfFontExistsTF{Vazir}{\settextfont[ItalicFont=Vazir,ItalicFeatures={FakeSlant=0.12}]{Vazir}}{\settextfont[ItalicFont=Vazirmatn,ItalicFeatures={FakeSlant=0.12}]{Vazirmatn}}
+\IfFontExistsTF{Helvetica}{\setlatintextfont{Helvetica}}{\setlatintextfont[Scale=0.92]{DejaVu Sans}}
+
+\definecolor{cplan}{HTML}{DBEAFE}\definecolor{cplanb}{HTML}{2563EB}
+\definecolor{cgen}{HTML}{DCFCE7}\definecolor{cgenb}{HTML}{16A34A}
+\definecolor{cjud}{HTML}{FEF9C3}\definecolor{cjudb}{HTML}{CA8A04}
+\definecolor{crev}{HTML}{FEE2E2}\definecolor{crevb}{HTML}{DC2626}
+\definecolor{ccrit}{HTML}{FFEDD5}\definecolor{ccritb}{HTML}{EA580C}
+\definecolor{cgray}{HTML}{F1F5F9}\definecolor{cgrayb}{HTML}{64748B}
+\definecolor{ceval}{HTML}{F3E8FF}\definecolor{cevalb}{HTML}{9333EA}
+\definecolor{boxbg}{HTML}{F8FAFC}
+
+\tikzset{
+  box/.style={draw=#1,very thick,rounded corners=4pt,align=center,inner sep=6pt,font=\small},
+  arr/.style={-{Stealth[length=3mm]},thick,draw=black!70},
+  lbl/.style={font=\scriptsize,text=black!70},
+}
+
+% جعبهٔ نکته بدون tcolorbox
+\newenvironment{nokte}[1]{\par\medskip\noindent\begin{tabular}{|p{0.95\linewidth}|}\hline\rowcolor{boxbg}\textbf{#1}\\\rowcolor{boxbg}}{\\\hline\end{tabular}\par\medskip}
+
+\newcommand{\en}[1]{\lr{#1}}
+\newcommand{\code}[1]{\lr{\texttt{#1}}}
+
+\definecolor{accent}{HTML}{1F4E79}\definecolor{soft}{HTML}{EEF3F8}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{0.6em}{}
+\newcommand{\kadr}[2]{\par\medskip\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{5pt}\textbf{\color{accent}#1}\par\smallskip #2\vspace{5pt}}}\par\medskip}
+\newcommand{\yafte}[2]{\noindent\begin{tabular}{@{}p{0.06\linewidth}p{0.9\linewidth}@{}}\textcolor{accent}{\LARGE\bfseries #1} & #2\end{tabular}\par\smallskip}
+\setlength{\parskip}{3pt}
+\input{generated/numbers.tex}
+
+\begin{document}
+\begin{titlepage}
+\begin{latin}\begin{tikzpicture}[remember picture,overlay]
+\fill[accent] (current page.north west) rectangle ([yshift=-7cm]current page.north east);
+\fill[accent!70] ([yshift=-7cm]current page.north west) rectangle ([yshift=-7.25cm]current page.north east);
+\end{tikzpicture}\end{latin}
+\centering
+\vspace*{0.4cm}
+{\color{white}\Huge\bfseries \en{exam-orchestra}\par}
+\vspace{0.5cm}
+{\color{white}\LARGE سیستم چندعاملی برای ساختن امتحان چهارگزینه‌ای\\[4pt] مستند به اسلایدهای درس\par}
+\vspace{4.2cm}
+{\Large\bfseries آیا هماهنگی چند عامل واقعاً ارزش دارد؟\par}
+\vspace{0.3cm}
+{\large مقایسهٔ منصفانهٔ یک سیستم چندعاملی با سیستم‌های تک‌عاملی\par}
+\vspace{2.2cm}
+{\LARGE\bfseries امیررضا خادم‌پیر\par}
+\vspace{0.35cm}
+{\large دانشکدهٔ مهندسی کامپیوتر، دانشگاه فردوسی مشهد\par}
+\vfill
+\begin{tabular}{c@{\hspace{1.2cm}}c@{\hspace{1.2cm}}c}
+{\color{accent}\huge\bfseries ۲۴۰} & {\color{accent}\huge\bfseries ۴} & {\color{accent}\huge\bfseries ۹۱۹}\\
+سؤال در آزمایش نهایی & سیستم روی یک نقشهٔ مشترک & صفحه اسلاید درس
+\end{tabular}
+\vfill
+{\normalsize \ReportDate\par}
+\vspace{0.2cm}
+{\small کد، داده و همهٔ نتایج: \url{https://github.com/amirr-kdm/exam-orchestra}\par}
+\end{titlepage}
+
+%=====================================================================
+\section*{خلاصه در یک صفحه}
+%=====================================================================
+\en{exam-orchestra} اسلایدهای یک درس دانشگاهی را می‌گیرد و امتحان چهارگزینه‌ای می‌سازد که \textbf{هر سؤالش به صفحهٔ مشخصی از اسلایدها ارجاع دارد}. کار بین چند عامل (\en{agent}) تقسیم شده است: برنامه‌ریز، سازنده‌های موازی، داور، ویراستار و یک منتقد قاعده‌محور. همه با \en{LangGraph} هماهنگ می‌شوند و روی مدل‌های باز محلی (\en{Gemma 4 26B} و \en{Qwen3.8 27B}) روی یک کارت گرافیک ۲۴ گیگابایتی اجرا می‌شوند، بدون هیچ \en{API} پولی.
+
+پرسش اصلی پژوهش این بود: \textbf{آیا این همه عامل از یک عامل تنها که همان بازیابی (\en{RAG}) را دارد بهتر است؟} برای جواب، چهار سیستم روی \emph{یک نقشهٔ امتحان مشترک} مقایسه شدند و ارزیابی با یک مدل از خانوادهٔ دیگر، روبریک منجمد، مقایسهٔ دوبه‌دو، ارزیاب دوم و فاصلهٔ اطمینان بوت‌استرپ انجام شد.
+
+\medskip
+\yafte{۱}{\textbf{بازیابی (\en{RAG}) اثر روشن دارد.} سیستم چندعاملی نسبت به سیستم بدون بازیابی \lr{+0.17 [+0.03, +0.31]} بهتر است (معنی‌دار)، بیشتر در مستند بودن سؤال.}
+\yafte{۲}{\textbf{چند عامل روی همان بازیابی، به‌طور قابل اندازه‌گیری بهتر نیست.} اختلاف با تک‌عامل + \en{RAG} برابر \lr{+0.06 [-0.08, +0.20]} است (معنی‌دار نیست)، با ۲٫۳ تا ۳٫۱ برابر هزینه.}
+\yafte{۳}{\textbf{منتقد قاعده‌محور سرنخ‌ها را برمی‌دارد.} خطای نگارشی در هر سؤال از ۰٫۶۲ به ۰٫۱۸ رسید، بدون افت کیفیت.}
+\yafte{۴}{\textbf{ولی منتقد به داور نیاز دارد.} بدون داور، بازنویسی‌ها خطای تازه می‌سازند. چندعاملی + منتقد \lr{+0.23 [+0.01, +0.47]} از «تک‌عامل + منتقد» بهتر است.}
+\yafte{۵}{\textbf{جواب درست تقریباً همیشه \en{A} یا \en{B} بود.} کسی که همیشه \en{B} بزند تا ۷۷٪ نمره می‌گیرد. هیچ معیار روبریکی این را ندید. با بُر زدن گزینه‌ها حل شد.}
+
+%=====================================================================
+\section{مسئله}
+%=====================================================================
+مدل‌های زبانی سؤال امتحانی می‌نویسند، ولی با یک دستور ساده این مشکل‌ها پیش می‌آید:
+\begin{itemize}
+\item سؤال از محتوای درس فاصله می‌گیرد و مدل از دانستهٔ خودش چیزی می‌سازد.
+\item گزینهٔ درست اشتباه علامت می‌خورد یا دو گزینه درست‌اند.
+\item گزینه‌ها جواب را لو می‌دهند؛ مثلاً گزینهٔ درست بلندترین است یا کلمهٔ صورت سؤال را تکرار می‌کند.
+\item سؤال تکراری زیاد است و بعضی مبحث‌ها پوشش داده نمی‌شوند.
+\end{itemize}
+نتیجه این است که استاد بیشتر وقتش را صرف چک کردن می‌کند تا نوشتن. هدف، سیستمی بود که فقط از اسلایدها سؤال بسازد و منبع هر سؤال را نشان دهد، سؤال غلط را پیش از خروجی بگیرد، خروجی آمادهٔ \en{Moodle} بدهد، و \textbf{با آزمایش منصفانه نشان دهد این معماری واقعاً چه چیزی اضافه می‌کند و چه چیزی نه.}
+
+%=====================================================================
+\section{معماری}
+%=====================================================================
+\begin{figure}[H]
+\centering
+\begin{latin}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=7mm and 9mm]
+\node[box=cgrayb,fill=cgray,minimum width=40mm] (slides) {\textbf{Course slides (PDF)}\\ text + vision $\rightarrow$ chunks};
+\node[box=cgrayb,fill=cgray,minimum width=40mm,left=14mm of slides] (ret) {\textbf{Hybrid retriever}\\ BM25 + embeddings (RRF)};
+\node[box=cplanb,fill=cplan,minimum width=52mm,below=of slides] (plan) {\textbf{1 Planner}\\ topics $\cdot$ \#questions $\cdot$ Bloom levels};
+\node[box=cgenb,fill=cgen,minimum width=36mm,below left=14mm and -4mm of plan] (gen) {\textbf{2 Generator}\\ retrieves, writes MCQ};
+\node[box=cjudb,fill=cjud,minimum width=36mm,right=10mm of gen] (jud) {\textbf{3 Judge}\\ checks options, solves};
+\node[box=crevb,fill=crev,minimum width=34mm,right=10mm of jud] (rev) {\textbf{4 Reviser}\\ fixes from feedback};
+\node[box=ccritb,fill=ccrit,minimum width=44mm,below=11mm of jud] (crit) {\textbf{5 IWF critic} (rules, no LLM)\\ absolute words, longest = correct, clues};
+\node[box=cgrayb,fill=cgray,minimum width=46mm,below=11mm of crit] (asm) {\textbf{Assemble (code)}\\ drop near-duplicates, max 2 per topic};
+\node[box=black,fill=black!85,text=white,minimum width=46mm,below=8mm of asm] (exam) {\textbf{Final exam}\\ JSON $\cdot$ Markdown $\cdot$ Moodle XML $\cdot$ trace};
+\node[box=cevalb,fill=ceval,dashed,minimum width=40mm,right=12mm of exam] (eval) {\textbf{Evaluator (outside)}\\ frozen rubric, other model};
+\begin{scope}[on background layer]
+\node[draw=cgrayb,dashed,rounded corners,fill=boxbg,fit=(gen)(jud)(rev)(crit),inner sep=5mm,label={[font=\scriptsize\bfseries,text=cgrayb,anchor=south west]south west:per-question loop (parallel workers, max 2 revisions)}] {};
+\end{scope}
+\draw[arr] (slides) -- (ret);
+\draw[arr] (slides) -- (plan);
+\draw[arr,dashed] (ret.south) -- node[lbl,left]{retrieval} (gen.north);
+\draw[arr] (plan.south) -- node[lbl,right,pos=0.4]{fan-out (Send)} ++(0,-0.6) -| (gen.north east);
+\draw[arr] (gen) -- (jud);
+\draw[arr,draw=crevb] (jud) -- node[lbl,above]{reject} (rev);
+\draw[arr,draw=crevb] (rev.north) to[bend right=25] node[lbl,above]{re-judge} (jud.north);
+\draw[arr] (jud) -- node[lbl,right]{accept} (crit);
+\draw[arr,draw=ccritb] (crit.east) -| node[lbl,right,pos=0.75]{flaws found} (rev.south);
+\draw[arr] (crit) -- node[lbl,right]{clean} (asm);
+\draw[arr] (asm) -- (exam);
+\draw[arr,dashed] (asm.east) -- ++(4.3,0) |- node[lbl,right,pos=0.25]{topics missing: replan} (plan.east);
+\draw[arr,dashed,draw=cevalb] (exam) -- (eval);
+\end{tikzpicture}}
+\end{latin}
+\caption{معماری کلی. عامل‌های ۱ تا ۴ یک مدل زبانی محلی با دستور (\en{prompt}) و دمای متفاوت‌اند؛ منتقد ۵ کد قاعده‌محور است. ارزیاب نهایی بیرون از سیستم است.}
+\label{fig:arch}
+\end{figure}
+
+
+\begin{table}[H]\centering\small
+\caption{عامل‌ها و کار هر کدام.}
+\begin{tabular}{p{0.2\linewidth}p{0.72\linewidth}}\toprule
+عامل & کار \\\midrule
+برنامه‌ریز & نقشهٔ امتحان: مبحث‌ها، تعداد سؤال هر مبحث و سطح بلوم؛ مبحث‌های پوشش‌نیافته را دوباره برنامه‌ریزی می‌کند. \\
+سازنده & برای هر خانهٔ نقشه، خودش شواهد را بازیابی می‌کند (\en{BM25} + بردار معنایی) و یک سؤال با ارجاع به اسلاید می‌نویسد. \\
+داور & \textbf{فقط} شواهد ارجاع‌شده را می‌بیند؛ اول تک‌تک گزینه‌ها را بررسی می‌کند، خودش سؤال را حل می‌کند و بعد پنج معیار را نمره می‌دهد. دو گزینهٔ درست یا مخالفت با جواب علامت‌خورده یعنی رد. \\
+ویراستار & سؤال ردشده را با بازخورد داور یا منتقد بازنویسی می‌کند (حداکثر دو بار). \\
+منتقد \en{IWF} & بدون مدل زبانی؛ ۱۰ قاعده از ادبیات طراحی سؤال (کلمات مطلق، بلندترین گزینه، تکرار کلمهٔ صورت سؤال، \dots) و برگرداندن سؤال با اصلاح مشخص. \\
+\bottomrule\end{tabular}\end{table}
+
+دو تصمیم طراحی مهم:
+\begin{itemize}
+\item \textbf{عامل‌ها همدیگر را صدا نمی‌زنند؛} همهٔ مسیرها در گراف \en{LangGraph} است و هر تصمیم در یک فایل ردگیری (\en{trace}) ذخیره می‌شود، پس هر سؤال قابل حسابرسی است.
+\item \textbf{داور فقط شواهد را می‌بیند،} پس جوابی که در اسلایدها نیست رد می‌شود.
+\end{itemize}
+
+%=====================================================================
+\section{آزمایش منصفانه}
+%=====================================================================
+\textbf{داده:} درس «اصول طراحی ربات»: ۴ فایل اسلاید انگلیسی، ۹۱۹ صفحه (۳۵۸ صفحهٔ تصویری که یک مدل بینایی توصیفشان کرد)، ۲۹۸ قطعه.
+
+\textbf{چهار سیستم، یک نقشهٔ مشترک:}
+\begin{enumerate}
+\item \textbf{چندعاملی:} برنامه‌ریز، سازنده‌های موازی، حلقهٔ داور و ویراستار؛
+\item \textbf{چندعاملی + منتقد:} همان، به‌علاوهٔ منتقد قاعده‌محور؛
+\item \textbf{تک‌عامل + \en{RAG}:} همان سازنده با همان بازیابی، بدون داور و ویراستار؛
+\item \textbf{تک‌عامل بدون \en{RAG}:} یک درخواست، کل امتحان را می‌نویسد.
+\end{enumerate}
+\kadr{چرا نقشهٔ مشترک؟}{در اولین مقایسه، سیستم تک‌درخواستی فقط سؤال‌های ساده‌ی حفظی نوشت و «برنده» شد. از آن به بعد همهٔ سیستم‌ها یک نقشه می‌گیرند و هر سؤال با سطح بلومی که از آن خواسته شده سنجیده می‌شود.}
+
+\textbf{پنج روش سنجش:}
+(۱)~ارزیاب منجمد \en{Qwen3.8 27B} از خانوادهٔ دیگری غیر از سازنده (\en{Gemma})، تا مدل سؤال‌های خودش را ترجیح ندهد؛
+(۲)~مقایسهٔ دوبه‌دو، دو بار با ترتیب جابه‌جا؛
+(۳)~ارزیاب دوم (\en{Gemma}) روی همان سؤال‌ها؛
+(۴)~شمارش قاعده‌محور ۱۰ خطای نگارشی؛
+(۵)~«دانشجوی زرنگ»: چقدر می‌شود بدون خواندن سؤال جواب را حدس زد.
+همهٔ اختلاف‌ها با فاصلهٔ اطمینان ۹۵٪ بوت‌استرپ (۱۰٬۰۰۰ نمونه) گزارش شده‌اند.
+
+%=====================================================================
+\clearpage
+\section{نتایج}
+%=====================================================================
+\subsection{بازیابی کمک می‌کند؛ چند عامل روی آن نه چندان}
+\input{generated/tab_ext.tex}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/scores.pdf}
+\caption{اجراهای نهایی (۶۰ سؤال برای هر سیستم): نمرهٔ ارزیاب منجمد در هر معیار با فاصلهٔ اطمینان ۹۵٪.}
+\end{figure}
+مقایسهٔ دوبه‌دو هم همین را می‌گوید: بیشتر جفت‌ها مساوی‌اند و بردها و باخت‌ها همدیگر را خنثی می‌کنند.
+\input{generated/tab_pairwise.tex}
+
+\subsection{منتقد سرنخ‌ها را برمی‌دارد، ولی به داور نیاز دارد}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figs/iwf.pdf}
+\caption{درصد سؤال‌هایی که هر خطای نگارشی را دارند. منتقد کلمات مطلق و تکرار کلمهٔ صورت سؤال را تقریباً صفر می‌کند.}
+\end{figure}
+\input{generated/tab_srag.tex}
+\kadr{درس این آزمایش}{منتقد بدون داور هم خطاها را کم می‌کند، ولی بازنویسی‌هایی که کسی چکشان نمی‌کند خطای تازه می‌سازند. \textbf{یک اصلاح‌کننده به یک بررسی‌کننده نیاز دارد.}}
+
+\subsection{یک مثال واقعی: منتقد دو سرنخ را برمی‌دارد}
+\begin{latin}\small
+\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{3pt}
+\textit{If a transformation is applied to a set of parallel lines such that they no longer remain parallel and instead intersect at a vanishing point, which of the following best describes the nature of this transformation?}\par\smallskip
+\textbf{Before} (accepted by the judge, sent back by the critic: longest option, words from the stem):\\
+C. It is a projective transformation because it contains the three specific parameters that allow parallel lines to intersect. \checkmark\par\smallskip
+\textbf{After} (two revisions, same correct answer):\\
+C. It is a projective transformation because of its three additional parameters. \checkmark\par\smallskip
+Other options (unchanged): A. affine, not angle-preserving; B. similarity, scaling parameters; D. rigid body, preserves distance.
+\vspace{3pt}}}
+\end{latin}
+
+\subsection{دانشجوی زرنگ: حدس جواب بدون خواندن سؤال}
+مدل‌ها جواب درست را تقریباً همیشه در \en{A} یا \en{B} می‌گذارند و تقریباً هیچ‌وقت در \en{D}. هیچ معیار روبریکی این را نمی‌بیند. حالا گزینه‌های هر سؤال بعد از نوشته شدن به‌صورت تکرارپذیر بُر می‌خورند و گزینه‌های عددی صعودی مرتب می‌شوند.
+\input{generated/tab_testwise.tex}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/positions.pdf}
+\caption{جای جواب درست، همان‌طور که مدل نوشت و بعد از بُر زدن. خط نقطه‌چین: ۲۵٪.}
+\end{figure}
+
+\subsection{آیا نتیجه به ارزیاب بستگی دارد؟}
+ارزیاب دوم (\en{Gemma}) هم سیستم‌های با بازیابی را بالاتر از سیستم بدون بازیابی می‌گذارد، ولی تقریباً به همه نمرهٔ کامل می‌دهد؛ پس توافق سؤال‌به‌سؤال ضعیف است (همبستگی ۰٫۲۷، کاپای ۰٫۲۲). نتیجه‌ها در سطح سیستم معتبرند، نه در سطح تک‌سؤال. با جابه‌جایی مدل‌ها (\en{Qwen} سازنده، \en{Gemma} ارزیاب) هم ترتیب خطاهای نگارشی همان ماند: بدون بازیابی ۱٫۶۳، تک‌عامل + \en{RAG} ۱٫۱۷، چندعاملی ۰٫۹۷ و با منتقد ۰٫۶۰ خطا در هر سؤال.
+
+%=====================================================================
+\section{چه چیزهایی در مسیر خراب شد}
+%=====================================================================
+\begin{itemize}
+\item بدون نقشهٔ مشترک، ساده‌ترین سیستم با سؤال‌های آسان «برنده» شد.
+\item داور ۳۰ از ۳۰ سؤال را قبول می‌کرد تا وقتی مجبور شد قبل از نمره دادن تک‌تک گزینه‌ها را بررسی کند.
+\item یک باگ در بررسی گزینه‌ها یک اجرای کامل (\en{exp30b}) را نامعتبر کرد و کنار گذاشته شد.
+\item تغییر دستور داور، خط‌کش ارزیاب را هم عوض می‌کرد؛ برای همین دستور ارزیاب منجمد شد.
+\item قطع تونل \en{SSH} یک اجرا را از بین برد؛ حالا سیستم صبر می‌کند و همان درخواست را دوباره می‌فرستد.
+\item سوگیری جای جواب را هیچ معیاری نگرفت؛ با نگاه کردن به امتحان از چشم یک دانشجو پیدا شد.
+\end{itemize}
+
+%=====================================================================
+\section{محدودیت‌ها و قدم‌های بعدی}
+%=====================================================================
+\begin{itemize}
+\item \textbf{یک درس، یک زبان.} درس‌های دیگر یا اسلایدهای فارسی ممکن است رفتار دیگری داشته باشند.
+\item \textbf{فقط ارزیاب مدل زبانی.} فرم ارزیابی انسانی کور (۳۰ سؤال، ۱۰ از هر سیستم) آماده است ولی هنوز پر نشده؛ \textbf{این مهم‌ترین قدم بعدی است.}
+\item \textbf{اثر سقف و حجم نمونه.} نمره‌ها بین ۴٫۳ و ۴٫۶ جمع‌اند و اختلاف حدود ۰٫۱ با ۱۲۰ سؤال قابل تشخیص نیست.
+\item \textbf{بُر زدن گزینه‌ها بعد از آزمایش‌ها اضافه شد،} پس اثرش روی داور و ارزیاب سنجیده نشده است.
+\item \textbf{هزینه.} سیستم‌های چندعاملی ۲٫۳ تا ۳٫۱ برابر تک‌عامل + \en{RAG} درخواست به مدل می‌فرستند.
+\end{itemize}
+
+\kadr{جمع‌بندی}{بازیابی چیزی است که سؤال‌های مدل زبانی را مستند می‌کند. حلقهٔ داور و ویراستار جواب‌های غلط و دوتایی را پیش از رسیدن به دانشجو می‌گیرد، و منتقد قاعده‌محور سرنخ‌ها را برمی‌دارد، به شرط اینکه داور بازنویسی‌هایش را چک کند. ولی در میانگین نمره، این عامل‌های اضافه از یک عامل تنها با همان بازیابی به‌طور قابل اندازه‌گیری بهتر نیستند. \textbf{نسخهٔ عملی:} تک‌عامل + \en{RAG} برای پیش‌نویس ارزان، یا چندعاملی با منتقد وقتی کیفیت نگارش مهم است، و بُر زدن گزینه‌ها در هر حال.}
+
+\vfill
+\begin{center}\small\color{gray}
+گزارش کامل ۲۳ صفحه‌ای فارسی: \en{docs/report\_fa/report.pdf} \quad·\quad نسخهٔ مقاله‌ای انگلیسی: \en{docs/paper/paper.pdf}\\
+کد و همهٔ نتایج: \url{https://github.com/amirr-kdm/exam-orchestra}
+\end{center}
+\end{document}
