@@ -4,13 +4,15 @@
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{graphicx,booktabs,longtable,tabularx,array,colortbl,float,caption,fancyvrb,fancyhdr,enumitem}
 \usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
 \usepackage{xepersian}
-\settextfont[ItalicFont=Vazir,ItalicFeatures={FakeSlant=0.12}]{Vazir}
-\setlatintextfont{Helvetica}
+% Vazir/Helvetica on macOS; Vazirmatn/DejaVu Sans elsewhere
+\IfFontExistsTF{Vazir}{\settextfont[ItalicFont=Vazir,ItalicFeatures={FakeSlant=0.12}]{Vazir}}{\settextfont[ItalicFont=Vazirmatn,ItalicFeatures={FakeSlant=0.12}]{Vazirmatn}}
+\IfFontExistsTF{Helvetica}{\setlatintextfont{Helvetica}}{\setlatintextfont[Scale=0.92]{DejaVu Sans}}
 
 \definecolor{cplan}{HTML}{DBEAFE}\definecolor{cplanb}{HTML}{2563EB}
 \definecolor{cgen}{HTML}{DCFCE7}\definecolor{cgenb}{HTML}{16A34A}
@@ -179,7 +181,7 @@
 \begin{figure}[H]
 \centering
 \begin{latin}
-\begin{tikzpicture}[node distance=6mm]
+\begin{tikzpicture}[node distance=6mm,scale=0.85,transform shape]
 \node[box=cgrayb,fill=cgray] (pdf) {4 PDF decks\\919 pages};
 \node[box=cgrayb,fill=cgray,right=of pdf] (ext) {text extraction\\(pdfium)};
 \node[box=cgrayb,fill=cgray,right=of ext] (cl) {cleaning\\headers, page numbers,\\formula debris, credits};
@@ -214,7 +216,7 @@
 \begin{figure}[H]
 \centering
 \begin{latin}
-\begin{tikzpicture}[node distance=5mm and 8mm]
+\begin{tikzpicture}[node distance=5mm and 8mm,scale=0.9,transform shape]
 \node[box=cplanb,fill=cplan,minimum width=40mm] (bp) {\textbf{Planner, round 1}\\ one shared blueprint\\ (topics + Bloom levels)};
 \node[box=cgenb,fill=cgen,right=16mm of bp,yshift=21mm,minimum width=52mm] (s1) {multi-agent (ours)};
 \node[box=ccritb,fill=ccrit,below=of s1,minimum width=52mm] (s2) {multi-agent + IWF critic};
@@ -372,7 +374,7 @@
 \item \textbf{ارزیاب انسانی هنوز نداریم.} همهٔ نمره‌ها از مدل زبانی‌اند. فرم ارزیابی کور برای انسان آماده است (\code{human\_eval/}) ولی هنوز پر نشده.
 \item \textbf{هم‌راستایی ارزیاب و داور.} روبریک ارزیاب و داور داخل سیستم شبیه‌اند، پس سیستم چندعاملی تا حدی به سمت معیارهای ارزیاب بهینه شده است.
 \item \textbf{اثر سقف.} نمره‌های ۱ تا ۵ نزدیک ۵ جمع شده‌اند و اختلاف‌های کوچک دیده نمی‌شوند.
-\item \textbf{حجم نمونه.} ۶۰ سؤال برای هر سیستم برای دیدن اختلاف‌های کوچک (مثلاً ۰٫۱ نمره) کافی نیست.
+\item \textbf{حجم نمونه.} حدود ۹۰ سؤال برای هر سیستم (۳ اجرای ترکیب‌شده) برای دیدن اختلاف‌های کوچک (مثلاً ۰٫۱ نمره) کافی نیست.
 \item \textbf{یک \en{GPU}.} فقط یک مدل بزرگ هم‌زمان؛ مدل‌های بزرگ‌تر یا مقایسه با مدل‌های تجاری امتحان نشد.
 \item \textbf{قواعد منتقد ساده‌اند.} \en{IWF} فقط خطاهایی را می‌گیرد که با قاعده پیدا می‌شوند؛ گزینهٔ غلطِ غیرقابل‌باور یا دو جواب درست را تشخیص نمی‌دهد. کاهش خطاهای \en{IWF} با منتقد تا حدی بدیهی است، چون همان قاعده‌ها را هم اندازه می‌گیرد.
 \item \textbf{هزینه.} سیستم چندعاملی ۲ تا ۴ برابر درخواست مدل بیشتری از تک‌عامل + \en{RAG} می‌خواهد.
@@ -396,7 +398,7 @@
 \section{نحوهٔ اجرا}
 %=====================================================================
 \begin{latin}
-\begin{Verbatim}[fontsize=\small,frame=single]
+\begin{Verbatim}[fontsize=\scriptsize,frame=single]
 pip install -e ".[dev,vision]"
 pytest -q
 python -m exam_orchestra ingest data/slides/robotics --out runs/robotics/chunks.json --vision

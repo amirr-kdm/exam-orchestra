@@ -37,28 +37,28 @@
 \medskip
 \subsection{منتقد سرنخ کلمه‌ای را برمی‌دارد}
 \noindent سیستم: \en{multi-agent + IWF critic}، اجرا: \en{final1}، شناسه: \code{a1823923}، مبحث: \en{Jacobian Matrices \& Differential Motion}، سطح بلوم: \en{apply}\par
-صورت سؤال از «سطر» ماتریس ژاکوبین می‌پرسید و جواب درست «بردار سطری» بود؛ همین کلمه جواب را لو می‌داد. منتقد این را گرفت و ویراستار صورت سؤال را خنثی کرد. گزینه‌ها دست نخوردند. (فرمول‌ها همان‌طور که مدل نوشته، با علامت دلار، آمده‌اند.)\par
+صورت سؤال از «سطر» ماتریس ژاکوبین می‌پرسید و جواب درست «بردار سطری» بود؛ همین کلمه جواب را لو می‌داد. منتقد این را گرفت و ویراستار صورت سؤال را خنثی کرد. گزینه‌ها دست نخوردند.\par
 \begin{latin}\small
 \noindent\textbf{Attempt 1} --- judge mean 4.8, sent back; correct options found by the judge: B (marked B); flaws: word\_repeat; critic fired\\[2pt]
-\textit{A robotic manipulator has its end effector position defined by the functions \$x = f\_1(q\_1, \textbackslash\{\}text\{...\}, q\_n)\$ and \$y = f\_2(q\_1, \textbackslash\{\}text\{...\}, q\_n)\$. If you are calculating the differential change in the vertical position \$\textbackslash\{\}delta y\$ using a Jacobian matrix approach, which of the following correctly represents the structure of the row in the Jacobian matrix corresponding to the \$y\$ component?}\\[-4pt]
+\textit{A robotic manipulator has its end effector position defined by the functions $x = f_1(q_1, \text{...}, q_n)$ and $y = f_2(q_1, \text{...}, q_n)$. If you are calculating the differential change in the vertical position $\delta y$ using a Jacobian matrix approach, which of the following correctly represents the structure of the row in the Jacobian matrix corresponding to the $y$ component?}\\[-4pt]
 \begin{enumerate}[label=\Alph*.,nosep]
-\item A column vector containing the partial derivatives \$\textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_1\}, \textbackslash\{\}dots, \textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_n\}\$
-\item \textbf{A row vector containing the partial derivatives \$\textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_1\}, \textbackslash\{\}dots, \textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_n\}\$}
-\item A scalar value representing the sum of all partial derivatives \$\textbackslash\{\}sum \textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_i\}\$
-\item A single derivative component \$\textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_i\}\$ for a specific joint \$i\$
+\item A column vector containing the partial derivatives $\frac{\partial y}{\partial q_1}, \dots, \frac{\partial y}{\partial q_n}$
+\item \textbf{A row vector containing the partial derivatives $\frac{\partial y}{\partial q_1}, \dots, \frac{\partial y}{\partial q_n}$}
+\item A scalar value representing the sum of all partial derivatives $\sum \frac{\partial y}{\partial q_i}$
+\item A single derivative component $\frac{\partial y}{\partial q_i}$ for a specific joint $i$
 \end{enumerate}
 {\footnotesize Feedback: Item-writing flaws to fix (keep the same correct answer and evidence):
 - The word(s) row appear in the stem and only in the correct option, which gives the answer away; rephrase the correct option or use them in distractors too.}\par\medskip
 \noindent\textbf{Attempt 2} --- judge mean 4.8, passed; correct options found by the judge: B (marked B); flaws: none\\[2pt]
-\textit{A robotic manipulator has its end effector position defined by the functions \$x = f\_1(q\_1, \textbackslash\{\}text\{...\}, q\_n)\$ and \$y = f\_2(q\_1, \textbackslash\{\}text\{...\}, q\_n)\$. If you are calculating the differential change in the vertical position \$\textbackslash\{\}delta y\$ using a Jacobian matrix approach, which of the following correctly represents the structure of the partial derivatives for the \$y\$ component?}\\[-4pt]
+\textit{A robotic manipulator has its end effector position defined by the functions $x = f_1(q_1, \text{...}, q_n)$ and $y = f_2(q_1, \text{...}, q_n)$. If you are calculating the differential change in the vertical position $\delta y$ using a Jacobian matrix approach, which of the following correctly represents the structure of the partial derivatives for the $y$ component?}\\[-4pt]
 \begin{enumerate}[label=\Alph*.,nosep]
-\item A column vector containing the partial derivatives \$\textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_1\}, \textbackslash\{\}dots, \textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_n\}\$
-\item \textbf{A row vector containing the partial derivatives \$\textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_1\}, \textbackslash\{\}dots, \textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_n\}\$}
-\item A scalar value representing the sum of all partial derivatives \$\textbackslash\{\}sum \textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_i\}\$
-\item A single derivative component \$\textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_i\}\$ for a specific joint \$i\$
+\item A column vector containing the partial derivatives $\frac{\partial y}{\partial q_1}, \dots, \frac{\partial y}{\partial q_n}$
+\item \textbf{A row vector containing the partial derivatives $\frac{\partial y}{\partial q_1}, \dots, \frac{\partial y}{\partial q_n}$}
+\item A scalar value representing the sum of all partial derivatives $\sum \frac{\partial y}{\partial q_i}$
+\item A single derivative component $\frac{\partial y}{\partial q_i}$ for a specific joint $i$
 \end{enumerate}
 {\footnotesize Feedback: none}\par\medskip
-\noindent{\footnotesize Final marked answer: B. Explanation: The Jacobian matrix relates variations in generalized coordinates \$\textbackslash\{\}delta q\$ to variations in the output vector \$\textbackslash\{\}delta x\$. For any component of the output (such as \$y\$), the corresponding row in the Jacobian matrix is a row vector composed of the partial derivatives of that component with respect to each generalized coordinate: \$J\_v = [\textbackslash\{\}frac\{\textbackslash\{\}partial x\_P\}\{\textbackslash\{\}partial q\_1\} \textbackslash\{\}dots \textbackslash\{\}frac\{\textbackslash\{\}partial x\_P\}\{\textbackslash\{\}partial q\_n\}]\$ (Lecture-Slides (1), p.234). Therefore, the entry for \$\textbackslash\{\}delta y\$ is a row vector of its partial derivatives with respect to all \$q\_i\$. The other options are incorrect because the Jacobian component for a single output dimension is not a column vector (which would imply a different dimensionality for \$\textbackslash\{\}delta x\$), not a simple sum, and not limited to just one specific joint.\\ Frozen evaluator (Qwen): mean 4.6, grounded 5, correct\_answer 5, clarity 4, distractor\_quality 4, bloom\_match 5, passed. Flaws of the final version: none.}
+\noindent{\footnotesize Final marked answer: B. Explanation: The Jacobian matrix relates variations in generalized coordinates $\delta q$ to variations in the output vector $\delta x$. For any component of the output (such as $y$), the corresponding row in the Jacobian matrix is a row vector composed of the partial derivatives of that component with respect to each generalized coordinate: $J_v = [\frac{\partial x_P}{\partial q_1} \dots \frac{\partial x_P}{\partial q_n}]$ (Lecture-Slides (1), p.234). Therefore, the entry for $\delta y$ is a row vector of its partial derivatives with respect to all $q_i$. The other options are incorrect because the Jacobian component for a single output dimension is not a column vector (which would imply a different dimensionality for $\delta x$), not a simple sum, and not limited to just one specific joint.\\ Frozen evaluator (Qwen): mean 4.6, grounded 5, correct\_answer 5, clarity 4, distractor\_quality 4, bloom\_match 5, passed. Flaws of the final version: none.}
 \end{latin}
 \medskip
 \subsection{اصلاحِ منتقد جواب دوم درست می‌سازد و داور آن را می‌گیرد}
@@ -134,14 +134,14 @@
 \noindent سیستم: \en{multi-agent + IWF critic}، اجرا: \en{final1}، شناسه: \code{33e867d6}، مبحث: \en{Homogeneous Coordinates Conversion}، سطح بلوم: \en{analyze}\par
 بدون بازنویسی، بدون خطای نگارشی، نمرهٔ کامل ارزیاب.\par
 \begin{latin}\small
-\noindent\textit{Given a point represented by the homogeneous 4D vector \$\textbackslash\{\}mathbf\{X\} = [6, 12, 18, 3]\textasciicircum{}T\$, which of the following correctly describes its transformation into Euclidean space?}\\[-4pt]
+\noindent\textit{Given a point represented by the homogeneous 4D vector $\mathbf{X} = [6, 12, 18, 3]^T$, which of the following correctly describes its transformation into Euclidean space?}\\[-4pt]
 \begin{enumerate}[label=\Alph*.,nosep]
-\item \textbf{The resulting 3D Euclidean vector is \$[2, 4, 6]\textasciicircum{}T\$.}
-\item The resulting 3D Euclidean vector is \$[6/3, 12/3, 18/3, 1]\textasciicircum{}T\$.
-\item The resulting 3D Euclidean vector is \$[6, 12, 18]\textasciicircum{}T\$.
-\item The resulting 3D Euclidean vector is \$[2, 4, 6, 1]\textasciicircum{}T\$.
+\item \textbf{The resulting 3D Euclidean vector is $[2, 4, 6]^T$.}
+\item The resulting 3D Euclidean vector is $[6/3, 12/3, 18/3, 1]^T$.
+\item The resulting 3D Euclidean vector is $[6, 12, 18]^T$.
+\item The resulting 3D Euclidean vector is $[2, 4, 6, 1]^T$.
 \end{enumerate}
-\noindent{\footnotesize Final marked answer: A. Explanation: To transform a 4-element homogeneous vector \$\textbackslash\{\}mathbf\{X\} = [U, V, W, T]\textasciicircum{}T\$ into its corresponding 3D Euclidean vector, one must divide the first three components by the fourth component (\$T\$) to produce a 3-element vector \$[U/T, V/T, W/T]\textasciicircum{}T\$. In this case, dividing \$6, 12,\$ and \$18\$ by \$3\$ yields \$[2, 4, 6]\textasciicircum{}T\$. The option representing the normalized homogeneous vector \$[6/3, 12/3, 18/3, 1]\textasciicircum{}T\$ is still in a 4-dimensional homogeneous form, not the final Euclidean space. The option \$[6, 12, 18]\textasciicircum{}T\$ fails to perform the necessary division by \$T\$, and \$[2, 4, 6, 1]\textasciicircum{}T\$ remains a 4-dimensional vector.\\ Frozen evaluator (Qwen): mean 5.0, grounded 5, correct\_answer 5, clarity 5, distractor\_quality 5, bloom\_match 5, passed. Flaws of the final version: none.}
+\noindent{\footnotesize Final marked answer: A. Explanation: To transform a 4-element homogeneous vector $\mathbf{X} = [U, V, W, T]^T$ into its corresponding 3D Euclidean vector, one must divide the first three components by the fourth component ($T$) to produce a 3-element vector $[U/T, V/T, W/T]^T$. In this case, dividing $6, 12,$ and $18$ by $3$ yields $[2, 4, 6]^T$. The option representing the normalized homogeneous vector $[6/3, 12/3, 18/3, 1]^T$ is still in a 4-dimensional homogeneous form, not the final Euclidean space. The option $[6, 12, 18]^T$ fails to perform the necessary division by $T$, and $[2, 4, 6, 1]^T$ remains a 4-dimensional vector.\\ Frozen evaluator (Qwen): mean 5.0, grounded 5, correct\_answer 5, clarity 5, distractor\_quality 5, bloom\_match 5, passed. Flaws of the final version: none.}
 \end{latin}
 \medskip
 \subsection{سیستم پایهٔ بدون بازیابی: بلندترین گزینه جواب است}

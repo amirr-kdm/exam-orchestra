@@ -442,7 +442,7 @@ Every small test run found a real bug. The full log is in [docs/EXPERIMENTS.md](
   (kept out of git with its private answer key) but has not been filled in yet.
 - **Rubric overlap.** The in-loop judge and the evaluator use similar criteria, so the multi-agent system is partly
   optimised toward what the evaluator measures.
-- **Ceiling effect and sample size.** With 60 questions per system, differences of ~0.1 on a 1-5 scale cannot be resolved.
+- **Ceiling effect and sample size.** With about 90 questions per system (3 pooled runs), differences of ~0.1 on a 1-5 scale cannot be resolved.
 - **Rule-based critic.** It only catches flaws a rule can see; that it lowers the rule-based flaw count is partly by construction.
 - **Cost.** The multi-agent systems make 2-4× more LLM calls than single agent + RAG.
 - **Unfinished final experiment.** The SSH tunnel to the GPU server dropped during the night of 18 Dec 2026, so the

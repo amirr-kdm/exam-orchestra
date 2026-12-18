@@ -27,10 +27,16 @@ EXAMPLES: list[tuple[str, str, str, str, str, str]] = json.loads(
     (ROOT / "results" / "final" / "examples_selection.json").read_text(encoding="utf-8"))
 
 
-def esc(s: str) -> str:
+def esc_text(s: str) -> str:
     s = s.replace("\\", r"\textbackslash{}")
     s = re.sub(r"([&%$#_{}])", r"\\\1", s)
     return s.replace("~", r"\textasciitilde{}").replace("^", r"\textasciicircum{}")
+
+
+def esc(s: str) -> str:
+    """Escape text for LaTeX but keep $...$ math the model wrote, so formulas render as formulas."""
+    parts = re.split(r"(\$[^$]+\$)", s)
+    return "".join(p if len(p) > 1 and p.startswith("$") and p.endswith("$") else esc_text(p) for p in parts)
 
 
 def load(run: str, stem: str, qid: str):
