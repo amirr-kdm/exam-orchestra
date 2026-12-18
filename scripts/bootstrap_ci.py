@@ -23,13 +23,13 @@ def main() -> None:
     for key, rows in data.items():  # key = "<run>/<system>"
         system = key.split("/", 1)[1]
         pooled[system] += [float(r[a.metric]) for r in rows if "error" not in r]
-    rng = random.Random(a.seed)
     ours = "multi-agent (ours)"
 
     def avg(xs):
         return sum(xs) / len(xs)
     for other in [s for s in pooled if s != ours]:
         x, y = pooled[ours], pooled[other]
+        rng = random.Random(a.seed)  # fresh per comparison: a CI must not depend on which other systems are in the file
         diffs = sorted(avg(rng.choices(x, k=len(x))) - avg(rng.choices(y, k=len(y))) for _ in range(a.n))
         lo, hi = diffs[int(0.025 * a.n)], diffs[int(0.975 * a.n)]
         print(f"{a.metric}: {ours} - {other} = {avg(x) - avg(y):+.3f}  95% CI [{lo:+.3f}, {hi:+.3f}]  "

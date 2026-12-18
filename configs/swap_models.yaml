@@ -21,7 +21,7 @@ llm:
     reviser: 0.3
     evaluator: 0.0
     pairwise: 0.0
-  timeout_s: 180            # seconds per request
+  timeout_s: 600            # Qwen is a dense 27B: the 30-question plan can take longer than 180 s
   max_retries: 0            # no silent client retries (a stuck request would wait 3x)
   max_tokens: 2048          # cap per reply (one question is ~400 tokens)
   structured_output: true   # server forces every reply to match the expected JSON (no broken/copied schemas)

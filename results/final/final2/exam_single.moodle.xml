@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="multichoice"><name><text>Camera Optics and Light Propagation b41f62e2</text></name>
+<questiontext format="html"><text>According to the models for light propagation, which model describes light as traveling in rays from light sources?</text></questiontext>
+<generalfeedback format="html"><text>The course material states that in geometric or ray optics, light propagation is described by rays from the light sources.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Wave optics</text></answer>
+<answer fraction="100" format="html"><text>Geometric optics</text></answer>
+<answer fraction="0" format="html"><text>Quantum optics</text></answer>
+<answer fraction="0" format="html"><text>Maxwell's equations</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Optics and Light Propagation e6a7fa68</text></name>
+<questiontext format="html"><text>If a camera uses an extremely long exposure time while the robot is moving quickly, what is the most likely visual result?</text></questiontext>
+<generalfeedback format="html"><text>Long exposure time leads to motion blur.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The image will be darker due to less light reaching the sensor.</text></answer>
+<answer fraction="100" format="html"><text>The image will show increased motion blur.</text></answer>
+<answer fraction="0" format="html"><text>The colors will become desaturated due to pixel bleeding.</text></answer>
+<answer fraction="0" format="html"><text>The image will exhibit vignetting at the edges.</text></answer>
+</question>
+<question type="multichoice"><name><text>Sensor Characteristics and Demosaicing b1ef43c0</text></name>
+<questiontext format="html"><text>What is the primary purpose of the demosaicing process in a single-chip camera?</text></questiontext>
+<generalfeedback format="html"><text>Demosaicing is the process of interpolating the missing color values to obtain RGB values for all pixels.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>To separate light into red, green, and blue channels using a beam splitter.</text></answer>
+<answer fraction="0" format="html"><text>To increase the shutter speed to prevent motion blur.</text></answer>
+<answer fraction="100" format="html"><text>To interpolate missing color values to obtain RGB values for all pixels.</text></answer>
+<answer fraction="0" format="html"><text>To reduce lens errors by limiting the distance from the optical axis.</text></answer>
+</question>
+<question type="multichoice"><name><text>Sensor Characteristics and Demosaicing 71945f49</text></name>
+<questiontext format="html"><text>Compare a three-chip camera to a single-chip camera. Which statement correctly identifies a functional difference?</text></questiontext>
+<generalfeedback format="html"><text>In a three-chip camera, light is separated with a beam splitter into red, green, and blue components for separate chips.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Three-chip cameras use interpolation, whereas single-chip cameras use a beam splitter.</text></answer>
+<answer fraction="0" format="html"><text>Single-chip cameras use separate filters for red, green, and blue via a beam splitter.</text></answer>
+<answer fraction="100" format="html"><text>Three-chip cameras use a beam splitter to separate light into three colors before reaching the chips.</text></answer>
+<answer fraction="0" format="html"><text>Single-chip cameras do not require demosaicing because they capture full RGB per pixel.</text></answer>
+</question>
+<question type="multichoice"><name><text>Lens Aberrations and Artifacts f7637a8e</text></name>
+<questiontext format="html"><text>Which phenomenon is defined as the combination of spherical aberration and astigmatism when rays strike the lens at an angle to the optical axis?</text></questiontext>
+<generalfeedback format="html"><text>Comatic aberration (coma) is the combination of spherical aberration and astigmatism when incoming rays strike the lens at an angle to the optical axis.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Vignetting</text></answer>
+<answer fraction="100" format="html"><text>Comatic aberration</text></answer>
+<answer fraction="0" format="html"><text>Rolling shutter</text></answer>
+<answer fraction="0" format="html"><text>Demosaimng</text></answer>
+</question>
+<question type="multichoice"><name><text>Lens Aberrations and Artifacts aef7686a</text></name>
+<questiontext format="html"><text>A photographer wants to minimize the error caused by a lens where the error increases with distance from the optical axis. Which adjustment should they make?</text></questiontext>
+<generalfeedback format="html"><text>The aperture limits the maximum distance from the optical axis where lens errors increase; therefore, reducing the aperture (smaller pinhole) reduces these errors.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Increase the aperture size.</text></answer>
+<answer fraction="100" format="html"><text>Decrease the aperture size.</text></answer>
+<answer fraction="0" format="html"><text>Increase the exposure time.</text></answer>
+<answer fraction="0" format="html"><text>Use a faster shutter speed.</text></answer>
+</question>
+<question type="multichoice"><name><text>Homogeneous Coordinates and Projective Geometry 2107a36c</text></name>
+<questiontext format="html"><text>In homogeneous coordinates, how is an n-dimensional Euclidean point represented?</text></questiontext>
+<generalfeedback format="html"><text>Homogeneous coordinates use an n+1 dimensional vector to represent the n-dimensional Euclidean point, setting the (n+1)th dimension to 1.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Using an n-dimensional vector with the last element set to 0.</text></answer>
+<answer fraction="100" format="html"><text>Using an n+1 dimensional vector where the (n+1)th dimension is set to 1.</text></answer>
+<answer fraction="0" format="html"><text>Using an n-1 dimensional vector to represent projection.</text></answer>
+<answer fraction="0" format="html"><text>Using a vector where all dimensions are scaled by the distance to the origin.</text></answer>
+</question>
+<question type="multichoice"><name><text>Homogeneous Coordinates and Projective Geometry a2334a6f</text></name>
+<questiontext format="html"><text>Given a 2D Euclidean point $(x, y)$, what is its corresponding representation in homogeneous coordinates?</text></questiontext>
+<generalfeedback format="html"><text>To represent a Euclidean point in H.C., you set the $n+1$ dimension to the value 1.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>$(x, y, 0)$</text></answer>
+<answer fraction="0" format="html"><text>$(1, x, y)$</text></answer>
+<answer fraction="100" format="html"><text>$(x, y, 1)$</text></answer>
+<answer fraction="0" format="html"><text>$(x/y, 1, 1)$</text></answer>
+</question>
+<question type="multichoice"><name><text>Vanishing Points and Infinity in Projection f242d98b</text></name>
+<questiontext format="html"><text>In the context of homogeneous coordinates, what is true about all lines that pass through the point at infinity $(0, 0, 1)^T$?</text></questiontext>
+<generalfeedback format="html"><text>All lines that pass through a specific point at infinity are parallel to each other.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>They are all perpendicular to each other.</text></answer>
+<answer fraction="100" format="html"><text>They are all parallel to each other.</text></answer>
+<answer fraction="0" format="html"><text>They all intersect at the origin.</text></answer>
+<answer fraction="0" format="html"><text>They represent the horizon line of the camera.</text></answer>
+</question>
+<question type="multichoice"><name><text>Vanishing Points and Infinity in Projection 25d74b72</text></name>
+<questiontext format="html"><text>What does it mean for two lines to meet at a point at infinity in a projective geometry context?</text></questiontext>
+<generalfeedback format="html"><text>All parallel lines meet at one point at infinity (where the homogeneous coordinate $w$ is zero).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The lines are intersecting at the camera origin.</text></answer>
+<answer fraction="0" format="html"><text>The lines are perpendicular to the optical axis.</text></answer>
+<answer fraction="100" format="html"><text>The lines are parallel to each and meet at a point with $w=0$.</text></answer>
+<answer fraction="0" format="html"><text>The lines have become 3D objects.</text></answer>
+</question>
+<question type="multichoice"><name><text>2D/3D Transformations and Matrices da9784f2</text></name>
+<questiontext format="html"><text>If you are performing a projective transformation using a matrix $H$, what property must this matrix possess?</text></questiontext>
+<generalfeedback format="html"><text>A projective transformation is an invertible linear mapping of homogeneous vectors to homogeneous vectors via a matrix.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>It must be a rotation matrix.</text></answer>
+<answer fraction="100" format="html"><text>It must be an invertible linear mapping of homogeneous vectors.</text></answer>
+<answer fraction="0" format="html"><text>It must be a diagonal matrix representing scale only.</text></answer>
+<answer fraction="0" format="html"><text>It must have a determinant of zero.</text></answer>
+</question>
+<question type="multichoice"><name><text>2D/3D Transformations and Matrices fc7a51f3</text></name>
+<questiontext format="html"><text>When examining a hierarchical taxonomy of 2D transformations, how does a rotation differ from a translation in terms of its effect on the coordinate system?</text></questiontext>
+<generalfeedback format="html"><text>In the context of geometric transformations, translations move the origin, while rotations change the axes' directions (orientation).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Rotation is a non-linear transformation, while translation is linear.</text></answer>
+<answer fraction="100" format="html"><text>Translation changes the origin, whereas rotation changes the orientation/axes direction.</text></answer>
+<answer fraction="0" format="html"><text>Rotation preserves length but translation does not.</text></answer>
+<answer fraction="0" format="html"><text>Both are types of projective transformations that do not preserve straight lines.</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Calibration: Intrinsics and Extrinsics bac2e113</text></name>
+<questiontext format="html"><text>In the camera mapping process, which parameter set describes the transformation from the world coordinate system to the camera coordinate system?</text></questiontext>
+<generalfeedback format="html"><text>Extrinsics represent the transformation from the world coordinate system to the camera coordinate system.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Intrinsic parameters</text></answer>
+<answer fraction="100" format="html"><text>Extrinsic parameters</text></answer>
+<answer fraction="0" format="html"><text>Demosaicing parameters</text></answer>
+<answer fraction="0" format="html"><text>Albedo parameters</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Calibration: Intrinsics and Extrinsics 7caad679</text></name>
+<questiontext format="html"><text>A technician is setting up a camera. They have defined the rotation and translation that moves the world origin to the camera center. Which part of the calibration matrix have they completed?</text></questiontext>
+<generalfeedback format="html"><text>Defining the transformation from world coordinates to the camera center (origin of the camera c.s.) is the definition of extrinsic parameters.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Intrinsic parameters</text></answer>
+<answer fraction="100" format="html"><text>Extrinsic parameters</text></answer>
+<answer fraction="0" format="html"><text>The focal length calculation</text></answer>
+<answer fraction="0" format="html"><text>The principal point adjustment</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Calibration: Intrinsics and Extrinsics fdc9b0d0</text></name>
+<questiontext format="html"><text>If a calibration matrix includes scale differences ($m$) in $x$ and $y$, which type of camera model is being described?</text></questiontext>
+<generalfeedback format="html"><text>The inclusion of scale differences ($m$) in $x$ and $y$, along with possible shear compensation, refers to an affine camera model.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>An ideal pinhole camera.</text></answer>
+<answer fraction="0" format="html"><text>A camera with only rotation and translation (extrinsic).</text></answer>
+<answer fraction="100" format="html"><text>An affine camera including scale and potentially shear.</text></answer>
+<answer fraction="0" format="html"><text>A purely non-linear camera model.</text></answer>
+</question>
+<question type="multichoice"><name><text>Pinhole Model and Projection Mapping c67b8b5d</text></name>
+<questiontext format="html"><text>Which of the following is a property of the Pinhole Camera Model?</text></questiontext>
+<generalfeedback format="html"><text>The pinhole camera is not length-preserving; the size of objects is inversely proportional to the distance.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>It is length-preserving.</text></answer>
+<answer fraction="100" format="html"><text>It is not length-preserving (size is inversely proportional to distance).</text></answer>
+<answer fraction="0" format="html"><text>It maps straight lines to curves.</text></answer>
+<answer fraction="0" format="html"><text>It preserves the area of objects.</text></answer>
+</question>
+<question type="multichoice"><name><text>Pinhole Model and Projection Mapping a0e96042</text></name>
+<questiontext format="html"><text>If a point in the camera coordinate system has coordinates $(0, 0, c)$ where $c &lt; 0$, what does this represent in the context of the image plane?</text></questiontext>
+<generalfeedback format="html"><text>In the provided example, $(0, 0, c)$ with $c &lt; 0$ represents a point on the image plane relative to the camera origin.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The point is at the center of the sensor.</text></answer>
+<answer fraction="100" format="html"><text>The point is on the image plane behind the camera origin.</text></answer>
+<answer fraction="0" format="html"><text>The point is at infinity.</text></answer>
+<answer fraction="0" format="html"><text>The point is part of the extrinsic transformation.</text></answer>
+</question>
+<question type="multichoice"><name><text>Robotic Kinematics and DH Parameters 008b29fb</text></name>
+<questiontext format="html"><text>What does 'Forward Kinematics' calculate in a robotic system?</text></questiontext>
+<generalfeedback format="html"><text>Forward Kinematics refers to the process of calculating the pose of the end-effector based on the joint parameters (link transformations).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The joint velocities required for a specific end-effector velocity.</text></answer>
+<answer fraction="100" format="html"><text>The mapping from joint parameters to the end-effector position/orientation.</text></answer>
+<answer fraction="0" format="html"><text>The forces required at each link to move the robot.</text></answer>
+<answer fraction="0" format="html"><text>The path planning from an initial point to a goal point.</text></answer>
+</question>
+<question type="multichoice"><name><text>Robotic Kinematics and DH Parameters 2ac09c5e</text></name>
+<questiontext format="html"><text>In a robotic chain where $T_i$ represents the transformation of link $i$, how is the total transformation from link 0 to link $N$ calculated?</text></questiontext>
+<generalfeedback format="html"><text>The total transformation is obtained by the product of the individual link transformations: $T = T_0 T_1 ... T_{N-1}$.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>$T = T_0 + T_1 + ... + T_n$</text></answer>
+<answer fraction="100" format="html"><text>$T = T_0 \times T_1 \times ... \times T_{N-1}$</text></answer>
+<answer fraction="0" format="html"><text>$T = T_N / T_0$</text></answer>
+<answer fraction="0" format="html"><text>$T = \text{det}(T_0 ... T_N)$</text></answer>
+</question>
+<question type="multichoice"><name><text>Robotic Kinematics and DH Parameters 743da398</text></name>
+<questiontext format="html"><text>A robot reaches a 'Kinematic Singularity'. What is the physical consequence of this state?</text></questiontext>
+<generalfeedback format="html"><text>At a kinematic singularity, the effector loses the ability to move in a direction or to rotate about a direction (the determinant of the Jacobian is 0).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The robot gains extra degrees of freedom.</text></answer>
+<answer fraction="100" format="html"><text>The robot's end-effector loses the ability to move in or rotate about certain directions.</text></answer>
+<answer fraction="0" format="html"><text>The robot's movement becomes perfectly linear.</text></answer>
+<answer fraction="0" format="html"><text>The joint velocities become zero and cannot be increased.</text></answer>
+</question>
+<question type="multichoice"><name><text>Jacobians and Differential Motion 658d0670</text></name>
+<questiontext format="html"><text>If you are calculating the relationship between joint velocities and the resulting linear/angular velocity of the end-effector, which mathematical tool are you using?</text></questiontext>
+<generalfeedback format="html"><text>The Jacobian relates joint velocities to the linear and angular velocities of the robot's end-effector.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The Pinhole Model</text></answer>
+<answer fraction="100" format="html"><text>The Jacobian matrix</text></answer>
+<answer fraction="0" format="html"><text>The DLT algorithm</text></answer>
+<answer fraction="0" format="html"><text>The DH Parameters</text></answer>
+</question>
+<question type="multichoice"><name><text>Jacobians and Differential Motion 90eff701</text></name>
+<questiontext format="html"><text>What happens to the determinant of the Jacobian matrix ($J$) as a robot approaches a singularity?</text></questiontext>
+<generalfeedback format="html"><text>A kinematic singularity is characterized by $\text{det}(J) = 0$, meaning as it approaches singularity, the determinant approaches zero.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>It approaches infinity.</text></answer>
+<answer fraction="100" format="html"><text>It approaches zero.</text></answer>
+<answer fraction="0" format="html"><text>It remains constant regardless of configuration.</text></answer>
+<answer fraction="0" format="html"><text>It becomes equal to the scale factor $m$.</text></answer>
+</question>
+<question type="multichoice"><name><text>Robot Motion Planning and Control 94be53d0</text></name>
+<questiontext format="html"><text>In Probabilistic Roadmap (PRM) planning, why is the method considered effective?</text></questiontext>
+<generalfeedback format="html"><text>PRM works because most feasible spaces have good geometric (visibility) properties, allowing configurations to see a significant fraction of the space.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>It guarantees the shortest possible path.</text></answer>
+<answer fraction="100" format="html"><text>Because most feasible spaces verify good geometric visibility properties where every configuration 'sees' a fraction of the space.</text></answer>
+<answer fraction="0" format="html"><text>It uses only topological decomposition to find nodes.</text></answer>
+<answer fraction="0" format="html"><text>It avoids all kinematic singularities by design.</text></answer>
+</question>
+<question type="multichoice"><name><text>Robot Motion Planning and Control 6a55abfa</text></name>
+<questiontext format="html"><text>When planning a path for a robot, if an intermediate point $C$ is found to be 'unreachable', what does this imply about the Cartesian planning?</text></questiontext>
+<generalfeedback format="html"><text>Even if initial and goal points are reachable, intermediate points may be unreachable, presenting difficulties in Cartesian planning.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The start and goal points are also unreachable.</text></answer>
+<answer fraction="0" format="html"><text>The path is valid but inefficient.</text></answer>
+<answer fraction="100" format="html"><text>There are difficulties in the Cartesian planning due to obstacles or constraints.</text></answer>
+<answer fraction="0" format="html"><text>The robot has reached a singularity.</text></answer>
+</question>
+<question type="multichoice"><name><text>Sensors: Laser Range and LiDAR 86bb81b6</text></name>
+<questiontext format="html"><text>Which of the following is an example of a robot used for planet exploration as shown in the course material?</text></questiontext>
+<generalfeedback format="html"><text>The 'Europa Robot' is specifically mentioned in the context of obstacle and terrain detection/planet exploration.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Castor Wheel robot</text></answer>
+<answer fraction="100" format="html"><text>Europa Robot</text></answer>
+<answer fraction="0" format="html"><text>Pinhole Camera</text></answer>
+<answer fraction="0" format="html"><text>Demosaicing sensor</text></answer>
+</question>
+<question type="multichoice"><name><text>Sensors: Laser Range and LiDAR 64150721</text></name>
+<questiontext format="html"><text>What is a primary challenge when a robot approaches a singularity during motion?</text></questiontext>
+<generalfeedback format="html"><text>Approaching singularities can cause certain joint velocities to lead to deviations or control difficulties.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Loss of sensor resolution.</text></answer>
+<answer fraction="100" format="html"><text>Some joint velocities may cause deviations or difficulties in control.</text></answer>
+<answer fraction="0" format="html"><text>The camera will experience rolling shutter effects.</text></answer>
+<answer fraction="0" format="html"><text>The albedo of the terrain becomes impossible to measure.</text></answer>
+</question>
+<question type="multichoice"><name><text>Map Representation and Topological Decomposition 433bd920</text></name>
+<questiontext format="html"><text>In a topological decomposition of a map, what do 'nodes' and 'edges' represent?</text></questiontext>
+<generalfeedback format="html"><text>In topological decomposition, nodes represent locations and edges represent connectivity.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Nodes are pixels; edges are boundaries.</text></answer>
+<answer fraction="100" format="html"><text>Nodes represent locations; edges represent connectivity.</text></answer>
+<answer fraction="0" format="html"><text>Nodes represent sensors; edges represent data streams.</text></answer>
+<answer fraction="0" format="html"><text>Nodes represent rotation; edges represent translation.</text></answer>
+</question>
+<question type="multichoice"><name><text>Map Representation and Topological Decomposition 0da41038</text></name>
+<questiontext format="html"><text>How does the use of SIFT features relate to automatic map building in a topological context?</text></questiontext>
+<generalfeedback format="html"><text>The course material indicates that SIFT features can be used in the automatic building of topological maps.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>SIFT is used to calculate the Jacobian.</text></answer>
+<answer fraction="100" format="html"><text>SIFT features are used to identify landmarks for constructing the topological map.</text></answer>
+<answer fraction="0" format="html"><text>SIFT helps in calculating the intrinsic camera parameters.</text></answer>
+<answer fraction="0" format="html"><text>SIFT is only used for demosaicing single-chip cameras.</text></answer>
+</question>
+<question type="multichoice"><name><text>Feature Extraction and Object Recognition 41096d07</text></name>
+<questiontext format="html"><text>Which algorithm is specifically mentioned for line extraction from 2D range data?</text></questiontext>
+<generalfeedback format="html"><text>Algorithm 4: RANSAC is described as being used for line extraction from 2D range data.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>RANSAC</text></answer>
+<answer fraction="0" format="html"><text>Demosaicing</text></answer>
+<answer fraction="0" format="html"><text>DH Parameters</text></answer>
+<answer fraction="0" format="html"><text>Cramer's Rule</text></answer>
+</question>
+<question type="multichoice"><name><text>Feature Extraction and Object Recognition bda83fe9</text></name>
+<questiontext format="html"><text>If you are trying to extract lines from a set of 2D points using an iterative method that seeks to find the best model, which algorithm would you implement?</text></questiontext>
+<generalfeedback format="html"><text>RANSAC is used for tasks like line extraction from 2D range data.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Bilinear interpolation</text></answer>
+<answer fraction="100" format="html"><text>RANSAC</text></answer>
+<answer fraction="0" format="html"><text>Forward Kinematics</text></answer>
+<answer fraction="0" format="html"><text>The Pinhole Model</text></answer>
+</question>
+</quiz>

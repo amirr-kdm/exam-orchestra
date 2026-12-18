@@ -1,0 +1,19 @@
+trace: {'accepted': 30, 'rejected': 1, 'error': 0} -> runs/final2/trace_multi.json
+multi-agent: 30 questions, 68 calls, 278s
+trace: {'accepted': 30, 'rejected': 0, 'error': 0} -> runs/final2/trace_multi_iwf.json
+multi-agent + IWF critic: 30 questions, 92 calls, 372s
+single+RAG: 30 questions
+single agent: model wrote 30 questions, 30 valid, reply cut by max_tokens: False
+single no-RAG: 30 questions
+evaluating with Qwen3.8:27b ...
+{'system': 'multi-agent (ours)', 'requested': 30, 'delivered': 30, 'mean_score': 4.42, 'grounded': 4.63, 'correct_answer': 4.67, 'distractors': 3.93, 'bloom_match': 4.63, 'bloom_mix': 're6 un8 ap11 an5', 'topics': 15, 'pass_rate': 0.8, 'llm_calls': 68, 'tokens': 163801, 'seconds': 278}
+{'system': 'multi-agent + IWF critic', 'requested': 30, 'delivered': 30, 'mean_score': 4.46, 'grounded': 4.6, 'correct_answer': 4.57, 'distractors': 3.87, 'bloom_match': 4.67, 'bloom_mix': 're6 un8 ap10 an6', 'topics': 14, 'pass_rate': 0.8, 'llm_calls': 92, 'tokens': 215046, 'seconds': 372}
+[llm] server unreachable (ReadError); waiting for it to come back ...
+{'system': 'single agent + RAG', 'requested': 30, 'delivered': 30, 'mean_score': 4.33, 'grounded': 4.5, 'correct_answer': 4.43, 'distractors': 3.87, 'bloom_match': 4.6, 'bloom_mix': 're6 un8 ap10 an6', 'topics': 14, 'pass_rate': 0.8, 'llm_calls': 30, 'tokens': 85698, 'seconds': 156}
+{'system': 'single agent, no RAG', 'requested': 30, 'delivered': 30, 'mean_score': 4.35, 'grounded': 4.37, 'correct_answer': 4.53, 'distractors': 3.73, 'bloom_match': 4.73, 'bloom_mix': 're6 un8 ap10 an6', 'topics': 14, 'pass_rate': 0.77, 'llm_calls': 1, 'tokens': 7872, 'seconds': 41}
+| system | requested | delivered | mean_score | grounded | correct_answer | distractors | bloom_match | bloom_mix | topics | pass_rate | llm_calls | tokens | seconds |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| multi-agent (ours) | 30 | 30 | 4.42 | 4.63 | 4.67 | 3.93 | 4.63 | re6 un8 ap11 an5 | 15 | 0.8 | 68 | 163801 | 278 |
+| multi-agent + IWF critic | 30 | 30 | 4.46 | 4.6 | 4.57 | 3.87 | 4.67 | re6 un8 ap10 an6 | 14 | 0.8 | 92 | 215046 | 372 |
+| single agent + RAG | 30 | 30 | 4.33 | 4.5 | 4.43 | 3.87 | 4.6 | re6 un8 ap10 an6 | 14 | 0.8 | 30 | 85698 | 156 |
+| single agent, no RAG | 30 | 30 | 4.35 | 4.37 | 4.53 | 3.73 | 4.73 | re6 un8 ap10 an6 | 14 | 0.77 | 1 | 7872 | 41 |

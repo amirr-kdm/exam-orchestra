@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="multichoice"><name><text>Camera Optics and Light Propagation 0516805f</text></name>
+<questiontext format="html"><text>Which of the following are the three models used to describe light propagation in physics?</text></questiontext>
+<generalfeedback format="html"><text>According to the provided text, there are three models used to describe light propagation in physics: geometric or ray optics, wave optics based on $\text{Maxwell's equations}$, and particle/quantum optics based on the wave–particle duality (1- Camera Basics and Light Propagation , p.27). The other options incorrectly combine these models with specific phenomena like Fresnel reflection or different physical theories.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>Wave optics, particle/quantum optics, and geometric/ray optics</text></answer>
+<answer fraction="0" format="html"><text>Geometric/ray optics, electromagnetic theory, and quantum mechanics</text></answer>
+<answer fraction="0" format="html"><text>Particle/quantum optics, wave-particle duality, and Fresnel reflection</text></answer>
+<answer fraction="0" format="html"><text>Refraction, reflection, and wave-particle duality</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Optics and Light Propagation f5484944</text></name>
+<questiontext format="html"><text>A light ray travels from a vacuum into a glass material with an index of refraction $n &gt; 1$. According to the axioms of geometric optics, what is the behavior of the light ray at the boundary between these two materials?</text></questiontext>
+<generalfeedback format="html"><text>According to the axioms of geometric optics, when a light ray reaches the border between two homogeneous materials, it is either reflected (Fresnel reflection) or refracted (Snell's law) (1- Camera Basics and Light Propagation, p.29). The other options are incorrect because: a light ray is a straight line only within a homogeneous material, but changes direction at boundaries (1- Camera Basics and Light Propagation, p.29); light travels along the fastest path (1- Camera Basics and Light Propagation, p.30); and the speed of light $v$ depends on the index of refraction $n$, meaning it will change when entering a material with a different $n$ (1- Camera Basics and Light Propagation, p.30).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The light ray will continue in a straight line without any change in direction at the boundary.</text></answer>
+<answer fraction="100" format="html"><text>The light ray will be reflected or refracted at the border.</text></answer>
+<answer fraction="0" format="html"><text>The light ray will follow a path that is not the fastest possible route through the glass.</text></answer>
+<answer fraction="0" format="html"><text>The light ray will maintain its original speed as it enters the glass material.</text></answer>
+</question>
+<question type="multichoice"><name><text>Sensor Characteristics and Demosaicing 39193527</text></name>
+<questiontext format="html"><text>Which of the following best describes the concept of 'drift' in a sensor's characteristics?</text></questiontext>
+<generalfeedback format="html"><text>Drift is defined as the deviation from a null reading when the input is kept constant long enough (Lecture-Slides (1), p.475). The ratio of output change to input change refers to sensitivity (Lecture-Slides (1), p.506). The smallest detectable change of input refers to resolution (Lecture-Slides (1), p.475). The dependence of output on the direction of input change refers to hysteresis (Lecture-Slides (1), p.475).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>the ratio of output change to input change</text></answer>
+<answer fraction="0" format="html"><text>the smallest detectable change of input</text></answer>
+<answer fraction="0" format="html"><text>the dependence of output on the direction of input change</text></answer>
+<answer fraction="100" format="html"><text>the deviation from a null reading when input is kept constant</text></answer>
+</question>
+<question type="multichoice"><name><text>Sensor Characteristics and Demosaicing a683bc68</text></name>
+<questiontext format="html"><text>A roboticist is evaluating a sensor's performance in an environment subject to significant temperature fluctuations. Which characteristic should they investigate to determine if environmental changes are causing unintended output variations unrelated to the primary measurement parameter?</text></questiontext>
+<generalfeedback format="html"><text>Cross-sensitivity refers to the sensitivity of a sensor to other environmental parameters, such as temperature or magnetic fields, which can cause unintended responses when those parameters change (Lecture-Slides (1), p.506). Hysteresis describes how the output depends on the direction of input change (Lecture-Slides (1), p.475). Repeatability relates to the maximum deviation in repeated measurements and is a component of precision (Lecture-Slides (1), p.475). Linearity refers to how closely the characteristic curve follows a straight line (Lecture-Slides (1), p.475).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Hysteresis</text></answer>
+<answer fraction="100" format="html"><text>Cross-sensitivity</text></answer>
+<answer fraction="0" format="html"><text>Repeatability</text></answer>
+<answer fraction="0" format="html"><text>Linearity</text></answer>
+</question>
+<question type="multichoice"><name><text>Lens Aberrations and Artifacts e4455e11</text></name>
+<questiontext format="html"><text>Which type of aberration is characterized by light at different wavelengths being focused at different focal lengths?</text></questiontext>
+<generalfeedback format="html"><text>Chromatic aberration occurs because the index of refraction for glass varies slightly as a function of wavelength, meaning light at different wavelengths is not projected to the same point and is focused with a different focal length (1- Camera Basics and Light Propagation , p.57). Astigmatism involves different focus points in vertical and horizontal directions (1- Camera Basics and Light Propagation , p.58). Vignetting refers to the fall off of brightness towards the edge of the image (1- Camera Basics and Light Propagation , p.60). Spherical aberration is caused by increased refraction of light rays when they strike a lens (1- Camera Basics and Light Propagation , p.56).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Astigmatism</text></answer>
+<answer fraction="100" format="html"><text>Chromatic aberration</text></answer>
+<answer fraction="0" format="html"><text>Vignetting</text></answer>
+<answer fraction="0" format="html"><text>Spherical aberration</text></answer>
+</question>
+<question type="multichoice"><name><text>Lens Aberrations and Artifacts fdddae11</text></name>
+<questiontext format="html"><text>A photographer notices that light rays entering a lens at an angle to the optical axis are resulting in a complex blur that combines both astigmatism and spherical aberration. Which specific type of aberration is being observed?</text></questiontext>
+<generalfeedback format="html"><text>The scenario describes a combination of spherical aberration and astigmatism occurring when rays strike the lens at an angle to the optical axis, which is the definition of comatic aberration (also known as coma) (1- Camera Basics and Light Propagation , p.59). Vignetting refers to brightness fall-off at the edges (1- Camera Basics and Light Propagation , p.60), chromatic aberration involves different wavelengths focusing at different points due to varying refractive indices (1- Camera Basics and Light Propagation , p.57), and distortion is a deviation from rectilinear projection where straight lines are not preserved (1- Camera Basics and Light Propagation , p.55).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>Comatic aberration</text></answer>
+<answer fraction="0" format="html"><text>Vignetting</text></answer>
+<answer fraction="0" format="html"><text>Chromatic aberration</text></answer>
+<answer fraction="0" format="html"><text>Distortion</text></answer>
+</question>
+<question type="multichoice"><name><text>Homogeneous Coordinates and Projective Geometry f2b9a5c1</text></name>
+<questiontext format="html"><text>In the context of projective geometry and vanishing points, which of the following statements best describes how parallel lines behave under central projection?</text></questiontext>
+<generalfeedback format="html"><text>In projective geometry, parallel lines are no longer considered parallel; instead, all mapped parallel lines intersect at a single point known as the vanishing point (2- Homogeneous Coordinates, p.9). Each direction has exactly one such vanishing point, which serves as the 'point at infinity' for those specific parallel lines (2- Homogeneous Coordinates, p.9).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Parallel lines remain strictly parallel in the projected image.</text></answer>
+<answer fraction="100" format="html"><text>All mapped parallel lines intersect at a specific vanishing point.</text></answer>
+<answer fraction="0" format="html"><text>Each direction is represented by multiple intersecting points at infinity.</text></answer>
+<answer fraction="0" format="html"><text>The distance between parallel lines increases as they approach the vanishing point.</text></answer>
+</question>
+<question type="multichoice"><name><text>Homogeneous Coordinates and Projective Geometry 3af42c02</text></name>
+<questiontext format="html"><text>You are given a homogeneous coordinate vector $\begin{bmatrix} 4 \ 8 \ 2 \end{bmatrix}$ representing a point in 3D space. What are its corresponding Euclidean coordinates?</text></questiontext>
+<generalfeedback format="html"><text>To convert from homogeneous coordinates to Euclidean coordinates, you must first normalize the vector by dividing the components by the last element ($w$). In this case, dividing the vector $\begin{bmatrix} 4 \ 8 \ 2 \ \end{bmatrix}$ by 2 results in the normalized vector $\begin{bmatrix} 4/2 \ 8/2 \ 2/2 \ \end{bmatrix} = \begin{bmatrix} 2 \ 4 \ 1 \ \end{bmatrix}$. The Euclidean coordinates are then extracted from the first $n$ components of this normalized vector, which are (2, 4) (2- Homogeneous Coordinates, p.18). The option (4, 8) is incorrect because it does not account for the normalization step (2- Homogeneous Coordinates, p.18). The option (0.5, 1) is incorrect as it results from dividing by the wrong factor or incorrectly scaling. The option (4, 8, 2) is incorrect because Euclidean coordinates for a point in $\mathbb{R}^3$ are represented by 3-dimensional vectors, not the 4-dimensional homogeneous vector itself (2- Homogeneous Coordinates, p.14).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>(4, 8)</text></answer>
+<answer fraction="100" format="html"><text>(2, 4)</text></answer>
+<answer fraction="0" format="html"><text>(0.5, 1)</text></answer>
+<answer fraction="0" format="html"><text>(4, 8, 2)</text></answer>
+</question>
+<question type="multichoice"><name><text>Vanishing Points and Infinity in Projection 86d86d6d</text></name>
+<questiontext format="html"><text>In perspective projection, what is the relationship between lines that are parallel in 3D space when they are mapped to a 2D image?</text></questiontext>
+<generalfeedback format="html"><text>In perspective projection, parallel lines are no longer parallel; instead, all mapped parallel lines intersect at a specific vanishing point (2- Homogeneous Coordinates, p.9). The other options are incorrect because: angles between lines change in a pinhole camera (2- Homogeneous Coordinates, p.6), and every direction has exactly one unique vanishing point (2- Homogeneous Coordinates, p.9).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>They remain parallel in the projected image.</text></answer>
+<answer fraction="100" format="html"><text>They intersect at a single point.</text></answer>
+<answer fraction="0" format="html"><text>They maintain their original angles from the 3D space.</text></answer>
+<answer fraction="0" format="html"><text>Each pair of lines follows a different direction.</text></answer>
+</question>
+<question type="multichoice"><name><text>Vanishing Points and Infinity in Projection 9ce3ac05</text></name>
+<questiontext format="html"><text>In the context of perspective projection, how are parallel lines represented in the projected image?</text></questiontext>
+<generalfeedback format="html"><text>In perspective projection (such as a pinhole camera), parallel lines are no longer parallel in the projected image; instead, all mapped parallel lines intersect at a single vanishing point, which represents the 'point at infinity' for those specific lines (2- Homogeneous Coordinates, p.9; 2- Homogeneous Coordinates, p.8). While it is true that points at infinity can be represented using finite coordinates (2- Homogeneous Coordinates, p.11), the behavior of parallel lines themselves is defined by their convergence at the vanishing point.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>They remain parallel.</text></answer>
+<answer fraction="100" format="html"><text>They intersect at a single vanishing point.</text></answer>
+<answer fraction="0" format="html"><text>They are mapped to straight lines that do not meet.</text></answer>
+<answer fraction="0" format="html"><text>They are transformed into points at infinity.</text></answer>
+</question>
+<question type="multichoice"><name><text>2D/3D Transformations and Matrices b92525bc</text></name>
+<questiontext format="html"><text>An affine transformation in 3D is a type of transformation where parallel lines remain parallel. How many parameters are required to fully describe this specific type of transformation?</text></questiontext>
+<generalfeedback format="html"><text>An affine transformation is characterized by the property that parallel lines remain parallel, though it does not preserve angles (2- Homogeneous Coordinates, p.30). This specific transformation requires 12 parameters, which consist of 3 translations, 3 rotations, 3 scales, and 3 shears (2- Homogeneous Coordinates, p.30). In comparison, a rigid body transformation requires 6 parameters (2- Homogeneous Coordinates, p.29), a similarity transformation requires 7 parameters (2- Homogeneous Coordinates, p.30), and a projective transformation requires 15 parameters (2- Homogeneous Coordinates, p.31).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>6 parameters</text></answer>
+<answer fraction="0" format="html"><text>7 parameters</text></answer>
+<answer fraction="100" format="html"><text>12 parameters</text></answer>
+<answer fraction="0" format="html"><text>15 parameters</text></answer>
+</question>
+<question type="multichoice"><name><text>2D/3D Transformations and Matrices d54055ee</text></name>
+<questiontext format="html"><text>In a hierarchy of 3D transformations, if we transition from an affine transformation to a projective transformation by adding specific parameters, what is the primary geometric consequence observed in the resulting mapping?</text></questiontext>
+<generalfeedback format="html"><text>An affine transformation is characterized by the fact that parallel lines remain parallel (2- Homogeneous Coordinates, p.30). A projective transformation is described as an 'affine transformation + 3 parameters' and these specific three parameters are the reason that parallel lines may not stay parallel (2- Homogeneous Coordinates, p.31). Therefore, moving from affine to projective introduces the property where parallel lines can diverge or converge.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The transformation becomes angle-preserving but no longer maintains parallel lines.</text></answer>
+<answer fraction="100" format="html"><text>Parallel lines are no longer guaranteed to remain parallel.</text></answer>
+<answer fraction="0" format="html"><text>The number of degrees of freedom increases from 12 to 15, but the transformation remains constrained to preserve all straight lines.</text></answer>
+<answer fraction="0" format="html"><text>The transformation loses the property of keeping parallel lines parallel while maintaining the ability to preserve angles.</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Calibration: Intrinsics and Extrinsics 7709615c</text></name>
+<questiontext format="html"><text>Which of the following best describes a camera that is considered 'calibrated'?</text></questiontext>
+<generalfeedback format="html"><text>A camera is called calibrated if its intrinsic parameters are known (3- Camera Parameters Extrinsics and Intrinsic, p.70). If these intrinsic parameters are both known and do not change, the camera is specifically referred to as a metric camera (3- Camera Parameters Extrinsics and Intrinsic, p.70). A camera with unknown intrinsics is called uncalibrated (3- Camera Parameters Extrinsics and Intrinsic, p.70).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>A camera where the intrinsic parameters are unknown</text></answer>
+<answer fraction="100" format="html"><text>A camera where the intrinsic parameters are known and do not change</text></answer>
+<answer fraction="0" format="html"><text>A camera where the extrinsic parameters have been determined</text></answer>
+<answer fraction="0" format="html"><text>A camera where the intrinsic parameters are known but vary over time</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Calibration: Intrinsics and Extrinsics b99cac4f</text></name>
+<questiontext format="html"><text>A researcher is analyzing a camera model where the intrinsic parameters include a scaling factor $c$, skew/scaling factors $m$ and $s$, and homogeneous coordinates $x_H$ and $y_H$. Based on the provided calibration matrix structures, how many total parameters are required to define this specific camera's calibration matrix?</text></questiontext>
+<generalfeedback format="html"><text>The researcher is describing an affine camera. According to the calibration matrices details, the affine camera matrix $\text{K} = \begin{bmatrix} c &amp; cs &amp; x_H \\ 0 &amp; c(1+m) &amp; y_H \\ 0 &amp; 0 &amp; 1 \end{bmatrix}$ has a total of 11 parameters (6 extrinsic + 5 intrinsic) (3- Camera Parameters Extrinsics and Intrinsic, p.69). The parameters include $c$, $s$, $x_H$, $y_H$, and $m$ as part of the intrinsic set, along with the 6 extrinsic parameters ($X, Y, Z, \omega, \phi, \kappa$) (3- Camera Parameters Extrinsics and Intrinsic, p.68).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>7</text></answer>
+<answer fraction="0" format="html"><text>9</text></answer>
+<answer fraction="100" format="html"><text>11</text></answer>
+<answer fraction="0" format="html"><text>13</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Calibration: Intrinsics and Extrinsics 81203478</text></name>
+<questiontext format="html"><text>A camera model is defined by its extrinsic parameters ($X_0$ and $R$) and intrinsic parameters including the scaling factor $c$, the skew $s$, the coordinate pair $(x_H, y_H)$, and the parameter $m$. Which of the following best describes this camera model?</text></questiontext>
+<generalfeedback format="html"><text>Based on the calibration matrices and parameter definitions:
+- An affine camera includes $X_0$, $R$, $c$, $s$, $x_H$, $y_H$, and $m$ (3- Camera Parameters Extrinsics and Intrinsic, p.69).
+- A unit camera only includes $X_0$, $R$, $c$, and $x_H, y_H$, without the skew ($s$) or $m$ parameters (3- Camera Parameters Extrinsics and Intrinsic, p.68).
+- An ideal camera includes $X_0$, $R$, $c$, $x_H, y_H$, and $m, s$, but its matrix specifically shows only the scaling factor $c$ as an intrinsic parameter (3- Camera Parameters Extrinsics and Intrinsic, p.69).
+- A Euclidian camera includes $X_0$, $R$, $c$, $x_H, y_H$, and $m, s$, but its matrix specifically shows $c, x_H,$ and $y_H$ (3- Camera Parameters Extrinsics and Intrinsic, p.69).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>It is an affine camera.</text></answer>
+<answer fraction="0" format="html"><text>It is a unit camera.</text></answer>
+<answer fraction="0" format="html"><text>It is an ideal camera.</text></answer>
+<answer fraction="0" format="html"><text>It is a Euclidian camera.</text></answer>
+</question>
+<question type="multichoice"><name><text>Pinhole Model and Projection Mapping 4de73620</text></name>
+<questiontext format="html"><text>In the context of the pinhole camera model, which of the following best describes the geometric property regarding lines?</text></questiontext>
+<generalfeedback format="html"><text>According to the pinhole camera properties, the model is line-preserving, meaning straight lines are mapped to straight lines (2- Homogeneous Coordinates, p.6). However, it is not length-preserving as object size is inversely proportional to distance (2- Homogeneous Coordinates, p.6), it is not angle-preserving because angles between lines change (2- Homogeneous Coordinates, p.6), and parallel lines may not remain parallel in perspective projection (2- Homogeneous Coordinates, p.7).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Parallel lines are mapped to parallel lines</text></answer>
+<answer fraction="100" format="html"><text>Straight lines are mapped to straight lines</text></answer>
+<answer fraction="0" format="html"><text>The angles between intersecting lines are preserved</text></answer>
+<answer fraction="0" format="html"><text>The lengths of all line segments are preserved</text></answer>
+</question>
+<question type="multichoice"><name><text>Pinhole Model and Projection Mapping 2dc14d6d</text></name>
+<questiontext format="html"><text>In a pinhole camera model, if an object's distance from the camera center is doubled while all other camera parameters remain constant, how will the size of its projection on the image plane change?</text></questiontext>
+<generalfeedback format="html"><text>According to the properties of the pinhole camera model, the projection is not length-preserving because the size of objects is inversely proportional to the distance from the camera (2- Homogeneous Coordinates, p.6). Therefore, doubling the distance results in a projected size that is half of the original size.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>The projected size will be halved.</text></answer>
+<answer fraction="0" format="html"><text>The projected size will be doubled.</text></answer>
+<answer fraction="0" format="html"><text>The projected size will remain the same.</text></answer>
+<answer fraction="0" format="html"><text>The projected size will decrease by a factor of four.</text></answer>
+</question>
+<question type="multichoice"><name><text>Robotic Kinematics and DH Parameters f5e9161e</text></name>
+<questiontext format="html"><text>In the Denavit-Hartenberg parameterization for a robotic manipulator, which of the following correctly identifies how joint parameters are distinguished from link parameters?</text></questiontext>
+<generalfeedback format="html"><text>According to the DH parameterization rules, link parameters consist of length ($a_i$) and twist ($\alpha_i$), while joint parameters consist of offset ($d_i$) and angle ($\theta_i$). Specifically, for a prismatic joint, the variable parameter is the offset $d_i$, and for a revolute joint, the variable parameter is the angle $\theta_i$ (Lecture-Slides (1), p.142, p.143).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>The variable parameter is the joint offset $d_i$ for prismatic joints and the joint angle $\theta_i$ for revolute joints, while link parameters consist of length $a_i$ and twist $\alpha_i$.</text></answer>
+<answer fraction="0" format="html"><text>The variable parameter is the link length $a_i$ for revolute joints and the link twist $\alpha_i$ for prismatic joints.</text></answer>
+<answer fraction="0" format="html"><text>The joint parameters are defined by the distance between origins $d_i$, while link parameters are defined solely by the rotation angle $\theta_i$.</text></answer>
+<answer fraction="0" format="html"><text>Link parameters $a_i$ and $\alpha_i$ change based on the joint motion, whereas joint parameters $d_i$ and $\theta_i$ remain constant for a given manipulator.</text></answer>
+</question>
+<question type="multichoice"><name><text>Robotic Kinematics and DH Parameters f533066d</text></name>
+<questiontext format="html"><text>A robotic manipulator contains a prismatic joint at link 4. Based on the principles of Denavit-Hartenberg parameterization, which parameter is considered the variable for this specific joint?</text></questiontext>
+<generalfeedback format="html"><text>In Denavit-Hartenberg parameterization, the type of joint determines which parameter is variable. For a prismatic joint, the link offset $d_i$ is the variable parameter (Lecture-Slides (1), p.143). The other parameters like link length ($a_i$), link twist ($\alpha_i$), and joint angle ($\theta_i$) are associated with different types of motion or fixed geometry.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>the link length $a_4$</text></answer>
+<answer fraction="0" format="html"><text>the link twist $\alpha_4$</text></answer>
+<answer fraction="100" format="html"><text>the link offset $d_4$</text></answer>
+<answer fraction="0" format="html"><text>the joint angle $\theta_4$</text></answer>
+</question>
+<question type="multichoice"><name><text>Robotic Kinematics and DH Parameters 2c476cba</text></name>
+<questiontext format="html"><text>In a robotic manipulator where the fourth joint ($q_4$) is identified as a prismatic joint, which Denavit-Hartenberg parameter serves as the variable component in the kinematic description?</text></questiontext>
+<generalfeedback format="html"><text>According to the DH parameter definitions, for a prismatic joint, the variable component is the link offset $d_i$ (Lecture-Slides (1), p.143). This is further supported by Example 3, which shows that for the fourth joint $q_4$, the parameter $d_4$ is equal to $q_4$ (Lecture-Slides (1), p.170). The other parameters, such as link length ($a_i$), link twist ($\alpha_i$), and joint angle ($\theta_i$) for a prismatic joint, are typically constants or not the primary variable of translation.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>the link twist $\alpha_4$</text></answer>
+<answer fraction="0" format="html"><text>the link length $a_4$</text></answer>
+<answer fraction="100" format="html"><text>the link offset $d_4$</text></answer>
+<answer fraction="0" format="html"><text>the joint angle $\theta_4$</text></answer>
+</question>
+<question type="multichoice"><name><text>Jacobians and Differential Motion e8742d1a</text></name>
+<questiontext format="html"><text>A robot manipulator has a joint coordinate vector $\mathbf{q}$ and an end-effector position vector $\mathbf{x} = f(\mathbf{q})$. If you are given the partial derivatives of each component $f_i$ with respect to each joint coordinate $q_j$, how would you construct the Jacobian matrix $J(q)$ to relate the joint velocities $\dot{\mathbf{q}}$ to the end-effector velocity $\dot{\mathbf{x}}$?</text></questiontext>
+<generalfeedback format="html"><text>The Jacobian matrix $J$ is defined such that its elements $J_{ij}$ are the partial derivatives of the $i$-th component of the function with respect to the $j$-th generalized coordinate, expressed as $J_{ij}(q) = \frac{\partial}{\partial q_j} f_i(q)$ (Lecture-Slides (1), p.190). This matrix is then used in the linear relationship $\dot{\mathbf{x}} = J(q)\dot{\mathbf{q}}$ (Lecture-Slides (1), p.190; Lecture-Slides (1), p.208). The other options are incorrect because they either swap the row/column indices, describe a diagonal matrix which does not account for all dependencies, or incorrectly reduce the matrix to a scalar.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>By setting the element at row $i$ and column $j$ of the matrix to be the partial derivative $\frac{\partial f_i}{\partial q_j}$.</text></answer>
+<answer fraction="0" format="html"><text>By setting the element at row $j$ and column $i$ of the matrix to be the partial derivative $\frac{\partial f_i}{\partial q_j}$.</text></answer>
+<answer fraction="0" format="html"><text>By calculating the time derivative of each function $f_i(q)$ and placing them in a diagonal matrix.</text></answer>
+<answer fraction="0" format="html"><text>By summing all partial derivatives $\frac{\partial f_i}{\partial q_j}$ into a single scalar value for each joint.</text></answer>
+</question>
+<question type="multichoice"><name><text>Jacobians and Differential Motion fd8101cc</text></name>
+<questiontext format="html"><text>Consider a robotic system where the velocities of the end-effector are described by a representation $x$ with a Jacobian $J_x(q)$. If this Jacobian is decomposed into an error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$, which of the following correctly describes the relationship between the time derivative of the generalized coordinates $\dot{q}$ and the resulting velocity components $[v, w]^T$?</text></questiontext>
+<generalfeedback format="html"><text>The correct answer is that the vector $[v, w]^T$ is related to $\dot{q}$ via the formula $[v, w]^T = J_0(q) \dot{q}$, which defines the 'Basic Jacobian' relationship (Lecture-Slides (1), p.208). 
+
+Other options are incorrect because:
+- The transformation matrix $E(x)$ is a multiplier used to relate the base Jacobian to the specific representation Jacobian ($J_x = E J_0$), it is not the base Jacobian itself (Lecture-Slides (1), p.208).
+- The relationship for the derivative of the representation $\dot{x}$ is $\dot{x} = J_x(q) \dot{q}$, where $J_x$ is the product of $E(x)$ and $J_0(q)$, not by multiplying $J_0$ by $E$ to get $\dot{x}$ (Lecture-Slides (1), p.208).
+- The components $v$ and $w$ are explicitly linked to the generalized velocities $\dot{q}$ through the Jacobian matrix (Lecture-Slides (1), p.190; Lecture-Slides (1), p.208).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>The vector $[v, w]^T$ is related to $\dot{q}$ through the base Jacobian $J_0(q)$ such that $[v, w]^T = J_0(q) \dot{q}$.</text></answer>
+<answer fraction="0" format="html"><text>The transformation matrix $E(x)$ acts as the base Jacobian $J_0(q)$ when calculating the velocity of the representation $x$.</text></answer>
+<answer fraction="0" format="html"><text>The time derivative $\dot{x}$ is obtained by multiplying the base Jacobian $J_0(q)$ by the error matrix $E(x)$.</text></answer>
+<answer fraction="0" format="html"><text>The components $v$ and $w$ are independent of the generalized velocities $\dot{q}$ when using the decomposition $J_x(q) = E(x) J_0(q)$.</text></answer>
+</question>
+<question type="multichoice"><name><text>Robot Motion Planning and Control ce89ad84</text></name>
+<questiontext format="html"><text>In the functional architecture for autonomous mobile robots, which module is responsible for receiving a path from the Cognition module and executing physical movement in the environment?</text></questiontext>
+<generalfeedback format="html"><text>According to the functional architecture, the Motion Control module receives a Path from the Cognition module and sends an arrow back to the Real World Environment, representing physical action/movement (Lecture-Slides (1), p.461). The Perception module outputs an environment model to Localization; Localization outputs position/global map to Cognition; and Cognition outputs the path to Motion Control.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Perception</text></answer>
+<answer fraction="0" format="html"><text>Localization</text></answer>
+<answer fraction="100" format="html"><text>Motion Control</text></answer>
+<answer fraction="0" format="html"><text>Cognition</text></answer>
+</question>
+<question type="multichoice"><name><text>Robot Motion Planning and Control 1319965e</text></name>
+<questiontext format="html"><text>A designer is developing a kinematic controller for a new wheeled mobile robot. Which of the following describes the primary objective and a significant technical difficulty the designer must address during implementation?</text></questiontext>
+<generalfeedback format="html"><text>The correct answer is that a kinematic controller's objective is to follow a trajectory described by position and/or velocity profiles as a function of time (Lecture-Slides (1), p.462), and motion control for wheeled robots is difficult because they are typically non-holonomic systems (Lecture-Slides (1), p.462). The other options include incorrect pairings: while energy minimization and obstacle avoidance are challenges for manipulators (Lecture-Slides (1), p.11), the specific objective of a kinematic controller is trajectory following; one-step planning refers to determining paths between stances in multi-step planning (Lecture-Slides (1), p.371) rather than the definition of a kinematic controller; and while wheeled robots have high speed/load capacity and path roughness restrictions, these are characteristics/limitations rather than the objective of the kinematic controller itself (Lecture-Slides (1), p.462).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>The controller must follow a trajectory defined by position or velocity profiles over time, while accounting for the system's non-holonomic nature.</text></answer>
+<answer fraction="0" format="html"><text>The controller must minimize energy consumption and avoid obstacles, while managing the multi-input multi-output (MIMO) nature of the robot.</text></answer>
+<answer fraction="0" format="html"><text>The controller must determine if a one-step path exists between two stances, while managing the complex dynamics of the system.</text></answer>
+<answer fraction="0" format="html"><text>The controller must ensure high speed and load capacity, while overcoming the restrictions on the roughness of the path.</text></answer>
+</question>
+<question type="multichoice"><name><text>Sensors: Laser Range and LiDAR 98e09bdf</text></name>
+<questiontext format="html"><text>Which of the following best describes the characteristic range and technology used by LiDAR sensors?</text></questiontext>
+<generalfeedback format="html"><text>LiDAR (Light Detection and Ranging) uses medium range based on laser, pulse, and phase modulation (Lecture-Slides (1), p.479). Laser range sensors utilize the time of flight of electromagnetic signals (Lecture-Slides (1), p.533, p.540). In contrast, RADAR is characterized by long range using radio waves (Lecture-Slides (1), p.479), Sonar uses short range via acoustic waves (Lecture-Slides (1), p.479), and ultrasonic sensors use sound energy (Lecture-Slides (1), p.538).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Short range using acoustic waves</text></answer>
+<answer fraction="100" format="html"><text>Long range using electromagnetic waves</text></answer>
+<answer fraction="0" format="html"><text>Medium range using ultrasonic waves</text></answer>
+<answer fraction="0" format="html"><text>Large range using radio waves</text></answer>
+</question>
+<question type="multichoice"><name><text>Sensors: Laser Range and LiDAR 87908ae6</text></name>
+<questiontext format="html"><text>Which of the following best describes a key difference between the propagation characteristics and typical usage of ultrasonic sensors compared to laser range sensors (LiDAR)?</text></questiontext>
+<generalfeedback format="html"><text>The correct answer is that electromagnetic signals (used in LiDAR) travel one million times faster than sound (used in ultrasonic sensors), meaning a 3-meter measurement takes approximately 10 ns for a laser sensor compared to 10 ms for an ultrasonic system (Lecture-Slides (1), p.534). Regarding the other options: RADAR is typically used for long-range metallic targets, while LiDAR is medium range (Lecture-Slides (1), p.479); Ultrasonic sensors use sound and LiDAR uses electromagnetic waves, not the other way around (Lecture-Slides (1), p.533); and it is actually laser range sensors that are described as expensive and delicate (Lecture-Slides (1), p.534).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Ultrasonic sensors are primarily used for long-range detection of metallic targets, whereas LiDAR is suited for short-range acoustic measurements.</text></answer>
+<answer fraction="100" format="html"><text>The speed of electromagnetic waves used in LiDAR allows for much faster measurement intervals than the speed of sound used in ultrasonic sensors.</text></answer>
+<answer fraction="0" format="html"><text>Laser range sensors rely on the propagation speed of sound, while ultrasonic sensors depend on the propagation of electromagnetic waves.</text></answer>
+<answer fraction="0" format="html"><text>Ultrasonic sensors are more expensive and delicate due to the precision required for nanosecond time-of-flight measurements.</text></answer>
+</question>
+<question type="multichoice"><name><text>Map Representation and Topological Decomposition 23191f3d</text></name>
+<questiontext format="html"><text>In a topological decomposition of a map, how are locations and their connections represented?</text></questiontext>
+<generalfeedback format="html"><text>In topological decomposition, a node represents a location and an edge represents the connectivity between those locations (Lecture-Slides (1), p.694). The other options are incorrect because they either swap the roles of nodes and edges, or refer to different map representation concepts like continuous coordinates or feature levels.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Locations are represented by edges and connectivity is represented by nodes</text></answer>
+<answer fraction="100" format="html"><text>Locations are represented by nodes and connectivity is represented by edges</text></answer>
+<answer fraction="0" format="html"><text>Locations are represented by continuous coordinates and connectivity is represented by cells</text></answer>
+<answer fraction="0" format="html"><text>Locations are represented by high-level features and connectivity is represented by low-level features</text></answer>
+</question>
+<question type="multichoice"><name><text>Map Representation and Topological Decomposition abc9b911</text></name>
+<questiontext format="html"><text>When considering a hybrid map representation that combines topological decomposition with metric information, how are the different environmental scales and their relationships structured?</text></questiontext>
+<generalfeedback format="html"><text>A hybrid representation using topological decomposition and metric information uses a hierarchical structure where nodes represent different environmental scales (such as an image of the Eiffel Tower or a street intersection) and edges represent the distances between them (e.g., Bridge $\rightarrow$ Intersection: $\sim 1\text{ km}$) (Lecture-Slides (1), p.697). The other options are incorrect because: a continuous line-based approach uses $(x, y, \theta)$ for pose but is not the definition of this hybrid structure (Lecture-Slides (1), p.684); high-level features like doors help in modeling but do not define the structure of the hybrid metric/topological scale; and while topological maps can have probability distributions, the specific hybrid structure described in the context of multi-scale decomposition focuses on nodes as entities and edges as distance relationships (Lecture-Slides (1), p.697).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>The map uses nodes to represent specific locations and edges to define distances between those locations.</text></answer>
+<answer fraction="0" format="html"><text>The map uses a continuous line-based approach where edges represent orientation ($\theta$) and nodes represent grid cells.</text></answer>
+<answer fraction="0" format="html"><text>The map relies on high-level features like doors or cars to define the connectivity of a fixed occupancy grid.</text></answer>
+<answer fraction="0" format="html"><text>The map represents the environment as a single-hypothesis probability distribution across all connected nodes.</text></answer>
+</question>
+<question type="multichoice"><name><text>Feature Extraction and Object Recognition cf312743</text></name>
+<questiontext format="html"><text>In the context of efficient object or scene recognition within a large database, how is a Vocabulary Tree constructed?</text></questiontext>
+<generalfeedback format="html"><text>A Vocabulary Tree is built using hierarchical clustering to allow for efficient recognition in databases containing millions of images (Lecture-Slides (1), p.589). Geometric verification (e.g., RANSAC) is used to test for geometric consistency in similar images rather than building the tree (Lecture-Slides (1), p.612). Gaussian operators are mentioned in the context of smoothing images for histogram-based approaches (Lecture-Slides (1), p.613).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Through geometric verification using RANSAC</text></answer>
+<answer fraction="100" format="html"><text>Via hierarchical clustering</text></answer>
+<answer fraction="0" format="html"><text>By smoothing images with a Gaussian operator</text></answer>
+<answer fraction="0" format="html"><text>Using 1D histograms of RGB components</text></answer>
+</question>
+<question type="multichoice"><name><text>Feature Extraction and Object Recognition ac3d806e</text></name>
+<questiontext format="html"><text>A robot is performing place recognition using a 'Bag of Words' approach and encounters two different images that contain the exact same set of visual features but in different spatial arrangements. According to this technique, how will these two images be evaluated?</text></questiontext>
+<generalfeedback format="html"><text>The 'Bag of Words' technique relies on a visual vocabulary that represents appearance but discards the spatial relationships between features (Lecture-Slides (1), p.612). Therefore, two images with the same features shuffled around in the image will result in a 100% match (Lecture-Slides (1), p.612). The other options are incorrect because: geometric consistency is not required for the visual words to be recognized in this technique (Lecture-Slides (1), p.612); the Inverted File system is used for efficient lookup in a database rather than checking relative positions (Lecture-Slides (1), p.589); and using a Gaussian operator is part of achieving a compact representation via image histograms, not a requirement for matching features in Bag of Words (Lecture-Slides (1), p.613).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>The images will be identified as a 100% match because the visual vocabulary holds appearance information but discards the spatial relationships between features.</text></answer>
+<answer fraction="0" format="html"><text>The images will fail to match because the lack of geometric consistency prevents the visual words from being recognized.</text></answer>
+<answer fraction="0" format="html"><text>The images will be matched using an Inverted File system that specifically checks for the relative positions of the features.</text></answer>
+<answer fraction="0" format="html"><text>The images will match if a Gaussian operator is used to smooth the input image to achieve a compact representation.</text></answer>
+</question>
+</quiz>

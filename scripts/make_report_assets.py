@@ -271,8 +271,9 @@ def main():
 
     # ---------- pairwise ----------
     pwp = F / "pairwise_final" / "pairwise_results.json"
-    NUM["pairwise_source"] = "final"
-    if not pwp.exists():  # GPU lost before the final pairwise run: use the earlier one (exp30 + exp30c)
+    if pwp.exists():
+        NUM["pairwise_source"] = " + ".join(sorted({r["run"] for r in load_json(pwp)["rows"]}))
+    else:  # GPU lost before the final pairwise run: use the earlier one (exp30 + exp30c)
         pwp = R / "pairwise1" / "pairwise_results.json"
         NUM["pairwise_source"] = "exp30 + exp30c"
     pw = load_json(pwp)

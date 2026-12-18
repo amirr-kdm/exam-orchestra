@@ -16,12 +16,12 @@ LangGraph orchestration · hybrid RAG · local open-weight LLMs (Gemma 4, Qwen 3
 
 ## TL;DR
 
-- **Retrieval gives the clear gain.** Pooled over 3 runs (90 questions per system), multi-agent − no-RAG = +0.20 [+0.05, +0.36] (significant), with the largest gaps in grounding +0.32 [+0.09, +0.58] and Bloom match +0.31 [+0.11, +0.52]; single+RAG − no-RAG = +0.16 [-0.01, +0.32] (not significant). Pairwise (exp30 + exp30c), multi-agent beats no-RAG in 34 slots and loses 2 (net +0.56 [+0.42, +0.70]).
-- **Orchestration on top of the same retrieval is not measurably better.** Multi-agent − single+RAG = +0.04 [-0.09, +0.18] (not significant, 90 vs 90 questions); pairwise (exp30 + exp30c) 8 wins / 35 ties / 14 losses, net -0.11 [-0.26, +0.05] (not significant). In the final run, multi-agent + critic − single+RAG = +0.13 [-0.04, +0.34] (not significant).
-- **The rule-based critic removes item-writing flaws without hurting quality.** Over 3 paired runs (89 vs 88 questions), flaws per question 0.67 → 0.17 (difference -0.50 [-0.68, -0.33], significant), questions with fewer than 2 flaws 88% → 100%, while the evaluator's mean moves by +0.00 [-0.09, +0.10] (not significant).
-- **Final run, four systems on one blueprint** (1 run, 30 questions each): best mean *multi-agent + IWF critic* 4.66 (pass 97%); no-RAG 4.21 (pass 70%).
-- **Bottom line:** retrieval is what makes LLM-written questions grounded; the judge/revise loop catches wrong and double answers that would otherwise reach students (visible in the traces), and the rule-based critic removes give-aways, but on average scores these extra agents do not beat a single agent with the same retrieval, at 2.4-3.2× its LLM calls.
-- *Not done:* the second-evaluator (Gemma) check, the final pairwise run and the model swap; the GPU connection was lost during the night (see [Limitations](#limitations)).
+- **Retrieval gives the clear gain.** Pooled over 4 runs (120 questions per system), multi-agent − no-RAG = +0.17 [+0.03, +0.31] (significant), with the largest gaps in grounding +0.31 [+0.08, +0.54] and Bloom match +0.21 [+0.03, +0.39]; single+RAG − no-RAG = +0.11 [-0.04, +0.27] (not significant).
+- **Orchestration on top of the same retrieval is not measurably better.** Multi-agent − single+RAG = +0.06 [-0.08, +0.20] (not significant, 120 vs 120 questions); pairwise (final1 + final2) 8 wins / 40 ties / 8 losses, net +0.00 [-0.14, +0.14] (not significant). In the final runs, multi-agent + critic − single+RAG = +0.13 [-0.06, +0.33] (not significant).
+- **The rule-based critic removes item-writing flaws without hurting quality.** Over 4 paired runs (119 vs 118 questions), flaws per question 0.62 → 0.18 (difference -0.44 [-0.60, -0.29], significant), questions with fewer than 2 flaws 88% → 99%, while the evaluator's mean moves by +0.01 [-0.10, +0.13] (not significant).
+- **Final runs, four systems on one blueprint** (2 runs, 30 questions per system per run): best mean *multi-agent + IWF critic* 4.56 (pass 88%); no-RAG 4.28 (pass 73%).
+- **Second evaluator (Gemma)** on 240 shared questions: Spearman ρ = 0.27 on the mean score, pass/fail agreement 85% (Cohen's κ = 0.22); system ranking Qwen multi-agent + IWF critic > multi-agent (ours) > single agent + RAG > single agent, no RAG; Gemma multi-agent (ours) > multi-agent + IWF critic > single agent + RAG > single agent, no RAG (Gemma means 4.94, 4.94, 4.90, 4.78).
+- **Bottom line:** retrieval is what makes LLM-written questions grounded; the judge/revise loop catches wrong and double answers that would otherwise reach students (visible in the traces), and the rule-based critic removes give-aways, but on average scores these extra agents do not beat a single agent with the same retrieval, at 2.3-3.1× its LLM calls.
 
 ## Contents
 
@@ -115,47 +115,47 @@ Statistics: bootstrap 95% confidence intervals (10,000 resamples) of every diffe
 
 All scores come from the same frozen evaluator (Qwen3.8 27B, rubric frozen on 14 Dec 2026), scale 1-5; a question passes with mean, grounded and correct answer all ≥ 4. Bootstrap 95% CIs, 10,000 resamples; **bold** = the interval excludes 0.
 
-### 1. Multi-agent vs single agent, every run with the frozen evaluator (90 questions per system)
+### 1. Multi-agent vs single agent, every run with the frozen evaluator (120 questions per system)
 
-Runs exp30, exp30c, final1; in every run the three systems share one blueprint.
-
-| System | n | mean | grounded | correct answer | clarity | distractors | Bloom match | pass rate |
-|---|---|---|---|---|---|---|---|---|
-| multi-agent (ours) | 90 | 4.60 | 4.90 | 4.83 | 4.58 | 3.93 | 4.78 | 93% |
-| single agent + RAG | 90 | 4.56 | 4.77 | 4.74 | 4.61 | 3.86 | 4.82 | 91% |
-| single agent, no RAG | 90 | 4.40 | 4.58 | 4.69 | 4.54 | 3.73 | 4.47 | 82% |
-
-| Difference (95% CI) | mean | grounded | correct answer | distractors | Bloom match |
-|---|---|---|---|---|---|
-| multi-agent (ours) − single agent + RAG | +0.04 [-0.09, +0.18] | +0.13 [-0.08, +0.37] | +0.09 [-0.13, +0.31] | +0.08 [-0.09, +0.24] | -0.04 [-0.18, +0.09] |
-| multi-agent (ours) − single agent, no RAG | **+0.20 [+0.05, +0.36]** | **+0.32 [+0.09, +0.58]** | +0.14 [-0.09, +0.38] | **+0.20 [+0.04, +0.36]** | **+0.31 [+0.11, +0.52]** |
-| single agent + RAG − single agent, no RAG | +0.16 [-0.01, +0.32] | +0.19 [-0.09, +0.47] | +0.06 [-0.20, +0.30] | +0.12 [-0.04, +0.28] | **+0.36 [+0.17, +0.56]** |
-
-### 2. Ablation of the IWF critic (89 vs 88 questions)
-
-Runs abl1, abl2, final1; with and without the critic on the same blueprint in every run.
+Runs exp30, exp30c, final1, final2; in every run the three systems share one blueprint.
 
 | System | n | mean | grounded | correct answer | clarity | distractors | Bloom match | pass rate |
 |---|---|---|---|---|---|---|---|---|
-| multi-agent (ours) | 89 | 4.62 | 4.90 | 4.84 | 4.65 | 3.90 | 4.81 | 93% |
-| multi-agent + IWF critic | 88 | 4.62 | 4.93 | 4.92 | 4.59 | 3.94 | 4.74 | 94% |
+| multi-agent (ours) | 120 | 4.56 | 4.83 | 4.79 | 4.49 | 3.93 | 4.74 | 90% |
+| single agent + RAG | 120 | 4.50 | 4.70 | 4.67 | 4.53 | 3.86 | 4.77 | 88% |
+| single agent, no RAG | 120 | 4.39 | 4.53 | 4.65 | 4.51 | 3.73 | 4.53 | 81% |
 
 | Difference (95% CI) | mean | grounded | correct answer | distractors | Bloom match |
 |---|---|---|---|---|---|
-| multi-agent + IWF critic − multi-agent (ours) | +0.00 [-0.09, +0.10] | +0.03 [-0.13, +0.19] | +0.08 [-0.08, +0.25] | +0.04 [-0.12, +0.20] | -0.07 [-0.21, +0.07] |
+| multi-agent (ours) − single agent + RAG | +0.06 [-0.08, +0.20] | +0.13 [-0.07, +0.35] | +0.12 [-0.09, +0.36] | +0.07 [-0.07, +0.22] | -0.03 [-0.16, +0.11] |
+| multi-agent (ours) − single agent, no RAG | **+0.17 [+0.03, +0.31]** | **+0.31 [+0.08, +0.54]** | +0.14 [-0.08, +0.36] | **+0.20 [+0.06, +0.33]** | **+0.21 [+0.03, +0.39]** |
+| single agent + RAG − single agent, no RAG | +0.11 [-0.04, +0.27] | +0.17 [-0.09, +0.44] | +0.02 [-0.23, +0.26] | +0.12 [-0.01, +0.27] | **+0.23 [+0.07, +0.42]** |
 
-Rule-based flaws per question: 0.67 → 0.17 (difference -0.50 [-0.68, -0.33]); questions with fewer than 2 flaws: 88% → 100%.
+### 2. Ablation of the IWF critic (119 vs 118 questions)
 
-### 3. Final run: four systems on one blueprint (1 run × 30 questions)
+Runs abl1, abl2, final1, final2; with and without the critic on the same blueprint in every run.
+
+| System | n | mean | grounded | correct answer | clarity | distractors | Bloom match | pass rate |
+|---|---|---|---|---|---|---|---|---|
+| multi-agent (ours) | 119 | 4.57 | 4.83 | 4.80 | 4.55 | 3.91 | 4.76 | 90% |
+| multi-agent + IWF critic | 118 | 4.58 | 4.85 | 4.83 | 4.59 | 3.92 | 4.72 | 91% |
+
+| Difference (95% CI) | mean | grounded | correct answer | distractors | Bloom match |
+|---|---|---|---|---|---|
+| multi-agent + IWF critic − multi-agent (ours) | +0.01 [-0.10, +0.13] | +0.02 [-0.15, +0.18] | +0.03 [-0.15, +0.21] | +0.02 [-0.13, +0.16] | -0.04 [-0.18, +0.08] |
+
+Rule-based flaws per question: 0.62 → 0.18 (difference -0.44 [-0.60, -0.29]); questions with fewer than 2 flaws: 88% → 99%.
+
+### 3. Final run: four systems on one blueprint (2 runs × 30 questions)
 
 Bold = best in column.
 
 | System | n | mean | grounded | correct answer | clarity | distractors | Bloom match | pass rate | LLM calls / run |
 |---|---|---|---|---|---|---|---|---|---|
-| multi-agent (ours) | 30 | 4.62 | **4.87** | 4.90 | **4.67** | 3.87 | 4.80 | 93% | 72 |
-| multi-agent + IWF critic | 30 | **4.66** | **4.87** | **5.00** | 4.57 | **4.07** | 4.80 | **97%** | 95 |
-| single agent + RAG | 30 | 4.53 | 4.73 | 4.73 | 4.53 | 3.77 | **4.87** | 90% | 30 |
-| single agent, no RAG | 30 | 4.21 | 4.40 | 4.53 | 4.33 | 3.67 | 4.13 | 70% | 1 |
+| multi-agent (ours) | 60 | 4.52 | **4.75** | **4.78** | 4.45 | 3.90 | 4.72 | 87% | 68-72 |
+| multi-agent + IWF critic | 60 | **4.56** | 4.73 | **4.78** | **4.58** | **3.97** | **4.73** | **88%** | 92-95 |
+| single agent + RAG | 60 | 4.43 | 4.62 | 4.58 | 4.40 | 3.82 | **4.73** | 85% | 30 |
+| single agent, no RAG | 60 | 4.28 | 4.38 | 4.53 | 4.37 | 3.70 | 4.43 | 73% | 1 |
 
 <p align="center"><img src="docs/img/scores.png" width="820" alt="Scores per criterion and system with 95% CIs"></p>
 
@@ -163,22 +163,22 @@ Differences in the final run:
 
 | Comparison | mean | grounded | correct answer | distractors |
 |---|---|---|---|---|
-| multi-agent (ours) − single agent + RAG | +0.09 [-0.13, +0.33] | +0.13 [-0.27, +0.53] | +0.17 [-0.20, +0.53] | +0.10 [-0.23, +0.43] |
-| multi-agent (ours) − single agent, no RAG | **+0.41 [+0.13, +0.69]** | +0.47 [+0.00, +0.97] | +0.37 [-0.03, +0.80] | +0.20 [-0.13, +0.53] |
-| multi-agent + IWF critic − single agent + RAG | +0.13 [-0.04, +0.34] | +0.13 [-0.27, +0.53] | +0.27 [+0.00, +0.60] | **+0.30 [+0.07, +0.57]** |
-| multi-agent + IWF critic − single agent, no RAG | **+0.45 [+0.21, +0.71]** | +0.47 [+0.00, +1.00] | **+0.47 [+0.13, +0.90]** | **+0.40 [+0.17, +0.63]** |
-| multi-agent + IWF critic − multi-agent (ours) | +0.04 [-0.10, +0.21] | +0.00 [-0.40, +0.40] | +0.10 [+0.00, +0.30] | +0.20 [-0.03, +0.50] |
-| single agent + RAG − single agent, no RAG | **+0.31 [+0.02, +0.61]** | +0.33 [-0.23, +0.90] | +0.20 [-0.27, +0.70] | +0.10 [-0.20, +0.40] |
+| multi-agent (ours) − single agent + RAG | +0.09 [-0.12, +0.31] | +0.13 [-0.20, +0.48] | +0.20 [-0.13, +0.55] | +0.08 [-0.13, +0.30] |
+| multi-agent (ours) − single agent, no RAG | **+0.24 [+0.01, +0.46]** | +0.37 [-0.02, +0.75] | +0.25 [-0.08, +0.58] | +0.20 [-0.02, +0.40] |
+| multi-agent + IWF critic − single agent + RAG | +0.13 [-0.06, +0.33] | +0.12 [-0.23, +0.48] | +0.20 [-0.13, +0.55] | +0.15 [-0.03, +0.35] |
+| multi-agent + IWF critic − single agent, no RAG | **+0.28 [+0.07, +0.49]** | +0.35 [-0.03, +0.73] | +0.25 [-0.08, +0.58] | **+0.27 [+0.08, +0.45]** |
+| multi-agent + IWF critic − multi-agent (ours) | +0.04 [-0.13, +0.23] | -0.02 [-0.32, +0.28] | +0.00 [-0.28, +0.28] | +0.07 [-0.13, +0.28] |
+| single agent + RAG − single agent, no RAG | +0.15 [-0.10, +0.39] | +0.23 [-0.17, +0.65] | +0.05 [-0.33, +0.43] | +0.12 [-0.08, +0.32] |
 
 ### 4. Pairwise: which question is better for the same slot?
 
-The evaluator compares two systems' questions for the same blueprint slot, twice with the order swapped; a win needs both orders (runs: exp30 + exp30c).
+The evaluator compares two systems' questions for the same blueprint slot, twice with the order swapped; a win needs both orders (runs: final1 + final2).
 
 | A | B | slots | A wins | ties | B wins | net (95% CI) |
 |---|---|---|---|---|---|---|
-| multi-agent (ours) | single agent + RAG | 57 | 8 | 35 | 14 | -0.11 [-0.26, +0.05] |
-| multi-agent (ours) | single agent, no RAG | 57 | 34 | 21 | 2 | **+0.56 [+0.42, +0.70]** |
-| single agent + RAG | single agent, no RAG | 60 | 40 | 17 | 3 | **+0.62 [+0.47, +0.75]** |
+| multi-agent + IWF critic | single agent + RAG | 58 | 11 | 41 | 6 | +0.09 [-0.05, +0.22] |
+| multi-agent + IWF critic | multi-agent (ours) | 56 | 10 | 36 | 10 | +0.00 [-0.16, +0.16] |
+| single agent + RAG | multi-agent (ours) | 56 | 8 | 40 | 8 | +0.00 [-0.14, +0.14] |
 
 <p align="center"><img src="docs/img/pairwise.png" width="760" alt="Pairwise wins, ties and losses"></p>
 
@@ -186,18 +186,42 @@ The evaluator compares two systems' questions for the same blueprint slot, twice
 
 | System | flaws / question | acceptable (<2 flaws) | absolute words | longest = correct | stem word repeated |
 |---|---|---|---|---|---|
-| multi-agent (ours) | 0.60 | 93% | 20% | 3% | 23% |
-| multi-agent + IWF critic | 0.17 | 100% | 3% | 0% | 0% |
-| single agent + RAG | 0.67 | 87% | 17% | 3% | 37% |
-| single agent, no RAG | 0.53 | 87% | 13% | 17% | 20% |
+| multi-agent (ours) | 0.53 | 92% | 15% | 3% | 23% |
+| multi-agent + IWF critic | 0.18 | 98% | 2% | 3% | 2% |
+| single agent + RAG | 0.63 | 87% | 13% | 3% | 33% |
+| single agent, no RAG | 0.60 | 82% | 15% | 23% | 20% |
 
-Mean flaws, multi-agent + critic − multi-agent: -0.43 [-0.70, -0.17]; − single+RAG: -0.50 [-0.80, -0.20]; − no-RAG: -0.37 [-0.70, -0.07].
+Mean flaws, multi-agent + critic − multi-agent: -0.35 [-0.55, -0.15]; − single+RAG: -0.45 [-0.67, -0.23]; − no-RAG: -0.42 [-0.67, -0.17].
 
 <p align="center"><img src="docs/img/iwf.png" width="820" alt="Share of questions with each flaw"></p>
 
+### Does the conclusion depend on the evaluator?
+
+The same 240 questions re-scored by Gemma 4 26B:
+
+| System | Qwen mean | Gemma mean | Gemma pass rate |
+|---|---|---|---|
+| multi-agent (ours) | 4.52 | 4.94 | 100% |
+| multi-agent + IWF critic | 4.56 | 4.94 | 100% |
+| single agent + RAG | 4.43 | 4.90 | 95% |
+| single agent, no RAG | 4.28 | 4.78 | 93% |
+
+| criterion | Spearman ρ | exact | within 1 point | mean (Qwen) | mean (Gemma) |
+|---|---|---|---|---|---|
+| grounded | 0.49 | 87% | 91% | 4.62 | 4.93 |
+| correct_answer | 0.36 | 88% | 91% | 4.67 | 4.92 |
+| clarity | 0.12 | 62% | 89% | 4.45 | 4.98 |
+| distractor_quality | 0.31 | 32% | 91% | 3.85 | 4.62 |
+| bloom_match | 0.26 | 75% | 94% | 4.65 | 4.98 |
+| mean | 0.27 | 16% | 89% | 4.45 | 4.89 |
+
+Pass/fail agreement 85%, Cohen's κ = 0.22.
+
+<p align="center"><img src="docs/img/agreement.png" width="620" alt="Mean score per system by two evaluators"></p>
+
 ### 6. Revision rounds and run-to-run noise
 
-Questions revised at least once: multi-agent 1, multi-agent + critic 9 (the critic sent back 10 judge-accepted attempts of 7 questions). 
+Questions revised at least once: multi-agent 2, multi-agent + critic 20 (the critic sent back 24 judge-accepted attempts of 17 questions). 
 
 <p align="center"><img src="docs/img/rounds.png" width="640" alt="Attempts and flaws per revision round"> <img src="docs/img/runs.png" width="560" alt="Mean score per run"></p>
 
@@ -434,6 +458,7 @@ Every small test run found a real bug. The full log is in [docs/EXPERIMENTS.md](
 | A critic that deleted correct content | "all/every/must" were flagged as absolute words, but are part of correct definitions | Removed from the rule after reading the traces |
 | Hidden "thinking" | Gemma's reasoning used the whole token budget: 80/81 empty vision descriptions, a request stuck >10 min | Thinking off, output cap, short timeout, no silent retries |
 | JSON breakage | The model copied the JSON schema back; LaTeX `\text` became TAB+"ext" | Server-side structured output, filled-in example, escape repair |
+| A dropped tunnel killed a run | The SSH tunnel to the GPU dropped twice on 18 Dec; the first time every remaining call of the second final run failed and the run was lost | The LLM client now waits for the server (refused, reset *or* hung connection, checked by a health probe) and resends the same request; finished stages are skipped on restart |
 
 ## Limitations
 
@@ -442,13 +467,13 @@ Every small test run found a real bug. The full log is in [docs/EXPERIMENTS.md](
   (kept out of git with its private answer key) but has not been filled in yet.
 - **Rubric overlap.** The in-loop judge and the evaluator use similar criteria, so the multi-agent system is partly
   optimised toward what the evaluator measures.
-- **Ceiling effect and sample size.** With about 90 questions per system (3 pooled runs), differences of ~0.1 on a 1-5 scale cannot be resolved.
+- **Ceiling effect and sample size.** Even pooled over 4 runs, differences of ~0.1 on a 1-5 scale cannot be resolved.
 - **Rule-based critic.** It only catches flaws a rule can see; that it lowers the rule-based flaw count is partly by construction.
 - **Cost.** The multi-agent systems make 2-4× more LLM calls than single agent + RAG.
-- **Unfinished final experiment.** The SSH tunnel to the GPU server dropped during the night of 18 Dec 2026, so the
-  second final run, the final pairwise run, the second evaluator (Gemma) and the model swap did not run. Sections 1-2
-  of the results therefore pool earlier runs scored by the same frozen evaluator, whose system code was slightly older
-  (earlier judge version; in abl1 the critic still flagged all/every/must).
+- **Second evaluator.** Gemma ranks the systems in nearly the same order as Qwen, but gives almost every question full
+  marks, so per-question agreement is weak (see the agreement table); conclusions hold at the system level, not per question.
+- **Pooling runs that differ slightly.** Sections 1-2 pool earlier runs scored by the same frozen evaluator, whose system
+  code was slightly older (earlier judge version; in abl1 the critic still flagged all/every/must).
 
 ## Quick start
 

@@ -1,0 +1,178 @@
+final1 exam_multi_iwf vs exam_single_rag ('2d transformations & line equations', 'analyze', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('2d transformations & line equations', 'apply', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('camera calibration & mapping', 'apply', 0): b
+final1 exam_multi_iwf vs exam_single_rag ('camera calibration & mapping', 'understand', 0): a
+final1 exam_multi_iwf vs exam_single_rag ('camera extrinsics & intrinsics', 'remember', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('camera sensor & light properties', 'remember', 0): a
+final1 exam_multi_iwf vs exam_single_rag ('feature extraction & recognition', 'understand', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('homogeneous coordinates conversion', 'analyze', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('homogeneous coordinates conversion', 'apply', 0): a
+final1 exam_multi_iwf vs exam_single_rag ('homogeneous transformations in robotics', 'analyze', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('homogeneous transformations in robotics', 'apply', 0): a
+final1 exam_multi_iwf vs exam_single_rag ('image formation & artifacts', 'apply', 0): a
+final1 exam_multi_iwf vs exam_single_rag ('image formation & artifacts', 'understand', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('jacobian matrices & differential motion', 'analyze', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('jacobian matrices & differential motion', 'apply', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('light propagation models', 'remember', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('map representation & topology', 'analyze', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('map representation & topology', 'understand', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('pinhole camera model & optics', 'analyze', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('pinhole camera model & optics', 'remember', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('points and lines at infinity', 'understand', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('projective geometry & vanishing points', 'apply', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('projective geometry & vanishing points', 'understand', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('robot control & navigation', 'apply', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('robot control & navigation', 'understand', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('robotic kinematics & dh parameters', 'analyze', 0): b
+final1 exam_multi_iwf vs exam_single_rag ('robotic kinematics & dh parameters', 'apply', 0): tie
+final1 exam_multi_iwf vs exam_single_rag ('sensors (laser/lidar)', 'remember', 0): tie
+final1 exam_multi_iwf vs exam_multi ('2d transformations & line equations', 'analyze', 0): tie
+final1 exam_multi_iwf vs exam_multi ('2d transformations & line equations', 'apply', 0): tie
+final1 exam_multi_iwf vs exam_multi ('camera calibration & mapping', 'apply', 0): tie
+final1 exam_multi_iwf vs exam_multi ('camera calibration & mapping', 'understand', 0): b
+final1 exam_multi_iwf vs exam_multi ('camera extrinsics & intrinsics', 'remember', 0): tie
+final1 exam_multi_iwf vs exam_multi ('camera models and light propagation', 'understand', 0): tie
+final1 exam_multi_iwf vs exam_multi ('camera sensor & light properties', 'remember', 0): tie
+final1 exam_multi_iwf vs exam_multi ('feature extraction & recognition', 'understand', 0): b
+final1 exam_multi_iwf vs exam_multi ('homogeneous coordinates and projective geometry', 'apply', 0): tie
+final1 exam_multi_iwf vs exam_multi ('homogeneous coordinates conversion', 'apply', 0): tie
+final1 exam_multi_iwf vs exam_multi ('homogeneous transformations in robotics', 'apply', 0): b
+final1 exam_multi_iwf vs exam_multi ('image formation & artifacts', 'apply', 0): a
+final1 exam_multi_iwf vs exam_multi ('image formation & artifacts', 'understand', 0): tie
+final1 exam_multi_iwf vs exam_multi ('jacobian matrices & differential motion', 'analyze', 0): tie
+final1 exam_multi_iwf vs exam_multi ('jacobian matrices & differential motion', 'apply', 0): b
+final1 exam_multi_iwf vs exam_multi ('light propagation models', 'remember', 0): tie
+final1 exam_multi_iwf vs exam_multi ('map representation & topology', 'analyze', 0): a
+final1 exam_multi_iwf vs exam_multi ('map representation & topology', 'understand', 0): tie
+final1 exam_multi_iwf vs exam_multi ('pinhole camera model & optics', 'analyze', 0): b
+final1 exam_multi_iwf vs exam_multi ('pinhole camera model & optics', 'remember', 0): tie
+final1 exam_multi_iwf vs exam_multi ('points and lines at infinity', 'understand', 0): tie
+final1 exam_multi_iwf vs exam_multi ('projective geometry & vanishing points', 'apply', 0): tie
+final1 exam_multi_iwf vs exam_multi ('projective geometry & vanishing points', 'understand', 0): tie
+final1 exam_multi_iwf vs exam_multi ('robot control & navigation', 'apply', 0): tie
+final1 exam_multi_iwf vs exam_multi ('robot control & navigation', 'understand', 0): tie
+final1 exam_multi_iwf vs exam_multi ('robotic kinematics & dh parameters', 'apply', 0): a
+final1 exam_multi_iwf vs exam_multi ('sensors (laser/lidar)', 'remember', 0): b
+final1 exam_single_rag vs exam_multi ('2d transformations & line equations', 'analyze', 0): tie
+final1 exam_single_rag vs exam_multi ('2d transformations & line equations', 'apply', 0): tie
+final1 exam_single_rag vs exam_multi ('camera calibration & mapping', 'apply', 0): a
+final1 exam_single_rag vs exam_multi ('camera calibration & mapping', 'understand', 0): b
+final1 exam_single_rag vs exam_multi ('camera extrinsics & intrinsics', 'apply', 0): b
+final1 exam_single_rag vs exam_multi ('camera extrinsics & intrinsics', 'remember', 0): tie
+final1 exam_single_rag vs exam_multi ('camera sensor & light properties', 'remember', 0): tie
+final1 exam_single_rag vs exam_multi ('feature extraction & recognition', 'apply', 0): a
+final1 exam_single_rag vs exam_multi ('feature extraction & recognition', 'understand', 0): tie
+final1 exam_single_rag vs exam_multi ('homogeneous coordinates conversion', 'apply', 0): tie
+final1 exam_single_rag vs exam_multi ('homogeneous transformations in robotics', 'apply', 0): tie
+final1 exam_single_rag vs exam_multi ('image formation & artifacts', 'apply', 0): a
+final1 exam_single_rag vs exam_multi ('image formation & artifacts', 'understand', 0): b
+final1 exam_single_rag vs exam_multi ('jacobian matrices & differential motion', 'analyze', 0): tie
+final1 exam_single_rag vs exam_multi ('jacobian matrices & differential motion', 'apply', 0): b
+final1 exam_single_rag vs exam_multi ('light propagation models', 'remember', 0): tie
+final1 exam_single_rag vs exam_multi ('map representation & topology', 'analyze', 0): tie
+final1 exam_single_rag vs exam_multi ('map representation & topology', 'understand', 0): tie
+final1 exam_single_rag vs exam_multi ('pinhole camera model & optics', 'analyze', 0): tie
+final1 exam_single_rag vs exam_multi ('pinhole camera model & optics', 'remember', 0): tie
+final1 exam_single_rag vs exam_multi ('points and lines at infinity', 'understand', 0): tie
+final1 exam_single_rag vs exam_multi ('projective geometry & vanishing points', 'apply', 0): tie
+final1 exam_single_rag vs exam_multi ('projective geometry & vanishing points', 'understand', 0): tie
+final1 exam_single_rag vs exam_multi ('robot control & navigation', 'apply', 0): tie
+final1 exam_single_rag vs exam_multi ('robot control & navigation', 'understand', 0): tie
+final1 exam_single_rag vs exam_multi ('robotic kinematics & dh parameters', 'apply', 0): tie
+final1 exam_single_rag vs exam_multi ('sensors (laser/lidar)', 'remember', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('2d/3d transformations and matrices', 'analyze', 0): a
+final2 exam_multi_iwf vs exam_single_rag ('2d/3d transformations and matrices', 'apply', 0): b
+final2 exam_multi_iwf vs exam_single_rag ('camera calibration: intrinsics and extrinsics', 'analyze', 0): a
+final2 exam_multi_iwf vs exam_single_rag ('camera calibration: intrinsics and extrinsics', 'apply', 0): a
+final2 exam_multi_iwf vs exam_single_rag ('camera calibration: intrinsics and extrinsics', 'understand', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('camera optics and light propagation', 'apply', 0): a
+final2 exam_multi_iwf vs exam_single_rag ('camera optics and light propagation', 'remember', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('feature extraction and object recognition', 'apply', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('feature extraction and object recognition', 'remember', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('homogeneous coordinates and projective geometry', 'apply', 0): a
+final2 exam_multi_iwf vs exam_single_rag ('homogeneous coordinates and projective geometry', 'understand', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('jacobians and differential motion', 'analyze', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('jacobians and differential motion', 'apply', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('lens aberrations and artifacts', 'apply', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('lens aberrations and artifacts', 'remember', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('map representation and topological decomposition', 'analyze', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('map representation and topological decomposition', 'understand', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('pinhole model and projection mapping', 'apply', 0): a
+final2 exam_multi_iwf vs exam_single_rag ('pinhole model and projection mapping', 'remember', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('robot motion planning and control', 'apply', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('robot motion planning and control', 'understand', 0): b
+final2 exam_multi_iwf vs exam_single_rag ('robotic kinematics and dh parameters', 'analyze', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('robotic kinematics and dh parameters', 'apply', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('robotic kinematics and dh parameters', 'understand', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('sensor characteristics and demosaicing', 'analyze', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('sensor characteristics and demosaicing', 'understand', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('sensors: laser range and lidar', 'remember', 0): b
+final2 exam_multi_iwf vs exam_single_rag ('sensors: laser range and lidar', 'understand', 0): b
+final2 exam_multi_iwf vs exam_single_rag ('vanishing points and infinity in projection', 'remember', 0): tie
+final2 exam_multi_iwf vs exam_single_rag ('vanishing points and infinity in projection', 'understand', 0): tie
+final2 exam_multi_iwf vs exam_multi ('2d/3d transformations and matrices', 'analyze', 0): tie
+final2 exam_multi_iwf vs exam_multi ('2d/3d transformations and matrices', 'apply', 0): tie
+final2 exam_multi_iwf vs exam_multi ('camera calibration: intrinsics and extrinsics', 'analyze', 0): a
+final2 exam_multi_iwf vs exam_multi ('camera calibration: intrinsics and extrinsics', 'apply', 0): a
+final2 exam_multi_iwf vs exam_multi ('camera calibration: intrinsics and extrinsics', 'understand', 0): b
+final2 exam_multi_iwf vs exam_multi ('camera optics and light propagation', 'apply', 0): tie
+final2 exam_multi_iwf vs exam_multi ('camera optics and light propagation', 'remember', 0): tie
+final2 exam_multi_iwf vs exam_multi ('feature extraction and object recognition', 'apply', 0): tie
+final2 exam_multi_iwf vs exam_multi ('feature extraction and object recognition', 'remember', 0): a
+final2 exam_multi_iwf vs exam_multi ('homogeneous coordinates and projective geometry', 'apply', 0): b
+final2 exam_multi_iwf vs exam_multi ('homogeneous coordinates and projective geometry', 'understand', 0): a
+final2 exam_multi_iwf vs exam_multi ('jacobians and differential motion', 'apply', 0): tie
+final2 exam_multi_iwf vs exam_multi ('lens aberrations and artifacts', 'apply', 0): tie
+final2 exam_multi_iwf vs exam_multi ('lens aberrations and artifacts', 'remember', 0): b
+final2 exam_multi_iwf vs exam_multi ('map representation and topological decomposition', 'analyze', 0): tie
+final2 exam_multi_iwf vs exam_multi ('map representation and topological decomposition', 'understand', 0): tie
+final2 exam_multi_iwf vs exam_multi ('pinhole model and projection mapping', 'apply', 0): tie
+final2 exam_multi_iwf vs exam_multi ('pinhole model and projection mapping', 'remember', 0): tie
+final2 exam_multi_iwf vs exam_multi ('robot motion planning and control', 'apply', 0): tie
+final2 exam_multi_iwf vs exam_multi ('robot motion planning and control', 'understand', 0): tie
+final2 exam_multi_iwf vs exam_multi ('robotic kinematics and dh parameters', 'analyze', 0): a
+final2 exam_multi_iwf vs exam_multi ('robotic kinematics and dh parameters', 'apply', 0): a
+final2 exam_multi_iwf vs exam_multi ('robotic kinematics and dh parameters', 'understand', 0): tie
+final2 exam_multi_iwf vs exam_multi ('sensor characteristics and demosaicing', 'analyze', 0): tie
+final2 exam_multi_iwf vs exam_multi ('sensor characteristics and demosaicing', 'understand', 0): tie
+final2 exam_multi_iwf vs exam_multi ('sensors: laser range and lidar', 'remember', 0): b
+final2 exam_multi_iwf vs exam_multi ('sensors: laser range and lidar', 'understand', 0): a
+final2 exam_multi_iwf vs exam_multi ('vanishing points and infinity in projection', 'remember', 0): tie
+final2 exam_multi_iwf vs exam_multi ('vanishing points and infinity in projection', 'understand', 0): tie
+final2 exam_single_rag vs exam_multi ('2d/3d transformations and matrices', 'analyze', 0): b
+final2 exam_single_rag vs exam_multi ('2d/3d transformations and matrices', 'apply', 0): a
+final2 exam_single_rag vs exam_multi ('camera calibration: intrinsics and extrinsics', 'analyze', 0): b
+final2 exam_single_rag vs exam_multi ('camera calibration: intrinsics and extrinsics', 'apply', 0): a
+final2 exam_single_rag vs exam_multi ('camera calibration: intrinsics and extrinsics', 'understand', 0): tie
+final2 exam_single_rag vs exam_multi ('camera optics and light propagation', 'apply', 0): b
+final2 exam_single_rag vs exam_multi ('camera optics and light propagation', 'remember', 0): tie
+final2 exam_single_rag vs exam_multi ('feature extraction and object recognition', 'apply', 0): tie
+final2 exam_single_rag vs exam_multi ('feature extraction and object recognition', 'remember', 0): a
+final2 exam_single_rag vs exam_multi ('homogeneous coordinates and projective geometry', 'apply', 0): b
+final2 exam_single_rag vs exam_multi ('homogeneous coordinates and projective geometry', 'understand', 0): tie
+final2 exam_single_rag vs exam_multi ('jacobians and differential motion', 'apply', 0): tie
+final2 exam_single_rag vs exam_multi ('lens aberrations and artifacts', 'apply', 0): tie
+final2 exam_single_rag vs exam_multi ('lens aberrations and artifacts', 'remember', 0): tie
+final2 exam_single_rag vs exam_multi ('map representation and topological decomposition', 'analyze', 0): tie
+final2 exam_single_rag vs exam_multi ('map representation and topological decomposition', 'understand', 0): a
+final2 exam_single_rag vs exam_multi ('pinhole model and projection mapping', 'apply', 0): tie
+final2 exam_single_rag vs exam_multi ('pinhole model and projection mapping', 'remember', 0): tie
+final2 exam_single_rag vs exam_multi ('robot motion planning and control', 'apply', 0): tie
+final2 exam_single_rag vs exam_multi ('robot motion planning and control', 'understand', 0): tie
+final2 exam_single_rag vs exam_multi ('robotic kinematics and dh parameters', 'analyze', 0): tie
+final2 exam_single_rag vs exam_multi ('robotic kinematics and dh parameters', 'apply', 0): tie
+final2 exam_single_rag vs exam_multi ('robotic kinematics and dh parameters', 'understand', 0): tie
+final2 exam_single_rag vs exam_multi ('sensor characteristics and demosaicing', 'analyze', 0): tie
+final2 exam_single_rag vs exam_multi ('sensor characteristics and demosaicing', 'understand', 0): tie
+final2 exam_single_rag vs exam_multi ('sensors: laser range and lidar', 'remember', 0): tie
+final2 exam_single_rag vs exam_multi ('sensors: laser range and lidar', 'understand', 0): tie
+final2 exam_single_rag vs exam_multi ('vanishing points and infinity in projection', 'remember', 0): tie
+final2 exam_single_rag vs exam_multi ('vanishing points and infinity in projection', 'understand', 0): a
+| A | B | slots | A wins | ties | B wins | win - loss rate (95% CI) |
+|---|---|---|---|---|---|---|
+| multi-agent + IWF critic | single agent + RAG | 58 | 11 | 41 | 6 | +0.09 [-0.05, +0.22] |
+| multi-agent + IWF critic | multi-agent (ours) | 56 | 10 | 36 | 10 | +0.00 [-0.16, +0.16] |
+| single agent + RAG | multi-agent (ours) | 56 | 8 | 40 | 8 | +0.00 [-0.14, +0.14] |
+
+A system wins a slot only if it wins with both orders; otherwise tie.
+

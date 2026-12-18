@@ -27,7 +27,8 @@ def sig(lo: float, hi: float) -> bool:
 
 
 def ci_en(v) -> str:
-    return f"{v[0]:+.2f} [{v[1]:+.2f}, {v[2]:+.2f}]"
+    z = lambda x: 0.0 if abs(x) < 0.005 else x  # noqa: E731  (no "-0.00")
+    return f"{z(v[0]):+.2f} [{z(v[1]):+.2f}, {z(v[2]):+.2f}]"
 
 
 def ci_fa(v) -> str:
@@ -81,11 +82,11 @@ def write(N: dict, gen: Path, root: Path, F: Path) -> None:
     facts_en.append(f"**Orchestration on top of the same retrieval is not measurably better.** Multi-agent − single+RAG = {ci_en(v)} "
                     f"({sgn(v)}, {nE} vs {nE} questions)"
                     + (f"; pairwise ({N['pairwise_source']}) {pr[0]} wins / {pr[1]} ties / {pr[2]} losses, net {ci_en(pr[3])} ({sgn(pr[3])})" if pr else "")
-                    + f". In the final run, multi-agent + critic − single+RAG = {ci_en(w)} ({sgn(w)}).")
+                    + f". In the final run{'s' if nruns > 1 else ''}, multi-agent + critic − single+RAG = {ci_en(w)} ({sgn(w)}).")
     facts_fa.append(f"\\textbf{{هماهنگی چندعاملی روی همان بازیابی، به‌طور قابل اندازه‌گیری بهتر نیست.}} چندعاملی منهای تک‌عامل + \\en{{RAG}}: "
                     f"{ci_fa(v)} و {sgf(v)}"
                     + (f"؛ در دوبه‌دو (اجراهای \\en{{{N['pairwise_source']}}}) {fa(pr[0])} برد، {fa(pr[1])} مساوی، {fa(pr[2])} باخت (خالص {ci_fa(pr[3])})" if pr else "")
-                    + f". در اجرای نهایی، چندعاملی + منتقد منهای تک‌عامل + \\en{{RAG}}: {ci_fa(w)} و {sgf(w)}.")
+                    + f". در {'اجراهای' if nruns > 1 else 'اجرای'} نهایی، چندعاملی + منتقد منهای تک‌عامل + \\en{{RAG}}: {ci_fa(w)} و {sgf(w)}.")
     # 3 critic
     d, sc = K["flaws_ci"], ck()
     tK = K["table"]
@@ -99,7 +100,7 @@ def write(N: dict, gen: Path, root: Path, F: Path) -> None:
                     f"سؤال‌های با کمتر از ۲ خطا از {fa(round(tK[M]['acceptable']))}٪ به {fa(round(tK[MC]['acceptable']))}٪، "
                     f"و میانگین ارزیاب {ci_fa(sc)} تغییر کرد که {sgf(sc)}.")
     # 4 final snapshot
-    facts_en.append(f"**Final run, four systems on one blueprint** ({nruns} run, 30 questions each): best mean *{best}* "
+    facts_en.append(f"**Final runs, four systems on one blueprint** ({nruns} run{'s' if nruns > 1 else ''}, 30 questions per system per run): best mean *{best}* "
                     f"{T[best]['mean']:.2f} (pass {T[best]['pass']:.0f}%); no-RAG {T[NR]['mean']:.2f} (pass {T[NR]['pass']:.0f}%).")
     facts_fa.append(f"\\textbf{{اجرای نهایی چهارسیستمی}} ({fa(nruns)} اجرا، ۳۰ سؤال برای هر سیستم): بهترین میانگین {FA[best]} "
                     f"{fa(format(T[best]['mean'], '.2f'))} (قبولی {fa(round(T[best]['pass']))}٪)؛ بدون \\en{{RAG}} "
@@ -111,10 +112,14 @@ def write(N: dict, gen: Path, root: Path, F: Path) -> None:
         kap, rho = ag["kappa"], ag["metrics"]["mean"]["rho"]
         facts_en.append(f"**Second evaluator (Gemma)** on {ag['n']} shared questions: Spearman ρ = {rho:.2f} on the mean score, "
                         f"pass/fail agreement {ag['pass_agree']:.0f}% (Cohen's κ = {kap:.2f}); system ranking "
-                        + ("unchanged." if rank_q == rank_g else "changes: " + " > ".join(rank_g) + "."))
+                        + ("unchanged." if rank_q == rank_g else
+                           "Qwen " + " > ".join(rank_q) + "; Gemma " + " > ".join(rank_g)
+                           + f" (Gemma means {', '.join(f'{ag['systems'][s]['gemma']:.2f}' for s in rank_g)})."))
         facts_fa.append(f"ارزیاب دوم (\\en{{Gemma}}) روی {fa(ag['n'])} سؤال: همبستگی رتبه‌ای {fa(f'{rho:.2f}')}، توافق قبول/رد "
                         f"{fa(round(ag['pass_agree']))}٪ (کاپا {fa(f'{kap:.2f}')})؛ ترتیب سیستم‌ها "
-                        + ("یکسان است." if rank_q == rank_g else "یکسان نیست."))
+                        + ("یکسان است." if rank_q == rank_g else
+                           "در \\en{Qwen}: " + "، ".join(FA[s] for s in rank_q) + "؛ در \\en{Gemma}: "
+                           + "، ".join(f"{FA[s]} ({fa(format(ag['systems'][s]['gemma'], '.2f'))})" for s in rank_g) + "."))
     head_fa = r"\begin{itemize}" + "".join(r"\item " + x for x in facts_fa) + r"\end{itemize}"
     tldr = "\n".join(f"- {x}" for x in facts_en)
     calls = {s: sum(T[s]["calls"]) / len(T[s]["calls"]) for s in SYS}
@@ -173,7 +178,7 @@ def write(N: dict, gen: Path, root: Path, F: Path) -> None:
         interp.append(r"\item \textbf{وابستگی به ارزیاب.} " + facts_fa[-1])
     else:
         interp.append(r"\item \textbf{وابستگی به ارزیاب سنجیده نشد.} قرار بود همهٔ سؤال‌های نهایی را \en{Gemma} هم نمره بدهد؛ "
-                      "به‌خاطر قطع اتصال به \en{GPU} انجام نشد. این مهم‌ترین کار باقی‌مانده پیش از هر ادعایی است.")
+                      r"به‌خاطر قطع اتصال به \en{GPU} انجام نشد. این مهم‌ترین کار باقی‌مانده پیش از هر ادعایی است.")
     interp.append(r"\item \textbf{نویز بین اجراها.} میانگین یک سیستم بین اجراها تا حدود ۰٫۱ یا بیشتر جابه‌جا می‌شود (شکل~\ref{fig:runs})، "
                   "یعنی به اندازهٔ اختلاف سیستم‌های با بازیابی با هم. به همین دلیل همه‌جا اجراها را تجمیع کردیم و فاصلهٔ اطمینان گزارش کردیم.")
     interp.append(r"\end{enumerate}")

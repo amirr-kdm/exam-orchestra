@@ -92,3 +92,32 @@ evaluator and the model swap therefore did not run. To still rest the conclusion
 the README pools every run scored by the same frozen evaluator: exp30 + exp30c + final1 (90 per system, three systems)
 and abl1 + abl2 + final1 for the critic (89 vs 88). All tables and figures are built by `scripts/make_report_assets.py`
 and verified by `scripts/check_numbers.py`.
+
+## final2, pairwise_final, rescore_gemma: 18 Dec 2026 (morning, after the tunnel was reopened)
+The client now waits for the server instead of failing (`WaitForServer` in `exam_orchestra/llm.py`), and the chain
+script skips finished stages. final2 was restarted at 08:54 UTC. At ~09:30 the internet dropped again: the ssh process
+stayed alive but its link was dead, so requests hung. The run paused at the call it was on and continued after the
+tunnel was reopened; no evaluation row failed (`scripts/repair_errors.py` found nothing to repair). From this a second
+fix: a timeout counts as a drop when a short health probe also fails.
+
+final2 (all 30/30, no errors):
+
+| system | mean | grounded | correct | distractors | Bloom | pass | calls | s |
+|---|---|---|---|---|---|---|---|---|
+| multi-agent | 4.42 | 4.63 | 4.67 | 3.93 | 4.63 | 80% | 68 | 278 |
+| multi-agent + IWF critic | 4.46 | 4.60 | 4.57 | 3.87 | 4.67 | 80% | 92 | 372 |
+| single + RAG | 4.33 | 4.50 | 4.43 | 3.87 | 4.60 | 80% | 30 | 156 |
+| single, no RAG | 4.35 | 4.37 | 4.53 | 3.73 | 4.73 | 77% | 1 | 41 |
+
+Every system scored lower than in final1 and no-RAG did not fall behind: run-to-run noise is as large as the
+differences between systems with retrieval, so the results pool runs.
+
+Pairwise on final1 + final2 (170 order-swapped judgements, no errors): critic vs single+RAG 11 / 41 / 6
+(net +0.09 [-0.05, +0.22]); critic vs multi 10 / 36 / 10; single+RAG vs multi 8 / 40 / 8. Mostly ties.
+
+Gemma re-scored all 240 final questions: same system order apart from the two multi-agent variants (Gemma means
+4.94 vs 4.94), but Gemma gives nearly everything full marks: pass/fail agreement 85%, Cohen's kappa 0.22,
+Spearman rho 0.27 on the mean. System-level conclusions hold; per-question scores are evaluator-dependent.
+
+`scripts/bootstrap_ci.py` now reseeds per comparison, so its CIs equal those in the README (before, the 2nd and later
+comparisons continued one random stream and differed by ~0.01).

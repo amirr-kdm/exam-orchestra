@@ -1,0 +1,482 @@
+[
+ {
+  "id": "b41f62e2",
+  "topic": "Camera Optics and Light Propagation",
+  "bloom": "remember",
+  "stem": "According to the models for light propagation, which model describes light as traveling in rays from light sources?",
+  "options": [
+   "Wave optics",
+   "Geometric optics",
+   "Quantum optics",
+   "Maxwell's equations"
+  ],
+  "answer_index": 1,
+  "explanation": "The course material states that in geometric or ray optics, light propagation is described by rays from the light sources.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "e6a7fa68",
+  "topic": "Camera Optics and Light Propagation",
+  "bloom": "apply",
+  "stem": "If a camera uses an extremely long exposure time while the robot is moving quickly, what is the most likely visual result?",
+  "options": [
+   "The image will be darker due to less light reaching the sensor.",
+   "The image will show increased motion blur.",
+   "The colors will become desaturated due to pixel bleeding.",
+   "The image will exhibit vignetting at the edges."
+  ],
+  "answer_index": 1,
+  "explanation": "Long exposure time leads to motion blur.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "b1ef43c0",
+  "topic": "Sensor Characteristics and Demosaicing",
+  "bloom": "understand",
+  "stem": "What is the primary purpose of the demosaicing process in a single-chip camera?",
+  "options": [
+   "To separate light into red, green, and blue channels using a beam splitter.",
+   "To increase the shutter speed to prevent motion blur.",
+   "To interpolate missing color values to obtain RGB values for all pixels.",
+   "To reduce lens errors by limiting the distance from the optical axis."
+  ],
+  "answer_index": 2,
+  "explanation": "Demosaicing is the process of interpolating the missing color values to obtain RGB values for all pixels.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "71945f49",
+  "topic": "Sensor Characteristics and Demosaicing",
+  "bloom": "analyze",
+  "stem": "Compare a three-chip camera to a single-chip camera. Which statement correctly identifies a functional difference?",
+  "options": [
+   "Three-chip cameras use interpolation, whereas single-chip cameras use a beam splitter.",
+   "Single-chip cameras use separate filters for red, green, and blue via a beam splitter.",
+   "Three-chip cameras use a beam splitter to separate light into three colors before reaching the chips.",
+   "Single-chip cameras do not require demosaicing because they capture full RGB per pixel."
+  ],
+  "answer_index": 2,
+  "explanation": "In a three-chip camera, light is separated with a beam splitter into red, green, and blue components for separate chips.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "f7637a8e",
+  "topic": "Lens Aberrations and Artifacts",
+  "bloom": "remember",
+  "stem": "Which phenomenon is defined as the combination of spherical aberration and astigmatism when rays strike the lens at an angle to the optical axis?",
+  "options": [
+   "Vignetting",
+   "Comatic aberration",
+   "Rolling shutter",
+   "Demosaimng"
+  ],
+  "answer_index": 1,
+  "explanation": "Comatic aberration (coma) is the combination of spherical aberration and astigmatism when incoming rays strike the lens at an angle to the optical axis.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "aef7686a",
+  "topic": "Lens Aberrations and Artifacts",
+  "bloom": "apply",
+  "stem": "A photographer wants to minimize the error caused by a lens where the error increases with distance from the optical axis. Which adjustment should they make?",
+  "options": [
+   "Increase the aperture size.",
+   "Decrease the aperture size.",
+   "Increase the exposure time.",
+   "Use a faster shutter speed."
+  ],
+  "answer_index": 1,
+  "explanation": "The aperture limits the maximum distance from the optical axis where lens errors increase; therefore, reducing the aperture (smaller pinhole) reduces these errors.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "2107a36c",
+  "topic": "Homogeneous Coordinates and Projective Geometry",
+  "bloom": "understand",
+  "stem": "In homogeneous coordinates, how is an n-dimensional Euclidean point represented?",
+  "options": [
+   "Using an n-dimensional vector with the last element set to 0.",
+   "Using an n+1 dimensional vector where the (n+1)th dimension is set to 1.",
+   "Using an n-1 dimensional vector to represent projection.",
+   "Using a vector where all dimensions are scaled by the distance to the origin."
+  ],
+  "answer_index": 1,
+  "explanation": "Homogeneous coordinates use an n+1 dimensional vector to represent the n-dimensional Euclidean point, setting the (n+1)th dimension to 1.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "a2334a6f",
+  "topic": "Homogeneous Coordinates and Projective Geometry",
+  "bloom": "apply",
+  "stem": "Given a 2D Euclidean point $(x, y)$, what is its corresponding representation in homogeneous coordinates?",
+  "options": [
+   "$(x, y, 0)$",
+   "$(1, x, y)$",
+   "$(x, y, 1)$",
+   "$(x/y, 1, 1)$"
+  ],
+  "answer_index": 2,
+  "explanation": "To represent a Euclidean point in H.C., you set the $n+1$ dimension to the value 1.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "f242d98b",
+  "topic": "Vanishing Points and Infinity in Projection",
+  "bloom": "remember",
+  "stem": "In the context of homogeneous coordinates, what is true about all lines that pass through the point at infinity $(0, 0, 1)^T$?",
+  "options": [
+   "They are all perpendicular to each other.",
+   "They are all parallel to each other.",
+   "They all intersect at the origin.",
+   "They represent the horizon line of the camera."
+  ],
+  "answer_index": 1,
+  "explanation": "All lines that pass through a specific point at infinity are parallel to each other.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "25d74b72",
+  "topic": "Vanishing Points and Infinity in Projection",
+  "bloom": "understand",
+  "stem": "What does it mean for two lines to meet at a point at infinity in a projective geometry context?",
+  "options": [
+   "The lines are intersecting at the camera origin.",
+   "The lines are perpendicular to the optical axis.",
+   "The lines are parallel to each and meet at a point with $w=0$.",
+   "The lines have become 3D objects."
+  ],
+  "answer_index": 2,
+  "explanation": "All parallel lines meet at one point at infinity (where the homogeneous coordinate $w$ is zero).",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "da9784f2",
+  "topic": "2D/3D Transformations and Matrices",
+  "bloom": "apply",
+  "stem": "If you are performing a projective transformation using a matrix $H$, what property must this matrix possess?",
+  "options": [
+   "It must be a rotation matrix.",
+   "It must be an invertible linear mapping of homogeneous vectors.",
+   "It must be a diagonal matrix representing scale only.",
+   "It must have a determinant of zero."
+  ],
+  "answer_index": 1,
+  "explanation": "A projective transformation is an invertible linear mapping of homogeneous vectors to homogeneous vectors via a matrix.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "fc7a51f3",
+  "topic": "2D/3D Transformations and Matrices",
+  "bloom": "analyze",
+  "stem": "When examining a hierarchical taxonomy of 2D transformations, how does a rotation differ from a translation in terms of its effect on the coordinate system?",
+  "options": [
+   "Rotation is a non-linear transformation, while translation is linear.",
+   "Translation changes the origin, whereas rotation changes the orientation/axes direction.",
+   "Rotation preserves length but translation does not.",
+   "Both are types of projective transformations that do not preserve straight lines."
+  ],
+  "answer_index": 1,
+  "explanation": "In the context of geometric transformations, translations move the origin, while rotations change the axes' directions (orientation).",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "bac2e113",
+  "topic": "Camera Calibration: Intrinsics and Extrinsics",
+  "bloom": "understand",
+  "stem": "In the camera mapping process, which parameter set describes the transformation from the world coordinate system to the camera coordinate system?",
+  "options": [
+   "Intrinsic parameters",
+   "Extrinsic parameters",
+   "Demosaicing parameters",
+   "Albedo parameters"
+  ],
+  "answer_index": 1,
+  "explanation": "Extrinsics represent the transformation from the world coordinate system to the camera coordinate system.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "7caad679",
+  "topic": "Camera Calibration: Intrinsics and Extrinsics",
+  "bloom": "apply",
+  "stem": "A technician is setting up a camera. They have defined the rotation and translation that moves the world origin to the camera center. Which part of the calibration matrix have they completed?",
+  "options": [
+   "Intrinsic parameters",
+   "Extrinsic parameters",
+   "The focal length calculation",
+   "The principal point adjustment"
+  ],
+  "answer_index": 1,
+  "explanation": "Defining the transformation from world coordinates to the camera center (origin of the camera c.s.) is the definition of extrinsic parameters.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "fdc9b0d0",
+  "topic": "Camera Calibration: Intrinsics and Extrinsics",
+  "bloom": "analyze",
+  "stem": "If a calibration matrix includes scale differences ($m$) in $x$ and $y$, which type of camera model is being described?",
+  "options": [
+   "An ideal pinhole camera.",
+   "A camera with only rotation and translation (extrinsic).",
+   "An affine camera including scale and potentially shear.",
+   "A purely non-linear camera model."
+  ],
+  "answer_index": 2,
+  "explanation": "The inclusion of scale differences ($m$) in $x$ and $y$, along with possible shear compensation, refers to an affine camera model.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "c67b8b5d",
+  "topic": "Pinhole Model and Projection Mapping",
+  "bloom": "remember",
+  "stem": "Which of the following is a property of the Pinhole Camera Model?",
+  "options": [
+   "It is length-preserving.",
+   "It is not length-preserving (size is inversely proportional to distance).",
+   "It maps straight lines to curves.",
+   "It preserves the area of objects."
+  ],
+  "answer_index": 1,
+  "explanation": "The pinhole camera is not length-preserving; the size of objects is inversely proportional to the distance.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "a0e96042",
+  "topic": "Pinhole Model and Projection Mapping",
+  "bloom": "apply",
+  "stem": "If a point in the camera coordinate system has coordinates $(0, 0, c)$ where $c < 0$, what does this represent in the context of the image plane?",
+  "options": [
+   "The point is at the center of the sensor.",
+   "The point is on the image plane behind the camera origin.",
+   "The point is at infinity.",
+   "The point is part of the extrinsic transformation."
+  ],
+  "answer_index": 1,
+  "explanation": "In the provided example, $(0, 0, c)$ with $c < 0$ represents a point on the image plane relative to the camera origin.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "008b29fb",
+  "topic": "Robotic Kinematics and DH Parameters",
+  "bloom": "understand",
+  "stem": "What does 'Forward Kinematics' calculate in a robotic system?",
+  "options": [
+   "The joint velocities required for a specific end-effector velocity.",
+   "The mapping from joint parameters to the end-effector position/orientation.",
+   "The forces required at each link to move the robot.",
+   "The path planning from an initial point to a goal point."
+  ],
+  "answer_index": 1,
+  "explanation": "Forward Kinematics refers to the process of calculating the pose of the end-effector based on the joint parameters (link transformations).",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "2ac09c5e",
+  "topic": "Robotic Kinematics and DH Parameters",
+  "bloom": "apply",
+  "stem": "In a robotic chain where $T_i$ represents the transformation of link $i$, how is the total transformation from link 0 to link $N$ calculated?",
+  "options": [
+   "$T = T_0 + T_1 + ... + T_n$",
+   "$T = T_0 \\times T_1 \\times ... \\times T_{N-1}$",
+   "$T = T_N / T_0$",
+   "$T = \\text{det}(T_0 ... T_N)$"
+  ],
+  "answer_index": 1,
+  "explanation": "The total transformation is obtained by the product of the individual link transformations: $T = T_0 T_1 ... T_{N-1}$.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "743da398",
+  "topic": "Robotic Kinematics and DH Parameters",
+  "bloom": "analyze",
+  "stem": "A robot reaches a 'Kinematic Singularity'. What is the physical consequence of this state?",
+  "options": [
+   "The robot gains extra degrees of freedom.",
+   "The robot's end-effector loses the ability to move in or rotate about certain directions.",
+   "The robot's movement becomes perfectly linear.",
+   "The joint velocities become zero and cannot be increased."
+  ],
+  "answer_index": 1,
+  "explanation": "At a kinematic singularity, the effector loses the ability to move in a direction or to rotate about a direction (the determinant of the Jacobian is 0).",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "658d0670",
+  "topic": "Jacobians and Differential Motion",
+  "bloom": "apply",
+  "stem": "If you are calculating the relationship between joint velocities and the resulting linear/angular velocity of the end-effector, which mathematical tool are you using?",
+  "options": [
+   "The Pinhole Model",
+   "The Jacobian matrix",
+   "The DLT algorithm",
+   "The DH Parameters"
+  ],
+  "answer_index": 1,
+  "explanation": "The Jacobian relates joint velocities to the linear and angular velocities of the robot's end-effector.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "90eff701",
+  "topic": "Jacobians and Differential Motion",
+  "bloom": "analyze",
+  "stem": "What happens to the determinant of the Jacobian matrix ($J$) as a robot approaches a singularity?",
+  "options": [
+   "It approaches infinity.",
+   "It approaches zero.",
+   "It remains constant regardless of configuration.",
+   "It becomes equal to the scale factor $m$."
+  ],
+  "answer_index": 1,
+  "explanation": "A kinematic singularity is characterized by $\\text{det}(J) = 0$, meaning as it approaches singularity, the determinant approaches zero.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "94be53d0",
+  "topic": "Robot Motion Planning and Control",
+  "bloom": "understand",
+  "stem": "In Probabilistic Roadmap (PRM) planning, why is the method considered effective?",
+  "options": [
+   "It guarantees the shortest possible path.",
+   "Because most feasible spaces verify good geometric visibility properties where every configuration 'sees' a fraction of the space.",
+   "It uses only topological decomposition to find nodes.",
+   "It avoids all kinematic singularities by design."
+  ],
+  "answer_index": 1,
+  "explanation": "PRM works because most feasible spaces have good geometric (visibility) properties, allowing configurations to see a significant fraction of the space.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "6a55abfa",
+  "topic": "Robot Motion Planning and Control",
+  "bloom": "apply",
+  "stem": "When planning a path for a robot, if an intermediate point $C$ is found to be 'unreachable', what does this imply about the Cartesian planning?",
+  "options": [
+   "The start and goal points are also unreachable.",
+   "The path is valid but inefficient.",
+   "There are difficulties in the Cartesian planning due to obstacles or constraints.",
+   "The robot has reached a singularity."
+  ],
+  "answer_index": 2,
+  "explanation": "Even if initial and goal points are reachable, intermediate points may be unreachable, presenting difficulties in Cartesian planning.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "86bb81b6",
+  "topic": "Sensors: Laser Range and LiDAR",
+  "bloom": "remember",
+  "stem": "Which of the following is an example of a robot used for planet exploration as shown in the course material?",
+  "options": [
+   "Castor Wheel robot",
+   "Europa Robot",
+   "Pinhole Camera",
+   "Demosaicing sensor"
+  ],
+  "answer_index": 1,
+  "explanation": "The 'Europa Robot' is specifically mentioned in the context of obstacle and terrain detection/planet exploration.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "64150721",
+  "topic": "Sensors: Laser Range and LiDAR",
+  "bloom": "understand",
+  "stem": "What is a primary challenge when a robot approaches a singularity during motion?",
+  "options": [
+   "Loss of sensor resolution.",
+   "Some joint velocities may cause deviations or difficulties in control.",
+   "The camera will experience rolling shutter effects.",
+   "The albedo of the terrain becomes impossible to measure."
+  ],
+  "answer_index": 1,
+  "explanation": "Approaching singularities can cause certain joint velocities to lead to deviations or control difficulties.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "433bd920",
+  "topic": "Map Representation and Topological Decomposition",
+  "bloom": "understand",
+  "stem": "In a topological decomposition of a map, what do 'nodes' and 'edges' represent?",
+  "options": [
+   "Nodes are pixels; edges are boundaries.",
+   "Nodes represent locations; edges represent connectivity.",
+   "Nodes represent sensors; edges represent data streams.",
+   "Nodes represent rotation; edges represent translation."
+  ],
+  "answer_index": 1,
+  "explanation": "In topological decomposition, nodes represent locations and edges represent connectivity.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "0da41038",
+  "topic": "Map Representation and Topological Decomposition",
+  "bloom": "analyze",
+  "stem": "How does the use of SIFT features relate to automatic map building in a topological context?",
+  "options": [
+   "SIFT is used to calculate the Jacobian.",
+   "SIFT features are used to identify landmarks for constructing the topological map.",
+   "SIFT helps in calculating the intrinsic camera parameters.",
+   "SIFT is only used for demosaicing single-chip cameras."
+  ],
+  "answer_index": 1,
+  "explanation": "The course material indicates that SIFT features can be used in the automatic building of topological maps.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "41096d07",
+  "topic": "Feature Extraction and Object Recognition",
+  "bloom": "remember",
+  "stem": "Which algorithm is specifically mentioned for line extraction from 2D range data?",
+  "options": [
+   "RANSAC",
+   "Demosaicing",
+   "DH Parameters",
+   "Cramer's Rule"
+  ],
+  "answer_index": 0,
+  "explanation": "Algorithm 4: RANSAC is described as being used for line extraction from 2D range data.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "bda83fe9",
+  "topic": "Feature Extraction and Object Recognition",
+  "bloom": "apply",
+  "stem": "If you are trying to extract lines from a set of 2D points using an iterative method that seeks to find the best model, which algorithm would you implement?",
+  "options": [
+   "Bilinear interpolation",
+   "RANSAC",
+   "Forward Kinematics",
+   "The Pinhole Model"
+  ],
+  "answer_index": 1,
+  "explanation": "RANSAC is used for tasks like line extraction from 2D range data.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ }
+]

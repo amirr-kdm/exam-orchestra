@@ -1,0 +1,22 @@
+{'system': 'multi-agent (ours) [final1]', 'requested': 30, 'delivered': 30, 'mean_score': 4.93, 'grounded': 5.0, 'correct_answer': 5.0, 'distractors': 4.63, 'bloom_match': 5.0, 'bloom_mix': 're5 un8 ap12 an5', 'topics': 20, 'pass_rate': 1.0, 'llm_calls': 0, 'tokens': 0, 'seconds': 0}
+{'system': 'single agent + RAG [final1]', 'requested': 30, 'delivered': 30, 'mean_score': 4.89, 'grounded': 4.87, 'correct_answer': 4.87, 'distractors': 4.7, 'bloom_match': 5.0, 'bloom_mix': 're5 un7 ap11 an7', 'topics': 17, 'pass_rate': 0.97, 'llm_calls': 0, 'tokens': 0, 'seconds': 0}
+{'system': 'single agent, no RAG [final1]', 'requested': 30, 'delivered': 30, 'mean_score': 4.76, 'grounded': 4.8, 'correct_answer': 4.8, 'distractors': 4.4, 'bloom_match': 4.83, 'bloom_mix': 're5 un7 ap11 an7', 'topics': 17, 'pass_rate': 0.9, 'llm_calls': 0, 'tokens': 0, 'seconds': 0}
+{'system': 'multi-agent + IWF critic [final1]', 'requested': 30, 'delivered': 30, 'mean_score': 4.93, 'grounded': 5.0, 'correct_answer': 5.0, 'distractors': 4.67, 'bloom_match': 5.0, 'bloom_mix': 're5 un8 ap10 an7', 'topics': 19, 'pass_rate': 1.0, 'llm_calls': 0, 'tokens': 0, 'seconds': 0}
+{'system': 'multi-agent (ours) [final2]', 'requested': 30, 'delivered': 30, 'mean_score': 4.95, 'grounded': 5.0, 'correct_answer': 5.0, 'distractors': 4.8, 'bloom_match': 5.0, 'bloom_mix': 're6 un8 ap11 an5', 'topics': 15, 'pass_rate': 1.0, 'llm_calls': 0, 'tokens': 0, 'seconds': 0}
+{'system': 'single agent + RAG [final2]', 'requested': 30, 'delivered': 30, 'mean_score': 4.91, 'grounded': 4.97, 'correct_answer': 4.83, 'distractors': 4.8, 'bloom_match': 5.0, 'bloom_mix': 're6 un8 ap10 an6', 'topics': 14, 'pass_rate': 0.93, 'llm_calls': 0, 'tokens': 0, 'seconds': 0}
+{'system': 'single agent, no RAG [final2]', 'requested': 30, 'delivered': 30, 'mean_score': 4.8, 'grounded': 4.8, 'correct_answer': 4.9, 'distractors': 4.3, 'bloom_match': 5.0, 'bloom_mix': 're6 un8 ap10 an6', 'topics': 14, 'pass_rate': 0.97, 'llm_calls': 0, 'tokens': 0, 'seconds': 0}
+{'system': 'multi-agent + IWF critic [final2]', 'requested': 30, 'delivered': 30, 'mean_score': 4.94, 'grounded': 5.0, 'correct_answer': 5.0, 'distractors': 4.7, 'bloom_match': 5.0, 'bloom_mix': 're6 un8 ap10 an6', 'topics': 14, 'pass_rate': 1.0, 'llm_calls': 0, 'tokens': 0, 'seconds': 0}
+| system | requested | delivered | mean_score | grounded | correct_answer | distractors | bloom_match | bloom_mix | topics | pass_rate | llm_calls |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| multi-agent (ours) [final1] | 30 | 30 | 4.93 | 5.0 | 5.0 | 4.63 | 5.0 | re5 un8 ap12 an5 | 20 | 1.0 | 0 |
+| single agent + RAG [final1] | 30 | 30 | 4.89 | 4.87 | 4.87 | 4.7 | 5.0 | re5 un7 ap11 an7 | 17 | 0.97 | 0 |
+| single agent, no RAG [final1] | 30 | 30 | 4.76 | 4.8 | 4.8 | 4.4 | 4.83 | re5 un7 ap11 an7 | 17 | 0.9 | 0 |
+| multi-agent + IWF critic [final1] | 30 | 30 | 4.93 | 5.0 | 5.0 | 4.67 | 5.0 | re5 un8 ap10 an7 | 19 | 1.0 | 0 |
+| multi-agent (ours) [final2] | 30 | 30 | 4.95 | 5.0 | 5.0 | 4.8 | 5.0 | re6 un8 ap11 an5 | 15 | 1.0 | 0 |
+| single agent + RAG [final2] | 30 | 30 | 4.91 | 4.97 | 4.83 | 4.8 | 5.0 | re6 un8 ap10 an6 | 14 | 0.93 | 0 |
+| single agent, no RAG [final2] | 30 | 30 | 4.8 | 4.8 | 4.9 | 4.3 | 5.0 | re6 un8 ap10 an6 | 14 | 0.97 | 0 |
+| multi-agent + IWF critic [final2] | 30 | 30 | 4.94 | 5.0 | 5.0 | 4.7 | 5.0 | re6 un8 ap10 an6 | 14 | 1.0 | 0 |
+| multi-agent (ours) [pooled] | 60 | 60 | 4.94 | 5.0 | 5.0 | 4.72 | 5.0 | re11 un16 ap23 an10 | 34 | 1.0 | 0 |
+| single agent + RAG [pooled] | 60 | 60 | 4.9 | 4.92 | 4.85 | 4.75 | 5.0 | re11 un15 ap21 an13 | 31 | 0.95 | 0 |
+| single agent, no RAG [pooled] | 60 | 60 | 4.78 | 4.8 | 4.85 | 4.35 | 4.92 | re11 un15 ap21 an13 | 31 | 0.93 | 0 |
+| multi-agent + IWF critic [pooled] | 60 | 60 | 4.94 | 5.0 | 5.0 | 4.68 | 5.0 | re11 un16 ap20 an13 | 32 | 1.0 | 0 |

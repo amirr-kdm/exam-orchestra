@@ -130,3 +130,10 @@ Idea from related work (Calgary ASEE 2026: 19-item IWF rubric; Wang et al. SIGCS
 - **The critic can introduce errors.** In final1 the reviser, asked only to remove the word "only", turned a
   distractor into a second correct answer; the judge caught it in the next round. A rule-based critic is only
   safe inside a loop that still has a judge.
+
+- **A dropped connection should pause a run, not end it.** Losing the tunnel cost the whole second final run once.
+  The client now resends the same request when the server comes back. A tunnel can also die *silently* (the ssh process
+  lives, requests hang): treat a timeout as a drop only if a quick health probe also fails, otherwise a slow reply
+  would wait forever. On the client side, `ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=3` makes a dead link
+  exit instead of hang.
+- **One random stream shared by several CIs makes them depend on the file.** Reseed per comparison.
