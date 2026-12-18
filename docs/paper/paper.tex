@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,graphicx,booktabs,xcolor,array,enumitem,caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec,fancyhdr}
+
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{soft}{HTML}{EEF3F8}
+\definecolor{sig}{HTML}{1F4E79}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{accent}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.1ex}{0.5ex}
+\captionsetup{font=small,labelfont={bf,color=accent},margin=4pt}
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\parskip}{2pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{gray}A. Khadempir \,·\, exam-orchestra}
+\fancyhead[R]{\footnotesize\color{gray}Technical report, December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\newcommand{\s}[1]{\textbf{#1}}           % significant: CI excludes 0
+\newcommand{\sys}[1]{\textsc{#1}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\color{accent}\rule{\linewidth}{1.2pt}}\\[8pt]
+{\LARGE\bfseries Does Orchestration Pay Off?\\[3pt]
+\Large A Multi-Agent System for Grounded Multiple-Choice Exams\\ from Course Slides, Evaluated against Single-Agent Baselines\par}
+\vspace{6pt}{\color{accent}\rule{\linewidth}{1.2pt}}\\[12pt]
+{\large\bfseries Amirreza Khadempir}\\[3pt]
+{\normalsize Department of Computer Engineering, Ferdowsi University of Mashhad, Iran}\\[2pt]
+{\small Code, data and every result: \url{https://github.com/amirr-kdm/exam-orchestra}}\\[2pt]
+{\small December 2026}
+\end{center}
+\vspace{4pt}
+
+\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\vspace{4pt}
+\textbf{\color{accent}Abstract.}\;
+Large language models (LLMs) can write multiple-choice questions, but a single prompt produces questions that drift
+from the course, mark a wrong option as correct, accept two correct options and give the answer away through surface
+cues. We present \emph{exam-orchestra}, a LangGraph multi-agent system in which a planner, parallel retrieval-grounded
+generators, an evidence-only judge, a reviser and a rule-based item-writing-flaw (IWF) critic turn course slides into
+an auditable exam where every question cites the slide it came from. The whole system runs on local open-weight
+models (Gemma~4 26B, Qwen3.8 27B) on a single 24\,GB GPU. We compare it with two single-agent baselines on a shared exam
+blueprint, using a frozen rubric evaluator from a different model family, order-swapped pairwise judgements, a second
+evaluator, ten rule-based flaw detectors and bootstrap confidence intervals. On a 919-page robotics course
+(120 questions per system), \textbf{retrieval} gives the clear gain over no retrieval (+0.17 [+0.03, +0.31] on a 1--5
+scale), while \textbf{orchestration on top of the same retrieval is not measurably better} (+0.06 [$-$0.08, +0.20]) at
+2.3--3.1$\times$ the LLM calls. The rule-based critic cuts flaws per question from 0.62 to 0.18 without lowering quality,
+but only together with the LLM judge: without it, rewrites introduce errors nobody catches. Finally, a ``test-wise
+student'' check shows that the models place the correct answer almost always in A or B (always answering B scores up
+to 77\%), a bias that rubric scores miss entirely and that deterministic option shuffling removes.
+\vspace{4pt}}}
+
+\section{Introduction}
+Writing good multiple-choice questions (MCQs) is slow, and teachers who use LLMs often spend more time checking the
+output than they would have spent writing. The failure modes are well known: questions that are not supported by the
+course material, wrong or double correct answers, and \emph{item-writing flaws} such as the correct option being the
+longest one or repeating a word from the stem~\cite{haladyna2002}. A natural response is to split the job across
+several specialised agents that plan, write, check and repair. Multi-agent systems are, however, expensive and harder
+to debug, and it is rarely measured whether they beat a single well-prompted agent that has the \emph{same}
+retrieval.
+
+This report asks exactly that question, under controlled conditions, and makes the following contributions:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{A grounded multi-agent MCQ generator} (Section~\ref{sec:system}) with a judge that sees \emph{only} the
+cited evidence, an option-by-option correctness check, a rule-based IWF critic, replanning of uncovered topics,
+and Moodle export. Every decision is stored in a trace.
+\item \textbf{A fair comparison protocol} (Section~\ref{sec:setup}): all systems share one exam blueprint and are scored
+against the Bloom level they were asked for, by a frozen evaluator of a different model family, with pairwise
+comparison, a second evaluator and bootstrap confidence intervals.
+\item \textbf{Findings} (Section~\ref{sec:results}): retrieval matters, orchestration does not measurably add on
+average scores, the critic needs the judge, and the generated exams carry a strong answer-position bias.
+\end{enumerate}
+
+\section{Related work}
+Retrieval-augmented generation~\cite{lewis2020rag} grounds an LLM in an external corpus; we combine BM25~\cite{bm25}
+with dense embeddings through reciprocal rank fusion~\cite{rrf}. Using an LLM as a judge is common but biased
+toward the position in which answers are shown~\cite{wang2023fair,zheng2023judge} and toward the judge's own
+generations~\cite{panickssery2024}; we therefore evaluate with a different model family, swap the order in pairwise
+comparisons and freeze the evaluator's prompt. Iterative refinement with feedback~\cite{madaan2023selfrefine} motivates
+our judge--reviser loop. The IWF rules follow the item-writing guidelines of Haladyna et al.~\cite{haladyna2002},
+and cognitive levels follow the revised Bloom taxonomy~\cite{bloom2001}.
+
+\section{System}\label{sec:system}
+Figure~\ref{fig:arch} shows the pipeline. Slides (PDF) are split into chunks tagged with file and page; picture-only
+slides are described by a vision model. The \textbf{planner} reads an overview sampled from every deck and writes the
+\emph{blueprint}: topics, number of questions per topic (at most two) and Bloom levels. For each blueprint slot a
+\textbf{generator} retrieves its own evidence (top-4 chunks) and writes one question that cites the chunks it used;
+slots run in parallel. The \textbf{judge} sees only the cited chunks. It first decides for every option whether it
+answers the question, then solves the question itself, and only then scores five criteria (grounded, correct answer,
+clarity, distractor quality, Bloom match) from 1 to 5. A second correct option, or a disagreement between its own answer
+and the marked one, fails the question. A rejected question goes to the \textbf{reviser} with the judge's feedback,
+at most twice. Accepted questions pass the \textbf{IWF critic}, a set of ten rules that needs no LLM
+(Table~\ref{tab:iwf_rules}); if a rule fires, the question is sent back once with a concrete fix. Finally, code removes
+near-duplicates, and the planner replans topics that ended up uncovered.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{../img/architecture_flow.png}
+\caption{Architecture of exam-orchestra. The dashed box is the per-question loop, run in parallel for every slot of
+the blueprint. The evaluator is outside the system and never influences generation.}
+\label{fig:arch}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{The ten rule-based item-writing-flaw detectors used by the critic and as an evaluation metric.}
+\label{tab:iwf_rules}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Flaw & Rule \\\midrule
+absolute terms & an option uses \emph{always, never, only, completely}, \dots \\
+vague terms & an option uses \emph{often, usually}, \dots \\
+negative stem & the stem contains NOT, EXCEPT, \dots \\
+longest option correct & the correct option is $\geq 1.5\times$ the mean length of the others \\
+word repeat (clang clue) & a content word of the stem appears in the correct option and in no distractor \\
+convergence & the correct option shares the most words with the other options \\
+all/none of the above & an option is ``all/none of the above'' (or ``both/neither'') \\
+lost sequence & numeric options are not in order \\
+duplicate options & two options are identical after normalisation \\
+answer in stem & the correct option appears verbatim in the stem \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Implementation.} The agents are LangGraph nodes; fan-out to parallel generators uses LangGraph's
+\texttt{Send}. All models run locally through Ollama on one 24\,GB GPU: Gemma~4 26B for every agent (roles differ by prompt
+and temperature), \texttt{embeddinggemma} for dense retrieval, and Qwen3.8 27B as the evaluator. Long experiments run
+over an SSH tunnel; a custom HTTP transport waits for the server and resends the same request after a dropped
+connection, so a run survives a network outage without losing work. The code has 41 offline tests that replace the LLM
+with a scripted fake.
+
+\section{Experimental setup}\label{sec:setup}
+\paragraph{Data.} The slides of a university course, \emph{Principles of Robot Design}: 4 English PDF decks, 919 pages,
+358 of them picture-only, giving 298 chunks.
+
+\paragraph{Systems.} Four systems receive the \emph{same} blueprint, taken from the planner's first round:
+\begin{itemize}[leftmargin=*]
+\item \sys{multi-agent}: planner, parallel generators, judge/revise loop and replanning;
+\item \sys{multi-agent + critic}: the same, with the rule-based IWF critic in the loop;
+\item \sys{single + RAG}: the same grounded generator, one call per slot, no judge, reviser or replanning;
+\item \sys{single, no RAG}: one call writes the whole exam from a slide overview.
+\end{itemize}
+Sharing the blueprint is essential. In an early comparison without it, the one-call baseline wrote only easy recall
+questions and ``won''; each question is therefore scored against the Bloom level it was asked for.
+
+\paragraph{Measurements.} (1)~A \textbf{frozen rubric evaluator}, Qwen3.8 27B, a different model family than the Gemma
+writer, scoring the same five criteria; its prompt was frozen before the final experiments so that changes to the in-loop
+judge never move the ruler. A question passes if its mean, grounded and correct-answer scores are all $\geq 4$.
+(2)~\textbf{Pairwise comparison}: the evaluator sees two systems' questions for the same slot, twice with the order
+swapped; a win counts only if it wins in both orders. (3)~A \textbf{second evaluator}, Gemma~4 26B, re-scores the same
+questions. (4)~The ten \textbf{rule-based flaws}. (5)~A \textbf{test-wise student}: the accuracy of answering from the
+look of the options alone. Every difference is reported with a bootstrap 95\% confidence interval~\cite{efron1993}
+(10{,}000 resamples); \textbf{bold} marks intervals that exclude zero.
+
+\section{Results}\label{sec:results}
+\subsection{Retrieval helps; orchestration on top of it is not measurably better}
+Table~\ref{tab:main} pools four runs (exp30, exp30c, final1, final2; 120 questions per system), each with one shared
+blueprint. The multi-agent system is significantly better than the system without retrieval, mainly in grounding and
+Bloom match, but its advantage over the single agent with the same retrieval is small and not significant.
+Order-swapped pairwise judgements agree (Table~\ref{tab:pairwise}): most slot pairs are ties and wins balance out.
+
+\begin{table}[t]
+\centering\small
+\caption{Frozen evaluator (Qwen3.8 27B), pooled over four runs, 120 questions per system. Scores 1--5.}
+\label{tab:main}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+System & mean & grounded & correct & clarity & distractors & Bloom & pass \\\midrule
+\sys{multi-agent} & 4.56 & 4.83 & 4.79 & 4.49 & 3.93 & 4.74 & 90\% \\
+\sys{single + RAG} & 4.50 & 4.70 & 4.67 & 4.53 & 3.86 & 4.77 & 88\% \\
+\sys{single, no RAG} & 4.39 & 4.53 & 4.65 & 4.51 & 3.73 & 4.53 & 81\% \\\midrule
+\multicolumn{8}{@{}l}{\emph{Differences, 95\% CI}} \\
+multi $-$ single+RAG & +0.06 & +0.13 & +0.12 & & +0.07 & $-$0.03 & \\[-1pt]
+ & {\scriptsize[$-$0.08, +0.20]} & {\scriptsize[$-$0.07, +0.35]} & {\scriptsize[$-$0.09, +0.36]} & & {\scriptsize[$-$0.07, +0.22]} & {\scriptsize[$-$0.16, +0.11]} & \\
+multi $-$ no RAG & \s{+0.17} & \s{+0.31} & +0.14 & & \s{+0.20} & \s{+0.21} & \\[-1pt]
+ & {\scriptsize\s{[+0.03, +0.31]}} & {\scriptsize\s{[+0.08, +0.54]}} & {\scriptsize[$-$0.08, +0.36]} & & {\scriptsize\s{[+0.06, +0.33]}} & {\scriptsize\s{[+0.03, +0.39]}} & \\
+single+RAG $-$ no RAG & +0.11 & +0.17 & +0.02 & & +0.12 & \s{+0.23} & \\[-1pt]
+ & {\scriptsize[$-$0.04, +0.27]} & {\scriptsize[$-$0.09, +0.44]} & {\scriptsize[$-$0.23, +0.26]} & & {\scriptsize[$-$0.01, +0.27]} & {\scriptsize\s{[+0.07, +0.42]}} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Pairwise comparison on shared slots (final1 + final2). A win must hold in both presentation orders.}
+\label{tab:pairwise}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+A & B & slots & A wins & ties & B wins & net (95\% CI) \\\midrule
+\sys{multi-agent + critic} & \sys{single + RAG} & 58 & 11 & 41 & 6 & +0.09 [$-$0.05, +0.22] \\
+\sys{multi-agent + critic} & \sys{multi-agent} & 56 & 10 & 36 & 10 & +0.00 [$-$0.16, +0.16] \\
+\sys{single + RAG} & \sys{multi-agent} & 56 & 8 & 40 & 8 & +0.00 [$-$0.14, +0.14] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{../report_fa/figs/scores.pdf}
+\caption{Final runs (final1 + final2, 60 questions per system): frozen-evaluator scores per criterion with 95\% CIs.
+Best mean: \sys{multi-agent + critic} 4.56 (pass 88\%); \sys{single, no RAG} 4.28 (pass 73\%).}
+\label{fig:scores}
+\end{figure}
+
+\subsection{The rule-based critic removes give-aways, but needs the judge}
+In an ablation over four paired runs (119 vs.\ 118 questions), adding the critic lowers rule-based flaws per question
+from 0.62 to 0.18 (\s{$-$0.44 [$-$0.60, $-$0.29]}) and raises the share of questions with fewer than two flaws from
+88\% to 99\%, while the evaluator's mean does not move (+0.01 [$-$0.10, +0.13]). Figure~\ref{fig:iwf} shows which flaws
+disappear: absolute words drop from 15\% to 2\% of questions and clang clues from 23\% to 2\%.
+
+Is the multi-agent loop needed for this, or is the critic enough? We added the same critic to \sys{single + RAG} with no
+LLM judge, on the same blueprints (Table~\ref{tab:srag}). The critic alone still removes flaws, but the mean does not
+improve, and the full multi-agent system with critic scores significantly higher than the critic without a judge.
+Rewrites that nobody checks introduce new errors: \emph{a fixer needs a checker}.
+
+\begin{table}[t]
+\centering\small
+\caption{Does the critic need the judge? Final1 + final2 blueprints, 60 questions per system.}
+\label{tab:srag}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+System & mean & correct & pass & flaws/q. & $<$2 flaws & calls/run \\\midrule
+\sys{single + RAG} & 4.43 & 4.58 & 85\% & 0.63 & 87\% & 30 \\
+\sys{single + RAG + critic} (no judge) & 4.33 & 4.47 & 80\% & 0.30 & 98\% & 48 \\
+\sys{multi-agent + critic} & 4.56 & 4.78 & 88\% & 0.18 & 98\% & 94 \\\midrule
+critic effect without judge & $-$0.10 {\scriptsize[$-$0.36, +0.16]} & & & \s{$-$0.33} {\scriptsize\s{[$-$0.57, $-$0.12]}} & & \\
+multi+critic $-$ single+critic & \s{+0.23} {\scriptsize\s{[+0.01, +0.47]}} & & & $-$0.12 {\scriptsize[$-$0.28, +0.05]} & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{../report_fa/figs/iwf.pdf}
+\caption{Share of questions with each rule-based flaw in the final runs. The critic removes absolute words and clang
+clues (word repeat); without retrieval the correct option is often the longest one.}
+\label{fig:iwf}
+\end{figure}
+
+\subsection{Can a test-wise student guess without reading?}
+No rubric criterion looks at \emph{where} the correct answer is. Counting it on the 240 final questions reveals a strong
+bias (Table~\ref{tab:testwise}, Figure~\ref{fig:positions}): the correct letter is almost always A or B and almost never D,
+so a student who always answers B scores 47--50\% with the RAG systems and 77\% without retrieval, against 25\% by chance.
+Without retrieval, the longest option is also correct 49\% of the time. We now shuffle the options of every question
+after it is written (deterministically from its id; numeric options in ascending order; letter references in the
+explanation remapped), which brings the always-B strategy back to about chance. The ``most shared words'' cue
+(26--37\%) is not removed by shuffling.
+
+\begin{table}[t]
+\centering\small
+\caption{Test-wise student on the final questions: accuracy of guessing from the options alone (chance 25\%), 95\% CI.}
+\label{tab:testwise}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+System & A/B/C/D & always B & always B, shuffled & longest option & most shared words \\\midrule
+\sys{multi-agent} & 21/28/11/0 & 47\% {\scriptsize[35, 60]} & 33\% {\scriptsize[22, 45]} & 29\% {\scriptsize[18, 40]} & 37\% {\scriptsize[30, 44]} \\
+\sys{multi-agent + critic} & 19/30/10/1 & 50\% {\scriptsize[37, 63]} & 23\% {\scriptsize[13, 35]} & 28\% {\scriptsize[18, 39]} & 34\% {\scriptsize[27, 41]} \\
+\sys{single + RAG} & 25/30/5/0 & 50\% {\scriptsize[38, 63]} & 15\% {\scriptsize[7, 25]} & 22\% {\scriptsize[13, 33]} & 33\% {\scriptsize[25, 40]} \\
+\sys{single, no RAG} & 1/46/13/0 & 77\% {\scriptsize[65, 87]} & 35\% {\scriptsize[23, 47]} & 49\% {\scriptsize[37, 61]} & 26\% {\scriptsize[22, 31]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{../report_fa/figs/positions.pdf}
+\caption{Position of the correct answer as the model wrote it and after shuffling. Dotted line: 25\%.}
+\label{fig:positions}
+\end{figure}
+
+\subsection{Robustness}
+\paragraph{Second evaluator.} Gemma~4 re-scored the same 240 questions. It ranks the RAG systems above the system without
+retrieval, as Qwen does (Gemma means 4.94, 4.94, 4.90, 4.78), but gives almost every question full marks, so
+per-question agreement is weak: Spearman $\rho = 0.27$ on the mean, pass/fail agreement 85\%, Cohen's $\kappa =
+0.22$~\cite{cohen1960}. The conclusions hold at the system level, not per question.
+
+\paragraph{Model swap.} With Qwen as every agent and Gemma as the evaluator (one run, 30 slots), no difference in mean is
+significant, but the ordering of flaws is the same: 1.63 per question without retrieval, 1.17 for \sys{single + RAG},
+0.97 for \sys{multi-agent} and 0.60 with the critic.
+
+\paragraph{Run-to-run noise.} Between runs, a system's mean moves as much as the gaps between the RAG systems, which is
+why every number here pools runs and carries a confidence interval.
+
+\section{What went wrong on the way}
+Several early results were artefacts, and the fixes are part of the method. Without a shared blueprint the
+simplest system ``won'' by writing easy questions. The in-loop judge accepted 30 of 30 questions until it was forced to check every
+option before scoring. A bug in the option check invalidated a whole run (exp30b, discarded). Changing the judge's prompt also
+changed the evaluator until the evaluator's prompt was frozen. A dropped SSH tunnel killed a run until
+the transport learned to wait and resend. Finally, the answer-position bias was spotted by looking at the exams the
+way a student would, not by any metric.
+
+\section{Limitations}
+\begin{itemize}[leftmargin=*]
+\item \textbf{One course, one language} (English robotics slides). Other subjects or Persian slides may behave differently.
+\item \textbf{LLM evaluators only.} A blind human-rating form (30 questions, 10 per system) has been prepared but not yet filled in.
+\item \textbf{Rubric overlap and ceiling effect.} The in-loop judge and the evaluator use similar criteria, and scores cluster
+between 4.3 and 4.6, so differences of about 0.1 cannot be resolved with 120 questions per system.
+\item \textbf{The critic is rule-based,} so its lower flaw count is partly by construction.
+\item \textbf{Shuffling came after the experiments;} its effect on the judge and the evaluator was not measured.
+\item \textbf{Cost.} The multi-agent systems make 2.3--3.1$\times$ more LLM calls than \sys{single + RAG}.
+\end{itemize}
+
+\section{Conclusion}
+For generating MCQs from course slides, \emph{retrieval} is what makes LLM-written questions grounded. A judge/revise loop
+catches wrong and double answers that would otherwise reach students (visible in the traces), and a cheap rule-based
+critic removes give-aways, but only when an LLM judge checks its rewrites. On average rubric scores, these extra agents
+do not measurably beat a single agent with the same retrieval. A practical recipe is therefore a single grounded
+generator for cheap drafts, or the full loop with critic when few flaws matter, plus option shuffling in every case.
+Next steps are human ratings, more courses (including Persian slides), and a test-wise check built into the judge.
+
+\small
+\begin{thebibliography}{10}\setlength{\itemsep}{1pt}
+\bibitem{bloom2001} L.~W. Anderson and D.~R. Krathwohl (eds.). \emph{A Taxonomy for Learning, Teaching, and Assessing:
+A Revision of Bloom's Taxonomy of Educational Objectives}. Longman, 2001.
+\bibitem{cohen1960} J.~Cohen. A coefficient of agreement for nominal scales. \emph{Educational and Psychological
+Measurement}, 20(1):37--46, 1960.
+\bibitem{rrf} G.~V. Cormack, C.~L.~A. Clarke, and S.~Büttcher. Reciprocal rank fusion outperforms Condorcet and
+individual rank learning methods. In \emph{SIGIR}, 2009.
+\bibitem{efron1993} B.~Efron and R.~J. Tibshirani. \emph{An Introduction to the Bootstrap}. Chapman \& Hall, 1993.
+\bibitem{haladyna2002} T.~M. Haladyna, S.~M. Downing, and M.~C. Rodriguez. A review of multiple-choice item-writing
+guidelines for classroom assessment. \emph{Applied Measurement in Education}, 15(3):309--333, 2002.
+\bibitem{lewis2020rag} P.~Lewis et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. In
+\emph{NeurIPS}, 2020.
+\bibitem{madaan2023selfrefine} A.~Madaan et al. Self-Refine: Iterative refinement with self-feedback. In \emph{NeurIPS}, 2023.
+\bibitem{panickssery2024} A.~Panickssery, S.~R. Bowman, and S.~Feng. LLM evaluators recognize and favor their own
+generations. In \emph{NeurIPS}, 2024.
+\bibitem{bm25} S.~Robertson and H.~Zaragoza. The probabilistic relevance framework: BM25 and beyond.
+\emph{Foundations and Trends in Information Retrieval}, 3(4):333--389, 2009.
+\bibitem{wang2023fair} P.~Wang et al. Large language models are not fair evaluators. In \emph{ACL}, 2024.
+\bibitem{zheng2023judge} L.~Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. In \emph{NeurIPS
+Datasets and Benchmarks}, 2023.
+\end{thebibliography}
+\end{document}
