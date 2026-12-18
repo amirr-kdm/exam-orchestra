@@ -17,6 +17,7 @@ class LLMConfig(BaseModel):
     models: dict[str, str] = Field(default_factory=dict)
     temperature: dict[str, float] = Field(default_factory=dict)
     timeout_s: int = 180
+    wait_for_server_s: float = 43200  # if the server is unreachable, wait up to this long and resend (see llm.py)
     max_retries: int = 0             # client-side retries on timeout; chat_json already retries bad JSON
     max_tokens: int = 2048           # cap per reply: stops a model that loops forever
     structured_output: bool = True   # server forces replies to match the JSON schema

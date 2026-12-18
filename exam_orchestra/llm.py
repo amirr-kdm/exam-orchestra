@@ -8,16 +8,47 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import time
 from dataclasses import dataclass, field
 from typing import TypeVar
 
-from openai import OpenAI
+import httpx2 as httpx  # the HTTP library the openai client is built on
+from openai import DefaultHttpxClient, OpenAI
 from pydantic import BaseModel, ValidationError
 
 from .config import LLMConfig
 
 T = TypeVar("T", bound=BaseModel)
+
+# Errors that mean "the server is unreachable" (tunnel or internet down), not "the request was bad".
+_DOWN = (httpx.ConnectError, httpx.ReadError, httpx.WriteError, httpx.RemoteProtocolError)
+
+
+class WaitForServer(httpx.HTTPTransport):
+    """Transport that, when the server is unreachable, waits and resends the SAME request instead of
+    failing. A long run whose tunnel or internet drops therefore pauses at the exact call it was on and
+    continues from there once the connection is back: no finished work is lost and nothing is rerun."""
+
+    def __init__(self, max_wait_s: float = 12 * 3600, poll_s: float = 30, **kw):
+        super().__init__(**kw)
+        self.max_wait_s, self.poll_s = max_wait_s, poll_s
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        waited = 0.0
+        while True:
+            try:
+                return super().handle_request(request)
+            except _DOWN as e:
+                if waited >= self.max_wait_s:
+                    raise
+                if waited == 0:
+                    print(f"[llm] server unreachable ({type(e).__name__}); waiting for it to come back ...",
+                          file=sys.stderr, flush=True)
+                time.sleep(self.poll_s)
+                waited += self.poll_s
+                if waited % 600 < self.poll_s:
+                    print(f"[llm] still waiting ({waited / 60:.0f} min)", file=sys.stderr, flush=True)
 
 
 @dataclass
@@ -35,7 +66,8 @@ class LLM:
     def __init__(self, cfg: LLMConfig):
         self.cfg = cfg
         self.client = OpenAI(base_url=cfg.base_url, api_key=cfg.api_key, timeout=cfg.timeout_s,
-                             max_retries=cfg.max_retries)
+                             max_retries=cfg.max_retries,
+                             http_client=DefaultHttpxClient(transport=WaitForServer(cfg.wait_for_server_s)))
         self.usage = Usage()
 
     def chat(self, role: str, system: str, user: str, max_tokens: int | None = None,
