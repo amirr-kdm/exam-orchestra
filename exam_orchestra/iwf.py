@@ -11,6 +11,7 @@ A question with fewer than 2 flaws is counted as "acceptable" (the threshold use
 """
 from __future__ import annotations
 
+import random
 import re
 from collections import Counter
 
@@ -145,3 +146,24 @@ def critique(q: Question, flags: list[str] | None = None) -> list[str]:
             words = ", ".join(sorted((_words(q.stem) & _words(q.options[q.answer_index])) - others))
         msgs.append(FIX[f].format(words=words))
     return msgs
+
+
+# ---------- answer position ----------
+# LLMs put the correct answer mostly in A or B (measured on the final runs: D almost never), so a student who
+# always answers "B" beats chance by far. Every new question gets its options shuffled, deterministically from
+# its id so a rerun gives the same exam; numeric options are put in ascending order instead (lost_sequence).
+_LETTER_REF = re.compile(r"\b(option|answer|choice)\s*\(?([A-D])\)?", re.I)
+
+
+def shuffle_options(q: Question) -> Question:
+    nums = [_num(o) for o in q.options]
+    if all(v is not None for v in nums):
+        order = sorted(range(4), key=lambda i: nums[i])
+    else:
+        order = list(range(4))
+        random.Random(f"{q.id}|{q.stem}").shuffle(order)
+    new_of_old = {old: new for new, old in enumerate(order)}
+    expl = _LETTER_REF.sub(lambda m: f"{m.group(1)} {'ABCD'[new_of_old['ABCD'.index(m.group(2).upper())]]}",
+                           q.explanation)
+    return q.model_copy(update={"options": [q.options[i] for i in order],
+                                "answer_index": new_of_old[q.answer_index], "explanation": expl})

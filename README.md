@@ -211,6 +211,19 @@ Mean flaws, multi-agent + critic − multi-agent: -0.35 [-0.55, -0.15]; − sing
 
 <p align="center"><img src="docs/img/iwf.png" width="820" alt="Share of questions with each flaw"></p>
 
+### 5b. Can a test-wise student guess without reading the question?
+
+Accuracy of answering from the look of the options alone, on the final runs (chance = 25%, 95% CI; ties share the credit). The models put the correct answer mostly in A or B, so **every question is now shuffled after it is written** (deterministic per question; numeric options sorted ascending). The 'after shuffling' column applies that shuffle to the same questions; the results above were produced before this fix.
+
+| System | correct letter A/B/C/D | always the most common letter | same letter after shuffling | always the longest option | always the most-shared-words option |
+|---|---|---|---|---|---|
+| multi-agent (ours) | 21/28/11/0 | 47% [35, 60] (B) | 33% [22, 45] | 29% [18, 40] | 37% [30, 44] |
+| multi-agent + IWF critic | 19/30/10/1 | 50% [37, 63] (B) | 23% [13, 35] | 28% [18, 39] | 34% [27, 41] |
+| single agent + RAG | 25/30/5/0 | 50% [38, 63] (B) | 15% [7, 25] | 22% [13, 33] | 33% [25, 40] |
+| single agent, no RAG | 1/46/13/0 | 77% [65, 87] (B) | 35% [23, 47] | 49% [37, 61] | 26% [22, 31] |
+
+<p align="center"><img src="docs/img/positions.png" width="760" alt="Position of the correct answer, as written and after shuffling"></p>
+
 ### Does the conclusion depend on the evaluator?
 
 The same 240 questions re-scored by Gemma 4 26B:
@@ -487,6 +500,7 @@ Every small test run found a real bug. The full log is in [docs/EXPERIMENTS.md](
 | A critic that deleted correct content | "all/every/must" were flagged as absolute words, but are part of correct definitions | Removed from the rule after reading the traces |
 | Hidden "thinking" | Gemma's reasoning used the whole token budget: 80/81 empty vision descriptions, a request stuck >10 min | Thinking off, output cap, short timeout, no silent retries |
 | JSON breakage | The model copied the JSON schema back; LaTeX `\text` became TAB+"ext" | Server-side structured output, filled-in example, escape repair |
+| The answer was almost always A or B | AI-written exams give the answer away by its position: on the final questions D was almost never correct, so always answering B scored about 50% | Options are shuffled after every question is written (deterministic, numbers ascending), and a "test-wise student" check is part of the results |
 | A dropped tunnel killed a run | The SSH tunnel to the GPU dropped twice on 18 Dec; the first time every remaining call of the second final run failed and the run was lost | The LLM client now waits for the server (refused, reset *or* hung connection, checked by a health probe) and resends the same request; finished stages are skipped on restart |
 
 ## Limitations
@@ -501,6 +515,9 @@ Every small test run found a real bug. The full log is in [docs/EXPERIMENTS.md](
 - **Cost.** The multi-agent systems make 2-4× more LLM calls than single agent + RAG.
 - **Second evaluator.** Gemma ranks the systems in nearly the same order as Qwen, but gives almost every question full
   marks, so per-question agreement is weak (see the agreement table); conclusions hold at the system level, not per question.
+- **Shuffling came after the experiments.** All runs in this README were generated and scored with the biased answer
+  positions; shuffling does not change a question's content, but its effect on the judge and the evaluator was not measured.
+  The shared-words cue is not removed by shuffling.
 - **Pooling runs that differ slightly.** Sections 1-2 pool earlier runs scored by the same frozen evaluator, whose system
   code was slightly older (earlier judge version; in abl1 the critic still flagged all/every/must).
 

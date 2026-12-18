@@ -1,5 +1,6 @@
 """A scripted stand-in for the LLM so the whole system can be tested offline, without a GPU."""
 import json
+import re
 
 from exam_orchestra.config import LLMConfig
 from exam_orchestra.llm import LLM, Usage, extract_json  # noqa: F401
@@ -29,9 +30,12 @@ class FakeLLM(LLM):
         if role in ("judge", "evaluator"):
             s = self.judge_scores.pop(0) if self.judge_scores else dict(
                 grounded=5, correct_answer=5, clarity=5, distractor_quality=4, bloom_match=4)
+            # the correct option is the one about BCNF, wherever the shuffle put it
+            m = re.search(r'"([A-D])": "BCNF', user)
+            right = m.group(1) if m else "D"
             return json.dumps({"option_checks": {
-                l: {"verdict": "true" if l == "D" else "false", "reason": "r"} for l in "ABCD"},
-                "solution": "BCNF needs every determinant to be a superkey.", "own_answer": "D",
+                l: {"verdict": "true" if l == right else "false", "reason": "r"} for l in "ABCD"},
+                "solution": "BCNF needs every determinant to be a superkey.", "own_answer": right,
                                "scores": s, "feedback": "none"})
         if role == "pairwise":  # prefers whichever question is shown first -> position bias -> ties
             return json.dumps({"reason": "r", "winner": "1"})

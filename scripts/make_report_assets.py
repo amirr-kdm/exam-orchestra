@@ -460,6 +460,72 @@ def main():
     else:
         (gen / "tab_agree.tex").write_text("(اجرا نشد)\n", encoding="utf-8")
 
+    # ---------- test-wise student: can the answer be guessed without reading the question? ----------
+    from exam_orchestra.iwf import shuffle_options, _words as iwords
+
+    def guess_rates(qs):
+        """Accuracy of three test-wise strategies; ties share the credit, so position never breaks a tie."""
+        def frac(scores, k):
+            best = max(scores)
+            tied = [i for i, v in enumerate(scores) if v == best]
+            return (k in tied) / len(tied)
+        pos = [q.answer_index for q in qs]
+        longest = [frac([len(o) for o in q.options], q.answer_index) for q in qs]
+        conv = [frac([sum(len(iwords(q.options[i]) & iwords(q.options[j])) for j in range(4) if j != i) for i in range(4)],
+                     q.answer_index) for q in qs]
+        common = max(range(4), key=pos.count)
+        return {"n": len(qs), "positions": [pos.count(i) for i in range(4)], "most_common_letter": "ABCD"[common],
+                "letter": [float(p == common) for p in pos], "longest": longest, "convergence": conv}
+
+    tw = {}
+    for s in SYS:
+        qs = [q for p in runs for q in questions(p, s)]
+        g, gs = guess_rates(qs), guess_rates([shuffle_options(q) for q in qs])
+        tw[s] = {"n": g["n"], "positions": g["positions"], "positions_shuffled": gs["positions"],
+                 "most_common_letter": g["most_common_letter"]}
+        for k in ("letter", "longest", "convergence"):
+            v = g[k]
+            tw[s][k] = [100 * sum(v) / len(v)] + [100 * x for x in boot_mean(v)]
+        # after shuffling, the same strategy: always the letter that was most common before
+        v = [float(p == "ABCD".index(g["most_common_letter"])) for p in (q.answer_index for q in
+                                                                          [shuffle_options(q) for q in qs])]
+        tw[s]["letter_shuffled"] = [100 * sum(v) / len(v)] + [100 * x for x in boot_mean(v)]
+    NUM["testwise"] = tw
+    L = [r"\begin{table}[H]\centering\small",
+         r"\caption{دانشجوی زرنگ: درصد جواب درست اگر بدون خواندن سؤال فقط از ظاهر گزینه‌ها انتخاب کند (شانس تصادفی ۲۵٪)، "
+         r"با فاصلهٔ اطمینان ۹۵٪. «همیشه یک حرف» یعنی همیشه پرتکرارترین جای جواب آن سیستم. در حالت تساوی، امتیاز تقسیم می‌شود.}",
+         r"\begin{tabular}{lcccccc}\toprule سیستم & جای جواب \en{A/B/C/D} & همیشه یک حرف & بعد از بُر زدن & بلندترین گزینه & بیشترین اشتراک \\\midrule"]
+    ci_ = lambda v: fa(round(v[0])) + r"٪ {\scriptsize\lr{[" + f"{v[1]:.0f}, {v[2]:.0f}" + "]}}"  # noqa: E731
+    for s in SYS:
+        t = tw[s]
+        L.append(f"{FA[s]} & \\lr{{{'/'.join(str(x) for x in t['positions'])}}} & {ci_(t['letter'])} & {ci_(t['letter_shuffled'])} & "
+                 f"{ci_(t['longest'])} & {ci_(t['convergence'])} \\\\")
+    L += [r"\bottomrule\end{tabular}\end{table}"]
+    (gen / "tab_testwise.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
+    fig, ax = plt.subplots(figsize=(8.5, 3.0))
+    labels, xs = [], []
+    for k, s in enumerate(SYS):
+        for j, (key, tag) in enumerate((("positions", "as written"), ("positions_shuffled", "shuffled"))):
+            x = k * 2.6 + j * 1.1
+            xs.append(x)
+            labels.append(tag)
+            bottom = 0
+            n_ = tw[s]["n"]
+            for i, col in enumerate(("#257de0", "#f47230", "#00b894", "#f2a600")):
+                h = 100 * tw[s][key][i] / n_
+                ax.bar(x, h, bottom=bottom, color=col, width=0.9, edgecolor="white", linewidth=2,
+                       label="ABCD"[i] if k == 0 and j == 0 else None)
+                bottom += h
+    ax.axhline(25, color="#444444", linewidth=0.8, linestyle=":")
+    ax.set_xticks(xs)
+    ax.set_xticklabels(labels, fontsize=7)
+    for k, s in enumerate(SYS):  # system name under its pair of bars
+        ax.text(k * 2.6 + 0.55, -16, s, ha="center", va="top", fontsize=8, color="#222222", clip_on=False)
+    ax.set_ylabel("% of questions, by correct letter", fontsize=8)
+    style(ax)
+    ax.legend(fontsize=8, frameon=False, ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.0))
+    save(fig, "positions", gen, img)
+
     # ---------- single agent + RAG + critic (no LLM judge), on the blueprints of the final runs ----------
     sr_dirs = sorted(p for p in F.iterdir() if p.is_dir() and p.name.startswith("srag_iwf") and (p / "scores.json").exists())
     if sr_dirs:

@@ -44,7 +44,8 @@ def test_ablation_critic_sends_flawed_question_back(tmp_path):
     assert all(r["attempts"][0]["critic_fired"] for r in crit)  # critic sends it back
     assert all(r["status"] == "accepted" and r["attempts"][-1]["iwf_flaws"] == [] for r in crit)
     fixed = json.loads((tmp_path / "exam_multi_iwf.json").read_text())
-    assert fixed[0]["options"] == ["1NF", "2NF", "3NF", "BCNF"] and fixed[0]["revisions"] == 1
+    assert sorted(fixed[0]["options"]) == ["1NF", "2NF", "3NF", "BCNF"] and fixed[0]["revisions"] == 1
+    assert fixed[0]["options"][fixed[0]["answer_index"]] == "BCNF"  # options shuffled, answer kept
     assert "multi-agent + IWF critic" in (tmp_path / "results.md").read_text()
 
 

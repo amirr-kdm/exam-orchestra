@@ -187,6 +187,20 @@ def main() -> None:
             ok(sum("error" in r for d, _ in src for r in json.load(open(d / "scores.json", encoding="utf-8"))[name]) == 0,
                f"2b {name}: error rows")
 
+    # test-wise student: answer positions and "always the longest option", recomputed with tie sharing
+    part = readme.split("### 5b.", 1)[-1]
+    for stem, name in SYS.items():
+        qs = [Question.model_validate(q) for run in runs for q in json.load(open(run / f"{stem}.json", encoding="utf-8"))]
+        pos = "/".join(str(sum(q.answer_index == i for q in qs)) for i in range(4))
+        lo = 0.0
+        for q in qs:
+            ls = [len(o) for o in q.options]
+            tied = [i for i, v in enumerate(ls) if v == max(ls)]
+            lo += (q.answer_index in tied) / len(tied)
+        got = readme_row(part, name, "| System | correct letter")
+        ok(got is not None and got[1] == pos and got[4].startswith(f"{100 * lo / len(qs):.0f}%"),
+           f"README test-wise {name}: {got and (got[1], got[4])} != {pos}, {100 * lo / len(qs):.0f}%")
+
     # model swap
     sw = F / "swap1"
     if (sw / "results.json").exists():

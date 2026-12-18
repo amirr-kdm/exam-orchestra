@@ -133,6 +133,7 @@ Every small test run found a real bug. The full log is in [docs/EXPERIMENTS.md](
 | A critic that deleted correct content | "all/every/must" were flagged as absolute words, but are part of correct definitions | Removed from the rule after reading the traces |
 | Hidden "thinking" | Gemma's reasoning used the whole token budget: 80/81 empty vision descriptions, a request stuck >10 min | Thinking off, output cap, short timeout, no silent retries |
 | JSON breakage | The model copied the JSON schema back; LaTeX `\text` became TAB+"ext" | Server-side structured output, filled-in example, escape repair |
+| The answer was almost always A or B | AI-written exams give the answer away by its position: on the final questions D was almost never correct, so always answering B scored about 50% | Options are shuffled after every question is written (deterministic, numbers ascending), and a "test-wise student" check is part of the results |
 | A dropped tunnel killed a run | The SSH tunnel to the GPU dropped twice on 18 Dec; the first time every remaining call of the second final run failed and the run was lost | The LLM client now waits for the server (refused, reset *or* hung connection, checked by a health probe) and resends the same request; finished stages are skipped on restart |
 
 ## Limitations
@@ -147,6 +148,9 @@ Every small test run found a real bug. The full log is in [docs/EXPERIMENTS.md](
 - **Cost.** The multi-agent systems make 2-4× more LLM calls than single agent + RAG.
 - **Second evaluator.** Gemma ranks the systems in nearly the same order as Qwen, but gives almost every question full
   marks, so per-question agreement is weak (see the agreement table); conclusions hold at the system level, not per question.
+- **Shuffling came after the experiments.** All runs in this README were generated and scored with the biased answer
+  positions; shuffling does not change a question's content, but its effect on the judge and the evaluator was not measured.
+  The shared-words cue is not removed by shuffling.
 - **Pooling runs that differ slightly.** Sections 1-2 pool earlier runs scored by the same frozen evaluator, whose system
   code was slightly older (earlier judge version; in abl1 the critic still flagged all/every/must).
 

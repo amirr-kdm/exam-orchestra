@@ -134,3 +134,11 @@ question 0.63 → 0.30 vs single + RAG (−0.33 [−0.57, −0.12]), mean 4.43 �
 +0.23 [+0.01, +0.47] higher than it: the critic's rewrites need the judge.
 
 All GPU models were unloaded at the end (keep_alive 0).
+
+## Test-wise student check and option shuffling: 18 Dec 2026
+On the 240 final questions the correct letter was A/B/C/D = 21/28/11/0 (multi), 19/30/10/1 (multi + critic),
+25/30/5/0 (single + RAG), 1/46/13/0 (no RAG): always answering B scores 47-77%. Always picking the longest option: 22-29%
+with RAG, 49% without; the option sharing most words with the others: 26-37%. Fix: `iwf.shuffle_options` after the
+Generator, the Reviser and the one-call baseline (deterministic per question id, numeric options ascending, letter
+references in the explanation remapped). Applied to the same questions, always answering B drops to 15-35%. The
+experiments above were run before this fix.

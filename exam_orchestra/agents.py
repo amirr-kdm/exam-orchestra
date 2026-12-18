@@ -15,6 +15,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from . import prompts
+from .iwf import shuffle_options
 from .llm import LLM
 from .retriever import Retriever, format_context
 from .schemas import Chunk, ExamBlueprint, Judgement, Question, RubricScores, TopicPlan
@@ -161,7 +162,7 @@ class Generator:
         q = Question(id=uuid.uuid4().hex[:8], topic=topic, bloom=bloom,
                      **{**d.model_dump(), "explanation": clean_explanation(d.explanation),
                         "evidence_chunk_ids": fix_evidence_ids(d.evidence_chunk_ids, ctx)})
-        return q, ctx
+        return shuffle_options(q), ctx  # the model's own answer position is biased toward A/B
 
 
 class Judge:
@@ -210,6 +211,6 @@ class Reviser:
         user = (f"Question:\n{json.dumps(lettered(q), ensure_ascii=False, indent=1)}\n\n"
                 f"Reviewer feedback:\n{j.feedback}\n\nChunks:\n{format_context(ctx)}")
         d = self.llm.chat_json(self.role, prompts.REVISER, user, _QuestionDraft)
-        return Question(id=q.id, topic=q.topic, bloom=q.bloom, revisions=q.revisions + 1,
+        return shuffle_options(Question(id=q.id, topic=q.topic, bloom=q.bloom, revisions=q.revisions + 1,
                         **{**d.model_dump(), "explanation": clean_explanation(d.explanation),
-                           "evidence_chunk_ids": fix_evidence_ids(d.evidence_chunk_ids, ctx)})
+                           "evidence_chunk_ids": fix_evidence_ids(d.evidence_chunk_ids, ctx)}))

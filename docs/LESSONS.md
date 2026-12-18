@@ -139,3 +139,6 @@ Idea from related work (Calgary ASEE 2026: 19-item IWF rubric; Wang et al. SIGCS
 - **One random stream shared by several CIs makes them depend on the file.** Reseed per comparison.
 - **A fixer needs a checker.** The rule-based critic alone (no LLM judge) removes the flaws it counts, but its rewrites
   lowered quality enough that the full loop scored significantly higher: every automatic rewrite needs a check after it.
+- **Look at the exam the way a student would.** Rubric scores and flaw rules all missed that the correct answer was
+  almost always A or B; a user who had seen AI-made exams spotted it. Count answer positions and run simple
+  "test-wise" guessing strategies on every new generator.

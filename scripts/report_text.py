@@ -290,6 +290,22 @@ def write(N: dict, gen: Path, root: Path, F: Path) -> None:
             f"Mean flaws, multi-agent + critic − multi-agent: {ci_en(iwfci[f'{MC} - {M}'])}; "
             f"− single+RAG: {ci_en(iwfci[f'{MC} - {R}'])}; − no-RAG: {ci_en(iwfci[f'{MC} - {NR}'])}.", "",
             '<p align="center"><img src="docs/img/iwf.png" width="820" alt="Share of questions with each flaw"></p>', ""]
+    TW = N.get("testwise")
+    if TW:
+        cell = lambda v: f"{v[0]:.0f}% [{v[1]:.0f}, {v[2]:.0f}]"  # noqa: E731
+        trows = ["| System | correct letter A/B/C/D | always the most common letter | same letter after shuffling | always the longest option | "
+                 "always the most-shared-words option |", "|---|---|---|---|---|---|"]
+        for s_ in SYS:
+            t = TW[s_]
+            trows.append(f"| {s_} | {'/'.join(str(x) for x in t['positions'])} | {cell(t['letter'])} ({t['most_common_letter']}) | "
+                         f"{cell(t['letter_shuffled'])} | {cell(t['longest'])} | {cell(t['convergence'])} |")
+        res += ["### 5b. Can a test-wise student guess without reading the question?", "",
+                "Accuracy of answering from the look of the options alone, on the final runs (chance = 25%, 95% CI; "
+                "ties share the credit). The models put the correct answer mostly in A or B, so **every question is now "
+                "shuffled after it is written** (deterministic per question; numeric options sorted ascending). "
+                "The 'after shuffling' column applies that shuffle to the same questions; the results above were "
+                "produced before this fix.", "", "\n".join(trows), "",
+                '<p align="center"><img src="docs/img/positions.png" width="760" alt="Position of the correct answer, as written and after shuffling"></p>', ""]
     if ag:
         arows = ["| criterion | Spearman ρ | exact | within 1 point | mean (Qwen) | mean (Gemma) |", "|---|---|---|---|---|---|"]
         for m, v in ag["metrics"].items():

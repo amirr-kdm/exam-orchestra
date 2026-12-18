@@ -49,8 +49,8 @@ def single_agent(llm: LLM, chunks: list[Chunk], n: int, blueprint: ExamBlueprint
         if k < len(planned):  # judged against the level it was ASKED for, like the other systems
             bloom = planned[k][1]
         try:
-            out.append(Question(id=uuid.uuid4().hex[:8], topic=d.topic, bloom=bloom, stem=d.stem,
-                                options=d.options, answer_index=d.answer_index, explanation=d.explanation))
+            out.append(iwf.shuffle_options(Question(id=uuid.uuid4().hex[:8], topic=d.topic, bloom=bloom, stem=d.stem,
+                                options=d.options, answer_index=d.answer_index, explanation=d.explanation)))
         except ValueError as e:  # malformed question (e.g. 3 options) counts as a lost question
             print(f"single agent: dropped question {k + 1} ({str(e).splitlines()[0][:120]})", flush=True)
     print(f"single agent: model wrote {len(exam.questions)} questions, {len(out)} valid, "
