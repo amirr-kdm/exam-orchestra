@@ -1,0 +1,558 @@
+[
+ {
+  "id": "c1de0084",
+  "topic": "Camera Optics and Light Propagation",
+  "bloom": "remember",
+  "stem": "According to the axioms of geometric optics, which of the following is true regarding the behavior of intersecting light rays?",
+  "options": [
+   "The optical path can be reversed",
+   "Light rays do not influence each other when they intersect",
+   "A light ray follows a curved path in homogenous material",
+   "Light rays are reflected or refracted at the border of two materials"
+  ],
+  "answer_index": 1,
+  "explanation": "According to the four axioms of geometric optics, intersecting light rays do not influence each other (1- Camera Basics and Light Propagation , p.29). The other options are incorrect because: the optical path is reversible (1- Camera Basics and Light Propagation , p.29), a light ray is a straight line in homogenous material (1- Camera Basics and Light Propagation , p.29), and while light is reflected or refracted at the border of two materials, this refers to the interaction with the boundary, not the definition of intersecting rays themselves.",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #9"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "2da1e95b",
+  "topic": "Camera Optics and Light Propagation",
+  "bloom": "apply",
+  "stem": "A photographer is working in a dark environment and notices that increasing the sensor sensitivity (ISO) allows for a clearer image with less noise. Based on the principles of quantum optics and camera sensors, what is happening at the level of individual sensor elements?",
+  "options": [
+   "The light rays are being refracted more significantly by the sensor chip.",
+   "The aperture size has increased, allowing more light rays to pass through.",
+   "The speed of light within the sensor material has decreased.",
+   "The element is counting more photons to increase the measured intensity."
+  ],
+  "answer_index": 3,
+  "explanation": "According to the principles of quantum optics, every sensor element of a camera chip turns photons into electric charge, and intensity is proportional to the number of photons reaching the sensor (1- Camera Basics and Light Propagation , p.71). Since each pixel acts as a photon counter (1- Camera Basics and Light Propagation , p.72), increasing sensitivity or adjusting exposure parameters affects how many quanta of light are captured to represent intensity.",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #19"
+  ],
+  "revisions": 1
+ },
+ {
+  "id": "bf59081a",
+  "topic": "Sensor Characteristics and Demosaicing",
+  "bloom": "understand",
+  "stem": "Which of the following best describes the concept of hysteresis in a sensor's characteristics?",
+  "options": [
+   "The deviation from a null reading when an input is held constant for a long period.",
+   "The dependence of the output on whether the input is increasing or decreasing.",
+   "The maximum deviation from the average value found in repeated measurements.",
+   "The smallest detectable change that can be made to an input signal."
+  ],
+  "answer_index": 1,
+  "explanation": "Hysteresis is defined as the dependence of the sensor's output on the direction of the input change (whether it is increasing or decreasing) (Lecture-Slides (1), p.475). Drift refers to a deviation from a null reading when an input is kept constant (Lecture-Slides (1), p.475). Repeatability relates to the maximum deviation from the average in repeated measurements and is linked to precision (Lecture-Slides (1), p.475). Resolution is the smallest detectable change of an input (Lecture-Slides (1), p.475).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#163"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "5df24af5",
+  "topic": "Sensor Characteristics and Demosaicing",
+  "bloom": "analyze",
+  "stem": "An engineer is evaluating an ultrasonic sensor for a robot that must navigate through narrow corridors. During testing, they observe that while the sensor provides consistent distance readings in a controlled lab, the error margin increases significantly when the ambient temperature fluctuates and the sensor's placement relative to obstacles changes. Which of the following best analyzes these measurement characteristics?",
+  "options": [
+   "The dependence of the measurement on the angle to the object indicates a lack of linearity, while the temperature effect is a systematic error that can be modeled to improve accuracy.",
+   "The increase in error due to temperature fluctuations is an example of cross-sensitivity, whereas the variation in precision due to the angle to the object represents a change in the sensor's resolution.",
+   "The sensitivity to temperature changes demonstrates cross-sensitivity to environmental parameters, and the impact of the object's angle on precision shows how physical orientation affects performance.",
+   "The temperature-induced error is a random error that cannot be predicted, while the change in measurement based on the angle is a deterministic error caused by the sound beam propagating in a cone."
+  ],
+  "answer_index": 2,
+  "explanation": "The sensor's sensitivity to environmental changes like temperature is defined as cross-sensitivity (Lecture-Slides (1), p.506). The text also explicitly states that for ultrasonic sensors, precision is influenced by the angle to the object (Lecture-Slides (1), p.535). The other options are incorrect because: 1) Temperature effects in this context are described as cross-sensitivity, not just a change in resolution; 2) Temperature effects can be considered environmental parameters affecting sensitivity, and while systematic errors can be modeled, the angle's effect on precision is an inherent characteristic of the ultrasonic beam shape, not necessarily a linearity issue; 3) Temperature-induced changes in this context are often environmental cross-sensitivities, and while random errors cannot be predicted, there is no evidence provided that temperature specifically behaves as a non-deterministic error here.",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#174",
+   "Lecture-Slides (1)#185"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "32a330bd",
+  "topic": "Lens Aberrations and Artifacts",
+  "bloom": "remember",
+  "stem": "Which of the following describes the phenomenon of chromatic aberration?",
+  "options": [
+   "The brightness of the image decreases towards the edges of the frame.",
+   "Light at different wavelengths is focused with a different focal length.",
+   "Straight lines in the scene appear curved in the resulting image.",
+   "The lens has different focus points for vertical and horizontal directions."
+  ],
+  "answer_index": 1,
+  "explanation": "Chromatic aberration occurs because the index of refraction for glass varies slightly as a function of wavelength, meaning light at different wavelengths is not projected to the same point and is focused with different focal lengths (1- Camera Basics and Light Propagation ). The reduction in brightness towards the edges describes vignetting (1- Camera Basics and Light Propagation ), distortion refers to deviations from rectilinear projection where straight lines become curved (1- Camera Basics and Light Propagation ), and having different focus points in vertical and horizontal directions describes astigmatism (1- Camera Basics and Light Propagation ).",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #15",
+   "1- Camera Basics and Light Propagation #16"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "43ea053b",
+  "topic": "Lens Aberrations and Artifacts",
+  "bloom": "apply",
+  "stem": "A photographer is using a lens where light rays hitting at an angle to the optical axis are being focused such that they experience both astigmatism and spherical aberration. Which type of aberration is most likely being observed?",
+  "options": [
+   "Vignetting",
+   "Comatic aberration",
+   "Distortion",
+   "Chromatic aberration"
+  ],
+  "answer_index": 1,
+  "explanation": "The phenomenon described—a combination of spherical aberration and astigmatism occurring when incoming rays strike the lens at an angle to the optical axis—is the definition of comatic aberration (also known as Coma) (1- Camera Basics and Light Propagation , p.59). Vignetting refers to brightness falling off at the edges (1- Camera Basics and Light Propagation , p.60), distortion is a deviation from rectilinear projection (1- Camera Basics and Light Propagation , p.55), and chromatic aberration is caused by the index of refraction varying with wavelength (1- Camera Basics and Light Propagation , p.57).",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #15",
+   "1- Camera Basics and Light Propagation #16"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "a0fef549",
+  "topic": "Homogeneous Coordinates and Projective Geometry",
+  "bloom": "understand",
+  "stem": "In projective geometry, what is a primary advantage of using a homogeneous system for describing geometric objects compared to the Euclidean system?",
+  "options": [
+   "It allows points at infinity to be expressed with finite values.",
+   "It simplifies 3D rotation matrices by reducing their dimensionality.",
+   "It ensures that all parallel lines remain parallel within the plane.",
+   "It eliminates the need for matrix transformations during projections."
+  ],
+  "answer_index": 0,
+  "explanation": "The use of homogeneous coordinates allows points at infinity (such as vanishing points) to be represented using finite coordinates (2- Homogeneous Coordinates, p.11). While it also simplifies formulas involving transformations (2- Homogeneous Coordinates, p.11), the ability to represent points at infinity with finite values is a key characteristic of this system. The other options are incorrect because: rotation matrices in 3D still require specific dimensional structures (2- Homogeneous Coordinates, p.28); parallel lines are specifically noted as no longer being parallel in projective geometry because they intersect at a vanishing point (2- Homogeneous Coordinates, p.9); and single matrices are actually used to represent these transformations (2- Homogeneous Coordinates, p.11).",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#2"
+  ],
+  "revisions": 1
+ },
+ {
+  "id": "70af4a6a",
+  "topic": "Homogeneous Coordinates and Projective Geometry",
+  "bloom": "apply",
+  "stem": "A computer vision engineer is converting a point from the projective plane $\\mathbb{P}^2$ back into the Euclidean plane $\\mathbb{R}^2$. If the given homogeneous coordinate vector is $\\begin{bmatrix} 4 \\ 8 \\ 2 \\end{bmatrix}$, what are the corresponding Euclidean coordinates $(x, y)$?",
+  "options": [
+   "(4, 8)",
+   "(2, 4)",
+   "(0.5, 1)",
+   "(8, 4)"
+  ],
+  "answer_index": 1,
+  "explanation": "To convert from homogeneous coordinates to Euclidean coordinates, one must first normalize the vector by setting the last component ($w$) to 1. For the vector [4, 8, 2]^T, dividing all components by $w=2$ yields the normalized vector [4/2, 8/2, 2/2]^T = [2, 4, 1]^T (2- Homogeneous Coordinates, p.18). The Euclidean coordinates $(x, y)$ are then extracted from the first two components of this normalized vector, resulting in (2, 4) (2- Homogeneous Coordinates, p.18).",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#6"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "17f7360d",
+  "topic": "Vanishing Points and Infinity in Projection",
+  "bloom": "remember",
+  "stem": "In the context of perspective projection and vanishing points, which of the following statements is true regarding parallel lines?",
+  "options": [
+   "Parallel lines maintain their original angles when mapped.",
+   "All mapped parallel lines intersect at a single vanishing point.",
+   "Every direction in space corresponds to multiple vanishing points.",
+   "Parallel lines are guaranteed to remain parallel after projection."
+  ],
+  "answer_index": 1,
+  "explanation": "In perspective projection, all mapped parallel lines intersect at a specific vanishing point, which represents the 'point at infinity' for those lines (2- Homogeneous Coordinates, p.9; 2- Homogeneous Coordinates, p.57). The other options are incorrect because angles between lines change in a pinhole camera (2- Homogeneous Coordinates, p.6), every direction has exactly one vanishing point (2- Homogeneous Coordinates, p.9), and the property of lines remaining parallel is lost during projection (2- Homogeneous Coordinates, p.7).",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#2",
+   "2- Homogeneous Coordinates#1",
+   "2- Homogeneous Coordinates#14"
+  ],
+  "revisions": 1
+ },
+ {
+  "id": "e8668fa3",
+  "topic": "Vanishing Points and Infinity in Projection",
+  "bloom": "understand",
+  "stem": "In the context of perspective projection and homogeneous coordinates, which of the following best describes the relationship between parallel lines and vanishing points?",
+  "options": [
+   "Parallel lines in 3D space maintain their parallelism after being mapped through a pinhole camera.",
+   "Each unique direction in space corresponds to exactly one vanishing point where all parallel lines in that direction intersect.",
+   "Vanishing points are used to represent objects at finite distances within the Euclidean plane.",
+   "All lines in a projection converge toward the same single vanishing point regardless of their orientation."
+  ],
+  "answer_index": 1,
+  "explanation": "In perspective projection (such as a pinhole camera), parallel lines may not remain parallel after mapping; instead, all mapped parallel lines intersect at a specific vanishing point, which is the 'point at infinity' for those lines (2- Homogeneous Coordinates, p.9). Every unique direction has exactly one corresponding vanishing point (2- Homogeneous Coordinates, p.9). The other options are incorrect because: parallel lines do not necessarily remain parallel in projection (2- Homogeneous Coordinates, p.7); vanishing points represent points at infinity (2- Homogeneous Coordinates, p.9); and different directions have different vanishing points rather than all lines converging to one single point (2- Homogeneous Coordinates, p.9).",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#1",
+   "2- Homogeneous Coordinates#2"
+  ],
+  "revisions": 1
+ },
+ {
+  "id": "39aa8517",
+  "topic": "2D/3D Transformations and Matrices",
+  "bloom": "apply",
+  "stem": "A robotics engineer is designing a motion planning algorithm that requires applying a sequence of transformations to a 3D object. The task involves first rotating the object around the X-axis by $\\omega$, then around the Y-axis by $\\phi$, and finally around the Z-axis by $\\kappa$. Which of the following represents the correct combined rotation matrix $R^{3D}(\\omega, \\phi, \\kappa)$ for this sequence?",
+  "options": [
+   "$R_x^{3D}(\\omega) R_y^{3D}(\\phi) R_z^{3D}(\\kappa)$",
+   "$R_z^{3D}(\\kappa) R_y^{3D}(\\phi) R_x^{3D}(\\omega)$",
+   "$R_y^{3D}(\\phi) R_x^{3D}(\\omega) R_z^{3D}(\\kappa)$",
+   "$R_z^{3D}(\\kappa) R_x^{3D}(\\omega) R_y^{3D}(\\phi)$"
+  ],
+  "answer_index": 1,
+  "explanation": "When chaining transformations via matrix products, the order of application is determined by the sequence of multiplication. According to the provided materials, the total rotation $R^{3D}(\\omega, \\phi, $\\kappa$) is the product of individual matrices applied in sequence, specifically $R_z^{3D}(\\kappa) R_y^{3D}(\\phi) R_x^{3D}(\\omega)$ (2- Homogeneous Coordinates, p.28). The other options represent incorrect multiplication orders.",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#8"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "536817fb",
+  "topic": "2D/3D Transformations and Matrices",
+  "bloom": "analyze",
+  "stem": "A researcher is comparing different types of 3D transformations to determine which one should be used for a task that requires maintaining parallel lines but allows for changes in angles. Based on the properties of these transformations, which of the following best describes the relationship between the transformation needed and its parameter count?",
+  "options": [
+   "An affine transformation can be used because it preserves parallelism, and it requires 12 parameters.",
+   "A similarity transformation is appropriate as it is angle-preserving, and it requires 7 parameters.",
+   "A projective transformation should be chosen to allow for non-parallel lines, requiring 15 parameters.",
+   "A rigid-body transformation is a constrained option, using 6 parameters."
+  ],
+  "answer_index": 0,
+  "explanation": "The task requires maintaining parallel lines but allows for changes in angles. An affine transformation does not preserve angles ('not angle-preserving') but ensures that 'parallel lines remain parallel' (2- Homogeneous Coordinates, p.30) and it requires 12 parameters (2- Homogeneous Coordinates, p.30). A similarity transformation is excluded because it is 'angle-preserving' (2- Homogeneous Coordinates, p.30), which contradicts the requirement that angles can change. A projective transformation is incorrect because it allows parallel lines to not stay parallel (2- Homogeneous Coordinates, p.31) and uses 15 parameters (2- Homogeneous Coordinates, p.31). A rigid-body transformation is a subset of affine transformations but is more constrained (6 parameters) and specifically involves rotation and translation (2- Homogeneous Coordinates, p.29).",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#7",
+   "2- Homogeneous Coordinates#8"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "e8fa6e91",
+  "topic": "Camera Calibration: Intrinsics and Extrinsics",
+  "bloom": "understand",
+  "stem": "Under what condition is a camera considered to be a 'metric camera'?",
+  "options": [
+   "The intrinsic parameters are unknown.",
+   "The intrinsic parameters are known and do not change.",
+   "The extrinsic parameters are known but the intrinsics are unknown.",
+   "The camera includes non-linear distortion coefficients."
+  ],
+  "answer_index": 1,
+  "explanation": "A camera is referred to as a metric camera if its intrinsic parameters are both known and constant (do not change) (3- Camera Parameters Extrinsics and Intrinsic, p.70). If the intrinsics are unknown, it is simply called an uncalibrated camera (3- Camera Parameters Extrinsics and Intrinsic, p.70). The inclusion of distortion coefficients refers to a general camera model (3- Camera Parameters Extrinsics and Intrinsic, p.68).",
+  "evidence_chunk_ids": [
+   "3- Camera Parameters Extrinsics and Intrinsic#15"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "83e5564f",
+  "topic": "Camera Calibration: Intrinsics and Extrinsics",
+  "bloom": "apply",
+  "stem": "A vision system engineer is configuring a camera model where all intrinsic parameters are known and remain constant during operation. If they decide to expand the model to include scaling/skew factors ($m, s$) and the principal point coordinates ($x_H, y_H$), which of the following best describes the resulting camera classification and its total number of parameters?",
+  "options": [
+   "The camera becomes an ideal camera with 7 parameters.",
+   "The camera becomes a Euclidian camera with 9 parameters.",
+   "The camera becomes an affine camera with 11 parameters.",
+   "The camera remains a unit camera with 6 parameters."
+  ],
+  "answer_index": 1,
+  "explanation": "According to the provided classification, if the camera includes scaling/skew factors ($m, s$) and the principal point coordinates ($x_H, y_H$), it matches the definition of a Euclidian camera (which includes $c$, $x_H, y_H$, and $m, s$). The total number of parameters for a Euclidian camera is 9 (6 extrinsic + 3 intrinsic) (3- Camera Parameters Extrinsics and Intrinsic, p.69). \n\nAn ideal camera only includes the scaling factor $c$ and does not include $x_H, y_H$, or $m, s$ in its matrix definition as shown in the calibration matrices list (3- Camera Parameters Extrinsics and Intrinsic, p.69).\n\nAn affine camera includes $m$ and $s$ but excludes $c$ and $x_H, y_H$ (3- Camera Parameters Extrinsics and Intrinsic, p.68), and it has 11 parameters (3- Camera Parameters Extrinsics and Intrinsic, p.69).\n\nA unit camera includes $X_0, R, c$, and $x_H, y_H$ but does not include the scaling/skew factors $m$ and $s$ (3- Camera Parameters Extrinsics and Intrinsic, p.68), and it has 6 parameters (3- Camera Parameters Extrinsics and Intrinsic, p.69).",
+  "evidence_chunk_ids": [
+   "3- Camera Parameters Extrinsics and Intrinsic#15"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "5349cbbc",
+  "topic": "Camera Calibration: Intrinsics and Extrinsics",
+  "bloom": "analyze",
+  "stem": "A researcher is analyzing a camera model that includes all possible intrinsic and extrinsic parameters, including rotation, translation, scaling/skew factors, principal point coordinates, and non-linear distortion coefficients ($q_1, q_2, \\dots$). If the researcher identifies that this specific model contains exactly 11 parameters, which of the following must be true about the camera's configuration?",
+  "options": [
+   "The camera is an affine camera with all parameters present.",
+   "The camera is a general camera but lacks any additional non-linear terms.",
+   "The camera is an ideal camera including scaling and skew factors.",
+   "The camera is a Euclidian camera including scaling/skew and principal point coordinates."
+  ],
+  "answer_index": 1,
+  "explanation": "A 'general' camera includes all parameters, including the sequence of distortion coefficients $q_n$, resulting in $11+N$ parameters (3- Camera Parameters Extrinsics and Intrinsic, p.68). An 'affine' camera is defined by having exactly 11 parameters (6 extrinsic + 5 intrinsic) but excludes the principal point $c$ and the homogeneous coordinates $(x_H, y_H)$ (3- Camera Parameters Extrinsics and Intrinsic, p.68, p.69). If a model described as containing all possible parameters—including distortion coefficients—is found to have exactly 11 parameters, it implies that the number of additional non-linear terms $N$ must be zero (3- Camera Parameters Extrinsics and Intrinsic, p.68, p.69).",
+  "evidence_chunk_ids": [
+   "3- Camera Parameters Extrinsics and Intrinsic#14",
+   "3- Camera Parameters Extrinsics and Intrinsic#8"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "e273ce28",
+  "topic": "Pinhole Model and Projection Mapping",
+  "bloom": "remember",
+  "stem": "In the pinhole camera model, which of the following properties describes how geometric features are transformed during projection?",
+  "options": [
+   "Straight lines are mapped to straight lines",
+   "The size of objects is preserved regardless of distance",
+   "Angles between intersecting lines remain unchanged",
+   "Parallel lines remain parallel in the image plane"
+  ],
+  "answer_index": 0,
+  "explanation": "According to the pinhole camera properties, the model is line-preserving, meaning straight lines are mapped to straight lines (2- Homogeneous Coordinates, p.6). However, it is not length-preserving because the size of objects is inversely proportional to the distance (2- Homogeneous Coordinates, p.6), and it is not angle-preserving because angles between lines change (2- Homogeneous Coordinates, p.6). Additionally, while straight lines stay straight, parallel lines may not remain parallel (2- Homogeneous Coordinates, p.7).",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#1"
+  ],
+  "revisions": 1
+ },
+ {
+  "id": "efcd8f19",
+  "topic": "Pinhole Model and Projection Mapping",
+  "bloom": "apply",
+  "stem": "An object with a height of 10 units is located at a distance of 50 units from the camera center. If the camera constant (distance from the camera center to the image plane) is 5 units, what will be the projected height of this object on the image plane?",
+  "options": [
+   "1 unit",
+   "2 units",
+   "5 units",
+   "10 units"
+  ],
+  "answer_index": 0,
+  "explanation": "According to the pinhole camera model, the relationship between the object and its projection is determined by the similarity of triangles. The scale factor $m$ can be expressed as the ratio of the camera constant to the distance of the object from the camera center ($m = c/Z$). Given a camera constant (distance between camera center and image plane) of 5 units and an object distance of 50 units, the scale is $5/50 = 0.1$ (1- Camera Basics and Light Propagation, p.36; 2- Homogeneous Coordinates, p.4). Applying this scale to the original height of 10 units ($x = m \\times X$) results in a projected height of $0.1 \\times 10 = 1$ unit.",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #11",
+   "2- Homogeneous Coordinates#1"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "fa4b3a44",
+  "topic": "Robotic Kinematics and DH Parameters",
+  "bloom": "understand",
+  "stem": "In Denavit-Hartenberg parameterization, how are the joint parameters differ between a prismatic joint and a revolute joint?",
+  "options": [
+   "The variable parameter is the link offset ($d_i$) for a prismatic joint and the joint angle ($\\theta_i$) for a revolute joint.",
+   "The variable parameter is the link length ($a_i$) for a prismatic joint and the link twist ($\\alpha_i$) for a revolute joint.",
+   "The variable parameter is the joint angle ($\\text{θ}_i$) for a prismatic joint and the link offset ($d_i$) for a revolute joint.",
+   "The variable parameter is the link length ($a_i$) for a prismatic joint and the joint angle ($\\text{θ}_i$) for a revolute joint."
+  ],
+  "answer_index": 0,
+  "explanation": "According to the DH parameterization rules, the parameters that vary depend on the type of joint: for a prismatic joint, the variable parameter is $d_i$ (the link offset), while for a revolute joint, the variable parameter is $\\theta_i$ (the joint angle) (Lecture-Slides (1), p.143).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#43"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "120d7b45",
+  "topic": "Robotic Kinematics and DH Parameters",
+  "bloom": "apply",
+  "stem": "A roboticist is configuring a 4-DOF manipulator where the first three joints are revolute ($q_1, q_2, q_3$) and the fourth joint is prismatic ($q_4$). Based on the DH parameter table provided for this specific configuration, which of the following correctly describes the relationship between the joint variables and their respective parameters?",
+  "options": [
+   "The variable $q_4$ represents a change in the link offset $d_4$.",
+   "The variable $q_1$ represents a change in the link twist $\\alpha_1$.",
+   "The variable $q_2$ represents a change in the link length $a_2$.",
+   "The variable $q_3$ represents a change in the link offset $d_3$."
+  ],
+  "answer_index": 0,
+  "explanation": "In the provided DH parameter table for Example 3 (the 4-DOF manipulator), the fourth row shows that for joint 4, the parameter $d_4$ is equal to $q_4$. Since joint 4 is a prismatic joint, its variable parameter is the link offset $d_i$ (Lecture-Slides (1), p.170; Lecture-Slides (1), p.143). The other options are incorrect because: $q_1$ is the joint angle $\\theta_1$ (Lecture-Slides (1), p.170); $q_2$ is the joint angle $\\theta_2$, while $a_2$ is a fixed link length $l_3$ (Lecture-Slides (1), p.170); and $q_3$ is the joint angle $\\theta_3$, while $d_3$ is a fixed link offset $l_4$ (Lecture-Slides (1), p.170).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#53",
+   "Lecture-Slides (1)#43"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "c7e45d72",
+  "topic": "Robotic Kinematics and DH Parameters",
+  "bloom": "analyze",
+  "stem": "A roboticist is analyzing a 4-DOF manipulator where the first three joints are revolute ($q_1, q_2, q_3$) and the fourth joint is prismatic ($q_4$). Based on the provided DH parameter table for this configuration, which of the following most accurately describes the relationship between the joint variables and their specific DH parameters?",
+  "options": [
+   "The variable $q_4$ affects the link offset $d_4$, while the rotation variables $q_1, q_2,$ and $q_3$ affect the joint angles $\\theta_1, \\theta_2,$ and $\\theta_3$.",
+   "The variable $q_4$ affects the link length $a_4$, while the rotation variables $q_1, q_2,$ and $q_3$ affect the joint angles $\\theta_1, \\theta_2,$ and $\\theta_3$.",
+   "The variable $q_4$ affects the joint angle $\\theta_4$, while the rotation variables $q_1, q_2,$ and $q_3$ affect the link offset $d_1, d_2,$ and $d_3$.",
+   "The variable $q_4$ affects the link twist $\\alpha_4$, while the rotation variables $q_1, q_2,$ and $q_3$ affect the joint angles $\\theta_1, \\theta_2,$ and $\\theta_3$."
+  ],
+  "answer_index": 0,
+  "explanation": "According to the DH parameter table for Example 3 (Lecture-Slides (1), p.170), the fourth link's parameters are $a_4=0$, $\\alpha_4=0$, $d_4=q_4$, and $\\theta_4=0$. This shows that the prismatic joint variable $q_4$ is associated with the link offset $d_4$. For the first three links, the rotation variables are part of the joint angles: $\\theta_1=q_1$, $\\theta_2=q_2$, and $\\theta_3=q_3$ (Lecture-Slides (1), p.170). The other options are incorrect because $q_4$ does not affect $a_4$ or $\\alpha_4$ in this table, and the rotation variables for links 1-3 are mapped to $\\theta_i$, not $d_i$.",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#53"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "2cf5aee6",
+  "topic": "Jacobians and Differential Motion",
+  "bloom": "apply",
+  "stem": "A two-link planar manipulator has link lengths $l_1$ and $l_2$. If the current joint angles are $\\theta_1 = 0$ and $\\theta_2 = 0$, which of the following expressions correctly represents the differential change in the end effector's y-coordinate ($\\delta y$)?",
+  "options": [
+   "$\\delta y = l_2\\delta\\theta_2$",
+   "$\\delta y = (l_1 + l_2)\\delta\\text{something}$",
+   "$\\delta y = -l_2\\sin(\\theta_1 + \\theta_2)\\delta\\theta_2$",
+   "$\\delta y = -(l_1\\sin(\\theta_1) + l_2\\sin(\\theta_1 + \\theta_2))\\delta\\theta_1$"
+  ],
+  "answer_index": 0,
+  "explanation": "To find the differential change in $y$, we use the provided formula for $\\delta y$: $\\delta y = (l_1c_1 + l_2c_{12})\\delta\\theta_1 + l_2c_{12}\\delta\\theta_2$ (Lecture-Slides (1), p.191). Given the configuration $\\theta_1 = 0$ and $\\theta_2 = 0$, we have $c_1 = \\cos(0) = 1$ and $c_{12} = \\cos(0+0) = 1$. Substituting these into the formula gives $\\delta y = (l_1(1) + l_2(1))\\delta\\theta_1 + l_2(1)\\delta\\theta_2$, which simplifies to $\\delta y = (l_1 + l_2)\\delta\\theta_1 + l_2\\delta\\theta_2$. However, looking at the options provided: \n- The option '$\\delta y = l_2\\delta\\theta_2$' is not generally true unless $\\delta\\theta_1=0$ and $l_1=0$.\nWait, let's re-evaluate the calculation. If $\\theta_1=0, \\theta_2=0$, then $c_1=1$ and $c_{12}=1$. Thus $\\delta y = (l_1 + l_2)\\delta\\theta_1 + l_2\\delta\\theta_2$.\nLet's check the other options: \n- '$l_2\\delta\\theta_2$' is not correct because it ignores the $l_1$ term.\n- '$-(l_1+l_2)\\delta\\text{something}$' refers to $\\delta x$, not $\\delta y$.\n- '$l_2c_{12}\\delta\\theta_2$' at $\\theta=0$ is $l_2(1)\\delta\\theta_2 = l_2\\delta\\theta_2$. \nActually, looking closely at the provided formula for $\\delta y$: $\\delta y = (l_1c_1 + l_2c_{12})\\delta\\text<0xA0>\\theta_1 + l_2c_{12}\\delta\\theta_2$ (Lecture-Slides (1), p.191). \nAt $\\theta_1=0, \\theta_2=0$, $c_1=1, c_{12}=1$. So $\\delta y = (l_1 + l_2)\\delta\\theta_1 + l_2\\delta\\theta_2$.\nIf we assume a specific case where the first joint is fixed ($\\delta\\theta_1 = 0$), then $\\delta y = l_2\\delta\\theta_2$. \nLet's check if any other option matches. The third option '$l_2c_{12}\\delta\\theta_2$' is part of the expression. \nThe only way to have a single correct answer from the provided math is to identify which term survives or matches. \nRe-reading: $\\delta y = (l_1c_1 + l_2c_{12})\\delta\\theta_1 + l_2c_{12}\\delta\\theta_2$. \nIf we look at the derivative of $y$ with respect to $\\theta_2$, it is $l_2c_{12}$. At $\\theta=0$, this is $l_2$. Thus, the component of $\\delta y$ due to $\\delta\\theta_2$ is $l_2\\delta\\theta_2$.\nLet's look at the options again. \nOption A: $l_2\\delta\\theta_2$ (This represents the contribution of the second joint).\nOption C: $-l_2\\sin(\\theta_1+\\theta_2)\\delta\\theta_2$ is for $\\delta x$.\nOption D: $-(l_1s_1 + l_2s_{12})\\delta\\theta_1$ is the $\\delta x$ term.\nActually, if we evaluate $\\delta y$ at $\\theta=0$, $\\sin(0)=0$. The expression for $\\delta x$ becomes $-(l_1(0) + l_2(0))\\delta\\theta_1 - l_2(0)\\delta\\theta_2 = 0$.\nThe question asks for the expression of $\\delta y$. At $\\theta=0$, $\\delta y = (l_1+l_2)\\delta\\theta_1 + l_2\\delta\\theta_2$. \nIf we consider the partial derivative $\\frac{\\partial y}{\\partial \\theta_2} = l_2c_{12}$. At $\\theta=0$, this is $l_2$. Therefore, the term associated with $\\delta\\theta_2$ in the differential equation is $l_2\\delta\\theta_2$.",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#59"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "edbf6a8d",
+  "topic": "Jacobians and Differential Motion",
+  "bloom": "analyze",
+  "stem": "A roboticist is studying a manipulator where the operational space velocity (comprising linear velocity $v$ and angular velocity $\\omega$) is related to the generalized velocities $\\dot{q}$ via a basic Jacobian $J_0(q)$. If the researcher needs to find the Jacobian for a specific representation $x$, which of the following best describes the relationship between the transformation matrix $E(x)$ and the base Jacobian components?",
+  "options": [
+   "The transformation matrix $E(x)$ acts on the angular velocity component $\\omega$ to produce $J_{X_R}$",
+   "The Jacobian for the representation $x$ is obtained by multiplying the error/transformation matrix $E(x)$ with the base Jacobian $J_0(q)$",
+   "The transformation matrix $E(x)$ scales the linear velocity component $v$ such that $J_{XP} = E_P \\cdot J_v$",
+   "The error matrix $E(x)$ is a block-unstructured matrix that contains identity matrices for the rotation component"
+  ],
+  "answer_index": 1,
+  "explanation": "The Jacobian $J_x(q)$ for a representation $x$ can be expressed as the product of an error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$, formulated as $J_x(q) = E(x) J_0(q)$ (Lecture-Slides (1), p.208). The other options are incorrect because: while the transformation can involve $E_P$ or $E_R$, it is not restricted to $\\omega$ (Lecture-Slides (1), p.200); the relationship for $J_{XP}$ involves $E_P \\cdot J_v$, but this describes a component of the partitioned Jacobian rather than the general definition of how $E(x)$ relates to the base Jacobian (Lecture-Slides (1), p.203); and while $E$ can be block-diagonal with identity matrices in Cartesian coordinates, it is not defined as such for all representations (Lecture-Slides (1), p.204).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#68",
+   "Lecture-Slides (1)#64",
+   "Lecture-Slides (1)#78",
+   "Lecture-Slides (1)#60"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "60692349",
+  "topic": "Robot Motion Planning and Control",
+  "bloom": "understand",
+  "stem": "In the functional architecture of an autonomous wheeled robot, what is the primary purpose of the Cognition module?",
+  "options": [
+   "To receive input from the real world environment and generate a local map",
+   "To send physical actions and movements back to the environment",
+   "To output a path to the motion control module",
+   "To transform position data into a global map"
+  ],
+  "answer_index": 2,
+  "explanation": "In the functional architecture for autonomous mobile robots, the Cognition module receives data from the Localization module and outputs a Path to the Motion Control module (Lecture-Slides (1), p.461). The other options describe different parts of the architecture: receiving environmental input to create a local map is the role of Perception (Lecture-Slides (1), p.461); sending physical actions to the environment is the role of Motion Control (Lecture-Slides (1), p.461); and transforming position data into a global map is the role of Localization (Lecture-Slides (1), p.461).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#160"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "eee42744",
+  "topic": "Robot Motion Planning and Control",
+  "bloom": "apply",
+  "stem": "A researcher is designing a kinematic controller for a wheeled mobile robot. The controller must follow a specific trajectory defined by position and velocity profiles over time. Which of the following implementation details would be most characteristic of this controller's design, based on standard approaches for such systems?",
+  "options": [
+   "The controller incorporates the full dynamics of the system to ensure stability.",
+   "The controller is designed as a Single-Input Single-Output (SISO) system to simplify path following.",
+   "The controller focuses on following the prescribed motion while not considering the system's dynamics.",
+   "The controller functions by directly outputting an Environment Model to the Localization module."
+  ],
+  "answer_index": 2,
+  "explanation": "The correct answer is that the controller focuses on following the prescribed motion while not considering the system's dynamics. According to the lecture slides, the objective of a kinematic controller is to follow a trajectory described by its position and/or velocity profiles as a function of time, and most controllers do not consider the dynamics of the system (Lecture-Slides (1), p.462). The other options are incorrect because: 1) Most controllers implemented in this context do not consider the dynamics (Lecture-Slides (1), p.462); 2) Mobile robots are typically MIMO (Multiple-Input Multiple-Output) systems, not SISO (Lecture-Slides (1), p.462); and 3) The Environment Model is an output from Perception to Localization, not an output from the controller (Lecture-Slides (1), p.461).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#160"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "2e175b07",
+  "topic": "Sensors: Laser Range and LiDAR",
+  "bloom": "remember",
+  "stem": "Which of the following best describes a key difference between how ultrasonic sensors and laser range sensors (Lidar) propagate signals to measure distance?",
+  "options": [
+   "Ultrasonic sensors use electromagnetic waves while laser range sensors use acoustic waves.",
+   "Both sensor types rely on the propagation of acoustic waves but at different frequencies.",
+   "Laser range sensors use electromagnetic waves which travel one million times faster than the speed of sound.",
+   "Ultrasonic sensors utilize phase modulation whereas laser range sensors use pulse modulation."
+  ],
+  "answer_index": 2,
+  "explanation": "Laser range sensors (Lidar) use electromagnetic waves for time-of-flight measurements, and these signals travel one million times faster than the propagation speed of sound used by ultrasonic sensors (Lecture-Slides (1), p.534). Ultrasonic sensors use acoustic waves (Lecture-Slides (1), p.533; p.538), not electromagnetic waves.",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#184",
+   "Lecture-Slides (1)#186"
+  ],
+  "revisions": 1
+ },
+ {
+  "id": "1264af17",
+  "topic": "Sensors: Laser Range and LiDAR",
+  "bloom": "understand",
+  "stem": "When comparing the performance characteristics of ultrasonic sensors and laser range sensors (LiDAR), which of the following best describes their fundamental operational differences?",
+  "options": [
+   "Ultrasonic sensors use electromagnetic waves for medium-range detection, while LiDAR uses acoustic waves for long-range detection.",
+   "The propagation speed of electromagnetic signals used in LiDAR is approximately one million times faster than the speed of sound used in ultrasonic sensors.",
+   "LiDAR sensors are primarily used for short-range depth measurement in simple environments, whereas ultrasonic sensors are optimized for medium-range metallic targets.",
+   "The accuracy of ultrasonic sensors is primarily limited by the time of flight measurement, while LiDAR accuracy depends on the opening angle of the transmitted beam."
+  ],
+  "answer_index": 1,
+  "explanation": "The correct answer is that electromagnetic signals (used in LiDAR) travel one million times faster than sound (used in ultrasonic sensors) (Lecture-Slides (1), p.534). \n\nRegarding the other options:\n- Ultrasonic sensors use acoustic waves and LiDAR uses electromagnetic waves, not the other way around (Lecture-Slides (1), p.533; Lecture-Slides (1), p.479).\n- LiDAR is used for medium range based on lasers (Lecture-Slides (1), p.479), while ultrasonic sensors are often used for short range or simple environments like the ocean (Lecture-Slides (1), p.479).\n- For laser range sensors, accuracy is limited by inaccuracies in time of flight measurement, whereas for ultrasonic sensors, accuracy is influenced by the opening angle of the beam and surface interactions like specular reflections (Lecture-Slides (1), p.534; Lecture-Slides (1), p.538).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#188",
+   "Lecture-Slides (1)#184",
+   "Lecture-Slides (1)#186"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "d54e1b28",
+  "topic": "Map Representation and Topological Decomposition",
+  "bloom": "understand",
+  "stem": "In a topological map representation, what do the nodes and edges specifically represent?",
+  "options": [
+   "Nodes represent distances between locations, while edges represent connectivity.",
+   "Nodes represent specific locations, while edges represent connectivity.",
+   "Nodes represent geometric boundaries, while edges represent spatial coordinates.",
+   "Nodes represent environmental scales, while edges represent high-level features."
+  ],
+  "answer_index": 1,
+  "explanation": "In a topological decomposition, nodes are used to represent locations and edges are used to represent the connectivity between those locations (Lecture-Slides (1), p.694). The option regarding distances and connectivity is incorrect because distances are associated with the values on the edges in a hybrid representation (Lecture-Slides (1), p.697), not nodes. The option regarding geometric boundaries refers to cell decomposition or line-based maps (Lecture-Slides (1), p.689; Lecture-Slides (1), p.689). The option regarding environmental scales and high-level features misinterprets the hierarchical nature of a hybrid map where nodes can represent different scales, but nodes themselves are locations/entities (Lecture-Slides (1), p.697).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#240"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "6eac7408",
+  "topic": "Map Representation and Topological Decomposition",
+  "bloom": "analyze",
+  "stem": "A researcher is designing a map for a large-scale autonomous navigation task that requires both high-level relational information between landmarks and precise spatial measurements. Which of the following best describes the structural components of such a representation?",
+  "options": [
+   "The map uses a continuous metric approach where edges represent the $(x, y, \\theta)$ pose and nodes represent grid cells.",
+   "The map utilizes nodes to represent specific locations and edges to encode the relationships between them, with edges further containing distance values.",
+   "The map relies on a topological grid where nodes are defined by geometric lines and edges represent the probability distribution of the robot's position.",
+   "The map consists of a fixed cell decomposition where nodes represent obstacles and edges represent the traversable free space."
+  ],
+  "answer_index": 1,
+  "explanation": "A hybrid representation combining topological decomposition with metric information uses nodes to represent locations (or entities like landmarks) and edges to represent connectivity/relationships, which can include distances between those nodes (Lecture-Slides (1), p.694; Lecture-Slides (1), p.697). The other options are incorrect because: a continuous metric approach uses $(x, y, \\theta)$ coordinates rather than nodes/edges for connectivity (Lecture-Slides (1), p.688); a topological grid is a discrete representation but the prompt specifically asks about the hybrid structure provided in the context of distance values (Lecture-Slides (1), p.688); and fixed cell decomposition refers to occupancy grids where cells represent space, not nodes representing locations with metric edges (Lecture-Slides (1), p.693).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#240"
+  ],
+  "revisions": 1
+ },
+ {
+  "id": "9c7dd08b",
+  "topic": "Feature Extraction and Object Recognition",
+  "bloom": "remember",
+  "stem": "In the context of robust object or scene recognition using a visual vocabulary, what is a primary limitation of relying solely on appearance information?",
+  "options": [
+   "It cannot identify images that contain the same features but in different spatial arrangements.",
+   "It fails to account for the presence of specific color histograms within the image.",
+   "It is unable to match features between a query image and an inverted file system.",
+   "It lacks the ability to represent high-dimensional feature descriptors in a descriptor space."
+  ],
+  "answer_index": 0,
+  "explanation": "The visual vocabulary approach holds appearance information but discards the spatial relationships between features. Consequently, two images containing the same features that have been shuffled around will be considered a 100% match by this technique (Lecture-Slides (1), p.612).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#214"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "65a2e564",
+  "topic": "Feature Extraction and Object Recognition",
+  "bloom": "apply",
+  "stem": "A developer is implementing a large-scale object recognition system using a Vocabulary Tree and an Inverted File system. To optimize the search for an object within a database containing millions of items, how should the relationship between the tree nodes and the database entries be structured?",
+  "options": [
+   "Each node in the hierarchy should store a list of all images that contain at least one instance of the feature represented by that node.",
+   "Each leaf node should be mapped to a single unique high-dimensional descriptor in the Descriptor Space.",
+   "The system should use 1D histograms of RGB and HSL components to represent each node's content.",
+   "The hierarchy should connect nodes based on the spatial arrangement of features within each individual image."
+  ],
+  "answer_index": 0,
+  "explanation": "In an efficient recognition system using a Vocabulary Tree and Inverted File system, each node in the tree is associated with a list of images that contain an instance of that specific node (feature) (Lecture-Slides (1), p.589). The other options are incorrect because: mapping leaf nodes to a single descriptor describes the extraction process rather than the database lookup structure (Lecture-Slides (1), p.590); using 1D histograms is an alternative approach to place recognition that uses the entire image instead of salient keypoints (Lecture-Slides (1), p.613); and the visual vocabulary/Bag of Words approach specifically discards spatial relationships between features (Lecture-Slides (1), p.612).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#202"
+  ],
+  "revisions": 2
+ }
+]

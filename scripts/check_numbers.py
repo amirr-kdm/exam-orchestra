@@ -169,6 +169,32 @@ def main() -> None:
         got = readme_row(readme, name, "| System | flaws / question |")
         ok(got is not None and got[1:3] == want, f"README IWF table, {name}: {got and got[1:3]} != {want}")
 
+    # single agent + RAG + critic (srag_iwfK reuses the blueprint of finalK)
+    sdirs = sorted(d for d in F.glob("srag_iwf*") if (d / "scores.json").exists())
+    if sdirs:
+        part = readme.split("### 2b.", 1)[-1]
+        SRC = "single agent + RAG + IWF critic"
+        groups = {SRC: [(d, "exam_single_rag_iwf") for d in sdirs]}
+        for stem in ("exam_single_rag", "exam_multi_iwf"):
+            groups[SYS[stem]] = [(F / f"final{d.name[-1]}", stem) for d in sdirs]
+        for name, src in groups.items():
+            rows = [r for d, _ in src for r in json.load(open(d / "scores.json", encoding="utf-8"))[name] if "error" not in r]
+            qs = [Question.model_validate(q) for d, stem in src for q in json.load(open(d / f"{stem}.json", encoding="utf-8"))]
+            fl = [sum(check(q).values()) for q in qs]
+            want = [str(len(rows)), f"{sum(r['mean'] for r in rows) / len(rows):.2f}", f"{sum(fl) / len(fl):.2f}"]
+            got = readme_row(part, name, "| System | n | mean |")
+            ok(got is not None and [got[1], got[2], got[6]] == want, f"README 2b {name}: {got and [got[1], got[2], got[6]]} != {want}")
+            ok(sum("error" in r for d, _ in src for r in json.load(open(d / "scores.json", encoding="utf-8"))[name]) == 0,
+               f"2b {name}: error rows")
+
+    # model swap
+    sw = F / "swap1"
+    if (sw / "results.json").exists():
+        part = readme.split("### Model swap", 1)[-1]
+        for r in json.load(open(sw / "results.json", encoding="utf-8")):
+            got = readme_row(part, r["system"], "| System | delivered |")
+            ok(got is not None and got[2] == f"{r['mean_score']:.2f}", f"README swap {r['system']}: {got and got[2]}")
+
     # freshness
     pdf = ROOT / "docs/report_fa/report.pdf"
     inputs = list((ROOT / "docs/report_fa/generated").glob("*.tex")) + [ROOT / "docs/report_fa/report.tex",

@@ -1,0 +1,845 @@
+[
+ {
+  "topic": "Camera Sensor & Light Properties",
+  "status": "accepted",
+  "final_stem": "In the context of how a camera sensor operates, which of the following best describes the relationship between light intensity and photons?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "convergence"
+    ],
+    "critic_fired": false,
+    "stem": "In the context of how a camera sensor operates, which of the following best describes the relationship between light intensity and photons?",
+    "options": [
+     "Intensity is inversely proportional to the number of photons reaching the pixel.",
+     "The sensor converts every photon directly into an electric charge to measure wavelength.",
+     "Intensity is proportional to the number of photons reaching the sensor (pixel).",
+     "Each pixel calculates intensity by measuring the energy of a single photon."
+    ],
+    "marked_answer": "C"
+   }
+  ]
+ },
+ {
+  "topic": "Image Formation & Artifacts",
+  "status": "accepted",
+  "final_stem": "What is the primary cause of errors when performing demosaicing on an image?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "What is the primary cause of errors when performing demosaicing on an image?",
+    "options": [
+     "The use of a pinhole aperture to block rays",
+     "The interpolation of missing color values",
+     "The transformation from 3D world coordinates to 2D pixel coordinates",
+     "The speed of light changing through different materials"
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Image Formation & Artifacts",
+  "status": "accepted",
+  "final_stem": "A researcher is processing a raw Bayer pattern image and notices visible chromatic artifacts and blurring around the edges of high-contrast structures, such as the windows of a lighthouse. Which of the following processes is most likely responsible for these specific visual errors?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "A researcher is processing a raw Bayer pattern image and notices visible color artifacts and blurring around the edges of high-contrast structures, such as the windows of a lighthouse. Which of the following processes is most likely responsible for these specific visual errors?",
+    "options": [
+     "The application of a pinhole aperture to block light rays",
+     "The interpolation of missing color values during demosaicing",
+     "The transformation from world coordinates to sensor coordinates",
+     "The projection of 3D points onto a 2D image plane"
+    ],
+    "marked_answer": "B"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A researcher is processing a raw Bayer pattern image and notices visible chromatic artifacts and blurring around the edges of high-contrast structures, such as the windows of a lighthouse. Which of the following processes is most likely responsible for these specific visual errors?",
+    "options": [
+     "The application of a pinhole aperture to block light rays",
+     "The interpolation of missing color values during demosaicing",
+     "The transformation from world coordinates to sensor coordinates",
+     "The projection of 3D points onto a 2D image plane"
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Pinhole Camera Model & Optics",
+  "status": "accepted",
+  "final_stem": "Which of the following is one of the three fundamental assumptions made in the pinhole camera or thin lens model?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "Which of the following is one of the three fundamental assumptions made in the pinhole camera or thin lens model?",
+    "options": [
+     "The image points are distributed across a curved surface",
+     "All rays from an object point intersect at a single point",
+     "Light travels at different speeds depending on the material's refractive index",
+     "Every sensor element converts photons into electric charge"
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Pinhole Camera Model & Optics",
+  "status": "accepted",
+  "final_stem": "When using a thin lens to approximate a pinhole camera, how does an increase in the size of the aperture affect the resulting image and the accuracy of the pinhole model approximation?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "When using a thin lens to approximate a pinhole camera, how does an increase in the size of the aperture affect the resulting image and the accuracy of the pinhole model approximation?",
+    "options": [
+     "The image becomes sharper due to more light reaching the sensor, but the error relative to the ideal pinhole model increases.",
+     "The image becomes blurrier because more rays pass through, but the error relative to the ideal pinhole model decreases.",
+     "The image becomes sharper as exposure time decreases, while the error relative to the ideal pinhole model remains constant.",
+     "The image becomes blurrier due to increased light intensity, but the accuracy of the approximation improves."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Light Propagation Models",
+  "status": "accepted",
+  "final_stem": "Which of the following is one of the three physical models used to describe light propagation?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "Which of the following is one of the three physical models used to describe light propagation?",
+    "options": [
+     "Wave optics based on Maxwell’s equations",
+     "Geometric optics based on photon energy",
+     "Quantum optics based on refraction laws",
+     "Particle optics based on Snell's law"
+    ],
+    "marked_answer": "A"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Coordinates Conversion",
+  "status": "accepted",
+  "final_stem": "A point in 3D homogeneous space is represented by the vector $\\mathbf{X} = [12, -6, 4, 2]^T$. What are its corresponding Euclidean coordinates?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A point in 3D homogeneous space is represented by the vector $\\mathbf{X} = [12, -6, 4, 2]^T$. What are its corresponding Euclidean coordinates?",
+    "options": [
+     "[6, -3, 2]",
+     "[12, -6, 4]",
+     "[6, -3]",
+     "[12, -6, 4, 1]"
+    ],
+    "marked_answer": "A"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Coordinates Conversion",
+  "status": "accepted",
+  "final_stem": "A computer vision engineer is working with a 4-dimensional homogeneous vector $\\mathbf{X} = [U, V, W, T]^T$ to represent a point in 3D space. If the engineer needs to convert this representation into its corresponding Euclidean 3-element vector, which of the following operations must be performed?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A computer vision engineer is working with a 4-dimensional homogeneous vector $\\mathbf{X} = [U, V, W, T]^T$ to represent a point in 3D space. If the engineer needs to convert this representation into its corresponding Euclidean 3-element vector, which of the following operations must be performed?",
+    "options": [
+     "Subtracting the translation vector $^A d_B$ from each component of the vector",
+     "Dividing the first three components ($U, V,$ and $W$) by the fourth component $T$",
+     "Setting the fourth component $T$ to a value of 1 without modifying $U, V,$ or $W$",
+     "Mapping the 4-dimensional vector into a 2-dimensional plane $\\mathbb{R}^2$"
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Projective Geometry & Vanishing Points",
+  "status": "accepted",
+  "final_stem": "In the context of perspective projection and vanishing points, how are parallel lines represented?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "absolute_terms"
+    ],
+    "critic_fired": true,
+    "stem": "In the context of perspective projection and vanishing points, how are parallel lines represented?",
+    "options": [
+     "They remain parallel in the projected image.",
+     "They intersect at a single point at infinity.",
+     "They map to straight lines that never meet.",
+     "They converge at multiple different points based on their distance."
+    ],
+    "marked_answer": "B"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "In the context of perspective projection and vanishing points, how are parallel lines represented?",
+    "options": [
+     "They remain parallel in the projected image.",
+     "They intersect at a single point at infinity.",
+     "They map to straight lines that do not meet.",
+     "They converge at multiple different points based on their distance."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Projective Geometry & Vanishing Points",
+  "status": "accepted",
+  "final_stem": "A photographer captures an image of a long, straight highway where the two edge lines of the road seem to converge as they recede into the distance. Based on the principles of perspective projection in a pinhole camera model, which of the following is true about these highway lines?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "A photographer captures an image of a long, straight highway where the two edge lines of the road appear to converge as they recede into the distance. Based on the principles of perspective projection in a pinhole camera model, which of the following is true about these highway lines?",
+    "options": [
+     "The angles between the lines are preserved in the image.",
+     "The lines will appear to intersect at a single vanishing point.",
+     "The size of the road width remains proportional to its distance from the camera.",
+     "The lines remain parallel within the 2D projection."
+    ],
+    "marked_answer": "B"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A photographer captures an image of a long, straight highway where the two edge lines of the road seem to converge as they recede into the distance. Based on the principles of perspective projection in a pinhole camera model, which of the following is true about these highway lines?",
+    "options": [
+     "The angles between the lines are preserved in the 2D projection.",
+     "The lines will intersect at a single vanishing point.",
+     "The size of the road width remains proportional to its distance from the camera.",
+     "The lines remain parallel within the 2D projection."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "2D Transformations & Line Equations",
+  "status": "accepted",
+  "final_stem": "An engineer is designing a 2D image processing algorithm that must apply a transformation where parallel lines remain parallel, but the angles between those lines are not preserved. Which of the following statements correctly identifies the transformation type and its parameter count?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "negative_stem"
+    ],
+    "critic_fired": true,
+    "stem": "An engineer is designing a 2D image processing algorithm that must apply a transformation where parallel lines remain parallel, but the angles between those lines are not preserved. Which of the following parameter counts and transformation types would satisfy these requirements?",
+    "options": [
+     "A similarity transformation with 7 parameters",
+     "A rigid body transformation with 6 parameters",
+     "An affine transformation with 12 parameters",
+     "A projective transformation with 15 parameters"
+    ],
+    "marked_answer": "C"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [
+     "negative_stem"
+    ],
+    "critic_fired": true,
+    "stem": "An engineer is designing a 2D image processing algorithm that must apply a transformation where parallel lines remain parallel, but the angles between those lines are not preserved. Which of the following statements correctly identifies the transformation type and its parameter count?",
+    "options": [
+     "A similarity transformation has 7 parameters",
+     "A rigid body transformation has 6 parameters",
+     "An affine transformation has 12 parameters",
+     "A projective transformation has 15 parameters"
+    ],
+    "marked_answer": "C"
+   },
+   {
+    "revision": 2,
+    "iwf_flaws": [
+     "negative_stem"
+    ],
+    "critic_fired": false,
+    "stem": "An engineer is designing a 2D image processing algorithm that must apply a transformation where parallel lines remain parallel, but the angles between those lines are not preserved. Which of the following statements correctly identifies the transformation type and its parameter count?",
+    "options": [
+     "A similarity transformation has 7 parameters",
+     "A rigid body transformation has 6 parameters",
+     "An affine transformation has 12 parameters",
+     "A projective transformation has 15 parameters"
+    ],
+    "marked_answer": "C"
+   }
+  ]
+ },
+ {
+  "topic": "2D Transformations & Line Equations",
+  "status": "accepted",
+  "final_stem": "A computer vision system applies a 3D transformation that preserves the property that parallel lines remain parallel, yet it allows for changes in scale and rotation. If this transformation also includes shearing, how many parameters are required to define it?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A computer vision system applies a 3D transformation that preserves the property that parallel lines remain parallel, yet it allows for changes in scale and rotation. If this transformation also includes shearing, how many parameters are required to define it?",
+    "options": [
+     "7 parameters",
+     "12 parameters",
+     "15 parameters",
+     "6 parameters"
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Points and Lines at Infinity",
+  "status": "accepted",
+  "final_stem": "In the context of projective geometry and homogeneous coordinates, which of the following best describes the relationship between parallel lines and points at infinity?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "absolute_terms"
+    ],
+    "critic_fired": true,
+    "stem": "In the context of projective geometry and homogeneous coordinates, which of the following best describes the relationship between parallel lines and points at infinity?",
+    "options": [
+     "Every direction in space corresponds to exactly one vanishing point where all lines with that direction meet.",
+     "Parallel lines are represented as having different intersection points on the horizon line.",
+     "Points at infinity can only be modeled using infinite coordinates, making them difficult to use with bearing-only sensors.",
+     "The intersection of any two lines is always a finite point in homogeneous coordinates."
+    ],
+    "marked_answer": "A"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [
+     "absolute_terms"
+    ],
+    "critic_fired": true,
+    "stem": "In the context of projective geometry and homogeneous coordinates, which of the following best describes the relationship between parallel lines and points at infinity?",
+    "options": [
+     "Every direction in space corresponds to a vanishing point where all lines with that direction meet.",
+     "Parallel lines are represented as having different intersection points on the horizon line.",
+     "Points at infinity can be modeled using infinite coordinates, making them difficult to use with bearing-only sensors.",
+     "The intersection of any two lines is a finite point in homogeneous coordinates."
+    ],
+    "marked_answer": "A"
+   },
+   {
+    "revision": 2,
+    "iwf_flaws": [
+     "absolute_terms"
+    ],
+    "critic_fired": false,
+    "stem": "In the context of projective geometry and homogeneous coordinates, which of the following best describes the relationship between parallel lines and points at infinity?",
+    "options": [
+     "Points at infinity can be modeled using infinite coordinates, making them difficult to use with bearing-only sensors.",
+     "The intersection of any two lines is a finite point in homogeneous coordinates.",
+     "Parallel lines are represented as having different intersection points on the horizon line.",
+     "Every direction in space corresponds to a vanishing point where all lines with that direction meet."
+    ],
+    "marked_answer": "D"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Extrinsics & Intrinsics",
+  "status": "accepted",
+  "final_stem": "In the classification of cameras based on their parameter sets, which camera model is defined by including extrinsic parameters $X_0$ and $R$, along with intrinsic parameters $c$, $x_H$, and $y_H$?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "In the classification of cameras based on their parameter sets, which camera model is defined by including extrinsic parameters $X_0$ and $R$, along with intrinsic parameters $c$, $x_H$, and $y_H$?",
+    "options": [
+     "normalized camera",
+     "unit camera",
+     "ideal camera",
+     "affine camera"
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Extrinsics & Intrinsics",
+  "status": "accepted",
+  "final_stem": "A researcher is analyzing a specific camera model that includes the extrinsic parameters $X_0$ and $R$, and the intrinsic parameters $c$, $x_H$, and $y_H$. Which of the following best describes this camera type?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A researcher is analyzing a specific camera model that includes the extrinsic parameters $X_0$ and $R$, and the intrinsic parameters $c$, $x_H$, and $y_H$. Which of the following best describes this camera type?",
+    "options": [
+     "normalized camera",
+     "unit camera",
+     "ideal camera",
+     "affine camera"
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Calibration & Mapping",
+  "status": "accepted",
+  "final_stem": "In the context of camera calibration, what is the primary difference between an uncalibrated camera and a metric camera?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "absolute_terms"
+    ],
+    "critic_fired": true,
+    "stem": "In the context of camera calibration, what is the primary difference between an uncalibrated camera and a metric camera?",
+    "options": [
+     "An uncalibrated camera has known intrinsic parameters, whereas a metric camera has unknown intrinsic parameters.",
+     "An uncalibrated camera has unknown intrinsic parameters, whereas a metric camera has known intrinsic parameters that do not change.",
+     "An uncalibrated camera includes shear and scale difference parameters, whereas a metric camera only uses the camera constant.",
+     "An uncalibrated camera requires 11 parameters for its calibration matrix, whereas a metric camera only requires 7."
+    ],
+    "marked_answer": "B"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "In the context of camera calibration, what is the primary difference between an uncalibrated camera and a metric camera?",
+    "options": [
+     "An uncalibrated camera has known intrinsic parameters, whereas a metric camera has unknown intrinsic parameters.",
+     "An uncalibrated camera has unknown intrinsic parameters, whereas a metric camera has known intrinsic parameters that do not change.",
+     "An uncalibrated camera includes shear and scale difference parameters, whereas a metric camera uses the camera constant.",
+     "An uncalibrated camera requires 11 parameters for its calibration matrix, whereas a metric camera requires 7."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Calibration & Mapping",
+  "status": "accepted",
+  "final_stem": "A vision engineer is working with a camera model where the intrinsic matrix includes the camera constant $c$, shear $s$, principal point $(x_H, y_H)$, and scale difference $m$. If this transformation represents an affine camera, how many total parameters are required to define its calibration matrix?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "longest_option_correct"
+    ],
+    "critic_fired": true,
+    "stem": "A vision engineer is working with a camera model where the intrinsic matrix includes the camera constant $c$, shear $s$, principal point $(x_H, y_H)$, and scale difference $m$. If this transformation represents an affine camera, how many total parameters are required to define its calibration matrix?",
+    "options": [
+     "6",
+     "7",
+     "9",
+     "11"
+    ],
+    "marked_answer": "D"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [
+     "longest_option_correct"
+    ],
+    "critic_fired": true,
+    "stem": "A vision engineer is working with a camera model where the intrinsic matrix includes the camera constant $c$, shear $s$, principal point $(x_H, y_H)$, and scale difference $m$. If this transformation represents an affine camera, how many total parameters are required to define its calibration matrix?",
+    "options": [
+     "6",
+     "7",
+     "9",
+     "11"
+    ],
+    "marked_answer": "D"
+   },
+   {
+    "revision": 2,
+    "iwf_flaws": [
+     "longest_option_correct"
+    ],
+    "critic_fired": false,
+    "stem": "A vision engineer is working with a camera model where the intrinsic matrix includes the camera constant $c$, shear $s$, principal point $(x_H, y_H)$, and scale difference $m$. If this transformation represents an affine camera, how many total parameters are required to define its calibration matrix?",
+    "options": [
+     "6",
+     "7",
+     "9",
+     "11"
+    ],
+    "marked_answer": "D"
+   }
+  ]
+ },
+ {
+  "topic": "Robotic Kinematics & DH Parameters",
+  "status": "accepted",
+  "final_stem": "A robotic manipulator is being modeled using Denavit-Hartenberg parameters. The system contains a prismatic joint at the end of the kinematic chain that allows for linear translation along the $x_2$ axis. Based on this configuration, which parameter must be treated as the variable for this specific joint?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A robotic manipulator is being modeled using Denavit-Hartenberg parameters. The system contains a prismatic joint at the end of the kinematic chain that allows for linear translation along the $x_2$ axis. Based on this configuration, which parameter must be treated as the variable for this specific joint?",
+    "options": [
+     "$\\theta_4$",
+     "$d_4$",
+     "$a_4$",
+     "$\\text{joint angle } q_4$"
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Robotic Kinematics & DH Parameters",
+  "status": "accepted",
+  "final_stem": "Consider a robotic manipulator where the fourth joint is a prismatic joint with translation occurring along the $x_2$ axis. If the Denavit-Hartenberg parameters for this joint are defined by the set ($a_4, \\text{α}_4, d_4, \\text{θ}_4$), which of the following correctly identifies the variable parameter and its value?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "Consider a robotic manipulator where the fourth joint is a prismatic joint with translation occurring along the $x_2$ axis. If the Denavit-Hartenberg parameters for this joint are defined by the set ($a_4, \\text{α}_4, d_4, \\text{θ}_4$), which of the following correctly identifies the variable parameter and its value?",
+    "options": [
+     "$\\theta_4$ is the variable and its value is $0$",
+     "$d_4$ is the variable and its value is $q_4$",
+     "$a_4$ is the variable and its value is $0$",
+     "$d_4$ is the variable and its value is $l_4$"
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Transformations in Robotics",
+  "status": "accepted",
+  "final_stem": "A roboticist is modeling a 3-link manipulator where the transformation from the base frame (0) to the end-effector frame (3) must be determined. Given that the transformations between successive links are known as $^0T_1$, $^1T_2$, and $^2T_3$, how should these matrices be composed to find the total transformation $^0T_3$?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A roboticist is modeling a 3-link manipulator where the transformation from the base frame (0) to the end-effector frame (3) must be determined. Given that the transformations between successive links are known as $^0T_1$, $^1T_2$, and $^2T_3$, how should these matrices be composed to find the total transformation $^0T_3$?",
+    "options": [
+     "$^0T_3 = ^3T_2 \\times ^2T_1 \\times ^1T_0$",
+     "$^0T_3 = ^0T_1 + ^1T_2 + ^2T_3$",
+     "$^0T_3 = ^0T_1 \\times ^1T_2 \\times ^2T_3$",
+     "$^0T_3 = ^3T_0 \\times ^2T_1 \\times ^1T_2$"
+    ],
+    "marked_answer": "C"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Transformations in Robotics",
+  "status": "accepted",
+  "final_stem": "A roboticist is analyzing a kinematic chain consisting of three coordinate frames: Frame A, Frame B, and Frame C. If the transformation from frame B to frame C ($^B_CT$) and the transformation from frame A to frame B ($^A_BT$) are both known, which expression correctly represents the total transformation from frame A to frame C ($^A_CT$)?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A roboticist is analyzing a kinematic chain consisting of three coordinate frames: Frame A, Frame B, and Frame C. If the transformation from frame B to frame C ($^B_CT$) and the transformation from frame A to frame B ($^A_BT$) are both known, which expression correctly represents the total transformation from frame A to frame C ($^A_CT$)?",
+    "options": [
+     "$^A_CT = ^C_BT \\times ^B_AT$",
+     "$^A_CT = ^B_CT \\times ^A_BT$",
+     "$^A_CT = ^A_BT \\times ^B_CT$",
+     "$^A_CT = ^A_BT + ^B_CT$"
+    ],
+    "marked_answer": "C"
+   }
+  ]
+ },
+ {
+  "topic": "Jacobian Matrices & Differential Motion",
+  "status": "accepted",
+  "final_stem": "A roboticist is analyzing a 2-link planar manipulator where the end-effector position $(x, y)$ depends on joint angles $\\theta_1$ and $\\theta_2$. If the current configuration of the robot is such that $l_1=1$, $l_2=1$, $\\theta_1 = \\text{atan2}(0.6, 0.8)$, and $\\theta_{12} = \\theta_1 + \\theta_2 = \\text{atan2}(0.8, 0.6)$, what are the components of the Jacobian matrix $J$ used to relate joint velocities to end-effector velocities?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A roboticist is analyzing a 2-link planar manipulator where the end-effector position $(x, y)$ depends on joint angles $\\theta_1$ and $\\theta_2$. If the current configuration of the robot is such that $l_1=1$, $l_2=1$, $\\theta_1 = \\text{atan2}(0.6, 0.8)$, and $\\theta_{12} = \\theta_1 + \\theta_2 = \\text{atan2}(0.8, 0.6)$, what are the components of the Jacobian matrix $J$ used to relate joint velocities to end-effector velocities?",
+    "options": [
+     "$\\begin{bmatrix} -0.8 & -0.6 \\ 0.8 & 0.6 \\end{bmatrix}$",
+     "$\\begin{bmatrix} -0.6 & -0.8 \\ 1.4 & 1.2 \\end{bmatrix}$",
+     "$\\begin{bmatrix} -0.8 & -0.6 \\ 1.4 & 0.6 \\end{bmatrix}$",
+     "$\\begin{bmatrix} -1.4 & -0.6 \\ 0.8 & 1.2 \\end{bmatrix}$"
+    ],
+    "marked_answer": "A"
+   }
+  ]
+ },
+ {
+  "topic": "Jacobian Matrices & Differential Motion",
+  "status": "accepted",
+  "final_stem": "A roboticist is modeling a complex kinematic representation $\\mathbf{x}$ that combines both positional and rotational components, such that $\\mathbf{x} = [\\mathbf{x}_P^T, \\mathbf{x}_R^T]^T$. If the system's motion is governed by a base Jacobian $J_0(q)$ and an error/transformation matrix $E(\\mathbf{x})$, which of the following best describes the relationship between the time derivative of the representation $\\dot{\\mathbf{x}}$ and the joint velocities $\\dot{\\mathbf{q}}$?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A roboticist is modeling a complex kinematic representation $\\mathbf{x}$ that combines both positional and rotational components, such that $\\mathbf{x} = [\\mathbf{x}_P^T, \\mathbf{x}_R^T]^T$. If the system's motion is governed by a base Jacobian $J_0(q)$ and an error/transformation matrix $E(\\mathbf{x})$, which of the following best describes the relationship between the time derivative of the representation $\\dot{\\mathbf{x}}$ and the joint velocities $\\dot{\\mathbf{q}}$?",
+    "options": [
+     "The velocity $\\dot{\\mathbf{x}}$ is determined by the product $E(\\mathbf{x}) J_0(q) \\dot{\\mathbf{q}}$",
+     "The velocity $\\dot{\\mathbf{x}}$ is determined by the sum of $E(\\mathbf{x})$ and $J_0(q) \\dot{\\mathbf{q}}$",
+     "The velocity $\\dot{\\mathbf{x}}$ is determined by the product $J_0(q) E(\\mathbf{x}) \\dot{\\mathbf{q}}$",
+     "The velocity $\\dot{\\mathbf{x}}$ is determined by the inverse of $E(\\mathbf{x})$ applied to $J_0(q) \\dot{\\mathbf{q}}$"
+    ],
+    "marked_answer": "A"
+   }
+  ]
+ },
+ {
+  "topic": "Robot Control & Navigation",
+  "status": "accepted",
+  "final_stem": "In the context of robot navigation, what is a primary disadvantage of using open-loop control for trajectory execution?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "In the context of robot navigation, what is a primary disadvantage of using open-loop control for trajectory execution?",
+    "options": [
+     "It requires the robot to have a known map at every time step.",
+     "It cannot adapt or correct the path if environmental changes occur.",
+     "It is unable to follow trajectories made of straight lines and circular segments.",
+     "It lacks the ability to handle non-holonomic constraints."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Robot Control & Navigation",
+  "status": "accepted",
+  "final_stem": "A mobile robot is tasked with navigating through an environment where it must avoid all obstacles and reach a specific destination. The engineer decides to implement a strategy where the robot simply follows the left wall at all times. Which of the following best describes a limitation of this specific navigation approach?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "A mobile robot is tasked with navigating through an environment where it must avoid all obstacles and reach a specific goal location. The engineer decides to implement a strategy where the robot simply follows the left wall at all times. Which of the following best describes a limitation of this specific navigation approach?",
+    "options": [
+     "The robot will be unable to detect when it has reached the goal location.",
+     "The robot cannot navigate between two points without hitting obstacles.",
+     "The system lacks a mechanism for path planning using straight lines and circles.",
+     "The controller cannot account for the non-holonomic constraints of a wheeled robot."
+    ],
+    "marked_answer": "A"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "A mobile robot is tasked with navigating through an environment where it must avoid all obstacles and reach a specific target. The engineer decides to implement a strategy where the robot simply follows the left wall at all times. Which of the following best describes a limitation of this specific navigation approach?",
+    "options": [
+     "The system lacks a mechanism for path planning using straight lines and circles.",
+     "The controller cannot account for the non-holonomic constraints of a wheeled robot.",
+     "The robot will be unable to determine if the target has been reached.",
+     "The robot cannot navigate between two points without hitting obstacles."
+    ],
+    "marked_answer": "C"
+   },
+   {
+    "revision": 2,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "stem": "A mobile robot is tasked with navigating through an environment where it must avoid all obstacles and reach a specific destination. The engineer decides to implement a strategy where the robot simply follows the left wall at all times. Which of the following best describes a limitation of this specific navigation approach?",
+    "options": [
+     "The system lacks a mechanism for path planning using straight lines and circles.",
+     "The controller cannot account for the non-holonomic constraints of a wheeled robot.",
+     "The robot cannot determine if the destination has been reached.",
+     "The robot cannot navigate between two points without hitting obstacles."
+    ],
+    "marked_answer": "C"
+   }
+  ]
+ },
+ {
+  "topic": "Sensors (Laser/Lidar)",
+  "status": "accepted",
+  "final_stem": "Which of the following best describes the characteristic difference between how ultrasonic sensors and laser range sensors (Lidar) measure distance?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "Which of the following best describes the characteristic difference between how ultrasonic sensors and laser range sensors (Lidar) measure distance?",
+    "options": [
+     "Ultrasonic sensors use electromagnetic waves, while laser range sensors use acoustic waves.",
+     "Laser range sensors use electromagnetic waves, while ultrasonic sensors use acoustic waves.",
+     "Both ultrasonic and laser range sensors rely on the propagation of acoustic waves to determine distance.",
+     "Both ultrasonic and laser range sensors rely on the propagation of electromagnetic waves to determine distance."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Map Representation & Topology",
+  "status": "accepted",
+  "final_stem": "In topological decomposition, what do the nodes and edges represent within the map representation?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "In topological decomposition, what do the nodes and edges represent within the map representation?",
+    "options": [
+     "Edges represent distances and nodes represent different environmental scales",
+     "Nodes represent connectivity and edges represent locations",
+     "Nodes represent locations and edges represent connectivity",
+     "Nodes represent geometric features and edges represent probability distributions"
+    ],
+    "marked_answer": "C"
+   }
+  ]
+ },
+ {
+  "topic": "Map Representation & Topology",
+  "status": "accepted",
+  "final_stem": "A robot is navigating an environment using a hybrid map representation that combines topological decomposition with metric information. If the system identifies a sequence of high-level features such as an 'Eiffel Tower', a 'Bridge', and an 'Intersection', which of the following best describes the structural relationship between these entities in this specific mapping approach?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "word_repeat",
+     "convergence"
+    ],
+    "critic_fired": true,
+    "stem": "A robot is navigating an environment using a hybrid map representation that combines topological decomposition with metric information. If the system identifies a sequence of high-level features such as an 'Eiffel Tower', a 'Bridge', and an 'Intersection', which of the following best describes the structural relationship between these entities in this specific mapping approach?",
+    "options": [
+     "The intersection is connected to the building via an edge representing approximately 200 m.",
+     "The bridge and the intersection are related through a node representing connectivity.",
+     "The Eiffel Tower and the bridge are linked by an edge representing approximately 400 m.",
+     "Each feature, such as the bridge or the tower, is represented as an edge in the topological graph."
+    ],
+    "marked_answer": "C"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [
+     "word_repeat",
+     "convergence"
+    ],
+    "critic_fired": true,
+    "stem": "A robot is navigating an environment using a hybrid map representation that combines topological decomposition with metric information. If the system identifies a sequence of high-level features such as an 'Eiffel Tower', a 'Bridge', and an 'Intersection', which of the following best describes the structural relationship between these entities in this specific mapping approach?",
+    "options": [
+     "The intersection is connected to the building via an edge representing approximately 200 m.",
+     "The bridge and the intersection are related through a node representing connectivity.",
+     "The Eiffel Tower and the bridge are linked by an edge representing approximately 400 m.",
+     "Each feature, such as the bridge or the tower, is represented as an edge in the topological graph."
+    ],
+    "marked_answer": "C"
+   },
+   {
+    "revision": 2,
+    "iwf_flaws": [
+     "word_repeat",
+     "convergence"
+    ],
+    "critic_fired": false,
+    "stem": "A robot is navigating an environment using a hybrid map representation that combines topological decomposition with metric information. If the system identifies a sequence of high-level features such as an 'Eiffel Tower', a 'Bridge', and an 'Intersection', which of the following best describes the structural relationship between these entities in this specific mapping approach?",
+    "options": [
+     "The intersection is connected to the building via an edge representing approximately 200 m.",
+     "The bridge and the intersection are related through a node representing connectivity.",
+     "The Eiffel Tower and the bridge are linked by an edge representing approximately 400 m.",
+     "Each feature, such as the bridge or the tower, is represented as an edge in the topological graph."
+    ],
+    "marked_answer": "C"
+   }
+  ]
+ },
+ {
+  "topic": "Feature Extraction & Recognition",
+  "status": "accepted",
+  "final_stem": "In the context of efficient place or object recognition using hierarchical clustering, how is the Inverted File system used to manage large databases?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "convergence"
+    ],
+    "critic_fired": false,
+    "stem": "In the context of efficient place or object recognition using hierarchical clustering, how is the Inverted File system used to manage large databases?",
+    "options": [
+     "It maps every high-dimensional descriptor directly to a single global root node.",
+     "Each node in the vocabulary tree is associated with a list of images containing an instance of that node.",
+     "It uses a single collection of model images as a continuous stream for feature matching.",
+     "The system clusters all descriptors into a flat, non-hierarchical database to avoid tree traversal."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Feature Extraction & Recognition",
+  "status": "accepted",
+  "final_stem": "When designing an approach for efficient object recognition within a database containing millions of images, how should the relationship between the Vocabulary Tree and the search mechanism be implemented?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "If a developer is designing a system for efficient object recognition within a database containing millions of images, how should they implement the relationship between the Vocabulary Tree and the search mechanism?",
+    "options": [
+     "By mapping each node in the tree directly to a single high-dimensional descriptor in the descriptors space",
+     "By using an Inverted File system where each node is associated with a list of images that contain an instance of that node",
+     "By ensuring that every leaf node in the hierarchy contains only complete model images rather than small image patches",
+     "By creating a red path that connects all visual words from the test image directly to the black diamond root without intermediate nodes"
+    ],
+    "marked_answer": "B"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "When designing an approach for efficient object recognition within a database containing millions of images, how should the relationship between the Vocabulary Tree and the search mechanism be implemented?",
+    "options": [
+     "By mapping each node in the tree directly to a single high-dimensional descriptor in the descriptors space",
+     "By using an Inverted File system where each node is associated with a list of images that contain an instance of that node",
+     "By ensuring that every leaf node in the hierarchy contains complete model images rather than small image patches",
+     "By creating a red path that connects all visual words from the test image directly to the black diamond root without intermediate nodes"
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ }
+]

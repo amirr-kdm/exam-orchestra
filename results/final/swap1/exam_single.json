@@ -1,0 +1,482 @@
+[
+ {
+  "id": "b05112df",
+  "topic": "Demosaicing and Bayer Filter Interpolation",
+  "bloom": "understand",
+  "stem": "What is the primary purpose of demosaicing in single-chip cameras?",
+  "options": [
+   "It compresses the image data to reduce storage space by removing redundant information.",
+   "It involves interpolating missing color values from a single-chip sensor to create full RGB data for every pixel.",
+   "It separates light into red, green, and blue channels using a beam splitter before it hits the sensor.",
+   "It adjusts the shutter speed to prevent motion blur in images with low light."
+  ],
+  "answer_index": 1,
+  "explanation": "The material states that demosaicing is the process of interpolating the missing color values to obtain RGB values for all pixels, typically using methods like bilinear interpolation.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "6278922e",
+  "topic": "Demosaicing and Bayer Filter Interpolation",
+  "bloom": "understand",
+  "stem": "In a single-chip camera system, what does the term 'demosaicing' describe?",
+  "options": [
+   "The interpolation of missing color values to reconstruct full-color information across the image array.",
+   "The physical separation of light into three distinct beams using optical splitters.",
+   "The adjustment of exposure time to balance brightness and motion blur.",
+   "The correction of geometric distortions caused by lens curvature."
+  ],
+  "answer_index": 0,
+  "explanation": "According to the material, demosaicing specifically refers to interpolating missing color values to obtain RGB values for all pixels, which is necessary because single-chip cameras capture only one color per pixel location via a filter.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "251fc4ad",
+  "topic": "Rolling Shutter Distortion Effects",
+  "bloom": "apply",
+  "stem": "If a camera with a rolling shutter captures an image of a rapidly rotating helicopter propeller, what visual artifact is most likely to occur?",
+  "options": [
+   "The image will be uniformly brighter due to increased light accumulation over time.",
+   "The entire image will be shifted horizontally by a fixed pixel amount for all rows simultaneously.",
+   "The colors will shift towards the blue spectrum as the sensor reads out from top to bottom.",
+   "A fast-rotating propeller will appear skewed or twisted because different rows are exposed at slightly different times."
+  ],
+  "answer_index": 3,
+  "explanation": "Rolling shutter captures images line-by-line rather than all at once. Therefore, if a fast-moving object (like a propeller) moves during the capture sequence, different parts of the object are captured at different times, resulting in skew or distortion.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "061456a2",
+  "topic": "Models for Light Propagation (Ray, Wave, Quantum)",
+  "bloom": "remember",
+  "stem": "Which three models are used to describe light propagation in physics according to the course material?",
+  "options": [
+   "Geometric optics, thermal optics, and quantum optics",
+   "Ray optics, diffraction optics, and absorption optics",
+   "Geometric (ray) optics, wave optics, and particle (quantum) optics",
+   "Linear optics, non-linear optics, and stochastic optics"
+  ],
+  "answer_index": 2,
+  "explanation": "The material lists the three models for light propagation as: geometric or ray optics, wave optics based on Maxwell’s equations, and particle/quantum optics.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "196accb8",
+  "topic": "Pinhole Camera Model and Similarity Triangles",
+  "bloom": "understand",
+  "stem": "Which property correctly describes the mapping behavior of an ideal pinhole camera model?",
+  "options": [
+   "It preserves both the length and angle of objects, creating a true-scale map of the scene.",
+   "It maps straight lines to straight lines, but object sizes are inverse proportional to their distance from the camera.",
+   "It requires complex lens elements to correct for spherical aberration and astigmatism.",
+   "It produces images where all parallel lines converge at a single point on the optical axis."
+  ],
+  "answer_index": 1,
+  "explanation": "The pinhole camera model is line-preserving but not length-preserving; the size of objects in the image is inversely proportional to their distance from the camera.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "fe5ccfd9",
+  "topic": "Aperture Size and Depth of Field Relationship",
+  "bloom": "apply",
+  "stem": "A photographer wants to capture a landscape where both a flower in the immediate foreground and mountains in the distance are in focus. How should they adjust the aperture?",
+  "options": [
+   "Decrease the aperture size to reduce the amount of light entering the lens significantly.",
+   "Increase the exposure time to allow more photons to reach the sensor and brighten the background.",
+   "Use a smaller aperture (larger f-number) to increase the depth of field, keeping both foreground and background objects sharp.",
+   "Move the camera closer to the subject to compensate for the reduced light gathering ability."
+  ],
+  "answer_index": 2,
+  "explanation": "The material states that aperture controls depth-of-field. A smaller aperture (larger f-number) increases the depth of field, allowing more of the scene to be in focus.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "1e6d2984",
+  "topic": "Optical Aberrations (Coma, Vignetting)",
+  "bloom": "analyze",
+  "stem": "Analyze the relationship between comatic aberration and other lens defects. How does it differ from vignetting?",
+  "options": [
+   "Vignetting occurs due to chromatic dispersion, while coma is caused strictly by manufacturing defects in the glass.",
+   "Coma arises from the combination of spherical aberration and astigmatism when rays strike the lens at an angle, whereas vignetting refers to reduced brightness towards edges.",
+   "Both coma and vignetting are linear errors that can be completely corrected using Direct Linear Transformation (DLT).",
+   "Coma is a quantum optics effect caused by photon interference, while vignetting is a geometric shading phenomenon."
+  ],
+  "answer_index": 1,
+  "explanation": "Comatic aberration (coma) is described as a combination of spherical aberration and astigmatism occurring specifically when incoming rays strike the lens at an angle to the optical axis. Vignetting is separate, relating to brightness falloff.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "0743350c",
+  "topic": "Infrared Reflectivity and Hyperspectral Imaging",
+  "bloom": "remember",
+  "stem": "Which three spectral bands does the course state are mainly used in standard camera imaging?",
+  "options": [
+   "Red, Green, and Blue (RGB)",
+   "Infrared, Ultraviolet, and Visible",
+   "X-ray, Gamma, and Radio",
+   "Visible, Thermal, and Microwave"
+  ],
+  "answer_index": 0,
+  "explanation": "The material notes that we are mainly using three bands: red, green, and blue. While it mentions frequency depends on wavelength and refraction index, the primary visible bands listed for camera usage are RGB.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "7883a5a7",
+  "topic": "Albedo and Lighting Reflectivity Properties",
+  "bloom": "understand",
+  "stem": "In the context of lighting and reflectivity, what does 'albedo' refer to?",
+  "options": [
+   "The total amount of energy emitted by the sun regardless of surface interaction.",
+   "The speed at which light travels through the atmosphere to reach the camera sensor.",
+   "The specific wavelength of light that is absorbed most efficiently by pigment molecules.",
+   "A measure of how much light a material reflects, influencing the final brightness in the image."
+  ],
+  "answer_index": 3,
+  "explanation": "Albedo is defined as a measure of the reflection properties of a material. Light intensity in an image depends on the light source, these reflection properties (albedo), and relative locations.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "ed495e35",
+  "topic": "Vanishing Points in Projective Geometry",
+  "bloom": "apply",
+  "stem": "In projective geometry using homogeneous coordinates, how are two parallel lines in the original Euclidean plane represented after transformation?",
+  "options": [
+   "They remain non-intersecting, requiring an infinite amount of memory to store their paths.",
+   "They converge at the principal point of the camera image plane.",
+   "They meet at a specific 'point at infinity' defined by homogeneous coordinates where the last component is zero.",
+   "They become perpendicular lines in the transformed Euclidean space."
+  ],
+  "answer_index": 2,
+  "explanation": "Homogeneous coordinates allow parallel lines (which have no intersection in Euclidean geometry) to be represented as intersecting at a point at infinity. This is key for projective transformations.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "04c3289c",
+  "topic": "Conversion Between Homogeneous and Euclidean Coordinates",
+  "bloom": "remember",
+  "stem": "How do you generally convert a point from homogeneous coordinates to Euclidean coordinates?",
+  "options": [
+   "Add 1 to each of the first two coordinates and discard the third.",
+   "Divide the first n components by the (n+1)-th component (the weight).",
+   "Multiply all components by the determinant of the transformation matrix.",
+   "Take the square root of the sum of squares of all components."
+  ],
+  "answer_index": 1,
+  "explanation": "To convert from homogeneous coordinates (x, y, w) to Euclidean coordinates (X, Y), one divides the components by the last component: X = x/w and Y = y/w. The material mentions dropping the third coordinate in some contexts but the general conversion involves division or normalization.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "52402c00",
+  "topic": "Fundamental Theorem of Projective Geometry",
+  "bloom": "analyze",
+  "stem": "What does the Fundamental Theorem of Projective Geometry imply about determining a transformation?",
+  "options": [
+   "Every projective transformation is uniquely defined by the images of four non-collinear points (a quadrangle).",
+   "Projective transformations preserve distances and angles, unlike affine transformations.",
+   "Only rotations and translations are considered projective transformations in 2D space.",
+   "A projective transformation cannot be inverted unless it is an identity matrix."
+  ],
+  "answer_index": 0,
+  "explanation": "The Fundamental Theorem of Projective Geometry states that every projective transformation is determined by the images of four points in general position. This allows mapping between planes.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "c1f43a6d",
+  "topic": "2D Transformation Hierarchies (Affine vs Projective)",
+  "bloom": "apply",
+  "stem": "How do 2D affine transformations relate to general projective transformations in terms of hierarchy?",
+  "options": [
+   "Affine transformations can represent perspective projections, while projective transformations cannot.",
+   "Projective transformations require fewer parameters than affine transformations for 2D mapping.",
+   "The two hierarchies are identical; any affine transformation is also a projective one with the same matrix structure.",
+   "Affine transformations preserve parallel lines and are a special case of projective transformations where the last row of the homogeneous matrix is constrained."
+  ],
+  "answer_index": 3,
+  "explanation": "Affine transformations are a subset of projective transformations. Affine transforms preserve parallel lines and use a specific form of homogeneous matrix where the last row is [0 0 1]. Projective transforms are more general.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "2696cb86",
+  "topic": "Line Equations in Homogeneous Coordinates",
+  "bloom": "understand",
+  "stem": "In homogeneous coordinates, what condition must be met for a point to lie on a given line?",
+  "options": [
+   "The cross product of the line vector and the point vector equals zero.",
+   "The dot product of the homogeneous line vector and the homogeneous point vector equals zero.",
+   "The determinant of the matrix formed by the line and point vectors is non-zero.",
+   "The Euclidean distance between the line coefficients and the point coordinates is minimized."
+  ],
+  "answer_index": 1,
+  "explanation": "A homogeneous line is a 3-dimensional vector. A point lies on the line if their dot product is zero.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "53aa7aea",
+  "topic": "Intersection of Lines using Cramer's Rule and Cross Product",
+  "bloom": "apply",
+  "stem": "What is the most efficient method described in the material for computing the intersection of two lines using homogeneous coordinates?",
+  "options": [
+   "Calculate the dot product of the two line vectors and divide by the cosine of the angle between them.",
+   "Solve a system of linear equations using substitution methods on the Euclidean coordinates.",
+   "Compute the cross product of the two homogeneous line vectors to yield the intersection point.",
+   "Average the coefficients of the two lines component-wise."
+  ],
+  "answer_index": 2,
+  "explanation": "The material states that the intersection of two lines in H.C. is given by the cross product of their homogeneous line vectors.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "296090fb",
+  "topic": "Points and Lines at Infinity (Ideal Line)",
+  "bloom": "remember",
+  "stem": "In homogeneous geometry, how is the 'line at infinity' defined?",
+  "options": [
+   "It is defined by the set of points where the last homogeneous component (w) is zero.",
+   "It corresponds to the x-axis in the standard Euclidean plane.",
+   "It is located at the origin (0,0) of the camera coordinate system.",
+   "It represents all possible vanishing points for orthogonal axes only."
+  ],
+  "answer_index": 0,
+  "explanation": "The ideal line (line at infinity) consists of all points where the homogeneous coordinate w is zero. All parallel lines meet at a point on this line.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "c4213fe3",
+  "topic": "3D Homogeneous Coordinates and Points at Infinity",
+  "bloom": "understand",
+  "stem": "How are 3D points at infinity represented in homogeneous coordinates?",
+  "options": [
+   "They are identical to Euclidean coordinates but with an added timestamp for motion tracking.",
+   "A 3D point at infinity is represented by a 4-dimensional homogeneous vector where the fourth component (w) is zero.",
+   "They require a separate coordinate system distinct from standard homogeneous 4D vectors.",
+   "The last component must be set to 1 to normalize the vector for distance calculations."
+  ],
+  "answer_index": 1,
+  "explanation": "3D points are represented by a 4-dimensional vector. Points at infinity have the last component set to zero.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "ac10500f",
+  "topic": "Decomposition of Camera Mapping into Extrinsics and Intrinsics",
+  "bloom": "analyze",
+  "stem": "Analyze the structure of the full camera mapping from world coordinates to pixel coordinates. How is it typically decomposed?",
+  "options": [
+   "Extrinsics describe the internal lens properties, while intrinsics define the camera's position in the world.",
+   "The mapping is a single monolithic matrix that cannot be factored without losing information about lens distortion.",
+   "The overall projection can be decomposed into extrinsic parameters (pose) and intrinsic parameters (optical characteristics), allowing separate calibration of position and optics.",
+   "Intrinsics depend on the world coordinate system, while extrinsics are fixed properties of the camera hardware."
+  ],
+  "answer_index": 2,
+  "explanation": "The mapping from world to pixel is decomposed into extrinsics (world-to-camera rigid transformation) and intrinsics (camera-to-sensor projection). This decomposition allows for modular calibration.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "68ac528a",
+  "topic": "Collinearity Equations in Euclidean Coordinates",
+  "bloom": "apply",
+  "stem": "What do the collinearity equations represent in camera geometry?",
+  "options": [
+   "An equation relating the 2D image pixel coordinates to the 3D world coordinates via the camera's intrinsic and extrinsic matrices.",
+   "A formula calculating the Euclidean distance between two points on the image plane.",
+   "A method for determining the focal length solely from the size of the sensor chip.",
+   "An algorithm for detecting straight lines in a 2D image using Hough transforms."
+  ],
+  "answer_index": 0,
+  "explanation": "The collinearity equation relates image coordinates (u,v) to world coordinates (X,Y,Z) using intrinsic and extrinsic parameters. It is the fundamental equation for camera projection in Euclidean terms.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "d652310e",
+  "topic": "Non-Linear Lens Distortion Corrections",
+  "bloom": "remember",
+  "stem": "What is true about non-linear lens distortion corrections in the camera model?",
+  "options": [
+   "They are handled exclusively by increasing the image resolution to 4K or higher.",
+   "They involve only rotation matrices applied after the perspective division.",
+   "They can be fully corrected using Direct Linear Transformation (DLT) without additional parameters.",
+   "They include effects like barrel and pincushion distortion, which are non-linear mappings applied after the ideal projection."
+  ],
+  "answer_index": 3,
+  "explanation": "The material mentions non-linear errors (like lens distortion) after considering linear errors. These are often modeled separately from the main affine projection.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "358de2b2",
+  "topic": "Inversion of Camera Mapping (Image to World)",
+  "bloom": "analyze",
+  "stem": "Analyze the process of recovering 3D world coordinates from a single 2D image pixel. What is the fundamental challenge?",
+  "options": [
+   "It is a simple linear operation that can be performed by inverting the calibration matrix directly.",
+   "It is an ill-posed problem because multiple 3D points along a ray project to the same 2D pixel, requiring additional constraints or sensors for depth recovery.",
+   "It requires knowing the exact color of every object in the scene to reconstruct its geometry.",
+   "It can only be solved if the camera has infinite focal length."
+  ],
+  "answer_index": 1,
+  "explanation": "The mapping from image to world is not unique (inverse problem) because depth information is lost during projection. The material asks 'What to do if we want to get information about...' implying the difficulty of inversion.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "f6e176bc",
+  "topic": "Homogeneous Transform Composition (APBORG Rule)",
+  "bloom": "understand",
+  "stem": "What is the principle behind composing homogeneous transformations for a robotic arm or coordinate chain?",
+  "options": [
+   "Transformations are composed by multiplying matrices in the sequence corresponding to the path through intermediate coordinate frames (e.g., Base to Joint 1, Joint 1 to End Effector).",
+   "All transformation matrices must be added together element-wise to form a single combined matrix.",
+   "The order of multiplication does not matter because rotation matrices are always commutative.",
+   "Only the translation components need to be composed; rotations are applied independently at the final step."
+  ],
+  "answer_index": 0,
+  "explanation": "The APBORG rule (or similar composition rules) dictates that when transforming between frames, you multiply matrices in the order of the path from the base frame to the target frame. The material shows homogeneous transforms between frames A and C.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "1b46345e",
+  "topic": "Denavit-Hartenberg Parameters for Robot Kinematics",
+  "bloom": "apply",
+  "stem": "In forward kinematics, what is the purpose of Denavit-Hartenberg (DH) parameters?",
+  "options": [
+   "They describe the mass distribution and inertia tensor of each robotic link.",
+   "They specify the voltage and current limits for each servo motor in the chain.",
+   "They define a coordinate frame attached to each link using four parameters: joint angle, link length, link offset, and link twist.",
+   "They calculate the energy required to move the robot from one pose to another."
+  ],
+  "answer_index": 2,
+  "explanation": "Denavit-Hartenberg parameters define the geometry of robot links using four parameters per joint: link length, link twist, link offset, and joint angle. The matrix provided in the material corresponds to this standard form.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "c42cd9bb",
+  "topic": "Jacobian Matrix Vector Representation in a Frame",
+  "bloom": "analyze",
+  "stem": "Analyze the role of the Jacobian matrix in robot kinematics. What does it primarily relate?",
+  "options": [
+   "It converts position coordinates directly from one frame to another without considering time derivatives.",
+   "It calculates the static forces required to hold a specific pose against gravity.",
+   "It represents the geometric shape of the robot's links as a function of joint angles.",
+   "It relates the vector of joint velocities to the linear and angular velocity of the end-effector in a specified coordinate frame."
+  ],
+  "answer_index": 3,
+  "explanation": "The Jacobian maps joint velocities to end-effector linear and angular velocities. The material shows the structure of the Jacobian and its role in velocity mapping.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "1665db77",
+  "topic": "Criticality-Based Discretization for Motion Planning",
+  "bloom": "understand",
+  "stem": "What is the concept behind criticality-based discretization in motion planning?",
+  "options": [
+   "It divides time into fixed small steps regardless of the robot's position or speed.",
+   "It selects sample points in the configuration space based on local geometric properties or 'criticality' to efficiently cover feasible regions.",
+   "It discretizes only the Cartesian workspace, ignoring the internal joint constraints.",
+   "It uses a uniform grid with fixed spacing across all dimensions of the robot's state."
+  ],
+  "answer_index": 1,
+  "explanation": "Criticality-based discretization (or sampling) involves selecting points based on the complexity or critical features of the configuration space to ensure efficient planning paths.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "55cb9dc9",
+  "topic": "Multi-Step Planning Problems (Legged Robots and Manipulation)",
+  "bloom": "remember",
+  "stem": "Which type of robotic task is typically classified as a complex multi-step planning problem involving sequential state changes?",
+  "options": [
+   "Straight-line interpolation between start and end points in Cartesian space.",
+   "Simple rotational movements of a single joint around its axis.",
+   "Coordinated sequences of limb placements for walking or grasping that must maintain stability throughout the process.",
+   "Random sampling of joint angles without regard to self-collision."
+  ],
+  "answer_index": 2,
+  "explanation": "The material mentions legged robots (Planet Exploration) and manipulation as complex multi-step planning problems. These involve coordinating multiple limbs or steps over time.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "8101cc20",
+  "topic": "Functional Architecture of Autonomous Mobile Robots",
+  "bloom": "apply",
+  "stem": "Describe the typical functional architecture of an autonomous mobile robot regarding data flow.",
+  "options": [
+   "Sensors feed data to a perception module which processes it, followed by a planning/decision module that commands actuators to move the robot.",
+   "Actuators send feedback directly to sensors to adjust their sensitivity levels in real-time.",
+   "The decision-making process occurs entirely within the motor drivers without any higher-level processing.",
+   "Perception and actuation are handled by separate, non-communicating independent units."
+  ],
+  "answer_index": 0,
+  "explanation": "Functional architecture typically involves sensing (perception), decision-making (planning/control), and actuation. The material shows sensor data feeds into perception modules for obstacle detection.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "acca74b7",
+  "topic": "Laser Range Sensor Operating Principles (Time of Flight vs Phase)",
+  "bloom": "understand",
+  "stem": "How do laser range sensors typically determine distance?",
+  "options": [
+   "By counting the number of laser pulses reflected by a mirror placed at a known distance.",
+   "Using acoustic waves generated by a speaker and microphone array.",
+   "Measuring either the time it takes for a light pulse to return (Time of Flight) or the phase shift of a modulated continuous wave relative to the emitted signal.",
+   "Analyzing the color spectrum change caused by atmospheric scattering."
+  ],
+  "answer_index": 2,
+  "explanation": "Laser range sensors can measure distance using Time of Flight (measuring time for pulse to return) or Phase shift methods. The material discusses sensor data and principles.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "cf3e274a",
+  "topic": "Feature Extraction Hierarchies for Object Recognition",
+  "bloom": "analyze",
+  "stem": "Analyze the process of feature extraction for object recognition as described in the context of vocabulary trees.",
+  "options": [
+   "Raw pixel intensity values are directly compared without any intermediate processing steps.",
+   "A hierarchical process where raw data is extracted into local descriptors, which are then clustered or organized (e.g., in a vocabulary tree) to represent higher-level objects or scenes.",
+   "Only global lighting conditions are analyzed to determine the presence of an object.",
+   "The entire image is compressed before any feature detection occurs."
+  ],
+  "answer_index": 1,
+  "explanation": "Feature extraction hierarchies involve going from raw pixels to low-level features (edges), then mid-level (corners/regions), and high-level objects. Vocabulary trees partition these features for recognition.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "07ae0021",
+  "topic": "Topological Map Decomposition and Representation",
+  "bloom": "remember",
+  "stem": "How is a topological map typically represented in robotics?",
+  "options": [
+   "A high-resolution metric grid that stores exact coordinates of every centimeter of the environment.",
+   "A list of all identifiable landmarks with their global GPS coordinates.",
+   "A 3D volumetric model including texture mapping and lighting information.",
+   "A graph structure where nodes represent significant locations (places) and edges represent connectivity or traversability between them."
+  ],
+  "answer_index": 3,
+  "explanation": "Topological map decomposition uses nodes to represent locations and edges to represent connectivity between them, as stated in the material.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ }
+]

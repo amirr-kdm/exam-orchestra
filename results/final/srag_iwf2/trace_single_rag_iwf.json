@@ -1,0 +1,947 @@
+[
+ {
+  "topic": "Camera Optics and Light Propagation",
+  "status": "accepted",
+  "final_stem": "According to the axioms of geometric optics, which of the following is true regarding the behavior of intersecting light rays?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "According to the axioms of geometric optics, which of the following is true regarding the behavior of intersecting light rays?",
+    "options": [
+     "The optical path can be reversed",
+     "Light rays do not influence each other when they intersect",
+     "A light ray follows a curved path in homogenous material",
+     "Light rays are reflected or refracted at the border of two materials"
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Optics and Light Propagation",
+  "status": "accepted",
+  "final_stem": "A photographer is working in a dark environment and notices that increasing the sensor sensitivity (ISO) allows for a clearer image with less noise. Based on the principles of quantum optics and camera sensors, what is happening at the level of individual sensor elements?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "A photographer is working in a dark environment and notices that increasing the sensor sensitivity (ISO) allows for a clearer image with less noise. Based on the principles of quantum optics and camera sensors, what is happening at the pixel level?",
+    "options": [
+     "The pixel is counting more photons to increase the measured intensity.",
+     "The aperture size has increased, allowing more light rays to pass through.",
+     "The speed of light within the sensor material has decreased.",
+     "The light rays are being refracted more significantly by the sensor chip."
+    ],
+    "marked_answer": "A"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A photographer is working in a dark environment and notices that increasing the sensor sensitivity (ISO) allows for a clearer image with less noise. Based on the principles of quantum optics and camera sensors, what is happening at the level of individual sensor elements?",
+    "options": [
+     "The light rays are being refracted more significantly by the sensor chip.",
+     "The aperture size has increased, allowing more light rays to pass through.",
+     "The speed of light within the sensor material has decreased.",
+     "The element is counting more photons to increase the measured intensity."
+    ],
+    "marked_answer": "D"
+   }
+  ]
+ },
+ {
+  "topic": "Sensor Characteristics and Demosaicing",
+  "status": "accepted",
+  "final_stem": "Which of the following best describes the concept of hysteresis in a sensor's characteristics?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "Which of the following best describes the concept of hysteresis in a sensor's characteristics?",
+    "options": [
+     "The deviation from a null reading when an input is held constant for a long period.",
+     "The dependence of the output on whether the input is increasing or decreasing.",
+     "The maximum deviation from the average value found in repeated measurements.",
+     "The smallest detectable change that can be made to an input signal."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Sensor Characteristics and Demosaicing",
+  "status": "accepted",
+  "final_stem": "An engineer is evaluating an ultrasonic sensor for a robot that must navigate through narrow corridors. During testing, they observe that while the sensor provides consistent distance readings in a controlled lab, the error margin increases significantly when the ambient temperature fluctuates and the sensor's placement relative to obstacles changes. Which of the following best analyzes these measurement characteristics?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "An engineer is evaluating an ultrasonic sensor for a robot that must navigate through narrow corridors. During testing, they observe that while the sensor provides consistent distance readings in a controlled lab, the error margin increases significantly when the ambient temperature fluctuates and the sensor's orientation relative to obstacles changes. Which of the following best analyzes these performance issues?",
+    "options": [
+     "The increase in error due to temperature fluctuations is an example of cross-sensitivity, whereas the variation in precision due to the angle to the object represents a change in the sensor's resolution.",
+     "The dependence of the measurement on the angle to the object indicates a lack of linearity, while the temperature effect is a systematic error that can be modeled to improve accuracy.",
+     "The sensitivity to temperature changes demonstrates cross-sensitivity to environmental parameters, and the impact of the object's angle on precision shows how physical orientation affects performance.",
+     "The temperature-induced error is a random error that cannot be predicted, while the change in measurement based on the angle is a deterministic error caused by the sound beam propagating in a cone."
+    ],
+    "marked_answer": "C"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "An engineer is evaluating an ultrasonic sensor for a robot that must navigate through narrow corridors. During testing, they observe that while the sensor provides consistent distance readings in a controlled lab, the error margin increases significantly when the ambient temperature fluctuates and the sensor's orientation relative to obstacles changes. Which of the following best analyzes these measurement characteristics?",
+    "options": [
+     "The dependence of the measurement on the angle to the object indicates a lack of linearity, while the temperature effect is a systematic error that can be modeled to improve accuracy.",
+     "The increase in error due to temperature fluctuations is an example of cross-sensitivity, whereas the variation in precision due to the angle to the object represents a change in the sensor's resolution.",
+     "The sensitivity to temperature changes demonstrates cross-sensitivity to environmental parameters, and the impact of the object's angle on precision shows how physical orientation affects performance.",
+     "The temperature-induced error is a random error that cannot be predicted, while the change in measurement based on the angle is a deterministic error caused by the sound beam propagating in a cone."
+    ],
+    "marked_answer": "C"
+   },
+   {
+    "revision": 2,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "stem": "An engineer is evaluating an ultrasonic sensor for a robot that must navigate through narrow corridors. During testing, they observe that while the sensor provides consistent distance readings in a controlled lab, the error margin increases significantly when the ambient temperature fluctuates and the sensor's placement relative to obstacles changes. Which of the following best analyzes these measurement characteristics?",
+    "options": [
+     "The dependence of the measurement on the angle to the object indicates a lack of linearity, while the temperature effect is a systematic error that can be modeled to improve accuracy.",
+     "The increase in error due to temperature fluctuations is an example of cross-sensitivity, whereas the variation in precision due to the angle to the object represents a change in the sensor's resolution.",
+     "The sensitivity to temperature changes demonstrates cross-sensitivity to environmental parameters, and the impact of the object's angle on precision shows how physical orientation affects performance.",
+     "The temperature-induced error is a random error that cannot be predicted, while the change in measurement based on the angle is a deterministic error caused by the sound beam propagating in a cone."
+    ],
+    "marked_answer": "C"
+   }
+  ]
+ },
+ {
+  "topic": "Lens Aberrations and Artifacts",
+  "status": "accepted",
+  "final_stem": "Which of the following describes the phenomenon of chromatic aberration?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "Which of the following describes the phenomenon of chromatic aberration?",
+    "options": [
+     "The brightness of the image decreases towards the edges of the frame.",
+     "Light at different wavelengths is focused with a different focal length.",
+     "Straight lines in the scene appear curved in the resulting image.",
+     "The lens has different focus points for vertical and horizontal directions."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Lens Aberrations and Artifacts",
+  "status": "accepted",
+  "final_stem": "A photographer is using a lens where light rays hitting at an angle to the optical axis are being focused such that they experience both astigmatism and spherical aberration. Which type of aberration is most likely being observed?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A photographer is using a lens where light rays hitting at an angle to the optical axis are being focused such that they experience both astigmatism and spherical aberration. Which type of aberration is most likely being observed?",
+    "options": [
+     "Vignetting",
+     "Comatic aberration",
+     "Distortion",
+     "Chromatic aberration"
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Coordinates and Projective Geometry",
+  "status": "accepted",
+  "final_stem": "In projective geometry, what is a primary advantage of using a homogeneous system for describing geometric objects compared to the Euclidean system?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "In the context of projective geometry, how does the use of homogeneous coordinates benefit the mathematical representation of geometric objects compared to Euclidean geometry?",
+    "options": [
+     "It allows for the representation of points at infinity using finite coordinates.",
+     "It simplifies the calculation of 3D rotation matrices by reducing their dimensionality.",
+     "It ensures that all parallel lines remain parallel within the projective plane.",
+     "It eliminates the need for matrix transformations when performing affine projections."
+    ],
+    "marked_answer": "A"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "In projective geometry, what is a primary advantage of using a homogeneous system for describing geometric objects compared to the Euclidean system?",
+    "options": [
+     "It allows points at infinity to be expressed with finite values.",
+     "It simplifies 3D rotation matrices by reducing their dimensionality.",
+     "It ensures that all parallel lines remain parallel within the plane.",
+     "It eliminates the need for matrix transformations during projections."
+    ],
+    "marked_answer": "A"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Coordinates and Projective Geometry",
+  "status": "accepted",
+  "final_stem": "A computer vision engineer is converting a point from the projective plane $\\mathbb{P}^2$ back into the Euclidean plane $\\mathbb{R}^2$. If the given homogeneous coordinate vector is $\\begin{bmatrix} 4 \\ 8 \\ 2 \\end{bmatrix}$, what are the corresponding Euclidean coordinates $(x, y)$?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A computer vision engineer is converting a point from the projective plane $\\mathbb{P}^2$ back into the Euclidean plane $\\mathbb{R}^2$. If the given homogeneous coordinate vector is $\\begin{bmatrix} 4 \\ 8 \\ 2 \\end{bmatrix}$, what are the corresponding Euclidean coordinates $(x, y)$?",
+    "options": [
+     "(4, 8)",
+     "(2, 4)",
+     "(0.5, 1)",
+     "(8, 4)"
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Vanishing Points and Infinity in Projection",
+  "status": "accepted",
+  "final_stem": "In the context of perspective projection and vanishing points, which of the following statements is true regarding parallel lines?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "absolute_terms",
+     "convergence"
+    ],
+    "critic_fired": true,
+    "stem": "In the context of perspective projection and vanishing points, which of the following statements is true regarding parallel lines?",
+    "options": [
+     "Parallel lines always maintain their original angles when mapped.",
+     "All mapped parallel lines intersect at a single vanishing point.",
+     "Every direction in space corresponds to multiple vanishing points.",
+     "Parallel lines are guaranteed to remain parallel after projection."
+    ],
+    "marked_answer": "B"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [
+     "convergence"
+    ],
+    "critic_fired": false,
+    "stem": "In the context of perspective projection and vanishing points, which of the following statements is true regarding parallel lines?",
+    "options": [
+     "Parallel lines maintain their original angles when mapped.",
+     "All mapped parallel lines intersect at a single vanishing point.",
+     "Every direction in space corresponds to multiple vanishing points.",
+     "Parallel lines are guaranteed to remain parallel after projection."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Vanishing Points and Infinity in Projection",
+  "status": "accepted",
+  "final_stem": "In the context of perspective projection and homogeneous coordinates, which of the following best describes the relationship between parallel lines and vanishing points?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "absolute_terms",
+     "convergence"
+    ],
+    "critic_fired": true,
+    "stem": "In the context of perspective projection and homogeneous coordinates, which of the following best describes the relationship between parallel lines and vanishing points?",
+    "options": [
+     "Parallel lines in 3D space maintain their parallelism after being mapped through a pinhole camera.",
+     "Each unique direction in space corresponds to exactly one vanishing point where all parallel lines in that direction intersect.",
+     "Vanishing points are only used to represent objects at finite distances within the Euclidean plane.",
+     "All lines in a projection converge toward the same single vanishing point regardless of their orientation."
+    ],
+    "marked_answer": "B"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [
+     "convergence"
+    ],
+    "critic_fired": false,
+    "stem": "In the context of perspective projection and homogeneous coordinates, which of the following best describes the relationship between parallel lines and vanishing points?",
+    "options": [
+     "Parallel lines in 3D space maintain their parallelism after being mapped through a pinhole camera.",
+     "Each unique direction in space corresponds to exactly one vanishing point where all parallel lines in that direction intersect.",
+     "Vanishing points are used to represent objects at finite distances within the Euclidean plane.",
+     "All lines in a projection converge toward the same single vanishing point regardless of their orientation."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "2D/3D Transformations and Matrices",
+  "status": "accepted",
+  "final_stem": "A robotics engineer is designing a motion planning algorithm that requires applying a sequence of transformations to a 3D object. The task involves first rotating the object around the X-axis by $\\omega$, then around the Y-axis by $\\phi$, and finally around the Z-axis by $\\kappa$. Which of the following represents the correct combined rotation matrix $R^{3D}(\\omega, \\phi, \\kappa)$ for this sequence?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A robotics engineer is designing a motion planning algorithm that requires applying a sequence of transformations to a 3D object. The task involves first rotating the object around the X-axis by $\\omega$, then around the Y-axis by $\\phi$, and finally around the Z-axis by $\\kappa$. Which of the following represents the correct combined rotation matrix $R^{3D}(\\omega, \\phi, \\kappa)$ for this sequence?",
+    "options": [
+     "$R_x^{3D}(\\omega) R_y^{3D}(\\phi) R_z^{3D}(\\kappa)$",
+     "$R_z^{3D}(\\kappa) R_y^{3D}(\\phi) R_x^{3D}(\\omega)$",
+     "$R_y^{3D}(\\phi) R_x^{3D}(\\omega) R_z^{3D}(\\kappa)$",
+     "$R_z^{3D}(\\kappa) R_x^{3D}(\\omega) R_y^{3D}(\\phi)$"
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "2D/3D Transformations and Matrices",
+  "status": "accepted",
+  "final_stem": "A researcher is comparing different types of 3D transformations to determine which one should be used for a task that requires maintaining parallel lines but allows for changes in angles. Based on the properties of these transformations, which of the following best describes the relationship between the transformation needed and its parameter count?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "A researcher is comparing different types of 3D transformations to determine which one should be used for a task that requires maintaining parallel lines but allows for changes in angles. Based on the properties of these transformations, which of the following best describes the relationship between the transformation needed and its parameter count?",
+    "options": [
+     "An affine transformation can be used because it preserves parallelism, and it requires 12 parameters.",
+     "A similarity transformation is appropriate as it is angle-preserving, and it requires 7 parameters.",
+     "A projective transformation should be chosen to allow for non-parallel lines, requiring 15 parameters.",
+     "A rigid-body transformation is the most constrained option, using only 6 parameters."
+    ],
+    "marked_answer": "A"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "A researcher is comparing different types of 3D transformations to determine which one should be used for a task that requires maintaining parallel lines but allows for changes in angles. Based on the properties of these transformations, which of the following best describes the relationship between the transformation needed and its parameter count?",
+    "options": [
+     "An affine transformation can be used because it preserves parallelism, and it requires 1 and 2 parameters.",
+     "A similarity transformation is appropriate as it is angle-preserving, and it requires 7 parameters.",
+     "A projective transformation should be chosen to allow for non-parallel lines, requiring 15 parameters.",
+     "A rigid-body transformation is a constrained option, using 6 parameters."
+    ],
+    "marked_answer": "A"
+   },
+   {
+    "revision": 2,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "stem": "A researcher is comparing different types of 3D transformations to determine which one should be used for a task that requires maintaining parallel lines but allows for changes in angles. Based on the properties of these transformations, which of the following best describes the relationship between the transformation needed and its parameter count?",
+    "options": [
+     "An affine transformation can be used because it preserves parallelism, and it requires 12 parameters.",
+     "A similarity transformation is appropriate as it is angle-preserving, and it requires 7 parameters.",
+     "A projective transformation should be chosen to allow for non-parallel lines, requiring 15 parameters.",
+     "A rigid-body transformation is a constrained option, using 6 parameters."
+    ],
+    "marked_answer": "A"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Calibration: Intrinsics and Extrinsics",
+  "status": "accepted",
+  "final_stem": "Under what condition is a camera considered to be a 'metric camera'?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "Under what condition is a camera considered to be a 'metric camera'?",
+    "options": [
+     "The intrinsic parameters are unknown.",
+     "The intrinsic parameters are known and do not change.",
+     "The extrinsic parameters are known but the intrinsics are unknown.",
+     "The camera includes non-linear distortion coefficients."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Calibration: Intrinsics and Extrinsics",
+  "status": "accepted",
+  "final_stem": "A vision system engineer is configuring a camera model where all intrinsic parameters are known and remain constant during operation. If they decide to expand the model to include scaling/skew factors ($m, s$) and the principal point coordinates ($x_H, y_H$), which of the following best describes the resulting camera classification and its total number of parameters?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A vision system engineer is configuring a camera model where all intrinsic parameters are known and remain constant during operation. If they decide to expand the model to include scaling/skew factors ($m, s$) and the principal point coordinates ($x_H, y_H$), which of the following best describes the resulting camera classification and its total number of parameters?",
+    "options": [
+     "The camera becomes an ideal camera with 7 parameters.",
+     "The camera becomes a Euclidian camera with 9 parameters.",
+     "The camera becomes an affine camera with 11 parameters.",
+     "The camera remains a unit camera with 6 parameters."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Calibration: Intrinsics and Extrinsics",
+  "status": "accepted",
+  "final_stem": "A researcher is analyzing a camera model that includes all possible intrinsic and extrinsic parameters, including rotation, translation, scaling/skew factors, principal point coordinates, and non-linear distortion coefficients ($q_1, q_2, \\dots$). If the researcher identifies that this specific model contains exactly 11 parameters, which of the following must be true about the camera's configuration?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "A researcher is analyzing a camera model that includes all possible intrinsic and extrinsic parameters, including rotation, translation, scaling/skew factors, principal point coordinates, and non-linear distortion coefficients ($q_1, q_2, \\text{etc.}$). If the researcher identifies that this specific model contains exactly 11 parameters, which of the following must be true about the camera's configuration?",
+    "options": [
+     "The camera is an affine camera with all parameters present.",
+     "The camera is a general camera but lacks distortion coefficients.",
+     "The camera is an ideal camera including scaling and skew factors.",
+     "The camera is a Euclidian camera including scaling/skew and principal point coordinates."
+    ],
+    "marked_answer": "B"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "A researcher is analyzing a camera model that includes all possible intrinsic and extrinsic parameters, including rotation, translation, scaling/skew factors, principal point coordinates, and non-linear distortion coefficients ($q_1, q_2, \\dots$). If the researcher identifies that this specific model contains exactly 11 parameters, which of the following must be true about the camera's configuration?",
+    "options": [
+     "The camera is an affine camera with all parameters present.",
+     "The camera is a general camera but lacks distortion coefficients.",
+     "The camera is an ideal camera including scaling and skew factors.",
+     "The camera is a Euclidian camera including scaling/skew and principal point coordinates."
+    ],
+    "marked_answer": "B"
+   },
+   {
+    "revision": 2,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "stem": "A researcher is analyzing a camera model that includes all possible intrinsic and extrinsic parameters, including rotation, translation, scaling/skew factors, principal point coordinates, and non-linear distortion coefficients ($q_1, q_2, \\dots$). If the researcher identifies that this specific model contains exactly 11 parameters, which of the following must be true about the camera's configuration?",
+    "options": [
+     "The camera is an affine camera with all parameters present.",
+     "The camera is a general camera but lacks any additional non-linear terms.",
+     "The camera is an ideal camera including scaling and skew factors.",
+     "The camera is a Euclidian camera including scaling/skew and principal point coordinates."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Pinhole Model and Projection Mapping",
+  "status": "accepted",
+  "final_stem": "In the pinhole camera model, which of the following properties describes how geometric features are transformed during projection?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "absolute_terms"
+    ],
+    "critic_fired": true,
+    "stem": "In the pinhole camera model, which of the following properties describes how geometric features are transformed during projection?",
+    "options": [
+     "Straight lines are mapped to straight lines",
+     "The size of objects is preserved regardless of distance",
+     "Angles between intersecting lines remain unchanged",
+     "Parallel lines always remain parallel in the image plane"
+    ],
+    "marked_answer": "A"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "In the pinhole camera model, which of the following properties describes how geometric features are transformed during projection?",
+    "options": [
+     "Straight lines are mapped to straight lines",
+     "The size of objects is preserved regardless of distance",
+     "Angles between intersecting lines remain unchanged",
+     "Parallel lines remain parallel in the image plane"
+    ],
+    "marked_answer": "A"
+   }
+  ]
+ },
+ {
+  "topic": "Pinhole Model and Projection Mapping",
+  "status": "accepted",
+  "final_stem": "An object with a height of 10 units is located at a distance of 50 units from the camera center. If the camera constant (distance from the camera center to the image plane) is 5 units, what will be the projected height of this object on the image plane?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "An object with a height of 10 units is located at a distance of 50 units from the camera center. If the camera constant (distance from the camera center to the image plane) is 5 units, what will be the projected height of this object on the image plane?",
+    "options": [
+     "1 unit",
+     "2 units",
+     "5 units",
+     "10 units"
+    ],
+    "marked_answer": "A"
+   }
+  ]
+ },
+ {
+  "topic": "Robotic Kinematics and DH Parameters",
+  "status": "accepted",
+  "final_stem": "In Denavit-Hartenberg parameterization, how are the joint parameters differ between a prismatic joint and a revolute joint?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "In Denavit-Hartenberg parameterization, how are the joint parameters differ between a prismatic joint and a revolute joint?",
+    "options": [
+     "The variable parameter is the link offset ($d_i$) for a prismatic joint and the joint angle ($\\theta_i$) for a revolute joint.",
+     "The variable parameter is the link length ($a_i$) for a prismatic joint and the link twist ($\\alpha_i$) for a revolute joint.",
+     "The variable parameter is the joint angle ($\\text{θ}_i$) for a prismatic joint and the link offset ($d_i$) for a revolute joint.",
+     "The variable parameter is the link length ($a_i$) for a prismatic joint and the joint angle ($\\text{θ}_i$) for a revolute joint."
+    ],
+    "marked_answer": "A"
+   }
+  ]
+ },
+ {
+  "topic": "Robotic Kinematics and DH Parameters",
+  "status": "accepted",
+  "final_stem": "A roboticist is configuring a 4-DOF manipulator where the first three joints are revolute ($q_1, q_2, q_3$) and the fourth joint is prismatic ($q_4$). Based on the DH parameter table provided for this specific configuration, which of the following correctly describes the relationship between the joint variables and their respective parameters?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A roboticist is configuring a 4-DOF manipulator where the first three joints are revolute ($q_1, q_2, q_3$) and the fourth joint is prismatic ($q_4$). Based on the DH parameter table provided for this specific configuration, which of the following correctly describes the relationship between the joint variables and their respective parameters?",
+    "options": [
+     "The variable $q_4$ represents a change in the link offset $d_4$.",
+     "The variable $q_1$ represents a change in the link twist $\\alpha_1$.",
+     "The variable $q_2$ represents a change in the link length $a_2$.",
+     "The variable $q_3$ represents a change in the link offset $d_3$."
+    ],
+    "marked_answer": "A"
+   }
+  ]
+ },
+ {
+  "topic": "Robotic Kinematics and DH Parameters",
+  "status": "accepted",
+  "final_stem": "A roboticist is analyzing a 4-DOF manipulator where the first three joints are revolute ($q_1, q_2, q_3$) and the fourth joint is prismatic ($q_4$). Based on the provided DH parameter table for this configuration, which of the following most accurately describes the relationship between the joint variables and their specific DH parameters?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "convergence"
+    ],
+    "critic_fired": false,
+    "stem": "A roboticist is analyzing a 4-DOF manipulator where the first three joints are revolute ($q_1, q_2, q_3$) and the fourth joint is prismatic ($q_4$). Based on the provided DH parameter table for this configuration, which of the following most accurately describes the relationship between the joint variables and their specific DH parameters?",
+    "options": [
+     "The variable $q_4$ affects the link offset $d_4$, while the rotation variables $q_1, q_2,$ and $q_3$ affect the joint angles $\\theta_1, \\theta_2,$ and $\\theta_3$.",
+     "The variable $q_4$ affects the link length $a_4$, while the rotation variables $q_1, q_2,$ and $q_3$ affect the joint angles $\\theta_1, \\theta_2,$ and $\\theta_3$.",
+     "The variable $q_4$ affects the joint angle $\\theta_4$, while the rotation variables $q_1, q_2,$ and $q_3$ affect the link offset $d_1, d_2,$ and $d_3$.",
+     "The variable $q_4$ affects the link twist $\\alpha_4$, while the rotation variables $q_1, q_2,$ and $q_3$ affect the joint angles $\\theta_1, \\theta_2,$ and $\\theta_3$."
+    ],
+    "marked_answer": "A"
+   }
+  ]
+ },
+ {
+  "topic": "Jacobians and Differential Motion",
+  "status": "accepted",
+  "final_stem": "A two-link planar manipulator has link lengths $l_1$ and $l_2$. If the current joint angles are $\\theta_1 = 0$ and $\\theta_2 = 0$, which of the following expressions correctly represents the differential change in the end effector's y-coordinate ($\\delta y$)?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A two-link planar manipulator has link lengths $l_1$ and $l_2$. If the current joint angles are $\\theta_1 = 0$ and $\\theta_2 = 0$, which of the following expressions correctly represents the differential change in the end effector's y-coordinate ($\\delta y$)?",
+    "options": [
+     "$\\delta y = l_2\\delta\\theta_2$",
+     "$\\delta y = (l_1 + l_2)\\delta\\text{something}$",
+     "$\\delta y = -l_2\\sin(\\theta_1 + \\theta_2)\\delta\\theta_2$",
+     "$\\delta y = -(l_1\\sin(\\theta_1) + l_2\\sin(\\theta_1 + \\theta_2))\\delta\\theta_1$"
+    ],
+    "marked_answer": "A"
+   }
+  ]
+ },
+ {
+  "topic": "Jacobians and Differential Motion",
+  "status": "accepted",
+  "final_stem": "A roboticist is studying a manipulator where the operational space velocity (comprising linear velocity $v$ and angular velocity $\\omega$) is related to the generalized velocities $\\dot{q}$ via a basic Jacobian $J_0(q)$. If the researcher needs to find the Jacobian for a specific representation $x$, which of the following best describes the relationship between the transformation matrix $E(x)$ and the base Jacobian components?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "A roboticist is studying a manipulator where the operational space velocity (comprising linear velocity $v$ and angular velocity $\\omega$) is related to the generalized velocities $\\dot{q}$ via a basic Jacobian $J_0(q)$. If the researcher needs to find the Jacobian for a specific representation $x$, which of the following best describes the relationship between the transformation matrix $E(x)$ and the base Jacobian components?",
+    "options": [
+     "The transformation matrix $E(x)$ acts only on the angular velocity component $\\omega$ to produce $J_{X_R}$",
+     "The Jacobian for the representation $x$ is obtained by multiplying the error/transformation matrix $E(x)$ with the base Jacobian $J_0(q)$",
+     "The transformation matrix $E(x)$ scales the linear velocity component $v$ such that $J_{XP} = E_P \\cdot J_v$",
+     "The error matrix $E(x)$ is a block-diagonal matrix that only contains identity matrices for the rotation component"
+    ],
+    "marked_answer": "B"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "A roboticist is studying a manipulator where the operational space velocity (comprising linear velocity $v$ and angular velocity $\\omega$) is related to the generalized velocities $\\dot{q}$ via a basic Jacobian $J_0(q)$. If the researcher needs to find the Jacobian for a specific representation $x$, which of the following best describes the relationship between the transformation matrix $E(x)$ and the base Jacobian components?",
+    "options": [
+     "The transformation matrix $E(x)$ acts on the angular velocity component $\\omega$ to produce $J_{X_R}$",
+     "The Jacobian for the representation $x$ is obtained by multiplying the error/transformation matrix $E(x)$ with the base Jacobian $J_0(q)$",
+     "The transformation matrix $E(x)$ scales the linear velocity component $v$ such that $J_{XP} = E_P \\cdot J_v$",
+     "The error matrix $E(x)$ is a block-diagonal matrix that contains identity matrices for the rotation component"
+    ],
+    "marked_answer": "B"
+   },
+   {
+    "revision": 2,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "stem": "A roboticist is studying a manipulator where the operational space velocity (comprising linear velocity $v$ and angular velocity $\\omega$) is related to the generalized velocities $\\dot{q}$ via a basic Jacobian $J_0(q)$. If the researcher needs to find the Jacobian for a specific representation $x$, which of the following best describes the relationship between the transformation matrix $E(x)$ and the base Jacobian components?",
+    "options": [
+     "The transformation matrix $E(x)$ acts on the angular velocity component $\\omega$ to produce $J_{X_R}$",
+     "The Jacobian for the representation $x$ is obtained by multiplying the error/transformation matrix $E(x)$ with the base Jacobian $J_0(q)$",
+     "The transformation matrix $E(x)$ scales the linear velocity component $v$ such that $J_{XP} = E_P \\cdot J_v$",
+     "The error matrix $E(x)$ is a block-unstructured matrix that contains identity matrices for the rotation component"
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Robot Motion Planning and Control",
+  "status": "accepted",
+  "final_stem": "In the functional architecture of an autonomous wheeled robot, what is the primary purpose of the Cognition module?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "In the functional architecture of an autonomous wheeled robot, what is the primary purpose of the Cognition module?",
+    "options": [
+     "To receive input from the real world environment and generate a local map",
+     "To send physical actions and movements back to the environment",
+     "To output a path to the motion control module",
+     "To transform position data into a global map"
+    ],
+    "marked_answer": "C"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "In the functional architecture of an autonomous wheeled robot, what is the primary purpose of the Cognition component?",
+    "options": [
+     "To receive input from the real world environment and generate a local map",
+     "To send physical actions and movements back to the environment",
+     "To output a path to the motion control component",
+     "To transform position data into a global map"
+    ],
+    "marked_answer": "C"
+   },
+   {
+    "revision": 2,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "stem": "In the functional architecture of an autonomous wheeled robot, what is the primary purpose of the Cognition module?",
+    "options": [
+     "To receive input from the real world environment and generate a local map",
+     "To send physical actions and movements back to the environment",
+     "To output a path to the motion control module",
+     "To transform position data into a global map"
+    ],
+    "marked_answer": "C"
+   }
+  ]
+ },
+ {
+  "topic": "Robot Motion Planning and Control",
+  "status": "accepted",
+  "final_stem": "A researcher is designing a kinematic controller for a wheeled mobile robot. The controller must follow a specific trajectory defined by position and velocity profiles over time. Which of the following implementation details would be most characteristic of this controller's design, based on standard approaches for such systems?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "vague_terms",
+     "word_repeat",
+     "convergence"
+    ],
+    "critic_fired": true,
+    "stem": "A researcher is designing a kinematic controller for a wheeled mobile robot. The controller must follow a specific trajectory defined by position and velocity profiles over time. Which of the following implementation details would be most characteristic of this controller's design, based on standard approaches for such systems?",
+    "options": [
+     "The controller will incorporate the full dynamics of the system to ensure stability.",
+     "The controller is designed as a Single-Input Single-Output (SISO) system to simplify path following.",
+     "The controller focuses on following trajectory profiles while often disregarding the system's dynamics.",
+     "The controller functions by directly outputting an Environment Model to the Localization module."
+    ],
+    "marked_answer": "C"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [
+     "word_repeat",
+     "convergence"
+    ],
+    "critic_fired": true,
+    "stem": "A researcher is designing a kinematic controller for a wheeled mobile robot. The controller must follow a specific trajectory defined by position and velocity profiles over time. Which of the following implementation details would be most characteristic of this controller's design, based on standard approaches for such systems?",
+    "options": [
+     "The controller incorporates the full dynamics of the system to ensure stability.",
+     "The controller is designed as a Single-Input Single-Output (SISO) system to simplify path following.",
+     "The controller focuses on following the prescribed position and velocity profiles while not considering the system's dynamics.",
+     "The controller functions by directly outputting an Environment Model to the Localization module."
+    ],
+    "marked_answer": "C"
+   },
+   {
+    "revision": 2,
+    "iwf_flaws": [
+     "convergence"
+    ],
+    "critic_fired": false,
+    "stem": "A researcher is designing a kinematic controller for a wheeled mobile robot. The controller must follow a specific trajectory defined by position and velocity profiles over time. Which of the following implementation details would be most characteristic of this controller's design, based on standard approaches for such systems?",
+    "options": [
+     "The controller incorporates the full dynamics of the system to ensure stability.",
+     "The controller is designed as a Single-Input Single-Output (SISO) system to simplify path following.",
+     "The controller focuses on following the prescribed motion while not considering the system's dynamics.",
+     "The controller functions by directly outputting an Environment Model to the Localization module."
+    ],
+    "marked_answer": "C"
+   }
+  ]
+ },
+ {
+  "topic": "Sensors: Laser Range and LiDAR",
+  "status": "accepted",
+  "final_stem": "Which of the following best describes a key difference between how ultrasonic sensors and laser range sensors (Lidar) propagate signals to measure distance?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "absolute_terms"
+    ],
+    "critic_fired": true,
+    "stem": "Which of the following best describes a key difference between how ultrasonic sensors and laser range sensors (Lidar) propagate signals to measure distance?",
+    "options": [
+     "Ultrasonic sensors use electromagnetic waves while laser range sensors use acoustic waves.",
+     "Laser range sensors use electromagnetic waves which travel one million times faster than the speed of sound.",
+     "Both sensor types rely on the propagation of acoustic waves but at different frequencies.",
+     "Ultrasonic sensors utilize phase modulation whereas laser range sensors only use pulse modulation."
+    ],
+    "marked_answer": "B"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "Which of the following best describes a key difference between how ultrasonic sensors and laser range sensors (Lidar) propagate signals to measure distance?",
+    "options": [
+     "Ultrasonic sensors use electromagnetic waves while laser range sensors use acoustic waves.",
+     "Both sensor types rely on the propagation of acoustic waves but at different frequencies.",
+     "Laser range sensors use electromagnetic waves which travel one million times faster than the speed of sound.",
+     "Ultrasonic sensors utilize phase modulation whereas laser range sensors use pulse modulation."
+    ],
+    "marked_answer": "C"
+   }
+  ]
+ },
+ {
+  "topic": "Sensors: Laser Range and LiDAR",
+  "status": "accepted",
+  "final_stem": "When comparing the performance characteristics of ultrasonic sensors and laser range sensors (LiDAR), which of the following best describes their fundamental operational differences?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "When comparing the performance characteristics of ultrasonic sensors and laser range sensors (LiDAR), which of the following best describes their fundamental operational differences?",
+    "options": [
+     "Ultrasonic sensors use electromagnetic waves for medium-range detection, while LiDAR uses acoustic waves for long-range detection.",
+     "The propagation speed of electromagnetic signals used in LiDAR is approximately one million times faster than the speed of sound used in ultrasonic sensors.",
+     "LiDAR sensors are primarily used for short-range depth measurement in simple environments, whereas ultrasonic sensors are optimized for medium-range metallic targets.",
+     "The accuracy of ultrasonic sensors is primarily limited by the time of flight measurement, while LiDAR accuracy depends on the opening angle of the transmitted beam."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Map Representation and Topological Decomposition",
+  "status": "accepted",
+  "final_stem": "In a topological map representation, what do the nodes and edges specifically represent?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "In a topological map representation, what do the nodes and edges specifically represent?",
+    "options": [
+     "Nodes represent distances between locations, while edges represent connectivity.",
+     "Nodes represent specific locations, while edges represent connectivity.",
+     "Nodes represent geometric boundaries, while edges represent spatial coordinates.",
+     "Nodes represent environmental scales, while edges represent high-level features."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Map Representation and Topological Decomposition",
+  "status": "accepted",
+  "final_stem": "A researcher is designing a map for a large-scale autonomous navigation task that requires both high-level relational information between landmarks and precise spatial measurements. Which of the following best describes the structural components of such a representation?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "stem": "A researcher is designing a hybrid map for a large-scale autonomous navigation task that requires both high-level connectivity information and metric distance measurements between landmarks. Which of the following best describes the structural components of such a representation?",
+    "options": [
+     "The map utilizes nodes to represent specific locations and edges to encode the connectivity between them, with edges further containing distance values.",
+     "The map uses a continuous metric approach where edges represent the $(x, y, \\theta)$ pose and nodes represent grid cells.",
+     "The map relies on a topological grid where nodes are defined by geometric lines and edges represent the probability distribution of the robot's position.",
+     "The map consists of a fixed cell decomposition where nodes represent obstacles and edges represent the traversable free space."
+    ],
+    "marked_answer": "A"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "A researcher is designing a map for a large-scale autonomous navigation task that requires both high-level relational information between landmarks and precise spatial measurements. Which of the following best describes the structural components of such a representation?",
+    "options": [
+     "The map uses a continuous metric approach where edges represent the $(x, y, \\theta)$ pose and nodes represent grid cells.",
+     "The map utilizes nodes to represent specific locations and edges to encode the relationships between them, with edges further containing distance values.",
+     "The map relies on a topological grid where nodes are defined by geometric lines and edges represent the probability distribution of the robot's position.",
+     "The map consists of a fixed cell decomposition where nodes represent obstacles and edges represent the traversable free space."
+    ],
+    "marked_answer": "B"
+   }
+  ]
+ },
+ {
+  "topic": "Feature Extraction and Object Recognition",
+  "status": "accepted",
+  "final_stem": "In the context of robust object or scene recognition using a visual vocabulary, what is a primary limitation of relying solely on appearance information?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "stem": "In the context of robust object or scene recognition using a visual vocabulary, what is a primary limitation of relying solely on appearance information?",
+    "options": [
+     "It cannot identify images that contain the same features but in different spatial arrangements.",
+     "It fails to account for the presence of specific color histograms within the image.",
+     "It is unable to match features between a query image and an inverted file system.",
+     "It lacks the ability to represent high-dimensional feature descriptors in a descriptor space."
+    ],
+    "marked_answer": "A"
+   }
+  ]
+ },
+ {
+  "topic": "Feature Extraction and Object Recognition",
+  "status": "accepted",
+  "final_stem": "A developer is implementing a large-scale object recognition system using a Vocabulary Tree and an Inverted File system. To optimize the search for an object within a database containing millions of items, how should the relationship between the tree nodes and the database entries be structured?",
+  "attempts": [
+   {
+    "revision": 0,
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat",
+     "convergence"
+    ],
+    "critic_fired": true,
+    "stem": "A developer is implementing a large-scale object recognition system using a Vocabulary Tree and an Inverted File system. To optimize the search for an object within a database containing millions of images, how should the relationship between the tree nodes and the image database be structured?",
+    "options": [
+     "Each node in the hierarchy should store a list of all images that contain at least one instance of the feature represented by that node.",
+     "Each leaf node should be mapped to a single unique high-dimensional descriptor in the Descriptor Space.",
+     "The system should only use 1D histograms of RGB and HSL components to represent each node's content.",
+     "The hierarchy should connect nodes based on the spatial arrangement of features within each individual image."
+    ],
+    "marked_answer": "A"
+   },
+   {
+    "revision": 1,
+    "iwf_flaws": [
+     "word_repeat",
+     "convergence"
+    ],
+    "critic_fired": true,
+    "stem": "A developer is implementing a large-scale object recognition system using a Vocabulary Tree and an Inverted File system. To optimize the search for an object within a database containing millions of images, how should the relationship between the tree nodes and the image database be structured?",
+    "options": [
+     "Each node in the hierarchy should store a list of all images that contain at least one instance of the feature represented by that node.",
+     "Each leaf node should be mapped to a single unique high-dimensional descriptor in the Descriptor Space.",
+     "The system should use 1D histograms of RGB and HSL components to represent each node's content.",
+     "The hierarchy should connect nodes based on the spatial arrangement of features within each individual image."
+    ],
+    "marked_answer": "A"
+   },
+   {
+    "revision": 2,
+    "iwf_flaws": [
+     "convergence"
+    ],
+    "critic_fired": false,
+    "stem": "A developer is implementing a large-scale object recognition system using a Vocabulary Tree and an Inverted File system. To optimize the search for an object within a database containing millions of items, how should the relationship between the tree nodes and the database entries be structured?",
+    "options": [
+     "Each node in the hierarchy should store a list of all images that contain at least one instance of the feature represented by that node.",
+     "Each leaf node should be mapped to a single unique high-dimensional descriptor in the Descriptor Space.",
+     "The system should use 1D histograms of RGB and HSL components to represent each node's content.",
+     "The hierarchy should connect nodes based on the spatial arrangement of features within each individual image."
+    ],
+    "marked_answer": "A"
+   }
+  ]
+ }
+]

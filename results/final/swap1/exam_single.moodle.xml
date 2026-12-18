@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="multichoice"><name><text>Demosaicing and Bayer Filter Interpolation b05112df</text></name>
+<questiontext format="html"><text>What is the primary purpose of demosaicing in single-chip cameras?</text></questiontext>
+<generalfeedback format="html"><text>The material states that demosaicing is the process of interpolating the missing color values to obtain RGB values for all pixels, typically using methods like bilinear interpolation.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>It compresses the image data to reduce storage space by removing redundant information.</text></answer>
+<answer fraction="100" format="html"><text>It involves interpolating missing color values from a single-chip sensor to create full RGB data for every pixel.</text></answer>
+<answer fraction="0" format="html"><text>It separates light into red, green, and blue channels using a beam splitter before it hits the sensor.</text></answer>
+<answer fraction="0" format="html"><text>It adjusts the shutter speed to prevent motion blur in images with low light.</text></answer>
+</question>
+<question type="multichoice"><name><text>Demosaicing and Bayer Filter Interpolation 6278922e</text></name>
+<questiontext format="html"><text>In a single-chip camera system, what does the term 'demosaicing' describe?</text></questiontext>
+<generalfeedback format="html"><text>According to the material, demosaicing specifically refers to interpolating missing color values to obtain RGB values for all pixels, which is necessary because single-chip cameras capture only one color per pixel location via a filter.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>The interpolation of missing color values to reconstruct full-color information across the image array.</text></answer>
+<answer fraction="0" format="html"><text>The physical separation of light into three distinct beams using optical splitters.</text></answer>
+<answer fraction="0" format="html"><text>The adjustment of exposure time to balance brightness and motion blur.</text></answer>
+<answer fraction="0" format="html"><text>The correction of geometric distortions caused by lens curvature.</text></answer>
+</question>
+<question type="multichoice"><name><text>Rolling Shutter Distortion Effects 251fc4ad</text></name>
+<questiontext format="html"><text>If a camera with a rolling shutter captures an image of a rapidly rotating helicopter propeller, what visual artifact is most likely to occur?</text></questiontext>
+<generalfeedback format="html"><text>Rolling shutter captures images line-by-line rather than all at once. Therefore, if a fast-moving object (like a propeller) moves during the capture sequence, different parts of the object are captured at different times, resulting in skew or distortion.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The image will be uniformly brighter due to increased light accumulation over time.</text></answer>
+<answer fraction="0" format="html"><text>The entire image will be shifted horizontally by a fixed pixel amount for all rows simultaneously.</text></answer>
+<answer fraction="0" format="html"><text>The colors will shift towards the blue spectrum as the sensor reads out from top to bottom.</text></answer>
+<answer fraction="100" format="html"><text>A fast-rotating propeller will appear skewed or twisted because different rows are exposed at slightly different times.</text></answer>
+</question>
+<question type="multichoice"><name><text>Models for Light Propagation (Ray, Wave, Quantum) 061456a2</text></name>
+<questiontext format="html"><text>Which three models are used to describe light propagation in physics according to the course material?</text></questiontext>
+<generalfeedback format="html"><text>The material lists the three models for light propagation as: geometric or ray optics, wave optics based on Maxwell’s equations, and particle/quantum optics.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Geometric optics, thermal optics, and quantum optics</text></answer>
+<answer fraction="0" format="html"><text>Ray optics, diffraction optics, and absorption optics</text></answer>
+<answer fraction="100" format="html"><text>Geometric (ray) optics, wave optics, and particle (quantum) optics</text></answer>
+<answer fraction="0" format="html"><text>Linear optics, non-linear optics, and stochastic optics</text></answer>
+</question>
+<question type="multichoice"><name><text>Pinhole Camera Model and Similarity Triangles 196accb8</text></name>
+<questiontext format="html"><text>Which property correctly describes the mapping behavior of an ideal pinhole camera model?</text></questiontext>
+<generalfeedback format="html"><text>The pinhole camera model is line-preserving but not length-preserving; the size of objects in the image is inversely proportional to their distance from the camera.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>It preserves both the length and angle of objects, creating a true-scale map of the scene.</text></answer>
+<answer fraction="100" format="html"><text>It maps straight lines to straight lines, but object sizes are inverse proportional to their distance from the camera.</text></answer>
+<answer fraction="0" format="html"><text>It requires complex lens elements to correct for spherical aberration and astigmatism.</text></answer>
+<answer fraction="0" format="html"><text>It produces images where all parallel lines converge at a single point on the optical axis.</text></answer>
+</question>
+<question type="multichoice"><name><text>Aperture Size and Depth of Field Relationship fe5ccfd9</text></name>
+<questiontext format="html"><text>A photographer wants to capture a landscape where both a flower in the immediate foreground and mountains in the distance are in focus. How should they adjust the aperture?</text></questiontext>
+<generalfeedback format="html"><text>The material states that aperture controls depth-of-field. A smaller aperture (larger f-number) increases the depth of field, allowing more of the scene to be in focus.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Decrease the aperture size to reduce the amount of light entering the lens significantly.</text></answer>
+<answer fraction="0" format="html"><text>Increase the exposure time to allow more photons to reach the sensor and brighten the background.</text></answer>
+<answer fraction="100" format="html"><text>Use a smaller aperture (larger f-number) to increase the depth of field, keeping both foreground and background objects sharp.</text></answer>
+<answer fraction="0" format="html"><text>Move the camera closer to the subject to compensate for the reduced light gathering ability.</text></answer>
+</question>
+<question type="multichoice"><name><text>Optical Aberrations (Coma, Vignetting) 1e6d2984</text></name>
+<questiontext format="html"><text>Analyze the relationship between comatic aberration and other lens defects. How does it differ from vignetting?</text></questiontext>
+<generalfeedback format="html"><text>Comatic aberration (coma) is described as a combination of spherical aberration and astigmatism occurring specifically when incoming rays strike the lens at an angle to the optical axis. Vignetting is separate, relating to brightness falloff.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Vignetting occurs due to chromatic dispersion, while coma is caused strictly by manufacturing defects in the glass.</text></answer>
+<answer fraction="100" format="html"><text>Coma arises from the combination of spherical aberration and astigmatism when rays strike the lens at an angle, whereas vignetting refers to reduced brightness towards edges.</text></answer>
+<answer fraction="0" format="html"><text>Both coma and vignetting are linear errors that can be completely corrected using Direct Linear Transformation (DLT).</text></answer>
+<answer fraction="0" format="html"><text>Coma is a quantum optics effect caused by photon interference, while vignetting is a geometric shading phenomenon.</text></answer>
+</question>
+<question type="multichoice"><name><text>Infrared Reflectivity and Hyperspectral Imaging 0743350c</text></name>
+<questiontext format="html"><text>Which three spectral bands does the course state are mainly used in standard camera imaging?</text></questiontext>
+<generalfeedback format="html"><text>The material notes that we are mainly using three bands: red, green, and blue. While it mentions frequency depends on wavelength and refraction index, the primary visible bands listed for camera usage are RGB.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>Red, Green, and Blue (RGB)</text></answer>
+<answer fraction="0" format="html"><text>Infrared, Ultraviolet, and Visible</text></answer>
+<answer fraction="0" format="html"><text>X-ray, Gamma, and Radio</text></answer>
+<answer fraction="0" format="html"><text>Visible, Thermal, and Microwave</text></answer>
+</question>
+<question type="multichoice"><name><text>Albedo and Lighting Reflectivity Properties 7883a5a7</text></name>
+<questiontext format="html"><text>In the context of lighting and reflectivity, what does 'albedo' refer to?</text></questiontext>
+<generalfeedback format="html"><text>Albedo is defined as a measure of the reflection properties of a material. Light intensity in an image depends on the light source, these reflection properties (albedo), and relative locations.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The total amount of energy emitted by the sun regardless of surface interaction.</text></answer>
+<answer fraction="0" format="html"><text>The speed at which light travels through the atmosphere to reach the camera sensor.</text></answer>
+<answer fraction="0" format="html"><text>The specific wavelength of light that is absorbed most efficiently by pigment molecules.</text></answer>
+<answer fraction="100" format="html"><text>A measure of how much light a material reflects, influencing the final brightness in the image.</text></answer>
+</question>
+<question type="multichoice"><name><text>Vanishing Points in Projective Geometry ed495e35</text></name>
+<questiontext format="html"><text>In projective geometry using homogeneous coordinates, how are two parallel lines in the original Euclidean plane represented after transformation?</text></questiontext>
+<generalfeedback format="html"><text>Homogeneous coordinates allow parallel lines (which have no intersection in Euclidean geometry) to be represented as intersecting at a point at infinity. This is key for projective transformations.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>They remain non-intersecting, requiring an infinite amount of memory to store their paths.</text></answer>
+<answer fraction="0" format="html"><text>They converge at the principal point of the camera image plane.</text></answer>
+<answer fraction="100" format="html"><text>They meet at a specific 'point at infinity' defined by homogeneous coordinates where the last component is zero.</text></answer>
+<answer fraction="0" format="html"><text>They become perpendicular lines in the transformed Euclidean space.</text></answer>
+</question>
+<question type="multichoice"><name><text>Conversion Between Homogeneous and Euclidean Coordinates 04c3289c</text></name>
+<questiontext format="html"><text>How do you generally convert a point from homogeneous coordinates to Euclidean coordinates?</text></questiontext>
+<generalfeedback format="html"><text>To convert from homogeneous coordinates (x, y, w) to Euclidean coordinates (X, Y), one divides the components by the last component: X = x/w and Y = y/w. The material mentions dropping the third coordinate in some contexts but the general conversion involves division or normalization.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Add 1 to each of the first two coordinates and discard the third.</text></answer>
+<answer fraction="100" format="html"><text>Divide the first n components by the (n+1)-th component (the weight).</text></answer>
+<answer fraction="0" format="html"><text>Multiply all components by the determinant of the transformation matrix.</text></answer>
+<answer fraction="0" format="html"><text>Take the square root of the sum of squares of all components.</text></answer>
+</question>
+<question type="multichoice"><name><text>Fundamental Theorem of Projective Geometry 52402c00</text></name>
+<questiontext format="html"><text>What does the Fundamental Theorem of Projective Geometry imply about determining a transformation?</text></questiontext>
+<generalfeedback format="html"><text>The Fundamental Theorem of Projective Geometry states that every projective transformation is determined by the images of four points in general position. This allows mapping between planes.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>Every projective transformation is uniquely defined by the images of four non-collinear points (a quadrangle).</text></answer>
+<answer fraction="0" format="html"><text>Projective transformations preserve distances and angles, unlike affine transformations.</text></answer>
+<answer fraction="0" format="html"><text>Only rotations and translations are considered projective transformations in 2D space.</text></answer>
+<answer fraction="0" format="html"><text>A projective transformation cannot be inverted unless it is an identity matrix.</text></answer>
+</question>
+<question type="multichoice"><name><text>2D Transformation Hierarchies (Affine vs Projective) c1f43a6d</text></name>
+<questiontext format="html"><text>How do 2D affine transformations relate to general projective transformations in terms of hierarchy?</text></questiontext>
+<generalfeedback format="html"><text>Affine transformations are a subset of projective transformations. Affine transforms preserve parallel lines and use a specific form of homogeneous matrix where the last row is [0 0 1]. Projective transforms are more general.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Affine transformations can represent perspective projections, while projective transformations cannot.</text></answer>
+<answer fraction="0" format="html"><text>Projective transformations require fewer parameters than affine transformations for 2D mapping.</text></answer>
+<answer fraction="0" format="html"><text>The two hierarchies are identical; any affine transformation is also a projective one with the same matrix structure.</text></answer>
+<answer fraction="100" format="html"><text>Affine transformations preserve parallel lines and are a special case of projective transformations where the last row of the homogeneous matrix is constrained.</text></answer>
+</question>
+<question type="multichoice"><name><text>Line Equations in Homogeneous Coordinates 2696cb86</text></name>
+<questiontext format="html"><text>In homogeneous coordinates, what condition must be met for a point to lie on a given line?</text></questiontext>
+<generalfeedback format="html"><text>A homogeneous line is a 3-dimensional vector. A point lies on the line if their dot product is zero.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The cross product of the line vector and the point vector equals zero.</text></answer>
+<answer fraction="100" format="html"><text>The dot product of the homogeneous line vector and the homogeneous point vector equals zero.</text></answer>
+<answer fraction="0" format="html"><text>The determinant of the matrix formed by the line and point vectors is non-zero.</text></answer>
+<answer fraction="0" format="html"><text>The Euclidean distance between the line coefficients and the point coordinates is minimized.</text></answer>
+</question>
+<question type="multichoice"><name><text>Intersection of Lines using Cramer's Rule and Cross Product 53aa7aea</text></name>
+<questiontext format="html"><text>What is the most efficient method described in the material for computing the intersection of two lines using homogeneous coordinates?</text></questiontext>
+<generalfeedback format="html"><text>The material states that the intersection of two lines in H.C. is given by the cross product of their homogeneous line vectors.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Calculate the dot product of the two line vectors and divide by the cosine of the angle between them.</text></answer>
+<answer fraction="0" format="html"><text>Solve a system of linear equations using substitution methods on the Euclidean coordinates.</text></answer>
+<answer fraction="100" format="html"><text>Compute the cross product of the two homogeneous line vectors to yield the intersection point.</text></answer>
+<answer fraction="0" format="html"><text>Average the coefficients of the two lines component-wise.</text></answer>
+</question>
+<question type="multichoice"><name><text>Points and Lines at Infinity (Ideal Line) 296090fb</text></name>
+<questiontext format="html"><text>In homogeneous geometry, how is the 'line at infinity' defined?</text></questiontext>
+<generalfeedback format="html"><text>The ideal line (line at infinity) consists of all points where the homogeneous coordinate w is zero. All parallel lines meet at a point on this line.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>It is defined by the set of points where the last homogeneous component (w) is zero.</text></answer>
+<answer fraction="0" format="html"><text>It corresponds to the x-axis in the standard Euclidean plane.</text></answer>
+<answer fraction="0" format="html"><text>It is located at the origin (0,0) of the camera coordinate system.</text></answer>
+<answer fraction="0" format="html"><text>It represents all possible vanishing points for orthogonal axes only.</text></answer>
+</question>
+<question type="multichoice"><name><text>3D Homogeneous Coordinates and Points at Infinity c4213fe3</text></name>
+<questiontext format="html"><text>How are 3D points at infinity represented in homogeneous coordinates?</text></questiontext>
+<generalfeedback format="html"><text>3D points are represented by a 4-dimensional vector. Points at infinity have the last component set to zero.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>They are identical to Euclidean coordinates but with an added timestamp for motion tracking.</text></answer>
+<answer fraction="100" format="html"><text>A 3D point at infinity is represented by a 4-dimensional homogeneous vector where the fourth component (w) is zero.</text></answer>
+<answer fraction="0" format="html"><text>They require a separate coordinate system distinct from standard homogeneous 4D vectors.</text></answer>
+<answer fraction="0" format="html"><text>The last component must be set to 1 to normalize the vector for distance calculations.</text></answer>
+</question>
+<question type="multichoice"><name><text>Decomposition of Camera Mapping into Extrinsics and Intrinsics ac10500f</text></name>
+<questiontext format="html"><text>Analyze the structure of the full camera mapping from world coordinates to pixel coordinates. How is it typically decomposed?</text></questiontext>
+<generalfeedback format="html"><text>The mapping from world to pixel is decomposed into extrinsics (world-to-camera rigid transformation) and intrinsics (camera-to-sensor projection). This decomposition allows for modular calibration.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Extrinsics describe the internal lens properties, while intrinsics define the camera's position in the world.</text></answer>
+<answer fraction="0" format="html"><text>The mapping is a single monolithic matrix that cannot be factored without losing information about lens distortion.</text></answer>
+<answer fraction="100" format="html"><text>The overall projection can be decomposed into extrinsic parameters (pose) and intrinsic parameters (optical characteristics), allowing separate calibration of position and optics.</text></answer>
+<answer fraction="0" format="html"><text>Intrinsics depend on the world coordinate system, while extrinsics are fixed properties of the camera hardware.</text></answer>
+</question>
+<question type="multichoice"><name><text>Collinearity Equations in Euclidean Coordinates 68ac528a</text></name>
+<questiontext format="html"><text>What do the collinearity equations represent in camera geometry?</text></questiontext>
+<generalfeedback format="html"><text>The collinearity equation relates image coordinates (u,v) to world coordinates (X,Y,Z) using intrinsic and extrinsic parameters. It is the fundamental equation for camera projection in Euclidean terms.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>An equation relating the 2D image pixel coordinates to the 3D world coordinates via the camera's intrinsic and extrinsic matrices.</text></answer>
+<answer fraction="0" format="html"><text>A formula calculating the Euclidean distance between two points on the image plane.</text></answer>
+<answer fraction="0" format="html"><text>A method for determining the focal length solely from the size of the sensor chip.</text></answer>
+<answer fraction="0" format="html"><text>An algorithm for detecting straight lines in a 2D image using Hough transforms.</text></answer>
+</question>
+<question type="multichoice"><name><text>Non-Linear Lens Distortion Corrections d652310e</text></name>
+<questiontext format="html"><text>What is true about non-linear lens distortion corrections in the camera model?</text></questiontext>
+<generalfeedback format="html"><text>The material mentions non-linear errors (like lens distortion) after considering linear errors. These are often modeled separately from the main affine projection.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>They are handled exclusively by increasing the image resolution to 4K or higher.</text></answer>
+<answer fraction="0" format="html"><text>They involve only rotation matrices applied after the perspective division.</text></answer>
+<answer fraction="0" format="html"><text>They can be fully corrected using Direct Linear Transformation (DLT) without additional parameters.</text></answer>
+<answer fraction="100" format="html"><text>They include effects like barrel and pincushion distortion, which are non-linear mappings applied after the ideal projection.</text></answer>
+</question>
+<question type="multichoice"><name><text>Inversion of Camera Mapping (Image to World) 358de2b2</text></name>
+<questiontext format="html"><text>Analyze the process of recovering 3D world coordinates from a single 2D image pixel. What is the fundamental challenge?</text></questiontext>
+<generalfeedback format="html"><text>The mapping from image to world is not unique (inverse problem) because depth information is lost during projection. The material asks 'What to do if we want to get information about...' implying the difficulty of inversion.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>It is a simple linear operation that can be performed by inverting the calibration matrix directly.</text></answer>
+<answer fraction="100" format="html"><text>It is an ill-posed problem because multiple 3D points along a ray project to the same 2D pixel, requiring additional constraints or sensors for depth recovery.</text></answer>
+<answer fraction="0" format="html"><text>It requires knowing the exact color of every object in the scene to reconstruct its geometry.</text></answer>
+<answer fraction="0" format="html"><text>It can only be solved if the camera has infinite focal length.</text></answer>
+</question>
+<question type="multichoice"><name><text>Homogeneous Transform Composition (APBORG Rule) f6e176bc</text></name>
+<questiontext format="html"><text>What is the principle behind composing homogeneous transformations for a robotic arm or coordinate chain?</text></questiontext>
+<generalfeedback format="html"><text>The APBORG rule (or similar composition rules) dictates that when transforming between frames, you multiply matrices in the order of the path from the base frame to the target frame. The material shows homogeneous transforms between frames A and C.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>Transformations are composed by multiplying matrices in the sequence corresponding to the path through intermediate coordinate frames (e.g., Base to Joint 1, Joint 1 to End Effector).</text></answer>
+<answer fraction="0" format="html"><text>All transformation matrices must be added together element-wise to form a single combined matrix.</text></answer>
+<answer fraction="0" format="html"><text>The order of multiplication does not matter because rotation matrices are always commutative.</text></answer>
+<answer fraction="0" format="html"><text>Only the translation components need to be composed; rotations are applied independently at the final step.</text></answer>
+</question>
+<question type="multichoice"><name><text>Denavit-Hartenberg Parameters for Robot Kinematics 1b46345e</text></name>
+<questiontext format="html"><text>In forward kinematics, what is the purpose of Denavit-Hartenberg (DH) parameters?</text></questiontext>
+<generalfeedback format="html"><text>Denavit-Hartenberg parameters define the geometry of robot links using four parameters per joint: link length, link twist, link offset, and joint angle. The matrix provided in the material corresponds to this standard form.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>They describe the mass distribution and inertia tensor of each robotic link.</text></answer>
+<answer fraction="0" format="html"><text>They specify the voltage and current limits for each servo motor in the chain.</text></answer>
+<answer fraction="100" format="html"><text>They define a coordinate frame attached to each link using four parameters: joint angle, link length, link offset, and link twist.</text></answer>
+<answer fraction="0" format="html"><text>They calculate the energy required to move the robot from one pose to another.</text></answer>
+</question>
+<question type="multichoice"><name><text>Jacobian Matrix Vector Representation in a Frame c42cd9bb</text></name>
+<questiontext format="html"><text>Analyze the role of the Jacobian matrix in robot kinematics. What does it primarily relate?</text></questiontext>
+<generalfeedback format="html"><text>The Jacobian maps joint velocities to end-effector linear and angular velocities. The material shows the structure of the Jacobian and its role in velocity mapping.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>It converts position coordinates directly from one frame to another without considering time derivatives.</text></answer>
+<answer fraction="0" format="html"><text>It calculates the static forces required to hold a specific pose against gravity.</text></answer>
+<answer fraction="0" format="html"><text>It represents the geometric shape of the robot's links as a function of joint angles.</text></answer>
+<answer fraction="100" format="html"><text>It relates the vector of joint velocities to the linear and angular velocity of the end-effector in a specified coordinate frame.</text></answer>
+</question>
+<question type="multichoice"><name><text>Criticality-Based Discretization for Motion Planning 1665db77</text></name>
+<questiontext format="html"><text>What is the concept behind criticality-based discretization in motion planning?</text></questiontext>
+<generalfeedback format="html"><text>Criticality-based discretization (or sampling) involves selecting points based on the complexity or critical features of the configuration space to ensure efficient planning paths.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>It divides time into fixed small steps regardless of the robot's position or speed.</text></answer>
+<answer fraction="100" format="html"><text>It selects sample points in the configuration space based on local geometric properties or 'criticality' to efficiently cover feasible regions.</text></answer>
+<answer fraction="0" format="html"><text>It discretizes only the Cartesian workspace, ignoring the internal joint constraints.</text></answer>
+<answer fraction="0" format="html"><text>It uses a uniform grid with fixed spacing across all dimensions of the robot's state.</text></answer>
+</question>
+<question type="multichoice"><name><text>Multi-Step Planning Problems (Legged Robots and Manipulation) 55cb9dc9</text></name>
+<questiontext format="html"><text>Which type of robotic task is typically classified as a complex multi-step planning problem involving sequential state changes?</text></questiontext>
+<generalfeedback format="html"><text>The material mentions legged robots (Planet Exploration) and manipulation as complex multi-step planning problems. These involve coordinating multiple limbs or steps over time.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Straight-line interpolation between start and end points in Cartesian space.</text></answer>
+<answer fraction="0" format="html"><text>Simple rotational movements of a single joint around its axis.</text></answer>
+<answer fraction="100" format="html"><text>Coordinated sequences of limb placements for walking or grasping that must maintain stability throughout the process.</text></answer>
+<answer fraction="0" format="html"><text>Random sampling of joint angles without regard to self-collision.</text></answer>
+</question>
+<question type="multichoice"><name><text>Functional Architecture of Autonomous Mobile Robots 8101cc20</text></name>
+<questiontext format="html"><text>Describe the typical functional architecture of an autonomous mobile robot regarding data flow.</text></questiontext>
+<generalfeedback format="html"><text>Functional architecture typically involves sensing (perception), decision-making (planning/control), and actuation. The material shows sensor data feeds into perception modules for obstacle detection.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>Sensors feed data to a perception module which processes it, followed by a planning/decision module that commands actuators to move the robot.</text></answer>
+<answer fraction="0" format="html"><text>Actuators send feedback directly to sensors to adjust their sensitivity levels in real-time.</text></answer>
+<answer fraction="0" format="html"><text>The decision-making process occurs entirely within the motor drivers without any higher-level processing.</text></answer>
+<answer fraction="0" format="html"><text>Perception and actuation are handled by separate, non-communicating independent units.</text></answer>
+</question>
+<question type="multichoice"><name><text>Laser Range Sensor Operating Principles (Time of Flight vs Phase) acca74b7</text></name>
+<questiontext format="html"><text>How do laser range sensors typically determine distance?</text></questiontext>
+<generalfeedback format="html"><text>Laser range sensors can measure distance using Time of Flight (measuring time for pulse to return) or Phase shift methods. The material discusses sensor data and principles.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>By counting the number of laser pulses reflected by a mirror placed at a known distance.</text></answer>
+<answer fraction="0" format="html"><text>Using acoustic waves generated by a speaker and microphone array.</text></answer>
+<answer fraction="100" format="html"><text>Measuring either the time it takes for a light pulse to return (Time of Flight) or the phase shift of a modulated continuous wave relative to the emitted signal.</text></answer>
+<answer fraction="0" format="html"><text>Analyzing the color spectrum change caused by atmospheric scattering.</text></answer>
+</question>
+<question type="multichoice"><name><text>Feature Extraction Hierarchies for Object Recognition cf3e274a</text></name>
+<questiontext format="html"><text>Analyze the process of feature extraction for object recognition as described in the context of vocabulary trees.</text></questiontext>
+<generalfeedback format="html"><text>Feature extraction hierarchies involve going from raw pixels to low-level features (edges), then mid-level (corners/regions), and high-level objects. Vocabulary trees partition these features for recognition.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Raw pixel intensity values are directly compared without any intermediate processing steps.</text></answer>
+<answer fraction="100" format="html"><text>A hierarchical process where raw data is extracted into local descriptors, which are then clustered or organized (e.g., in a vocabulary tree) to represent higher-level objects or scenes.</text></answer>
+<answer fraction="0" format="html"><text>Only global lighting conditions are analyzed to determine the presence of an object.</text></answer>
+<answer fraction="0" format="html"><text>The entire image is compressed before any feature detection occurs.</text></answer>
+</question>
+<question type="multichoice"><name><text>Topological Map Decomposition and Representation 07ae0021</text></name>
+<questiontext format="html"><text>How is a topological map typically represented in robotics?</text></questiontext>
+<generalfeedback format="html"><text>Topological map decomposition uses nodes to represent locations and edges to represent connectivity between them, as stated in the material.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>A high-resolution metric grid that stores exact coordinates of every centimeter of the environment.</text></answer>
+<answer fraction="0" format="html"><text>A list of all identifiable landmarks with their global GPS coordinates.</text></answer>
+<answer fraction="0" format="html"><text>A 3D volumetric model including texture mapping and lighting information.</text></answer>
+<answer fraction="100" format="html"><text>A graph structure where nodes represent significant locations (places) and edges represent connectivity or traversability between them.</text></answer>
+</question>
+</quiz>

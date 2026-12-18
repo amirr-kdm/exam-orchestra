@@ -846,5 +846,195 @@
     0.2333333333333334
    ]
   }
+ },
+ "srag": {
+  "runs": [
+   "srag_iwf1",
+   "srag_iwf2"
+  ],
+  "like": [
+   "final1",
+   "final2"
+  ],
+  "table": {
+   "single agent + RAG": {
+    "n": 60,
+    "mean": 4.430000000000001,
+    "grounded": 4.616666666666666,
+    "correct_answer": 4.583333333333333,
+    "pass": 85.0,
+    "flaws": 0.6333333333333333,
+    "acceptable": 86.66666666666667,
+    "calls": 30.0
+   },
+   "single agent + RAG + IWF critic": {
+    "n": 60,
+    "mean": 4.333333333333333,
+    "grounded": 4.45,
+    "correct_answer": 4.466666666666667,
+    "pass": 80.0,
+    "flaws": 0.3,
+    "acceptable": 98.33333333333333,
+    "calls": 48.5
+   },
+   "multi-agent + IWF critic": {
+    "n": 60,
+    "mean": 4.56,
+    "grounded": 4.733333333333333,
+    "correct_answer": 4.783333333333333,
+    "pass": 88.33333333333333,
+    "flaws": 0.18333333333333332,
+    "acceptable": 98.33333333333333,
+    "calls": 93.5
+   }
+  },
+  "ci": {
+   "single agent + RAG + IWF critic - single agent + RAG | mean": [
+    -0.09666666666666757,
+    -0.35666666666666647,
+    0.1566666666666663
+   ],
+   "single agent + RAG + IWF critic - single agent + RAG | grounded": [
+    -0.16666666666666607,
+    -0.583333333333333,
+    0.25
+   ],
+   "single agent + RAG + IWF critic - single agent + RAG | correct_answer": [
+    -0.11666666666666625,
+    -0.5333333333333332,
+    0.2999999999999998
+   ],
+   "single agent + RAG + IWF critic - single agent + RAG | flaws": [
+    -0.3333333333333333,
+    -0.5666666666666667,
+    -0.11666666666666664
+   ],
+   "multi-agent + IWF critic - single agent + RAG + IWF critic | mean": [
+    0.22666666666666657,
+    0.0066666666666659324,
+    0.4666666666666668
+   ],
+   "multi-agent + IWF critic - single agent + RAG + IWF critic | grounded": [
+    0.2833333333333332,
+    -0.10000000000000053,
+    0.7000000000000002
+   ],
+   "multi-agent + IWF critic - single agent + RAG + IWF critic | correct_answer": [
+    0.31666666666666643,
+    -0.033333333333333215,
+    0.6833333333333336
+   ],
+   "multi-agent + IWF critic - single agent + RAG + IWF critic | flaws": [
+    -0.11666666666666667,
+    -0.2833333333333333,
+    0.04999999999999999
+   ]
+  }
+ },
+ "swap": [
+  {
+   "system": "multi-agent (ours)",
+   "requested": 30,
+   "delivered": 29,
+   "mean_score": 4.9,
+   "grounded": 5.0,
+   "correct_answer": 4.9,
+   "distractors": 4.66,
+   "bloom_match": 5.0,
+   "bloom_mix": "re7 un9 ap7 an6",
+   "topics": 28,
+   "pass_rate": 0.97,
+   "llm_calls": 84,
+   "tokens": 223542,
+   "seconds": 1208,
+   "flaws": 0.9655172413793104,
+   "acceptable": 68.96551724137932
+  },
+  {
+   "system": "multi-agent + IWF critic",
+   "requested": 30,
+   "delivered": 30,
+   "mean_score": 4.89,
+   "grounded": 5.0,
+   "correct_answer": 4.9,
+   "distractors": 4.6,
+   "bloom_match": 4.97,
+   "bloom_mix": "re7 un9 ap9 an5",
+   "topics": 29,
+   "pass_rate": 0.97,
+   "llm_calls": 133,
+   "tokens": 344545,
+   "seconds": 1872,
+   "flaws": 0.6,
+   "acceptable": 83.33333333333333
+  },
+  {
+   "system": "single agent + RAG",
+   "requested": 30,
+   "delivered": 30,
+   "mean_score": 4.87,
+   "grounded": 5.0,
+   "correct_answer": 4.87,
+   "distractors": 4.5,
+   "bloom_match": 5.0,
+   "bloom_mix": "re7 un9 ap8 an6",
+   "topics": 29,
+   "pass_rate": 0.97,
+   "llm_calls": 30,
+   "tokens": 86516,
+   "seconds": 403,
+   "flaws": 1.1666666666666667,
+   "acceptable": 60.0
+  },
+  {
+   "system": "single agent, no RAG",
+   "requested": 30,
+   "delivered": 30,
+   "mean_score": 4.81,
+   "grounded": 4.87,
+   "correct_answer": 4.9,
+   "distractors": 4.53,
+   "bloom_match": 4.77,
+   "bloom_mix": "re7 un9 ap8 an6",
+   "topics": 29,
+   "pass_rate": 0.97,
+   "llm_calls": 1,
+   "tokens": 10175,
+   "seconds": 168,
+   "flaws": 1.6333333333333333,
+   "acceptable": 50.0
+  }
+ ],
+ "swap_ci": {
+  "multi-agent (ours) - single agent + RAG": [
+   0.023218390804597533,
+   -0.09172413793103384,
+   0.12505747126436706
+  ],
+  "multi-agent (ours) - single agent, no RAG": [
+   0.08321839080459714,
+   -0.046436781609195066,
+   0.22505747126436848
+  ],
+  "multi-agent + IWF critic - single agent + RAG": [
+   0.020000000000000462,
+   -0.05999999999999961,
+   0.10666666666666735
+  ],
+  "multi-agent + IWF critic - single agent, no RAG": [
+   0.08000000000000007,
+   -0.020000000000000462,
+   0.21333333333333382
+  ],
+  "multi-agent + IWF critic - multi-agent (ours)": [
+   -0.003218390804597071,
+   -0.09057471264367756,
+   0.10597701149425287
+  ],
+  "single agent + RAG - single agent, no RAG": [
+   0.05999999999999961,
+   -0.0600000000000005,
+   0.20000000000000018
+  ]
  }
 }

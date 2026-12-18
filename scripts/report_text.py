@@ -99,6 +99,20 @@ def write(N: dict, gen: Path, root: Path, F: Path) -> None:
                     f"{fa(format(tK[MC]['flaws'], '.2f'))} رسید (اختلاف {ci_fa(d)})، "
                     f"سؤال‌های با کمتر از ۲ خطا از {fa(round(tK[M]['acceptable']))}٪ به {fa(round(tK[MC]['acceptable']))}٪، "
                     f"و میانگین ارزیاب {ci_fa(sc)} تغییر کرد که {sgf(sc)}.")
+    # 3b critic without the judge
+    S = N.get("srag")
+    if S:
+        SRC = "single agent + RAG + IWF critic"
+        st, sc2 = S["table"], S["ci"]
+        a, b = sc2[f"{SRC} - {R} | flaws"], sc2[f"{MC} - {SRC} | mean"]
+        a2 = sc2[f"{SRC} - {R} | mean"]
+        facts_en.append(f"**The critic needs the judge.** Added to single agent + RAG without an LLM judge "
+                        f"({st[SRC]['n']} questions, same blueprints), the critic still cuts flaws ({ci_en(a)}, {sgn(a)}) "
+                        f"but the mean moves by {ci_en(a2)} ({sgn(a2)}), and multi-agent + critic scores "
+                        f"{ci_en(b)} higher ({sgn(b)}), a sign that rewrites without a judge introduce errors nobody catches.")
+        facts_fa.append(f"\\textbf{{منتقد به داور نیاز دارد.}} همان منتقد روی تک‌عامل + \\en{{RAG}} بدون داور ({fa(st[SRC]['n'])} سؤال، همان نقشه‌ها) "
+                        f"خطاهای نگارشی را کم می‌کند ({ci_fa(a)})، ولی میانگین {ci_fa(a2)} تغییر می‌کند و چندعاملی + منتقد "
+                        f"{ci_fa(b)} بالاتر است که {sgf(b)}؛ نشانه‌ای از اینکه بازنویسی بدون داور خطاهای تازه‌ای می‌سازد که کسی آن‌ها را نمی‌گیرد.")
     # 4 final snapshot
     facts_en.append(f"**Final runs, four systems on one blueprint** ({nruns} run{'s' if nruns > 1 else ''}, 30 questions per system per run): best mean *{best}* "
                     f"{T[best]['mean']:.2f} (pass {T[best]['pass']:.0f}%); no-RAG {T[NR]['mean']:.2f} (pass {T[NR]['pass']:.0f}%).")
@@ -229,6 +243,28 @@ def write(N: dict, gen: Path, root: Path, F: Path) -> None:
             out.append(f"| {x} − {y} | " + " | ".join(f"**{ci_en(v)}**" if sig(*v[1:]) else ci_en(v) for v in cells) + " |")
         return "\n".join(out)
 
+    def srag_md():
+        S = N.get("srag")
+        if not S:
+            return []
+        SRC = "single agent + RAG + IWF critic"
+        t, ci = S["table"], S["ci"]
+        out = [f"### 2b. Does the critic need the multi-agent loop? ({t[SRC]['n']} questions)", "",
+               f"Single agent + RAG + the same rule-based critic, with no LLM judge: a flagged question goes to the reviser. "
+               f"Run on the blueprints of {' + '.join(S['like'])} and compared with the systems of those runs.", "",
+               "| System | n | mean | grounded | correct answer | pass rate | flaws / question | acceptable (<2 flaws) | LLM calls / run |",
+               "|---|---|---|---|---|---|---|---|---|"]
+        for s_ in (R, SRC, MC):
+            v = t[s_]
+            out.append(f"| {s_} | {v['n']} | {v['mean']:.2f} | {v['grounded']:.2f} | {v['correct_answer']:.2f} | {v['pass']:.0f}% | "
+                       f"{v['flaws']:.2f} | {v['acceptable']:.0f}% | {v['calls']:.0f} |")
+        out += ["", "| Difference (95% CI) | mean | grounded | correct answer | flaws / question |", "|---|---|---|---|---|"]
+        for x, y in ((SRC, R), (MC, SRC)):
+            cells = [ci[f"{x} - {y} | {m}"] for m in ("mean", "grounded", "correct_answer", "flaws")]
+            out.append(f"| {x} − {y} | " + " | ".join(f"**{ci_en(v)}**" if sig(*v[1:]) else ci_en(v) for v in cells) + " |")
+        out.append("")
+        return out
+
     res = ["All scores come from the same frozen evaluator (Qwen3.8 27B, rubric frozen on 14 Dec 2026), scale 1-5; "
            "a question passes with mean, grounded and correct answer all ≥ 4. Bootstrap 95% CIs, 10,000 resamples; "
            "**bold** = the interval excludes 0.", "",
@@ -241,7 +277,7 @@ def write(N: dict, gen: Path, root: Path, F: Path) -> None:
            f"Rule-based flaws per question: {K['table'][M]['flaws']:.2f} → {K['table'][MC]['flaws']:.2f} "
            f"(difference {ci_en(K['flaws_ci'])}); questions with fewer than 2 flaws: "
            f"{K['table'][M]['acceptable']:.0f}% → {K['table'][MC]['acceptable']:.0f}%.", "",
-           f"### 3. Final run: four systems on one blueprint ({nruns} run{'s' if nruns > 1 else ''} × 30 questions)", "",
+           *srag_md(), f"### 3. Final run: four systems on one blueprint ({nruns} run{'s' if nruns > 1 else ''} × 30 questions)", "",
            "Bold = best in column.", "", "\n".join(rows), "",
            '<p align="center"><img src="docs/img/scores.png" width="820" alt="Scores per criterion and system with 95% CIs"></p>', "",
            "Differences in the final run:", "", "\n".join(cirows), ""]
@@ -270,11 +306,17 @@ def write(N: dict, gen: Path, root: Path, F: Path) -> None:
                 "\n".join(arows), "", f"Pass/fail agreement {ag['pass_agree']:.0f}%, Cohen's κ = {ag['kappa']:.2f}.", "",
                 '<p align="center"><img src="docs/img/agreement.png" width="620" alt="Mean score per system by two evaluators"></p>', ""]
     if "swap" in N:
-        srows = ["| System | delivered | mean | grounded | correct answer | distractors | pass rate |", "|---|---|---|---|---|---|---|"]
+        srows = ["| System | delivered | mean (Gemma) | grounded | correct answer | distractors | pass rate | flaws / question | acceptable (<2 flaws) |",
+                 "|---|---|---|---|---|---|---|---|---|"]
         for r in N["swap"]:
             srows.append(f"| {r['system']} | {r['delivered']} | {r['mean_score']:.2f} | {r['grounded']:.2f} | "
-                         f"{r['correct_answer']:.2f} | {r['distractors']:.2f} | {100 * r['pass_rate']:.0f}% |")
-        res += ["### Model swap: Qwen writes, Gemma evaluates (1 run)", "", "\n".join(srows), ""]
+                         f"{r['correct_answer']:.2f} | {r['distractors']:.2f} | {100 * r['pass_rate']:.0f}% | "
+                         f"{r['flaws']:.2f} | {r['acceptable']:.0f}% |")
+        swci = N.get("swap_ci", {})
+        res += ["### Model swap: Qwen writes, Gemma evaluates (1 run)", "",
+                "Every agent uses Qwen3.8 27B and the evaluator is Gemma 4 26B, so the evaluator is again a different "
+                "model family than the writer.", "", "\n".join(srows), "",
+                "Mean differences (95% CI): " + "; ".join(f"{k}: {ci_en(v)}" for k, v in swci.items()) + ".", ""]
     res += ["### 6. Revision rounds and run-to-run noise", "",
             f"Questions revised at least once: multi-agent {rm['revised']}, multi-agent + critic {rc['revised']} "
             f"(the critic sent back {rc['critic_fired_attempts']} judge-accepted attempts of {rc['critic_fired_questions']} questions). ",

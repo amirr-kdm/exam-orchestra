@@ -137,3 +137,5 @@ Idea from related work (Calgary ASEE 2026: 19-item IWF rubric; Wang et al. SIGCS
   would wait forever. On the client side, `ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=3` makes a dead link
   exit instead of hang.
 - **One random stream shared by several CIs makes them depend on the file.** Reseed per comparison.
+- **A fixer needs a checker.** The rule-based critic alone (no LLM judge) removes the flaws it counts, but its rewrites
+  lowered quality enough that the full loop scored significantly higher: every automatic rewrite needs a check after it.

@@ -121,3 +121,16 @@ Spearman rho 0.27 on the mean. System-level conclusions hold; per-question score
 
 `scripts/bootstrap_ci.py` now reseeds per comparison, so its CIs equal those in the README (before, the 2nd and later
 comparisons continued one random stream and differed by ~0.01).
+
+## swap1 and single agent + RAG + critic: 18 Dec 2026 (afternoon)
+**swap1** (every agent Qwen3.8 27B, evaluator Gemma 4 26B; the first attempt timed out after 180 s while Qwen planned the
+30-question blueprint, rerun with a 600 s timeout): multi 4.90 (29/30 delivered), multi + critic 4.89, single + RAG 4.87,
+no-RAG 4.81 (Gemma means; no difference significant, Gemma's ceiling). Rule-based flaws per question: 0.97 / 0.60 / 1.17 /
+1.63 — the critic and retrieval help with a different writer too, and Qwen writes more flawed items than Gemma.
+
+**srag_iwf1, srag_iwf2** (`critic-single`): single agent + RAG + the rule-based critic and the reviser, no LLM judge, on the
+blueprints of final1 / final2 (rebuilt from their single+RAG exams). 60/60 delivered, ~48 LLM calls per run. Flaws per
+question 0.63 → 0.30 vs single + RAG (−0.33 [−0.57, −0.12]), mean 4.43 → 4.33 (n.s.), and multi-agent + critic scores
++0.23 [+0.01, +0.47] higher than it: the critic's rewrites need the judge.
+
+All GPU models were unloaded at the end (keep_alive 0).

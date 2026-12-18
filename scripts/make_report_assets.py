@@ -460,17 +460,71 @@ def main():
     else:
         (gen / "tab_agree.tex").write_text("(اجرا نشد)\n", encoding="utf-8")
 
+    # ---------- single agent + RAG + critic (no LLM judge), on the blueprints of the final runs ----------
+    sr_dirs = sorted(p for p in F.iterdir() if p.is_dir() and p.name.startswith("srag_iwf") and (p / "scores.json").exists())
+    if sr_dirs:
+        SRC = "single agent + RAG + IWF critic"
+        sq = {SRC: [Question.model_validate(x) for d in sr_dirs for x in load_json(d / "exam_single_rag_iwf.json")]}
+        sscore = {SRC: [r for d in sr_dirs for r in load_json(d / "scores.json")[SRC] if "error" not in r]}
+        like = [runs[int(d.name[-1]) - 1] for d in sr_dirs]  # srag_iwfK reuses the blueprint of finalK
+        for s_ in (R_, MC_):
+            sq[s_] = [q for p in like for q in questions(p, s_)]
+            sscore[s_] = [r for p in like for r in load_json(p / "scores.json")[s_] if "error" not in r]
+        srt = {}
+        for s_ in (R_, SRC, MC_):
+            fl = [sum(check(q).values()) for q in sq[s_]]
+            rows = sscore[s_]
+            calls = ([load_json(d / "results.json")[0]["llm_calls"] for d in sr_dirs] if s_ == SRC
+                     else [res[p.name][s_]["llm_calls"] for p in like])
+            srt[s_] = {"n": len(rows), "mean": sum(r["mean"] for r in rows) / len(rows),
+                       "grounded": sum(r["grounded"] for r in rows) / len(rows),
+                       "correct_answer": sum(r["correct_answer"] for r in rows) / len(rows),
+                       "pass": 100 * sum(r["passed"] for r in rows) / len(rows),
+                       "flaws": sum(fl) / len(fl), "acceptable": 100 * sum(x < 2 for x in fl) / len(fl),
+                       "calls": sum(calls) / len(calls), "_fl": fl}
+        sci = {}
+        for x, y in ((SRC, R_), (MC_, SRC)):
+            for m in ("mean", "grounded", "correct_answer"):
+                sci[f"{x} - {y} | {m}"] = list(boot_diff([float(r[m]) for r in sscore[x]], [float(r[m]) for r in sscore[y]]))
+            sci[f"{x} - {y} | flaws"] = list(boot_diff(srt[x]["_fl"], srt[y]["_fl"]))
+        for v in srt.values():
+            v.pop("_fl")
+        NUM["srag"] = {"runs": [d.name for d in sr_dirs], "like": [p.name for p in like], "table": srt, "ci": sci}
+        FA_ = {**FA, SRC: r"تک‌عامل + \en{RAG} + منتقد"}
+        L = [r"\begin{table}[H]\centering\small",
+             r"\caption{آیا اثر منتقد به حلقهٔ چندعاملی نیاز دارد؟ تک‌عامل + \en{RAG} + منتقد (بدون داور) روی همان نقشه‌های "
+             r"\en{" + " + ".join(p.name for p in like) + r"}، با همان ارزیاب منجمد.}",
+             r"\begin{tabular}{lccccccc}\toprule سیستم & $n$ & میانگین & مستند & درستی جواب & قبولی & خطای نگارشی & درخواست‌ها \\\midrule"]
+        for s_ in (R_, SRC, MC_):
+            t = srt[s_]
+            L.append(f"{FA_[s_]} & {fa(t['n'])} & {fa(f2(t['mean']))} & {fa(f2(t['grounded']))} & {fa(f2(t['correct_answer']))} & "
+                     f"{fa(round(t['pass']))}٪ & {fa(f2(t['flaws']))} & {fa(round(t['calls']))} \\\\")
+        L += [r"\bottomrule\end{tabular}\end{table}",
+              r"\noindent اختلاف‌ها (فاصلهٔ اطمینان ۹۵٪):\\" + r"\\".join(
+                  f"{FA_[k.split(' - ')[0]]} − {FA_[k.split(' - ')[1].split(' | ')[0]]}، {k.split(' | ')[1]}: "
+                  .replace("mean", "میانگین").replace("grounded", "مستند").replace("correct_answer", "درستی جواب")
+                  .replace("flaws", "خطای نگارشی")
+                  + r"\lr{%+.2f [%+.2f, %+.2f]}" % tuple(v) for k, v in sci.items()) + "\n"]
+        (gen / "tab_srag.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
+    else:
+        (gen / "tab_srag.tex").write_text("اجرا نشد.\n", encoding="utf-8")
+
     # ---------- swap ----------
     sw = F / "swap1"
     if (sw / "results.json").exists():
         sr = load_json(sw / "results.json")
+        for r in sr:  # rule-based flaws of the Qwen-written questions
+            fl = [sum(check(q).values()) for q in questions(sw, r["system"])]
+            r["flaws"] = sum(fl) / len(fl)
+            r["acceptable"] = 100 * sum(x < 2 for x in fl) / len(fl)
         NUM["swap"] = sr
         L = [r"\begin{table}[H]\centering\small",
              r"\caption{جابه‌جایی مدل‌ها: همهٔ عامل‌ها \en{Qwen3.8 27B} و ارزیاب \en{Gemma 4 26B}؛ یک اجرای ۳۰ سؤالی.}",
-             r"\begin{tabular}{lcccccc}\toprule سیستم & تحویل & میانگین & مستند & درستی جواب & گزینه‌های غلط & قبولی \\\midrule"]
+             r"\begin{tabular}{lcccccccc}\toprule سیستم & تحویل & میانگین & مستند & درستی جواب & گزینه‌های غلط & قبولی & خطای نگارشی & قابل قبول \\\midrule"]
         for r in sr:
             L.append(f"{FA[r['system']]} & {fa(r['delivered'])} & {fa(f2(r['mean_score']))} & {fa(f2(r['grounded']))} & "
-                     f"{fa(f2(r['correct_answer']))} & {fa(f2(r['distractors']))} & {fa(round(100 * r['pass_rate']))}٪ \\\\")
+                     f"{fa(f2(r['correct_answer']))} & {fa(f2(r['distractors']))} & {fa(round(100 * r['pass_rate']))}٪ & "
+                     f"{fa(f2(r['flaws']))} & {fa(round(r['acceptable']))}٪ \\\\")
         L += [r"\bottomrule\end{tabular}\end{table}"]
         swsc = load_json(sw / "scores.json")
         swci = {f"{x} - {y}": list(boot_diff([r["mean"] for r in swsc[x] if "error" not in r],

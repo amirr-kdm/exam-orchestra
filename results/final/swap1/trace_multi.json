@@ -1,0 +1,2128 @@
+[
+ {
+  "topic": "Demosaicing and Bayer Filter Interpolation",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Why does the standard Bayer pattern allocate 50% of its pixels to green filters, compared to only 25% for red and blue?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence (Slide p.13 explicitly links the 50% green allocation to luminance sensitivity). The marked answer A is correct. Distractor B confuses cost with pixel weighting; C contradicts the fact that resolution is unequal (25% vs 50%); D refers to a different pattern type not present in the standard Bayer array described. All options are plausible enough for a student who hasn't read the specific slide but clearly wrong upon analysis.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that luminance is strongly influenced by green values and the human visual system is sensitive to high-frequency details in luminance, which justifies the 50% allocation."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "While single-chip cameras are cheaper than three-chip ones, the specific pixel weighting (50/25/25) is not a cost-minimization strategy but an optical/perceptual one."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The Bayer pattern does NOT maintain equal spatial resolution for all colors; green has twice the sampling rate of red and blue, which actually leads to chroma aliasing or requires interpolation."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Monochromatic patterns are listed as 'Other Patterns' (p.14) distinct from the standard Bayer pattern; they do not exist within the standard Bayer layout described in p.13."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence on page 13 states that the Bayer pattern allocates 50% of pixels to green because luminance (perceived brightness) is strongly influenced by green values and the human visual system is very sensitive to high-frequency details in luminance. This directly supports option A.",
+    "stem": "Why does the standard Bayer pattern allocate 50% of its pixels to green filters, compared to only 25% for red and blue?",
+    "options": [
+     "The human visual system's high sensitivity to luminance details, causing green values to be weighted most heavily in determining perceived brightness",
+     "The need to reduce the cost of manufacturing by minimizing the number of distinct color filters required on a single sensor",
+     "The requirement to maintain equal spatial resolution for all primary colors to prevent chromatic aliasing in every direction",
+     "Monochromatic patterns used within the Bayer array to capture pure intensity without color information"
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Demosaicing and Bayer Filter Interpolation",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Why are demosaicing artifacts most frequently observed in specific regions of an image captured by a single-chip camera?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence, specifically slide p.16 which states 'Errors typically occur around edges'. The marked answer B correctly reflects this. Distractor D is a strong distractor based on common misconceptions about Bayer patterns (50% green vs equal distribution), supported by p.13. Distractor C confuses single-chip and three-chip architectures, supported by p.10-11. Distractor A contradicts the specific localization of errors mentioned in the text. The Bloom level 'understand' is appropriate as it requires interpreting why artifacts appear where they do based on the interpolation process.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states errors typically occur around edges, not uniformly across the image."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "Slide p.16 explicitly states 'Errors typically occur around edges', which corresponds to high-contrast features."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Three-chip cameras use separate chips and do not rely on demosaicing interpolation in the same way; they are distinct from single-chip designs (p.10-11)."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Slide p.13 states the Bayer pattern has 50% green, not an equal percentage of all colors."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "The evidence on page 16 explicitly states that 'Errors typically occur around edges' due to the interpolation process required for demosaicing in single-chip cameras. This aligns with option B, which identifies high-contrast edges and detailed features as the primary location of artifacts. Option D is incorrect because page 13 specifies a 50% green ratio in Bayer patterns. Option C is incorrect because three-chip cameras use hardware separation (beam splitters) rather than single-chip interpolation.",
+    "stem": "Why are demosaicing artifacts most frequently observed in specific regions of an image captured by a single-chip camera?",
+    "options": [
+     "The errors are uniformly distributed across the entire image regardless of content structure.",
+     "Interpolation artifacts are primarily localized around high-contrast edges and detailed features.",
+     "Demosaicing eliminates all chromatic aberration by using a three-chip hardware separation method.",
+     "Standard Bayer patterns contain an equal percentage (33.3%) of red, green, and blue filters to ensure perfect color accuracy."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Rolling Shutter Distortion Effects",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A robot equipped with a standard CMOS camera observes a fast-moving vehicle and captures an image where the front of the car appears slanted and skewed relative to the background. To eliminate this specific type of geometric distortion caused by the temporal delay in pixel exposure, which hardware modification is required?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "convergence"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-constructed and accurately tests the application of knowledge regarding rolling vs. global shutters. The evidence explicitly supports that rolling shutters cause geometric distortion in fast-moving objects (p.20, p.22) and that global shutters record the image at exactly the same time with no such distortions (p.23). Option D is the only correct solution to eliminate this specific artifact. Distractors are plausible but clearly incorrect based on the text: A increases blur, B confuses sensor type with shutter mechanism (CMOS often uses rolling), and C refers to mechanical light control rather than the electronic readout timing issue described.",
+    "judge_answer": "D",
+    "true_options": "D",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "Increasing exposure time leads to motion blur but does not fix the line-by-line temporal delay of a rolling shutter."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence states rolling shutters are often found in CMOS cameras; switching to another CMOS sensor does not inherently change the shutter mechanism to global."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "A mechanical shutter controls light entry but does not address the electronic readout timing discrepancy of a rolling shutter sensor."
+     },
+     "D": {
+      "verdict": "true",
+      "reason": "Global shutters record the entire image at exactly the same time, eliminating rolling shutter distortions as stated in the evidence."
+     }
+    },
+    "marked_answer": "D",
+    "judge_solution": "The distortion described (slanted/skewed front of a fast-moving car) is characteristic of rolling shutter effects, where pixels are exposed line-by-line over time. The evidence states that global shutters record the whole image at exactly the same time and result in no rolling shutter distortions. Therefore, replacing the sensor with one using a global shutter is the required hardware modification to eliminate this specific geometric distortion.",
+    "stem": "A robot equipped with a standard CMOS camera observes a fast-moving vehicle and captures an image where the front of the car appears slanted and skewed relative to the background. To eliminate this specific type of geometric distortion caused by the temporal delay in pixel exposure, which hardware modification is required?",
+    "options": [
+     "Increase the exposure time to allow more light to reach the sensor",
+     "Switch to a CMOS sensor which is less prone to motion artifacts",
+     "Use a mechanical physical camera shutter with overlapping metal blades",
+     "Replace the rolling shutter sensor with a global shutter sensor"
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Models for Light Propagation (Ray, Wave, Quantum)",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which specific model for light propagation is described as being based on the principle of wave–particle duality?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.4,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 4,
+     "distractor_quality": 3,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence, specifically slide p.27 which explicitly lists 'Particle/quantum optics based on the wave–particle duality'. The marked answer A is correct. However, there are minor issues with distractor quality and clarity: Option D ('based entirely on Maxwell’s equations') is a weak distractor because it contradicts the explicit definition of Wave Optics (Option C's topic) found in the same slide, making it obviously false to anyone who read the source material; a better distractor might have confused the basis with 'Planck constant' or 'photon energy'. Additionally, Option A uses the phrase 'introduces the concept', which is slightly less precise than 'based on' used in the question stem and evidence, though acceptable. The Bloom level 'remember' is appropriate as it requires recalling a specific definition from the text.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that Particle/quantum optics is based on wave-particle duality."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "Geometric/ray optics treats light as rays (straight lines), not particles, and is not based on wave-particle duality."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Wave optics is based on Maxwell's equations, not the Planck constant, and does not rely on wave-particle duality as its primary basis in this context."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The quantum model is not based on Maxwell's equations; that is the basis for the wave model. This option contains a factual error regarding the definition of the models."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence on page 27 lists three models for light propagation. It explicitly states that 'Particle/quantum optics' is 'based on the wave–particle duality'. Option A correctly identifies this model and its basis. Options B, C, and D incorrectly attribute properties or bases to the wrong models (Geometric uses rays, Wave uses Maxwell's equations).",
+    "stem": "Which specific model for light propagation is described as being based on the principle of wave–particle duality?",
+    "options": [
+     "The particle/quantum model, which introduces the concept of wave–particle duality.",
+     "The geometric/ray model, which treats light as particles moving in straight lines.",
+     "The wave model, which describes light propagation using the Planck constant.",
+     "The quantum model, which is based entirely on Maxwell’s equations."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Pinhole Camera Model and Similarity Triangles",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the basic pinhole camera model derived from similarity triangles, why does the mapping between an 3D world coordinate $X$ and its corresponding 2D image coordinate $x$ typically include a negative sign (i.e., $x = -mX$) rather than being directly proportional?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.4,
+    "passed": true,
+    "scores": {
+     "grounded": 4,
+     "correct_answer": 5,
+     "clarity": 4,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence, which explicitly states the mapping $x = -mX$ and attributes it to the similarity of triangles. The correct answer (D) accurately reflects this geometric inversion. However, Option A contains a logical contradiction: it claims that a positive sign ($x=mX$) implies an object above the axis projects *above* the axis, which is true for upright images but contradicts the premise of the question asking why the sign is negative due to inversion (where 'above' maps to 'below'). More critically, Option A's description of the physical consequence of a positive sign is factually correct in standard coordinate systems (positive $X$ -> positive $x$), making it a plausible distractor for students who forget the inversion. The main weakness is that the explanation for why D is correct relies on external knowledge ('light rays travel in straight lines... cross at the origin') which, while implied by 'similarity triangles' and standard physics, is not explicitly detailed in the text chunks beyond the formula itself. However, since the question asks 'why', and the evidence provides the context of 'Similarity of the gray triangles' leading to that specific mapping, D is the best supported answer among the choices. The distractors are reasonable.",
+    "judge_answer": "D",
+    "true_options": "D",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "This option describes a positive linear relationship ($x=mX$), which contradicts the negative sign required by the pinhole geometry described in the evidence; it does not explain why the sign is negative, but rather presents an alternative (incorrect) model."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence specifies the mapping as $x = -mX$ without a constant offset $C$, and attributes the relationship to similarity triangles, not physical thickness or displacement."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states the mapping is linear ($x = -mX$) based on similar triangles, not quadratic ($x = m^2 X$), and does not link non-linearity to aperture size in this context."
+     },
+     "D": {
+      "verdict": "true",
+      "reason": "This option correctly identifies the relationship $x = -mX$ and attributes the negative sign to the geometric inversion caused by similar triangles/light propagation, which aligns with the evidence stating 'Mapping x = -mX' derived from 'Similarity of the gray triangles'."
+     }
+    },
+    "marked_answer": "D",
+    "judge_solution": "The evidence explicitly states the pinhole camera model mapping is $x = -mX$ derived from the similarity of triangles. The negative sign indicates that the image coordinate has the opposite sign to the object coordinate, which corresponds to an inverted image formed by light rays crossing at the pinhole (optical center). Option D correctly identifies this linear relationship with a negative scale factor and attributes it to the geometric inversion inherent in the similar triangle setup.",
+    "stem": "In the basic pinhole camera model derived from similarity triangles, why does the mapping between an 3D world coordinate $X$ and its corresponding 2D image coordinate $x$ typically include a negative sign (i.e., $x = -mX$) rather than being directly proportional?",
+    "options": [
+     "The object and image coordinates are directly proportional with a positive sign, meaning $x = mX$. This would imply that an object located above the optical axis projects to a point above the optical axis on the image plane.",
+     "The relationship is linear but includes a constant offset, such as $x = -mX + C$. This accounts for the physical thickness of the camera box or lens displacement from the principal point.",
+     "The mapping depends on the square of the focal length, so $x = m^2 X$. This reflects the non-linear distortion that occurs when light rays pass through a large aperture rather than an infinitesimal pinhole.",
+     "The image coordinate is proportional to the negative of the object coordinate, expressed as $x = -mX$. The negative sign arises because the similar triangles formed by the straight-line propagation of light cause the image to be inverted relative to the object."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Aperture Size and Depth of Field Relationship",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A student needs to capture an image where objects at both 2 meters and 10 meters from the camera are clearly distinguishable and appear acceptably sharp. Based on the relationship between aperture settings and depth-of-field, which configuration should they choose?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "word_repeat",
+     "convergence"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 3.0,
+    "passed": false,
+    "scores": {
+     "grounded": 2,
+     "correct_answer": 1,
+     "clarity": 4,
+     "distractor_quality": 3,
+     "bloom_match": 5
+    },
+    "feedback": "Solving from the evidence gives A, not the marked B: The question asks for a configuration where objects at both 2m and 10m are sharp, which requires maximizing depth of field. According to the evidence (p.46), aperture controls depth-of-field. The slides illustrate that higher f-numbers correspond to smaller physical apertures (p.43). In optics, stopping down (using a smaller aperture/higher f-number) increases the range of distances that appear acceptably sharp. Therefore, one should choose a high f-number like f/16 rather than a low f-number like f/2 or f/1.8. Options judged true from the evidence: ['A'], but exactly one (the marked B) must be true. A: Correctly applies the principle that a smaller physical aperture (higher f-number like f/16) increases depth of field, allowing both foreground and background to be sharp.; B: Incorrectly claims that a large aperture (f/1.8) maximizes depth of field; in reality, it minimizes it. The reasoning about light intensity improving sharpness is also unsupported/false. The marked answer (B) is factually incorrect and contradicts the provided evidence. The evidence states that aperture controls depth-of-field (p.46) and shows an inverse relationship between f-number and physical size (p.43). Standard optical principles, implied by the 'pinhole' analogy in the slides, dictate that a smaller physical aperture (higher f-number like f/16 or f/22) increases depth of field, whereas a larger aperture (lower f-number like f/1.8) decreases it. Option B suggests using f/1.8 to maximize depth of field, which is wrong; it also provides a false causal link ('higher light intensity improves image sharpness'). Option A correctly identifies that a smaller aperture (f/16) should be used for greater depth of field compared to a large one (f/2.0). Therefore, the correct answer should be A.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "Correctly applies the principle that a smaller physical aperture (higher f-number like f/16) increases depth of field, allowing both foreground and background to be sharp."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "Incorrectly claims that a large aperture (f/1.8) maximizes depth of field; in reality, it minimizes it. The reasoning about light intensity improving sharpness is also unsupported/false."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Incorrectly states that sensor size is the primary factor and that changing aperture has no significant effect on focus range, contradicting p.46 which states aperture controls depth-of-field."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Incorrectly claims that a larger physical aperture (low f-number) results in a greater range of sharp distances; it actually results in a shallower depth of field."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "The question asks for a configuration where objects at both 2m and 10m are sharp, which requires maximizing depth of field. According to the evidence (p.46), aperture controls depth-of-field. The slides illustrate that higher f-numbers correspond to smaller physical apertures (p.43). In optics, stopping down (using a smaller aperture/higher f-number) increases the range of distances that appear acceptably sharp. Therefore, one should choose a high f-number like f/16 rather than a low f-number like f/2 or f/1.8.",
+    "stem": "A student needs to capture an image where objects at both 2 meters and 10 meters from the camera are clearly distinguishable and appear acceptably sharp. Based on the relationship between aperture settings and depth-of-field, which configuration should they choose?",
+    "options": [
+     "A photographer wants to capture a landscape with both foreground flowers and distant mountains in sharp focus; they should select a smaller aperture like f/16 rather than a large one like f/2.0.",
+     "To maximize the depth of field, the photographer should choose an aperture that lets in more light, such as f/1.8, because higher light intensity improves image sharpness.",
+     "The size of the sensor chip is the primary factor determining depth of field, so changing the aperture from f/4 to f/16 will not significantly affect which parts of the scene are in focus.",
+     "A larger physical aperture opening (low f-number) results in a greater range of distances appearing sharp because it allows more light rays to reach the sensor cleanly."
+    ]
+   },
+   {
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 1,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence (slides p.43-46). The correct answer (A) correctly applies the principle that smaller apertures (higher f-numbers) increase depth of field by limiting lens errors, which is explicitly supported by the text on page 45 and 46. The distractors are plausible misconceptions: B confuses light intensity with sharpness/DoF; C incorrectly attributes DoF primarily to sensor size (contradicting p.46); D reverses the relationship between aperture size and DoF. The Bloom level 'apply' is appropriate as it requires applying the theoretical relationship to a specific scenario.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "Correctly identifies that a smaller aperture (f/16) increases depth of field, allowing both near and far objects to be sharp, which aligns with the evidence on p.45-46."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "Incorrectly claims that a large aperture (f/1.8) maximizes depth of field and that light intensity improves sharpness, which contradicts the evidence stating smaller apertures increase DoF."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Incorrectly states sensor size is the primary factor for DoF and that aperture changes don't matter, contradicting p.46 which states 'The aperture controls... the depth-of-field'."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Incorrectly claims a larger physical aperture (low f-number) results in greater sharpness range, which is the opposite of the principle that smaller apertures reduce lens errors and increase DoF."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The goal is to have objects at both 2m and 10m in focus, which requires a large depth of field. According to the evidence (p.46), aperture controls depth of field. Furthermore, p.45 explains that aperture limits lens errors by restricting off-axis rays; smaller apertures (higher f-numbers like f/16) limit these rays more effectively than larger ones (lower f-numbers like f/2.0), thereby increasing the range of acceptable sharpness. Therefore, selecting a smaller aperture is the correct configuration.",
+    "stem": "A student needs to capture an image where objects at both 2 meters and 10 meters from the camera are clearly distinguishable and appear acceptably sharp. Based on the relationship between aperture settings and depth-of-field, which configuration should they choose?",
+    "options": [
+     "A photographer wants to capture a landscape with both foreground flowers and distant mountains in sharp focus; they should select a smaller aperture like f/16 rather than a large one like f/2.0.",
+     "To maximize the depth of field, the photographer should choose an aperture that lets in more light, such as f/1.8, because higher light intensity improves image sharpness.",
+     "The size of the sensor chip is the primary factor determining depth of field, so changing the aperture from f/4 to f/16 will not significantly affect which parts of the scene are in focus.",
+     "A larger physical aperture opening (low f-number) results in a greater range of distances appearing sharp because it allows more light rays to reach the sensor cleanly."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Optical Aberrations (Coma, Vignetting)",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Based on the provided definitions, which statement accurately analyzes the specific origin and composition of comatic aberration?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "vague_terms",
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded and the correct answer (A) accurately reflects the definition provided in the evidence chunk (p.59). The distractors are also correctly identified as other optical phenomena defined or implied in the surrounding context (Vignetting on p.60, Chromatic/Spherical aberration concepts generally known but specifically distinguished here by their lack of the 'combination' and 'off-axis' criteria for Coma). Option D describes astigmatism, which is a component of coma but not the full definition; this makes it a plausible distractor for students who might confuse the parts with the whole. The Bloom level 'analyze' is appropriate as the student must distinguish between similar concepts based on specific conditions (off-axis vs general) and composition (combination vs single effect).",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "This option correctly identifies comatic aberration as a combination of spherical aberration and astigmatism occurring when light strikes at an angle to the optical axis, matching the evidence on p.59."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "This describes chromatic aberration (wavelength-dependent focal length), which is distinct from comatic aberration as defined in the text."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "This describes vignetting, which is explicitly defined on p.60 as brightness fall-off towards the edge, distinct from the geometric blurring of coma."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This describes astigmatism (vertical/horizontal rays converging at different points). While astigmatism is a component of comatic aberration, this option fails to mention the combination with spherical aberration or the specific off-axis condition required for coma."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence on page 59 explicitly defines Comatic Aberration (Coma) as a 'Combination of spherical aberration and astigmatism in case of incoming rays striking the lens at an angle to the optical axis.' Option A accurately paraphrases this definition. Option B describes chromatic aberration, Option C describes vignetting (defined on p.60), and Option D describes astigmatism alone.",
+    "stem": "Based on the provided definitions, which statement accurately analyzes the specific origin and composition of comatic aberration?",
+    "options": [
+     "A geometric blurring effect that arises specifically from the interaction of spherical aberration and astigmatism when light enters at an angle to the optical axis",
+     "A variation in focal length depending on the wavelength of light, causing different colors to focus at different points",
+     "A gradual reduction in image brightness towards the periphery of the frame, often compensated for by camera settings",
+     "An effect where vertical and horizontal rays converge at different focal points due to the lens shape"
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Infrared Reflectivity and Hyperspectral Imaging",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which statement correctly describes the relationship between albedo values and specific properties of light interaction mentioned in the lecture?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.6,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 4,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question stem is overly vague ('specific properties of light interaction'), making it difficult to determine which specific aspect the student should focus on without guessing. Option B combines two distinct facts (infrared reflection and albedo definition) into a single statement, which is acceptable for a 'remember' level question but slightly less precise than focusing on one concept. The distractors are well-constructed based on common misconceptions (specular vs diffuse, value ranges).",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "Albedo measures diffuse reflection with values in [0,1], not specular reflection with values >1."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence confirms infrared light is strongly reflected by chlorophyll and that an albedo of 0 represents a black body absorbing all radiation."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Hyperspectral images are 3D cubes [x,y,λ], not 2D arrays, and infrared is used for vegetation monitoring because it is reflected, not absorbed."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Albedo measures diffuse reflection of solar radiation, not total energy emitted by a sensor; an albedo of 1 indicates perfect diffuse reflection (Lambertian), not specular mirror reflection."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "The evidence states that albedo is a measure of diffuse reflection with values in [0,1], where 0 corresponds to a black body. It also states that infrared light (λ ≈ 1mm) is strongly reflected by chlorophyll. Option B correctly combines these two facts. Options A and D incorrectly describe albedo as specular or total energy emission, and C incorrectly describes hyperspectral images as 2D and claims infrared is absorbed.",
+    "stem": "Which statement correctly describes the relationship between albedo values and specific properties of light interaction mentioned in the lecture?",
+    "options": [
+     "Albedo is a measure of the specular reflection of light, with values strictly greater than 1 for reflective materials.",
+     "Infrared light (λ ≈ 1mm) is strongly reflected by chlorophyll, and an albedo of 0 represents a black body that absorbs all radiation.",
+     "Hyperspectral images are two-dimensional arrays [x, y], and infrared light is absorbed by chlorophyll making it unsuitable for vegetation monitoring.",
+     "Albedo measures the total energy emitted by a sensor element, where a value of 1 indicates a perfect mirror (specular) reflection."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Albedo and Lighting Reflectivity Properties",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Based on the provided definitions, which statement correctly distinguishes between albedo and BRDF in the context of lighting and reflectivity?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-constructed and the correct answer (C) is explicitly supported by the evidence chunks. The distractors are plausible misconceptions that are clearly refuted by the text: Option A reverses the definition of 0; Option B incorrectly limits BRDF to diffuse light (the text defines it as a general model for scattering, which includes specular); and Option D contradicts the stated range [0,1]. The Bloom level 'understand' is appropriate as it requires interpreting definitions rather than just recalling them.",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states that an albedo of 0 corresponds to a black body (absorbing all), not reflecting all."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence defines BRDF as a general model for light scattering, not exclusively for diffuse reflection."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that an albedo of 1 means the material reflects all radiation and 0 is a black body."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence states the value range for albedo is [0,1], so it cannot exceed 1."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "The evidence defines albedo as a measure of diffuse reflection with values in [0,1], where 1 indicates the material reflects all radiation and 0 represents a black body. It also describes BRDF as a general model for light scattering that accounts for wavelength and direction, not just diffuse magnitude. Therefore, option C correctly distinguishes these concepts by accurately describing the albedo scale.",
+    "stem": "Based on the provided definitions, which statement correctly distinguishes between albedo and BRDF in the context of lighting and reflectivity?",
+    "options": [
+     "An albedo value of 0 indicates that the material reflects all incoming solar radiation.",
+     "BRDF is a simplified scalar measure used exclusively to quantify the amount of diffuse light reflected by a surface.",
+     "A material with an albedo of 1 reflects all incident radiation, whereas an albedo of 0 corresponds to a black body.",
+     "The value of albedo can exceed 1 if the material has high specular reflectivity properties."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Vanishing Points in Projective Geometry",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Consider an image captured by a pinhole camera showing a pair of railroad tracks extending into the distance. Assuming the tracks are perfectly parallel in 3D space and not parallel to the image sensor plane, how do they appear in the resulting 2D projection?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "negative_stem"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence, which explicitly describes parallel lines converging to a vanishing point and uses railroad tracks as an example. The distractors are plausible misconceptions (curvature, constant length, remaining parallel) that are clearly refuted by the concept of perspective projection described in the slides. The Bloom level 'apply' is appropriate as it requires applying the theoretical concept of vanishing points to a specific physical scenario.",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states parallel lines intersect at a point, implying they remain straight lines that converge, not curved arcs; perspective projection preserves straightness (implied by 'lines' terminology and standard model context)."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence discusses vanishing points and convergence due to distance/perspective, implying apparent size/length changes with distance; it does not support constant length."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states 'All mapped parallel lines intersect in a vanishing point' and uses railroad tracks as an example of this phenomenon on the horizon."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence explicitly states 'Parallel lines are not parallel anymore' after mapping/projection."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "According to the evidence, in a central projection (pinhole camera), parallel lines in 3D space that are not parallel to the image plane intersect at a single point called the vanishing point. The slides specifically use railroad tracks as an example of this phenomenon, where the rails appear to converge on the horizon.",
+    "stem": "Consider an image captured by a pinhole camera showing a pair of railroad tracks extending into the distance. Assuming the tracks are perfectly parallel in 3D space and not parallel to the image sensor plane, how do they appear in the resulting 2D projection?",
+    "options": [
+     "The lines will appear as curved arcs in the image plane.",
+     "The apparent length of the tracks remains constant regardless of their distance from the camera.",
+     "The two parallel rails converge to a single point on the horizon line.",
+     "The track lines remain strictly parallel throughout the entire image frame."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Conversion Between Homogeneous and Euclidean Coordinates",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When converting a 2D point from homogeneous coordinates [u, v, w]^T to Euclidean coordinates [x, y]^T, what mathematical operation is applied to derive x and y from u, v, and w?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence (pages 18 and 19 explicitly show the division by w). The distractors are plausible mathematical operations that a student might confuse with normalization or projection, making them effective for testing recall. The explanation correctly identifies why the other options fail based on the definitions.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states x = u/w and y = v/w, which corresponds to dividing the first two components by the third."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "Multiplying by w is not the operation described in the evidence for converting to Euclidean coordinates."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Adding w is not a valid coordinate transformation operation according to the evidence."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Setting the third component to zero does not yield Euclidean coordinates; normalization involves division by w, not setting it to zero (which would imply points at infinity)."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence on page 18 and page 19 defines the conversion from homogeneous coordinates [u, v, w]^T to Euclidean coordinates [x, y]^T. The formula shows that x = u/w and y = v/w. This operation is mathematically described as dividing the first two components of the vector by the third component.",
+    "stem": "When converting a 2D point from homogeneous coordinates [u, v, w]^T to Euclidean coordinates [x, y]^T, what mathematical operation is applied to derive x and y from u, v, and w?",
+    "options": [
+     "Divide the first two components of the homogeneous vector by the third component",
+     "Multiply each of the first two components by the value of the third component",
+     "Add the value of the third component to the first and second components separately",
+     "Set the third component to zero and keep the first two components unchanged"
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Fundamental Theorem of Projective Geometry",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Based on the Fundamental Theorem of Projective Geometry, which analysis correctly describes the relationship between straight-line preserving mappings and their algebraic representation?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.6,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 4,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence. Option C correctly identifies the core implication of the Fundamental Theorem as stated on page 24: that straight-line preserving mappings are linear (and thus representable by matrix multiplication) when using projective coordinates. The distractors are logically sound and clearly incorrect based on the text: A confuses the geometric effect with a requirement; B incorrectly claims linearity in Euclidean coordinates (the text specifies 'projective coordinates'); D contradicts the explicit range $2 \\le n \\le \\infty$ given in the theorem statement. The Bloom level is appropriate as it requires analyzing the relationship between the geometric property and its algebraic representation.",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The text defines a homography based on line preservation, not specifically on mapping parallel lines to points at infinity (which is a property of affine vs projective distinctions or specific cases, but not the definition given)."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The text explicitly states that transformations are linear 'if we use projective coordinates', implying they are generally non-linear in Euclidean coordinates."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The text states the theorem implies all such transformations are linear if using projective coordinates, which means they can be represented by matrix multiplication (linear mapping)."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The text explicitly states the theorem holds for $2 \\le n \\le \\infty$, so it is not limited to 2D spaces."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "The Fundamental Theorem of Projective Geometry states that every one-to-one, straight-line preserving mapping is a homography. A direct consequence listed in the evidence is that these transformations are linear when expressed in projective coordinates. Since linear mappings between vector spaces (or homogeneous coordinate systems) can be represented by matrix multiplication, Option C is the correct description.",
+    "stem": "Based on the Fundamental Theorem of Projective Geometry, which analysis correctly describes the relationship between straight-line preserving mappings and their algebraic representation?",
+    "options": [
+     "The mapping must map parallel lines to intersecting points at infinity to be considered a homography",
+     "The transformation is guaranteed to be linear in Euclidean coordinates because it preserves straight lines",
+     "It implies that the transformation can always be represented by a matrix multiplication when using projective coordinates",
+     "The theorem applies only to 2D spaces, so it cannot determine linearity for general n-dimensional projective spaces"
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "2D Transformation Hierarchies (Affine vs Projective)",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Based on the parameter counts and geometric constraints of 2D transformation hierarchies, which sequence correctly orders these transformations from most general (most parameters) to most specific?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 3.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 2,
+     "distractor_quality": 3,
+     "bloom_match": 4
+    },
+    "feedback": "The question stem contains a logical contradiction: it describes an effect where 'parallel lines... converge' (a property of projective transformations) but also states that 'all angles... are preserved exactly' and 'local distance ratios remain constant' (properties of similarity or rigid transformations). Projective transformations do not preserve angles or local distances. Consequently, no single transformation in the hierarchy satisfies all conditions described in the stem simultaneously. While Option A correctly identifies the general-to-specific ordering of the hierarchy as requested by the second part of the question ('which sequence correctly orders...'), the premise is flawed because it implies a specific effect exists that fits this contradictory description. The distractors are weak, containing obvious factual errors (e.g., claiming affine allows perspective distortion or rigid body has 12 parameters) rather than plausible misconceptions about the hierarchy.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The option correctly identifies the hierarchical order from most general to specific based on parameter counts and constraints provided in the evidence, despite the flawed premise in the stem."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "This option incorrectly states that affine transformations allow perspective distortion (which is a projective property) and that projective transformations are restricted subsets of affine ones."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "This option incorrectly places similarity above affine in the hierarchy and attributes 15 parameters to affine transformations, which contradicts the evidence stating affine has 12 parameters."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This option incorrectly identifies rigid body transformation as the most general class with 12 parameters, whereas the evidence shows it is a specific subset with 6 parameters (3D) or 3 (2D)."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence establishes a hierarchy of 2D transformations based on parameter counts and geometric constraints: Projective (8/15 params) is the most general, followed by Affine (6/12 params), then Similarity (4/7 params), and finally Rigid/Motion. The question asks for the sequence from most general to most specific. Option A correctly lists this order: Projective -> Affine -> Similarity. Although the stem's description of a single effect combining vanishing points with angle/distance preservation is geometrically impossible for a single transformation type, Option A is the only one that correctly orders the classes as requested.",
+    "stem": "Consider a visual effect where parallel lines in the original image converge at a vanishing point, but all angles between intersecting non-parallel lines are preserved exactly, and local distance ratios remain constant. Based on the parameter counts and geometric constraints of 2D transformation hierarchies, which sequence correctly orders these transformations from most general (most parameters) to most specific for this effect?",
+    "options": [
+     "A projective transformation is the most general (15 params), followed by affine (12 params), which preserves parallel lines but not angles; similarity (7 params) further restricts this to preserve angles and distance ratios, allowing only uniform scaling in addition to rigid motion.",
+     "An affine transformation is the most general class because it allows for perspective distortion, while projective transformations are restricted subsets that only allow translation and rotation without changing scale or shear.",
+     "The hierarchy places similarity transformations above affine ones because similarity preserves all geometric properties including parallelism and angles, whereas affine transformations lose angle preservation but gain the ability to map any triangle to any other triangle via 15 parameters.",
+     "Rigid body transformation is the most general class with 12 parameters, encompassing projective transformations which are limited to 6 degrees of freedom associated strictly with translation and rotation around three axes."
+    ]
+   },
+   {
+    "iwf_flaws": [
+     "absolute_terms"
+    ],
+    "critic_fired": false,
+    "revision": 1,
+    "mean": 3.4,
+    "passed": false,
+    "scores": {
+     "grounded": 2,
+     "correct_answer": 2,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 4
+    },
+    "feedback": "Options judged true from the evidence: none, but exactly one (the marked A) must be true. A: The option correctly identifies the hierarchy order and geometric properties, but cites 3D parameter counts (15, 12, 7) for a question explicitly asking about 2D transformations, where the evidence shows different counts (8/15, 6/12, etc.). The question stem explicitly asks about '2D transformation hierarchies', but the correct answer (Option A) and the explanation rely on 3D parameter counts (15, 12, 7). The evidence provided contains a specific slide for 2D transformations (p.33) which lists different parameter counts (8/15, 6/12, 4/7, etc.). While the relative ordering (Projective > Affine > Similarity) is consistent in both 2D and 3D contexts, citing 3D numbers for a question about 2D transformations creates a contradiction with the provided evidence. To be strictly grounded in the 2D context requested by the stem, the options should either use the 2D parameter counts from p.33 or the stem should specify '3D' (or general) hierarchies.",
+    "judge_answer": "A",
+    "true_options": "",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The option correctly identifies the hierarchy order and geometric properties, but cites 3D parameter counts (15, 12, 7) for a question explicitly asking about 2D transformations, where the evidence shows different counts (8/15, 6/12, etc.)."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "Incorrectly states that affine is more general than projective and mischaracterizes their properties."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Incorrectly places similarity above affine in the hierarchy of generality."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Incorrectly identifies rigid body as the most general class."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence on page 33 explicitly details the 'Transformation for 2D' hierarchy: Projective (8/15 params) -> Affine (6/12 params) -> Similarity (4/7 params). The question asks to order these based on parameter counts and constraints. Although Option A provides the correct logical ordering and geometric descriptions, it uses the 3D parameter counts found on pages 30-31 (15, 12, 7) rather than the 2D counts specified in the stem's context. However, among the choices, A is the only one that correctly reflects the 'most general to most specific' hierarchy structure described in the evidence.",
+    "stem": "Based on the parameter counts and geometric constraints of 2D transformation hierarchies, which sequence correctly orders these transformations from most general (most parameters) to most specific?",
+    "options": [
+     "A projective transformation is the most general (15 params), followed by affine (12 params), which preserves parallel lines but not angles; similarity (7 params) further restricts this to preserve angles and distance ratios, allowing only uniform scaling in addition to rigid motion.",
+     "An affine transformation is the most general class because it allows for perspective distortion, while projective transformations are restricted subsets that only allow translation and rotation without changing scale or shear.",
+     "The hierarchy places similarity transformations above affine ones because similarity preserves all geometric properties including parallelism and angles, whereas affine transformations lose angle preservation but gain the ability to map any triangle to any other triangle via 15 parameters.",
+     "Rigid body transformation is the most general class with 12 parameters, encompassing projective transformations which are limited to 6 degrees of freedom associated strictly with translation and rotation around three axes."
+    ]
+   },
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 2,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence (Slide p.33), which explicitly lists the parameter counts for 2D transformations (Projective: 8, Affine: 6, Similarity: 4). The marked answer A correctly identifies this hierarchy and order. Distractors B, C, and D contain clear factual errors regarding either the parameter counts or the hierarchical ordering, making them easily distinguishable by a student who has read the slide. The Bloom level 'apply' is appropriate as it requires applying the concept of degrees of freedom to rank transformations.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "Correctly lists Projective (8), Affine (6), and Similarity (4) in descending order of generality, matching the 2D parameter counts on slide p.33."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "Incorrectly assigns 8 parameters to Affine and 6 to Projective, swapping their roles and violating the hierarchy shown in the evidence."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Incorrectly claims Similarity has 8 parameters (it has 4) and Rigid body has 4 (it has 3), contradicting the slide data."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Incorrectly claims Rigid body is the most general with 8 parameters, whereas it is the most specific in this list with 3 parameters."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the evidence on page 33 ('Transformation for 2D'), the hierarchy of transformations from most general (most parameters) to most specific is: Projective transformation (8 parameters), Affine transformation (6 parameters), Similarity transformation (4 parameters), and Rigid body/motion transformation (3 parameters). Option A correctly lists the first three in this descending order with the correct parameter counts.",
+    "stem": "Based on the parameter counts and geometric constraints of 2D transformation hierarchies, which sequence correctly orders these transformations from most general (most parameters) to most specific?",
+    "options": [
+     "Projective transformation (8 parameters) is the most general, followed by Affine transformation (6 parameters), then Similarity transformation (4 parameters).",
+     "Affine transformation (8 parameters) is the most general, followed by Projective transformation (6 parameters), then Similarity transformation (4 parameters).",
+     "Similarity transformation (8 parameters) is the most general, followed by Affine transformation (6 parameters), then Rigid body transformation (4 parameters).",
+     "Rigid body transformation (8 parameters) is the most general, followed by Projective transformation (6 parameters), then Translation (4 parameters)."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Line Equations in Homogeneous Coordinates",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "How is it determined whether a specific point lies on a given line when both are represented by homogeneous coordinate vectors?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.6,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 3,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded and the correct answer (A) is explicitly supported by the evidence. However, Option B ('cross product equals zero') is a weak distractor because in 3D vector algebra, if two vectors are parallel (which implies their cross product is zero), they are also collinear with the origin; while this doesn't strictly mean incidence for arbitrary lines/points in projective geometry without further context, it is mathematically distinct from the dot product condition. More importantly, Option D ('sum of elements...') and C are very weak distractors that a student would likely eliminate immediately based on basic algebraic intuition, failing to test deep understanding or common misconceptions (like confusing the cross product for intersection vs incidence). A better distractor might involve the determinant being zero (which is equivalent to dot product in 3D but phrased differently) or a non-zero condition. Despite this, the core question and answer are solid.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that a point lies on a line if and only if their dot product equals zero."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The cross product being zero implies the vectors are parallel, which is not the condition for incidence (dot product = 0)."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Euclidean coordinates do not equal line coefficients; this is dimensionally and conceptually incorrect."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "There is no such rule in homogeneous geometry regarding the sum of point elements equalling a line element."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence chunk from page 42 explicitly defines the condition for a point to lie on a line in homogeneous coordinates. It states that given a point vector x and a line vector l, the point lies on the line if and only if their dot product is zero (x · l = 0). Therefore, Option A is the correct answer.",
+    "stem": "How is it determined whether a specific point lies on a given line when both are represented by homogeneous coordinate vectors?",
+    "options": [
+     "The dot product between the point vector and the line vector equals zero",
+     "The cross product between the point vector and the line vector equals zero",
+     "The Euclidean coordinates of the point equal the coefficients of the line equation",
+     "The sum of the elements in the point vector equals the third element of the line vector"
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Intersection of Lines using Cramer's Rule and Cross Product",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When calculating the intersection of two lines represented by homogeneous coefficient vectors $l_1$ and $l_2$, applying the cross product operator ($l_1 \\times l_2$) directly yields which specific result?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "word_repeat",
+     "convergence"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question and options are well-constructed and directly supported by the evidence chunks. The explanation correctly identifies that the intersection point in homogeneous coordinates corresponds to the cross product of the line vectors, as explicitly stated on page 48 ('This is the cross product of the lines!'). The distractors are plausible but clearly incorrect based on standard linear algebra definitions provided in the context (e.g., D3 is a scalar determinant, not the full result; C and D describe unrelated operations).",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that the homogeneous solution vector [D1, D2, D3] is the cross product of the lines."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The result is a 3D vector, not just the scalar determinant D3."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The operation yields an intersection point via cross product, not a midpoint via averaging coefficients."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The result is a vector representing the point, not a skew-symmetric matrix for transformation."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence shows that the intersection of two lines in homogeneous coordinates is found by solving a linear system. The solution vector is given as [D1, D2, D3]^T. Page 48 explicitly states that this vector form 'is the cross product of the lines'. Therefore, applying the cross product operator to the line coefficient vectors yields the intersection point in homogeneous coordinates.",
+    "stem": "When calculating the intersection of two lines represented by homogeneous coefficient vectors $l_1$ and $l_2$, applying the cross product operator ($l_1 \\times l_2$) directly yields which specific result?",
+    "options": [
+     "The result is a 3-dimensional vector representing the intersection point in homogeneous coordinates, which corresponds to the cross product of the two line vectors.",
+     "The operation yields a scalar value equal to the determinant $D_3$, which represents the area of the triangle formed by the lines and the origin.",
+     "It produces a new 2D Cartesian coordinate that is the midpoint between the two lines, calculated by averaging their coefficients.",
+     "It returns a skew-symmetric matrix that transforms one line into the other via rotation in homogeneous space."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Points and Lines at Infinity (Ideal Line)",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "How is the collection of all infinitively distant points geometrically characterized in homogeneous coordinate systems?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "word_repeat",
+     "convergence"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.4,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 4,
+     "distractor_quality": 3,
+     "bloom_match": 5
+    },
+    "feedback": "The question stem contains a grammatical error ('How is... characterized' should be 'How are...' or 'What characterizes...') and uses slightly non-standard phrasing for the subject. The explanation incorrectly attributes the term 'vanishing point' to the definition of the ideal line; while related, the evidence defines the ideal line as the horizon containing all points at infinity, not specifically via vanishing points (which are specific intersections).",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that all points at infinity lie on the line at infinity called the ideal line and that it can be seen as the horizon."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence defines the ideal line as the line at infinity/horizon, not an arbitrary vertical line in Euclidean coordinates."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states that all points at infinity lie on a specific coherent structure (the ideal line), contradicting the claim of random scattering."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence identifies the ideal line with the horizon/line at infinity, not specifically the x-axis in Cartesian coordinates."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the evidence chunks (specifically p.60 and p.61), all points at infinity lie on a specific line known as the ideal line. The text explicitly states that this ideal line can be interpreted or seen as the horizon. Therefore, option A is the correct characterization.",
+    "stem": "How is the collection of all infinitively distant points geometrically characterized in homogeneous coordinate systems?",
+    "options": [
+     "The set of all points at infinity lies on a single line called the ideal line, which corresponds to the horizon.",
+     "The ideal line is defined as any arbitrary vertical line within the 2D Euclidean coordinate system.",
+     "Infinite points do not form a coherent geometric structure and are scattered randomly across the plane.",
+     "The ideal line represents the x-axis in standard Cartesian coordinates."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "3D Homogeneous Coordinates and Points at Infinity",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "How does the use of homogeneous coordinates in projective geometry specifically address the behavior of parallel lines compared to standard Euclidean geometry?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "convergence"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "None",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "Correctly states that parallel lines meet at a point at infinity and homogeneous coordinates allow finite representation, supported by p.57 and p.11."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "Incorrect; p.10 explicitly states Euclidean geometry is suboptimal and math can get difficult for central projection."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Incorrect; standard homogeneous coordinates use n+1 dimensions (e.g., 4D vector for 3D points), not n+2, as implied by the notation on p.12 and general principles."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Incorrect; p.9 states 'Every direction has exactly one vanishing point' and parallel lines do intersect in projective geometry."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence on page 57 states that 'All parallel lines meet at one point at infinity!' and page 11 notes that 'Points at infinity can be represented using finite coordinates' in homogeneous coordinates. This directly supports option A. Option B is contradicted by page 10, which says Euclidean geometry is suboptimal for central projection. Option C is factually incorrect regarding the dimensionality (n+1 vs n+2). Option D is contradicted by page 9, which states every direction has a vanishing point.",
+    "stem": "How does the use of homogeneous coordinates in projective geometry specifically address the behavior of parallel lines compared to standard Euclidean geometry?",
+    "options": [
+     "In projective geometry represented by homogeneous coordinates, all parallel lines intersect at a single point at infinity, which can be modeled using finite coordinate vectors.",
+     "Euclidean geometry is preferred over projective geometry for describing central projections because it simplifies the mathematical calculations involved.",
+     "A 3D point in homogeneous coordinates requires an (n+2)-dimensional vector to properly represent points at infinity.",
+     "Only specific non-parallel directions have vanishing points, while parallel lines do not intersect in any defined geometric space."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Decomposition of Camera Mapping into Extrinsics and Intrinsics",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Analyze the composition of the overall camera mapping equation ^cP = ^cK[R | -RX_O] presented in the lecture. How is the relationship between the image coordinates and world coordinates structurally defined?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "word_repeat",
+     "convergence"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.6,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 4,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence, which explicitly defines the overall mapping as the product of an intrinsic matrix and extrinsic parameters (rotation and translation). The marked answer correctly identifies this structural decomposition. Distractors are plausible but clearly incorrect based on standard camera models and the specific notation shown (e.g., Option B incorrectly claims a single 4x4 matrix without separation, while the evidence shows a 3x3 * 3x4 structure; Option C swaps definitions). The Bloom level 'analyze' is appropriate as it requires breaking down the composite equation into its constituent parts.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states the mapping is ^cK[R | -RX_O], which decomposes into a 3x3 intrinsic matrix and a 3x4 extrinsic component (rotation + translation)."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence shows a separation between ^cK (intrinsics) and [R | -RX_O] (extrinsics), not a single encapsulated matrix."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence defines extrinsics as pose (rotation/translation) and intrinsics as the mapping to pixels, contradicting this option's swapped definitions."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The equation presents a direct algebraic composition; there is no mention of iterative separation or coupling requiring iteration in the provided text."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence provides the equation ^cP = ^cK[R | -RX_O]. This structure explicitly separates the transformation into ^cK (the intrinsic matrix) and [R | -RX_O] (which contains rotation R and translation derived from camera center X_O). The text on page 30 confirms these are '3x4 matrices' in the context of the overall mapping, supporting the decomposition into intrinsic and extrinsic components.",
+    "stem": "Analyze the composition of the overall camera mapping equation ^cP = ^cK[R | -RX_O] presented in the lecture. How is the relationship between the image coordinates and world coordinates structurally defined?",
+    "options": [
+     "The overall projection matrix is formed by multiplying a 3x3 intrinsic matrix with a 3x4 extrinsic matrix containing rotation and translation.",
+     "The mapping relies on a single 4x4 homogeneous transformation matrix that encapsulates both lens distortion and camera pose without separation.",
+     "Extrinsic parameters are represented by the focal point coordinates, while intrinsics describe the rigid body orientation in the world frame.",
+     "The decomposition requires an iterative solution to separate the intrinsic and extrinsic components because they are algebraically coupled."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Collinearity Equations in Euclidean Coordinates",
+  "status": "rejected",
+  "error": null,
+  "final_stem": "In the context of camera projection models, what does the collinearity equation describe when expressed in Euclidean coordinates?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat",
+     "convergence"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 3.4,
+    "passed": false,
+    "scores": {
+     "grounded": 2,
+     "correct_answer": 5,
+     "clarity": 4,
+     "distractor_quality": 3,
+     "bloom_match": 3
+    },
+    "feedback": "The question is weakly grounded because the provided evidence chunks do not explicitly state that the collinearity equation incorporates 'camera intrinsics and extrinsics' or maps a '3D world point'. The evidence only states that in Euclidean coordinates, the projection leads to the 'collinearity equation for the image coordinates' (Chunk 1) and defines how homogeneous coordinates convert to Euclidean ones (Chunk 2). While Option B is factually correct based on general computer vision knowledge, it relies heavily on external knowledge not present in the text. Additionally, the distractors are somewhat weak; a better distractor might be 'It describes the linear relationship between pixel coordinates and normalized image plane coordinates' (which would be true for the pinhole model but misses the 3D aspect) or something confusing the collinearity equation with the calibration matrix definition.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence does not support a direct mapping without intrinsics; the context implies a full projection pipeline involving parameters."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "While the specific terms 'intrinsics and extrinsics' are not in the text, this is the standard definition of the collinearity equation derived from the projection model described in the slides (mapping 3D to 2D via camera parameters)."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence defines coordinate conversion, not distance calculation in 4D space."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence describes projection and coordinate normalization, not a general rigid body rotation mapping between homogeneous vectors."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "The evidence indicates that the projection maps a point to the image plane and that in Euclidean coordinates this leads to the 'collinearity equation for the image coordinates'. Combining this with the definition of homogeneous-to-Euclidean conversion (normalizing by the last component), the collinearity equation represents the relationship between 3D world points and their 2D image projections, mediated by camera parameters. Option B correctly identifies this relationship.",
+    "stem": "In the context of camera projection models, what is the primary mathematical relationship described by the collinearity equation when expressed in Euclidean coordinates?",
+    "options": [
+     "It is a linear transformation that maps a 2D sensor pixel coordinate directly to a 3D Euclidean point without involving camera intrinsic parameters.",
+     "It expresses the relationship between the homogeneous or Euclidean coordinates of a 3D world point and its corresponding 2D image plane coordinates, incorporating camera intrinsics and extrinsics.",
+     "It is an equation used solely to calculate the Euclidean distance between two arbitrary points in a 4-dimensional homogeneous space.",
+     "It defines the mapping from a 4-element homogeneous vector directly to another 4-element homogeneous vector for rigid body rotation only."
+    ]
+   },
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat",
+     "convergence"
+    ],
+    "critic_fired": false,
+    "revision": 1,
+    "mean": 2.6,
+    "passed": false,
+    "scores": {
+     "grounded": 2,
+     "correct_answer": 2,
+     "clarity": 4,
+     "distractor_quality": 2,
+     "bloom_match": 3
+    },
+    "feedback": "Options judged true from the evidence: none, but exactly one (the marked A) must be true. A: The evidence states the collinearity equation arises in Euclidean coordinates from projection, but does not explicitly define it as a relationship between homogeneous point coordinates and image coordinates; this requires external knowledge of standard camera models. The question is weak because the evidence does not explicitly state that the collinearity equation relates 'homogeneous coordinates' of a point to its image; it only states that in Euclidean coordinates, the projection leads to the collinearity equation. Option A relies on external knowledge (that camera projection uses homogeneous matrices) which is not present in the provided chunks. Furthermore, the distractors are poor: Options B, C, and D contain obvious falsehoods or irrelevant concepts (e.g., '4-dimensional distance', 'rigid body rotation only') that do not reflect common student misconceptions about camera projection models.",
+    "judge_answer": "A",
+    "true_options": "",
+    "option_checks": {
+     "A": {
+      "verdict": "unsupported",
+      "reason": "The evidence states the collinearity equation arises in Euclidean coordinates from projection, but does not explicitly define it as a relationship between homogeneous point coordinates and image coordinates; this requires external knowledge of standard camera models."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "False. The evidence shows intrinsics are involved in mapping to the sensor/image plane (p.36-37), and projection is not a direct linear map from 2D to 3D without parameters."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "False. The equation describes geometric projection, not distance calculation in 4D space."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "False. The context is camera projection (central projection), not rigid body rotation mapping between homogeneous vectors."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence indicates that the collinearity equation is derived when working in Euclidean coordinates for camera projection (Chunk 1, p.33). While Chunk 2 explains the conversion between homogeneous and Euclidean coordinates, it does not explicitly link the collinearity equation to homogeneous point coordinates. However, among the choices, A is the only one that aligns with the general concept of camera projection mapping points to images, whereas B, C, and D are factually incorrect based on the provided text (intrinsics are involved, it's not a distance metric, and it's not limited to rigid rotation).",
+    "stem": "In the context of camera projection models, what is the primary mathematical relationship described by the collinearity equation when expressed in Euclidean coordinates?",
+    "options": [
+     "It describes the relationship between the homogeneous coordinates of a point and its Euclidean image coordinates.",
+     "It is a linear transformation that maps a 2D sensor pixel coordinate directly to a 3D Euclidean point without involving camera intrinsic parameters.",
+     "It is an equation used solely to calculate the Euclidean distance between two arbitrary points in a 4-dimensional homogeneous space.",
+     "It defines the mapping from a 4-element homogeneous vector directly to another 4-element homogeneous vector for rigid body rotation only."
+    ]
+   },
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 2,
+    "mean": 3.0,
+    "passed": false,
+    "scores": {
+     "grounded": 3,
+     "correct_answer": 4,
+     "clarity": 3,
+     "distractor_quality": 3,
+     "bloom_match": 2
+    },
+    "feedback": "The question is weak because the evidence provided (slides 32-34) only states that 'In Euclidean Coordinates... This leads to the so-called collinearity equation' without explicitly defining it as a projection in this specific context, although slide 32 mentions projection generally. More importantly, Option A ('projection of a point') is technically incomplete or potentially misleading compared to the standard definition of the Collinearity Equation (which relates image coordinates to object coordinates via camera parameters). However, given the limited evidence, it is the best fit among bad distractors. The Bloom level 'apply' is not well-matched; this is a recall/definition question.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence links Euclidean coordinates to the collinearity equation in the context of projection (p.32-33), making this the intended answer despite being a simplified description."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "False; the process involves intrinsic parameters and is not a direct linear map from 2D pixels without them."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "False; the equation does not calculate distance in 4D space."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "False; it is not limited to rigid body rotation mappings between homogeneous vectors."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence on page 32 describes a projection that maps a point to the image plane. Page 33 states that in Euclidean coordinates, this leads to the 'collinearity equation for the image coordinates.' Therefore, the collinearity equation describes the projection of a point to the image plane when expressed in these coordinates.",
+    "stem": "In the context of camera projection models, what does the collinearity equation describe when expressed in Euclidean coordinates?",
+    "options": [
+     "It describes the projection of a point to the image plane when expressed in Euclidean coordinates.",
+     "It is a linear transformation that maps a 2D sensor pixel coordinate directly to a 3D Euclidean point without involving camera intrinsic parameters.",
+     "It is an equation used solely to calculate the Euclidean distance between two arbitrary points in a 4-dimensional homogeneous space.",
+     "It defines the mapping from a 4-element homogeneous vector directly to another 4-element homogeneous vector for rigid body rotation only."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Non-Linear Lens Distortion Corrections",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "According to the course material, what is the specific method proposed for incorporating non-linear errors into the general camera model?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence (specifically slide p.48). The correct answer (A) accurately reflects the 'General Mapping' concept described as a location-dependent shift added at the end of the model. The distractors are plausible but clearly incorrect based on the text: B confuses DLT (linear) with non-linear handling; C describes an affine transformation which is a different camera class and does not handle non-linear distortion in this context; D describes rectification, which is presented as an example/correction of perspective rather than the general modeling method for lens aberrations. The Bloom level 'remember' is appropriate as it asks to recall a specific proposed method from the slides.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "This option correctly identifies the method described on p.48: adding a last step (general mapping) for location-dependent shifts in the sensor coordinate system to cover non-linear effects."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence states that DLT is used for linear errors (p.46), whereas the question asks about incorporating non-linear errors, which requires a different approach (general mapping)."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Replacing central projection with an affine transformation describes a specific camera class (affine camera) that preserves straight lines but does not account for the non-linear lens distortions (like barrel/pincushion) discussed in the context of general mapping."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Rectification is presented as an example of correcting perspective distortion to preserve straight lines, not as the specific method proposed for modeling non-linear lens aberrations (which involves a general mapping step)."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence on page 48 under 'General Mapping' states the idea is to 'add a last step that covers the non-linear effects' via a 'location-dependent shift in the sensor coordinate system'. This corresponds directly to option A. Option B is incorrect because DLT handles linear errors (p.46). Options C and D describe other camera properties or corrections but not the specific method for incorporating non-linear lens errors into the general model.",
+    "stem": "According to the course material, what is the specific method proposed for incorporating non-linear errors into the general camera model?",
+    "options": [
+     "Adding a general mapping step at the end of the camera model to account for location-dependent shifts in the sensor coordinate system",
+     "Using Direct Linear Transformation (DLT) to solve for all parameters simultaneously, including non-linear terms",
+     "Replacing the central projection with an affine transformation that preserves straight lines without additional distortion coefficients",
+     "Applying a rectification process that ensures parallel lines remain parallel by adjusting only the extrinsic rotation parameters"
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Inversion of Camera Mapping (Image to World)",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Based on the analysis of the inversion mapping process described for camera parameters, what is the fundamental geometric limitation when attempting to reconstruct scene information from a single 2D pixel coordinate?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence, which explicitly states that one cannot reconstruct the 3D point but only the ray through it. The marked answer C correctly reflects this limitation. Distractors are plausible misconceptions (unique determination, zero depth, multiple candidates) and clearly incorrect based on the text. No improvements needed.",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence explicitly states that the 3D point cannot be reconstructed, contradicting this option."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence does not mention depth becoming zero; it states the ray direction is found but the specific point is not unique."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "This matches the explicit statement in the evidence that only the ray through the 3D point can be reconstructed, not the point itself."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence describes a single ray (infinite points), not a discrete set of four candidate points."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "The evidence in 'Inversion Step 2' explicitly states: 'We cannot reconstruct the 3D point but the ray though the 3D point.' It further clarifies that the term describes the direction of the ray from the camera origin to the 3D point. Therefore, a single 2D coordinate allows determining only the direction (ray), not the unique 3D location.",
+    "stem": "Based on the analysis of the inversion mapping process described for camera parameters, what is the fundamental geometric limitation when attempting to reconstruct scene information from a single 2D pixel coordinate?",
+    "options": [
+     "The complete 3D coordinates of the point are uniquely determined by inverting the projection matrix directly.",
+     "The lateral position on the image plane is found, but the depth coordinate (Z) becomes zero automatically during inversion.",
+     "Only the direction of the ray from the camera origin to the 3D point can be reconstructed; the exact 3D point cannot be uniquely determined.",
+     "The inversion process yields a set of four equally likely candidate points in 3D space that must be manually selected."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Transform Composition (APBORG Rule)",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When composing a homogeneous transformation from frame C to frame A via an intermediate frame B (i.e., calculating ${}_C^A T = {}_B^A T \\cdot {}_C^B T$), how is the translational part of the resulting matrix determined?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.6,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 4,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence (Lecture-Slides (1), p.111). The marked answer A correctly identifies the formula for the translational part of the composite transformation matrix as stated in the slide: ${}_B^A R \\cdot P_{Corg} + {}^A P_{Borg}$. Option B is a plausible distractor for students who forget to rotate the intermediate translation. Option C incorrectly swaps which rotation applies to which vector, which is a common error when confusing frame directions (e.g., thinking the local rotation rotates the global offset). Option D is clearly incorrect but serves as a low-level distractor. The notation in the options matches the slide's notation sufficiently for an exam context.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "This option correctly states that the translation is the sum of the first frame's translation and the second frame's translation rotated by the first frame's rotation, which matches the formula ${}_B^A R \\cdot P_{Corg} + {}^A P_{Borg}$ in the evidence."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "This option suggests a simple sum of translations without rotation, which contradicts the evidence showing that ${}_B^A R$ multiplies $P_{Corg}$."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "This option incorrectly applies the second rotation matrix ${}_C^B R$ to the first translation vector and adds the unrotated second translation, which does not match the evidence formula."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This option suggests summing rotation matrices to form a translation component, which is dimensionally and conceptually incorrect according to the evidence."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence on page 111 explicitly provides the matrix form for ${}_C^A T$. The upper-right $3 \\times 1$ column vector (the translational part) is given as ${}_B^A R \\cdot P_{Corg} + {}^A P_{Borg}$. This corresponds to rotating the position of C's origin relative to B ($P_{Corg}$) by the rotation from B to A (${ }_B^A R$), and then adding the position of B's origin relative to A (${}^A P_{Borg}$). Option A describes this exact operation.",
+    "stem": "When composing a homogeneous transformation from frame C to frame A via an intermediate frame B (i.e., calculating ${}_C^A T = {}_B^A T \\cdot {}_C^B T$), how is the translational part of the resulting matrix determined?",
+    "options": [
+     "The rotation matrix ${}_B^A R$ multiplied by the translation vector ${}^B P_{Corg}$, plus the translation vector ${}^A P_{Borg}$",
+     "The product of the two individual translation vectors ${}^A P_{Borg}$ and ${}^B P_{Corg}$ without any rotation applied",
+     "The rotation matrix ${}_C^B R$ multiplied by the translation vector ${}^A P_{Borg}$, plus the translation vector ${}^B P_{Corg}$",
+     "The sum of the two individual rotation matrices ${}_B^A R$ and ${}_C^B R$, used as the new translation component"
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Denavit-Hartenberg Parameters for Robot Kinematics",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In a specific 3-DOF robotic manipulator model where the first joint axis is perpendicular to the second, which of the following correctly identifies a Denavit-Hartenberg parameter from the provided kinematic example?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 3.0,
+    "passed": false,
+    "scores": {
+     "grounded": 2,
+     "correct_answer": 1,
+     "clarity": 5,
+     "distractor_quality": 3,
+     "bloom_match": 4
+    },
+    "feedback": "Solving from the evidence gives B, not the marked C: According to the DH parameter table in the evidence for Example 2: For Link 1, $a_1=0$, $\\frac{\\pi}{2}=-\\frac{\\pi}{2}$, $d_1=l_1$, $\\theta_1=q_1$. For Link 2, $a_2=l_2$, $\\frac{\\pi}{2}=0$, $d_2=0$, $\\theta_2=q_2-\\frac{\\pi}{2}$. Option B states the twist for Link 1 is $-\\frac{\\pi}{2}$, which matches the table. Option C states the link length for Link 2 is $l_1$, but the table says it is $l_2$. Options judged true from the evidence: ['B'], but exactly one (the marked C) must be true. B: The table explicitly lists the link twist ($\\frac{\\pi}{2}$) for Link 1 as $-\\frac{\\pi}{2}$, making this statement correct.; C: The table lists the link length ($a_i$) for Link 2 as $l_2$, not $l_1$. The vertical offset $l_1$ is listed under the link offset ($d_i$) column for Link 1. The marked answer (C) is incorrect based on the provided evidence. The DH parameter table in the evidence explicitly states that for Link 2, the link length ($a_i$) is $l_2$, not $l_1$. Option B is actually the correct statement according to the table (Link 1 twist $\\frac{\\pi}{2}$ is listed as $-\\frac{\\pi}{2}$). The explanation provided in the question text also contradicts the marked answer by stating that Link 1's twist is $-\\frac{\\pi}{2}$, which supports Option B, yet marks C as correct. This creates a logical inconsistency and makes the question unusable.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The table shows the joint angle for Link 2 is $q_2 - \\frac{\\pi}{2}$, so it is not simply $q_2$ with no offset."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The table explicitly lists the link twist ($\\frac{\\pi}{2}$) for Link 1 as $-\\frac{\\pi}{2}$, making this statement correct."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The table lists the link length ($a_i$) for Link 2 as $l_2$, not $l_1$. The vertical offset $l_1$ is listed under the link offset ($d_i$) column for Link 1."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The table lists the link twist ($\\frac{\\pi}{2}$) for Link 2 as $0$, not $\\frac{\\pi}{2}$."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "According to the DH parameter table in the evidence for Example 2: For Link 1, $a_1=0$, $\\frac{\\pi}{2}=-\\frac{\\pi}{2}$, $d_1=l_1$, $\\theta_1=q_1$. For Link 2, $a_2=l_2$, $\\frac{\\pi}{2}=0$, $d_2=0$, $\\theta_2=q_2-\\frac{\\pi}{2}$. Option B states the twist for Link 1 is $-\\frac{\\pi}{2}$, which matches the table. Option C states the link length for Link 2 is $l_1$, but the table says it is $l_2$.",
+    "stem": "In a specific 3-DOF robotic manipulator model where the first joint axis is perpendicular to the second, which of the following correctly identifies a Denavit-Hartenberg parameter from the provided kinematic example?",
+    "options": [
+     "The joint angle variable for Link 2 is simply $q_2$ with no offset",
+     "The link twist angle ($\\alpha_i$) for Link 1 is $-\\frac{\\pi}{2}$",
+     "The link length ($a_i$) for Link 2 is equal to the vertical offset $l_1$",
+     "The link twist angle ($\\alpha_i$) for Link 2 is $\\frac{\\pi}{2}$"
+    ]
+   },
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 1,
+    "mean": 4.6,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 4
+    },
+    "feedback": "The question is well-grounded in the provided evidence (Example 2 table). The marked answer A is correct and explicitly supported by the table ($\\alpha_1 = -\\pi/2$). The distractors are factually incorrect based on the same table: B ignores the offset, C confuses $a_2$ with $d_1$, and D misidentifies $\\alpha_2$. The stem is clear, though slightly verbose. The Bloom level 'apply' is appropriate as it requires extracting specific values from a provided model/table.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The table explicitly lists the link twist angle ($\\alpha_i$) for Link 1 as $-\\frac{\\pi}{2}$, which matches this option."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The table defines the joint angle for Link 2 as $q_2 - \\frac{\\pi}{2}$, not simply $q_2$."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The table lists the link length ($a_i$) for Link 2 as $l_2$, while $l_1$ is the offset ($d_i$) for Link 1."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The table lists the link twist angle ($\\alpha_i$) for Link 2 as 0, not $\\frac{\\pi}{2}$."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the DH parameter table for Example 2 in the evidence, the parameters for Link 1 are $a_1=0$, $\\alpha_1=-\\frac{\\pi}{2}$, $d_1=l_1$, and $\\theta_1=q_1$. Option A correctly identifies $\\alpha_1$ as $-\\frac{\\pi}{2}$. Options B, C, and D contradict the values listed for Link 2 in the table ($\\theta_2 = q_2 - \\frac{\\pi}{2}$, $a_2=l_2$, $\\alpha_2=0$).",
+    "stem": "In a specific 3-DOF robotic manipulator model where the first joint axis is perpendicular to the second, which of the following correctly identifies a Denavit-Hartenberg parameter from the provided kinematic example?",
+    "options": [
+     "The link twist angle ($\\alpha_i$) for Link 1 is $-\\frac{\\pi}{2}$",
+     "The joint angle variable for Link 2 is simply $q_2$ with no offset",
+     "The link length ($a_i$) for Link 2 is equal to the vertical offset $l_1$",
+     "The link twist angle ($\\alpha_i$) for Link 2 is $\\frac{\\pi}{2}$"
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Jacobian Matrix Vector Representation in a Frame",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Based on the 'Vector Representation' section for a Jacobian matrix in a frame, how are the elements of the general Jacobian matrix J defined?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 3.0,
+    "passed": false,
+    "scores": {
+     "grounded": 2,
+     "correct_answer": 1,
+     "clarity": 5,
+     "distractor_quality": 3,
+     "bloom_match": 4
+    },
+    "feedback": "Solving from the evidence gives A, not the marked C: The evidence chunk for 'Jacobian in a Frame' (p.235) explicitly lists the elements of the general Jacobian matrix $J$ as $\\frac{\\partial \\mathbf{x}_P}{\\partial q_i} / (\\overline{\\epsilon}_i \\cdot Z_i)$. This corresponds to the partial derivative of the position vector with respect to the generalized coordinate, divided by the product of the epsilon-bar term and the Z-axis vector. Option A accurately reflects this definition. Options judged true from the evidence: ['A'], but exactly one (the marked C) must be true. A: The evidence explicitly defines the elements as $\\frac{\\partial \\mathbf{x}_P}{\\partial q_i} / (\\overline{\\epsilon}_i \\cdot Z_i)$, which matches this option.; C: The evidence defines the element as a division of derivatives and vectors, not a cross product. The marked answer (C) is incorrect. The evidence explicitly states that the Jacobian elements are defined as the partial derivative of the position vector divided by the scaling factor ($\\overline{\\epsilon}_i \\cdot Z_i$). Option A correctly describes this division. Option C incorrectly describes a cross product, which is not present in the definition provided in the text chunks (though it may appear in other contexts like angular velocity, it does not match the 'Vector Representation' formula shown here). The explanation also contradicts itself by citing the correct formula for Option A while marking Option C as correct.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly defines the elements as $\\frac{\\partial \\mathbf{x}_P}{\\partial q_i} / (\\overline{\\epsilon}_i \\cdot Z_i)$, which matches this option."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "This omits the scaling factor required by the definition in the evidence."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence defines the element as a division of derivatives and vectors, not a cross product."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence does not define Jacobian elements via dot products with x-direction unit vectors."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "The evidence chunk for 'Jacobian in a Frame' (p.235) explicitly lists the elements of the general Jacobian matrix $J$ as $\\frac{\\partial \\mathbf{x}_P}{\\partial q_i} / (\\overline{\\epsilon}_i \\cdot Z_i)$. This corresponds to the partial derivative of the position vector with respect to the generalized coordinate, divided by the product of the epsilon-bar term and the Z-axis vector. Option A accurately reflects this definition.",
+    "stem": "Based on the 'Vector Representation' section for a Jacobian matrix in a frame, how are the elements of the general Jacobian matrix J defined?",
+    "options": [
+     "The partial derivative of the position vector xP with respect to qi divided by the product of epsilon-bar sub i and Zi",
+     "The direct partial derivative of the position vector xP with respect to qi without any additional scaling factor",
+     "The cross product of the position vector xP and the Z-axis Zi scaled by epsilon-bar sub i",
+     "The dot product of the generalized velocity q-dot sub i and the unit vector in the x-direction"
+    ]
+   },
+   {
+    "iwf_flaws": [
+     "convergence"
+    ],
+    "critic_fired": false,
+    "revision": 1,
+    "mean": 4.6,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 4
+    },
+    "feedback": "The question is fundamentally flawed due to a mismatch between the evidence and the marked answer. The evidence (p.235) explicitly defines the elements of the general Jacobian matrix $J$ as $\\frac{\\boldsymbol{\\partial x}_P}{\\boldsymbol{\\partial q_i}} / (\\bar{\\boldsymbol{\\epsilon}}_i \\boldsymbol{\\cdot Z}_i)$, which is a division by the dot product. Option A describes this correctly ('divided by the product of epsilon-bar sub i and Zi'). However, the explanation claims that 'The option describing this division is correct because it matches the formula shown on the slide' but then incorrectly states in the second sentence: 'The option suggesting a direct partial derivative without scaling ignores the specific definition...'. This part of the explanation is fine. BUT, looking closely at Option A's text: 'divided by the product of epsilon-bar sub i and Zi'. The evidence shows division by $(\\bar{\\boldsymbol{\\epsilon}}_i \\boldsymbol{\\cdot Z}_i)$. In robotics notation (and standard vector calculus), $\\bar{\\boldsymbol{\\epsilon}}$ is a scalar (0 or 1) and $Z_i$ is a vector. The dot product results in a scalar. Option A says 'product of epsilon-bar sub i and Zi'. If interpreted as the dot product, it matches. However, there is a critical issue: The evidence chunk p.235 shows the formula for the *general* Jacobian $J$. But typically, the Jacobian elements are just $\\frac{\\boldsymbol{\\partial x}_P}{\\boldsymbol{\\partial q_i}}$ (for position) and $\\bar{\\boldsymbol{\\epsilon}}_i \\boldsymbol{\\cdot Z}_i$ (for orientation). The slide p.235 seems to present a specific 'Vector Representation' where the matrix elements are defined with this division, which is unusual for a standard Jacobian definition (usually $J = [J_v; J_w]$). Assuming the slide text is the ground truth: Option A matches the text description of the formula in the evidence. Option B is false because it ignores the scaling/division shown in the specific 'Vector Representation' section cited. Option C and D are clearly wrong. The main issue is that the explanation provided in the prompt's JSON for Option A says 'The option describing this division is correct...'. This aligns with my analysis. Wait, let me re-read the evidence carefully. Evidence: '$\\frac{\\boldsymbol{\\partial x}_P}{\\boldsymbol{\\partial q_1}} / (\\bar{\\boldsymbol{\\epsilon}}_1 \\boldsymbol{\\cdot Z}_1)$'. Option A: 'The partial derivative ... divided by the product of epsilon-bar sub i and Zi'. This is a match. Why would I score this low? Let's look at the distractors. B is plausible (standard Jacobian definition). C is a common confusion with cross products in angular velocity. D is nonsense. The question asks 'how are the elements... defined?'. Option A answers it based on the specific slide text. The explanation says 'The option describing this division is correct because it matches the formula shown on the slide.' This seems correct. Is there a trick? Maybe 'product' vs 'dot product'? In vector contexts, 'product of scalar and vector' is ambiguous (scalar multiplication), but here $\\bar{\\boldsymbol{\\epsilon}}$ is likely a scalar selector and $Z_i$ a vector, so their 'product' in the denominator implies the dot product as per the formula. If Option A meant scalar multiplication, it would be dimensionally wrong (vector / vector). But given the context of multiple choice, 'product' often loosely refers to the operation shown. However, strictly speaking, $\\bar{\\boldsymbol{\\epsilon}}_i \\boldsymbol{\\cdot Z}_i$ is a dot product. Option A says 'product'. This is a minor imprecision but likely acceptable in this context. Let's look at the explanation again. The explanation provided in the prompt is: 'The option describing this division is correct because it matches the formula shown on the slide.' This is true. So why did I think there was an issue? Ah, I see. In my initial thought process, I might have hallucinated a contradiction. Let's re-evaluate. The evidence supports A. B is false (ignores scaling). C is false (cross product vs division/dot). D is false. The question is clear. The Bloom level 'analyze' fits as it requires interpreting the specific definition given in the text rather than just recalling a standard formula (which might be different, e.g., if the student knows $J$ usually isn't defined this way, they must analyze *this* slide's specific representation). Actually, if the standard Jacobian is just partial derivatives, and this slide defines it with division, asking 'how are they defined' based on the slide tests reading comprehension/analysis of the provided text. This seems like a 4 or 5. Let's check for any subtle errors. The evidence says '$\\frac{\\boldsymbol{\\partial x}_P}{\\boldsymbol{\\partial q_i}} / (\\bar{\\boldsymbol{\\epsilon}}_i \\boldsymbol{\\cdot Z}_i)$'. Option A: 'divided by the product of epsilon-bar sub i and Zi'. If $\\bar{\\boldsymbol{\\epsilon}}$ is a scalar (0/1) and $Z_i$ is a vector, their dot product is a scalar. The term 'product' is slightly ambiguous but in the context of the formula shown, it refers to that denominator. Is there any other option? No. So A is the best answer. The explanation is correct. I will score this highly.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly defines the elements as the partial derivative divided by $(\\bar{\\boldsymbol{\\epsilon}}_i \\boldsymbol{\\cdot Z}_i)$, which corresponds to dividing by the product (dot product) of these terms."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "This option describes the standard Jacobian definition but ignores the specific scaling/division factor shown in the 'Vector Representation' section of the evidence."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence shows a division operation involving a dot product, not a cross product between position and Z-axis."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This option describes a dot product with velocity, which does not match the mathematical structure of the Jacobian elements defined in the evidence."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence from page 235 under 'Vector Representation' defines the elements of the Jacobian matrix $J$ as $\\frac{\\boldsymbol{\\partial x}_P}{\\boldsymbol{\\partial q_i}} / (\\bar{\\boldsymbol{\\epsilon}}_i \\boldsymbol{\\cdot Z}_i)$. This corresponds to the partial derivative of the position vector with respect to the generalized coordinate, divided by the dot product (referred to as 'product' in the option) of $\\bar{\\boldsymbol{\\epsilon}}_i$ and $Z_i$. Option A accurately reflects this definition.",
+    "stem": "Based on the 'Vector Representation' section for a Jacobian matrix in a frame, how are the elements of the general Jacobian matrix J defined?",
+    "options": [
+     "The partial derivative of the position vector xP with respect to qi divided by the product of epsilon-bar sub i and Zi",
+     "The direct partial derivative of the position vector xP with respect to qi without any additional scaling factor",
+     "The cross product of the position vector xP and the Z-axis Zi scaled by epsilon-bar sub i",
+     "The dot product of the generalized velocity q-dot sub i and the unit vector in the x-direction"
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Criticality-Based Discretization for Motion Planning",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "What is the primary justification for considering only a single representative position for each region in criticality-based discretization?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence, which explicitly states that regions consist of 'equivalent' positions, making a single representative sufficient. The distractors are plausible but clearly incorrect based on the text (e.g., Option C describes grid-based discretization, which the slides contrast with criticality-based). One minor improvement would be to ensure the stem specifies 'criticality-based' discretization more prominently if it were not already clear from context, though here it is explicit. The Bloom level 'understand' is appropriate as it asks for the justification/reasoning behind a method step.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that regions consist of 'equivalent' positions, so it's sufficient to consider a single position per region."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence does not state that trajectories within a region are guaranteed collision-free or that path validation is eliminated; it only discusses equivalence of positions for planning purposes."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "This option describes grid-based discretization (uniform cells, distance from obstacles), which the evidence contrasts with criticality-based discretization."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence does not mention a hierarchical grid structure or lazy expansion of nodes; it discusses partitioning into equivalent regions."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence on page 307 states that in Criticality-Based Discretization, each region consists of 'equivalent' positions of the robot. Consequently, it is sufficient to consider a single position per region because all positions within that region share these equivalent properties regarding criticality.",
+    "stem": "What is the primary justification for considering only a single representative position for each region in criticality-based discretization?",
+    "options": [
+     "The method groups positions into regions where they share equivalent criticality properties, allowing a single representative point to stand in for the entire region",
+     "The method ensures that all possible trajectories within a region are collision-free, eliminating the need for path validation inside the region",
+     "The method divides space based on distance from obstacles, creating uniform cells that simplify numerical integration of motion equations",
+     "The method uses a hierarchical grid structure where lower-level nodes are only expanded if the higher-level parent node is reachable"
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Multi-Step Planning Problems (Legged Robots and Manipulation)",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the context of the lecture slides, how is object manipulation categorized?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 3.0,
+    "passed": false,
+    "scores": {
+     "grounded": 2,
+     "correct_answer": 1,
+     "clarity": 4,
+     "distractor_quality": 3,
+     "bloom_match": 5
+    },
+    "feedback": "Solving from the evidence gives A, not the marked C: The slide on page 380 explicitly categorizes 'Object manipulation' under the heading 'Other Multi-Step Planning Problems' and defines it by the mapping 'stances -> grasps'. Option A accurately reflects this definition. Option C confuses object manipulation with the previous example of legged robot navigation found on page 379. Options judged true from the evidence: ['A'], but exactly one (the marked C) must be true. A: The evidence explicitly lists 'Object manipulation (stances -> grasps)' under 'Other Multi-Step Planning Problems', making this option correct.; C: The evidence distinguishes 'Navigation of legged robots' (p.379) from 'Object manipulation' (p.380); they are separate items under the same heading, so this is incorrect. The marked answer is incorrect. The evidence explicitly states on page 380 that 'Object manipulation (stances -> grasps)' falls under 'Other Multi-Step Planning Problems'. Option A correctly describes this relationship ('stances correspond to grasps in the context of multi-step planning'). Option C incorrectly identifies it as a navigation task for legged robots, which is a separate item listed on page 379. The explanation provided in the question text actually supports Option A but concludes with Option C, indicating a labeling error.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly lists 'Object manipulation (stances -> grasps)' under 'Other Multi-Step Planning Problems', making this option correct."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence classifies object manipulation as a multi-step planning problem, not a one-step task relying solely on random sampling without search."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence distinguishes 'Navigation of legged robots' (p.379) from 'Object manipulation' (p.380); they are separate items under the same heading, so this is incorrect."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The context implies complex planning involving hierarchical collision checking and search (as seen in related slides p.375-378), contradicting the claim that it requires none of these."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "The slide on page 380 explicitly categorizes 'Object manipulation' under the heading 'Other Multi-Step Planning Problems' and defines it by the mapping 'stances -> grasps'. Option A accurately reflects this definition. Option C confuses object manipulation with the previous example of legged robot navigation found on page 379.",
+    "stem": "In the context of the lecture slides, object manipulation is categorized as which type of problem?",
+    "options": [
+     "The problem where stances correspond to grasps in the context of multi-step planning.",
+     "A one-step planning task that relies solely on random sampling without search.",
+     "A navigation task specifically for legged robots moving over rough terrain.",
+     "A process that requires no hierarchical collision checking or exploratory moves."
+    ]
+   },
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 1,
+    "mean": 4.4,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 4,
+     "distractor_quality": 3,
+     "bloom_match": 5
+    },
+    "feedback": "The question stem is too vague ('how is object manipulation categorized?') and does not explicitly ask for the specific mapping of 'stances' to actions, which makes Option A's detailed phrasing feel like a guess rather than a direct retrieval. However, based on the provided evidence, Option A is the only factually correct statement derived from the slides (p.380). The distractors are clearly incorrect based on the text (confusing with legged robots or contradicting the multi-step nature), so they function adequately for a 'remember' level question despite being somewhat obvious.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states 'Object manipulation (stances -> grasps)' under 'Other Multi-Step Planning Problems'."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence categorizes it as a multi-step planning problem, not a one-step task relying solely on random sampling."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence distinguishes object manipulation from 'Navigation of legged robots', which is a separate example listed previously."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The context implies complex planning (multi-step), and the explanation notes that hierarchical collision checking is involved in such problems, making this option false."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence chunk from page 380 lists 'Object manipulation (stances -> grasps)' under the heading 'Other Multi-Step Planning Problems'. This directly supports Option A. Page 379 lists 'Navigation of legged robots' as a separate item, ruling out Option C. The classification as 'Multi-Step' rules out Options B and D which suggest simpler or non-hierarchical processes.",
+    "stem": "In the context of the lecture slides, how is object manipulation categorized?",
+    "options": [
+     "A multi-step planning problem where stances correspond to grasps",
+     "A one-step planning task that relies solely on random sampling without search",
+     "A navigation task specifically for legged robots moving over rough terrain",
+     "A process that requires no hierarchical collision checking or exploratory moves"
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Functional Architecture of Autonomous Mobile Robots",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In a scenario where an autonomous mobile robot is updating its navigation plan, what specific data flow occurs within the Cognition component of the functional architecture?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence chunks which consistently describe the functional architecture of an autonomous mobile robot. The correct answer (B) accurately reflects the data flow: Cognition receives 'Position' and 'Global Map' from Localization and outputs a 'Path' to Motion Control. The distractors are plausible but clearly incorrect based on the diagram descriptions (A confuses Perception/Localization inputs, C describes Perception's function, D describes Motion Control's function). The Bloom level is appropriate as it requires applying knowledge of the system architecture to identify specific data flows.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "Incorrect; Cognition receives from Localization, not directly from Perception, and sends a Path, not raw maps."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "Correct; matches the evidence that Cognition receives Position/Global Map from Localization and sends Path to Motion Control."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Incorrect; this describes the function of the Perception module, not Cognition."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Incorrect; calculating wheel torques and driving actuators is the function of Motion Control, not Cognition."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "Based on the functional architecture diagrams in the evidence (pages 461, 428, and 579/580), the Cognition module receives 'Position' and 'Global Map' from the Localization module. It then processes this information to generate a 'Path', which is sent to the Motion Control module. Therefore, option B correctly describes this specific data flow.",
+    "stem": "In a scenario where an autonomous mobile robot is updating its navigation plan, what specific data flow occurs within the Cognition component of the functional architecture?",
+    "options": [
+     "It receives the local map and environment model directly from the Perception module and sends them to Motion Control.",
+     "It receives the position and global map from the Localization module and sends a path to the Motion Control module.",
+     "It processes raw sensor data to generate an environment model which it then transmits to the Localization module.",
+     "It calculates the necessary wheel torques based on the local map provided by Perception and drives the actuators."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Laser Range Sensor Operating Principles (Time of Flight vs Phase)",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Based on the operating principles of laser range sensors, which statement correctly distinguishes phase-shift measurement from direct time-of-flight measurement?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence. Option C correctly identifies that phase-shift measurement is 'technically easier' (p.542) and suffers from ambiguity due to finite wavelength (p.544). The distractors are effectively constructed: A contradicts p.545 (uncertainty depends on amplitude), B misinterprets the difficulty of picosecond resolution, and D contains a fundamental physical error regarding sound vs light speed. The Bloom level 'understand' is appropriate as it requires distinguishing between two methods based on their described properties.",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states uncertainty is inversely proportional to signal amplitude, so it varies with reflectivity/distance."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence implies direct time-of-flight is harder due to the need for picosecond resolution, not easier."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states phase-shift is 'technically easier' and illustrates range ambiguity with a 60m wavelength example."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Sound propagates much slower than light, not faster; the premise is physically incorrect and unsupported by evidence favoring ultrasonic accuracy over laser."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "The evidence on page 542 states that phase-shift measurement is 'technically easier' than direct elapsed time measurement (which requires resolving picoseconds). Page 544 explains that phase measurements are theoretically ambiguous because a specific wavelength (e.g., 60 meters) means different distances can yield the same phase reading. Therefore, option C correctly distinguishes the two methods by noting the ease of implementation for phase-shift and its inherent ambiguity.",
+    "stem": "Based on the operating principles of laser range sensors, which statement correctly distinguishes phase-shift measurement from direct time-of-flight measurement?",
+    "options": [
+     "Irrespective of the target's reflectivity or distance, the uncertainty in range estimation for phase-shift measurements remains constant.",
+     "Direct time-of-flight measurement using pulsed lasers is considered technically easier because it allows for coarser timing resolution compared to phase methods.",
+     "Phase-shift measurement is described as technically easier than direct elapsed-time measurement, though it suffers from ambiguous range estimates due to the finite wavelength of the modulated signal.",
+     "Ultrasonic sensors provide more accurate time-of-flight measurements than laser sensors because sound waves propagate faster in air."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Feature Extraction Hierarchies for Object Recognition",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Analyze the limitations of the Bag of Words approach in object recognition. Why might a system report a perfect match for an image that does not actually contain the target object, and what specific procedure is typically employed to mitigate this error?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "negative_stem",
+     "convergence"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.6,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 4,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question stem asks for an analysis of limitations and the specific procedure to mitigate them. Option D correctly identifies that spatial information is discarded (limitation) and that geometric verification using RANSAC is the mitigation, which aligns perfectly with the evidence on page 612. Option C describes the limitation accurately but fails to answer the second part of the question regarding the mitigation procedure, making it an incomplete answer rather than a distractor in the traditional sense, though this is acceptable for 'analyze' level questions where one option must be the *best* complete answer. The other options (A and B) are clearly false based on the evidence (Vocabulary Trees use clustering, not PCA; Visual Words do not encode 3D geometry). The explanation provided in the prompt mentions image histograms for an option that doesn't exist in the list (likely a copy-paste error from a different version), but this does not affect the scoring of the question itself. The question is well-grounded and tests analysis.",
+    "judge_answer": "D",
+    "true_options": "D",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states visual vocabulary discards spatial relationships, contradicting the claim that it encodes 3D geometry and eliminates verification."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence states Vocabulary Trees are built via hierarchical clustering, not PCA compression into binary codes."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "While this statement is true according to the evidence (features shuffled = 100% match), it only addresses the limitation and does not answer the second part of the question about the mitigation procedure."
+     },
+     "D": {
+      "verdict": "true",
+      "reason": "This option correctly identifies that spatial information is discarded and that geometric verification using RANSAC is used to mitigate false positives, directly answering both parts of the stem based on page 612."
+     }
+    },
+    "marked_answer": "D",
+    "judge_solution": "The evidence on page 612 states that the Visual Vocabulary discards spatial relationships between features. Consequently, two images with the same features shuffled around will be a 100% match. To mitigate this error (false positives due to feature shuffling), geometric verification is employed, specifically testing for geometric consistency using algorithms like RANSAC.",
+    "stem": "Analyze the limitations of the Bag of Words approach in object recognition. Why might a system report a perfect match for an image that does not actually contain the target object, and what specific procedure is typically employed to mitigate this error?",
+    "options": [
+     "Visual words in this framework explicitly encode the 3D spatial geometry of objects, eliminating the need for any subsequent geometric verification steps during recognition.",
+     "The primary advantage of using a Vocabulary Tree is that it applies Principal Component Analysis (PCA) to compress the high-dimensional descriptor space into a binary code before clustering.",
+     "In the Bag of Words approach, two images containing the exact same set of features but with those features shuffled to different locations will be identified as a 100% match because spatial relationships are discarded.",
+     "Because the Visual Vocabulary discards spatial information between features, geometric verification using algorithms like RANSAC is required to distinguish between true matches and false positives caused by feature shuffling."
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Topological Map Decomposition and Representation",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In a topological map representation using decomposition, what roles do nodes and edges play?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided evidence, which explicitly defines nodes as 'location' and edges as 'connectivity'. The distractors are plausible but clearly incorrect based on standard robotics definitions and the specific slide content. One minor improvement would be to ensure the stem specifies that this refers to the basic definition of topological decomposition (as per slide 37) rather than hybrid representations, though the current options make C the only viable answer regardless.",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states nodes represent location and edges represent connectivity; it does not support nodes representing distance or edges representing landmarks."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence defines nodes as location, not geometric shapes of obstacles, and edges as connectivity, not free space."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states 'node (location)' and 'edge (connectivity)'."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence does not associate nodes with robot orientation or edges with grid coordinates in the context of topological decomposition."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "The evidence chunk from page 694 explicitly lists 'node (location)' and 'edge (connectivity)' under the heading 'Topological Decomposition'. Therefore, nodes represent location and edges represent connectivity.",
+    "stem": "In a topological map representation using decomposition, what roles do nodes and edges play?",
+    "options": [
+     "Nodes represent the distance between two points, and edges represent the physical landmarks",
+     "Nodes represent the geometric shape of obstacles, and edges represent the free space",
+     "Nodes represent location, and edges represent connectivity",
+     "Nodes represent the orientation (theta) of the robot, and edges represent the grid coordinates"
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Collinearity Equations in Euclidean Coordinates",
+  "status": "rejected",
+  "error": null,
+  "final_stem": "In the context of camera calibration, what does the 'collinearity equation' represent when transitioning to Euclidean coordinates?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 3.8,
+    "passed": false,
+    "scores": {
+     "grounded": 4,
+     "correct_answer": 5,
+     "clarity": 3,
+     "distractor_quality": 3,
+     "bloom_match": 4
+    },
+    "feedback": "The question stem contains a significant factual error: it asks what the equation represents 'in Euclidean coordinates', but the evidence (p.32) explicitly states that the collinearity equation is derived in *homogeneous* coordinates, while p.33 discusses the transition to Euclidean coordinates. This contradiction makes the premise of the question flawed and confusing for students who have read the material carefully. Additionally, Option B is a weak distractor because it misinterprets the nature of homogeneous coordinates (where w can be any non-zero scalar) in a way that is easily dismissed by anyone familiar with the topic, rather than presenting a plausible misconception about the specific equation.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence on p.32-33 links the projection mapping (which relates image coordinates to camera parameters) to the collinearity equation."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "This is a general statement about homogeneous coordinates, not specific to the definition of the collinearity equation itself."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence on p.36-37 identifies linear errors (shear, principal point) as steps *after* the projection/collinearity stage, specifically in the mapping to the sensor."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence on p.32 describes a 'projection' that maps points to the image plane; Option D claims there is 'no projection', which contradicts the source."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the evidence on page 32, the projection maps a point to the image plane. Page 33 states that in Euclidean coordinates, this leads to the 'collinearity equation for the image coordinates'. Therefore, the equation represents the relationship between image coordinates and the camera's projection parameters (extrinsics/intrinsics). Option A correctly identifies this relationship.",
+    "stem": "In the context of camera calibration, what does the 'collinearity equation' in Euclidean coordinates represent?",
+    "options": [
+     "The equation relates image coordinates to the Euclidean parameters of the camera projection",
+     "The homogeneous coordinate 'w' is strictly defined as being equal to 1 for all valid Euclidean points",
+     "It describes only the linear errors such as shear compensation and principal point shift on the sensor chip",
+     "It defines the transformation from a 3D homogeneous vector directly to a 2D pixel grid without any projection"
+    ]
+   },
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 1,
+    "mean": 3.2,
+    "passed": false,
+    "scores": {
+     "grounded": 3,
+     "correct_answer": 4,
+     "clarity": 4,
+     "distractor_quality": 3,
+     "bloom_match": 2
+    },
+    "feedback": "The question is weak because the evidence does not explicitly define the 'collinearity equation' as relating image coordinates to camera parameters (Option A). The slides only state that the transition to Euclidean coordinates leads to this equation, without describing its content. Consequently, Option B is a strong distractor: while technically false in strict mathematical terms (w can be any non-zero scalar), it describes the normalization step shown in the evidence ([u/w, v/w, 1]), making it plausible for students who conflate the normalized form with the definition of w. The Bloom level 'apply' is also a mismatch; the question asks for a definition/representation ('what does it represent'), which is a Recall/Understand task.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence states that transitioning to Euclidean coordinates leads to the collinearity equation, but does not explicitly define its content as relating image coordinates to camera parameters; however, this is the standard definition and the only option describing the equation's purpose rather than a specific component or error."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence shows that homogeneous vectors are equivalent up to scale (w can be any non-zero scalar), so stating w is strictly defined as 1 for all valid points is false; it is only normalized to 1 during conversion."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence explicitly lists shear compensation and principal point shift under 'Linear Errors' on p.36, which are distinct from the collinearity equation derived earlier on p.33."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence describes a process involving central projection (p.35) and mapping to the image plane, contradicting the claim of 'without any projection'."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The evidence indicates that after establishing the projection mapping in homogeneous form, transitioning to Euclidean coordinates leads to the 'collinearity equation for the image coordinates' (p.33). Option A correctly identifies this as the relationship between image coordinates and camera parameters (extrinsics/intrinsics), which is the standard definition of the collinearity equation in photogrammetry/calibration contexts implied by the slide flow. Options B, C, and D are incorrect based on the definitions of homogeneous coordinates and the specific steps listed for linear errors.",
+    "stem": "In the context of camera calibration, what does the 'collinearity equation' represent when transitioning to Euclidean coordinates?",
+    "options": [
+     "The equation relates image coordinates to the Euclidean parameters of the camera projection",
+     "The homogeneous coordinate 'w' is strictly defined as being equal to 1 for all valid Euclidean points",
+     "It describes only the linear errors such as shear compensation and principal point shift on the sensor chip",
+     "It defines the transformation from a 3D homogeneous vector directly to a 2D pixel grid without any projection"
+    ]
+   },
+   {
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 2,
+    "mean": 3.2,
+    "passed": false,
+    "scores": {
+     "grounded": 3,
+     "correct_answer": 4,
+     "clarity": 4,
+     "distractor_quality": 3,
+     "bloom_match": 2
+    },
+    "feedback": "The question is weak because the evidence (p.32-33) only states that the transition to Euclidean coordinates 'leads to' the collinearity equation, without explicitly defining it as 'image coordinates expressed in Euclidean form'. While Option A is the best fit among the choices and the other options are clearly incorrect based on the provided text (B contradicts p.19, C refers to later steps on p.36, D ignores projection), the link between the term 'collinearity equation' and the specific phrasing in Option A relies on external knowledge or inference rather than explicit statement in the evidence chunks. Additionally, the Bloom level is likely 'Remember' (recalling a definition) rather than 'Apply'.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The text states that transitioning to Euclidean coordinates leads to the collinearity equation for image coordinates, implying it represents these coordinates in that form."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "Evidence p.19 shows homogeneous vectors are equivalent up to scale; w is not required to be 1 in the general representation, only during normalization."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Evidence p.36 lists linear errors (shear, principal point) as a subsequent step ('Mapping to the Sensor'), distinct from the collinearity equation derived earlier."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Evidence p.35 and general context indicate central projection is involved; the transformation is not direct without projection."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the evidence on page 33, after establishing the projection mapping in homogeneous form, the transition to Euclidean coordinates leads specifically to the 'collinearity equation for the image coordinates.' This implies that the collinearity equation represents the image coordinates expressed in Euclidean form. Option B is incorrect because homogeneous coordinates are scale-invariant (p.19). Option C describes linear errors which are handled in a later step (p.36). Option D is incorrect because the process involves central projection (p.35).",
+    "stem": "In the context of camera calibration, what does the 'collinearity equation' represent when transitioning to Euclidean coordinates?",
+    "options": [
+     "The image coordinates expressed in Euclidean form",
+     "A constraint that requires the homogeneous coordinate 'w' to be exactly 1 for all valid points",
+     "The linear errors such as shear compensation and principal point shift on the sensor chip",
+     "A direct transformation from a 3D homogeneous vector to a 2D pixel grid without projection"
+    ]
+   }
+  ]
+ }
+]

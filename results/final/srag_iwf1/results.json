@@ -1,0 +1,18 @@
+[
+ {
+  "system": "single agent + RAG + IWF critic",
+  "requested": 30,
+  "delivered": 30,
+  "mean_score": 4.37,
+  "grounded": 4.43,
+  "correct_answer": 4.37,
+  "distractors": 3.77,
+  "bloom_match": 4.83,
+  "bloom_mix": "re5 un7 ap11 an7",
+  "topics": 17,
+  "pass_rate": 0.8,
+  "llm_calls": 45,
+  "tokens": 128122,
+  "seconds": 236
+ }
+]

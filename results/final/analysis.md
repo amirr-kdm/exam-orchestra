@@ -152,3 +152,46 @@ multi-agent + IWF critic - multi-agent (ours) | distractor_quality: +0.016 [-0.1
 multi-agent + IWF critic - multi-agent (ours) | bloom_match: -0.044 [-0.179, +0.083]
 flaws per question, critic - multi: -0.444 [-0.596, -0.292]
 ```
+
+## Model swap (swap1): Qwen writes, Gemma evaluates
+| system | requested | delivered | mean_score | grounded | correct_answer | distractors | bloom_match | bloom_mix | topics | pass_rate | llm_calls | tokens | seconds |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| multi-agent (ours) | 30 | 29 | 4.9 | 5.0 | 4.9 | 4.66 | 5.0 | re7 un9 ap7 an6 | 28 | 0.97 | 84 | 223542 | 1208 |
+| multi-agent + IWF critic | 30 | 30 | 4.89 | 5.0 | 4.9 | 4.6 | 4.97 | re7 un9 ap9 an5 | 29 | 0.97 | 133 | 344545 | 1872 |
+| single agent + RAG | 30 | 30 | 4.87 | 5.0 | 4.87 | 4.5 | 5.0 | re7 un9 ap8 an6 | 29 | 0.97 | 30 | 86516 | 403 |
+| single agent, no RAG | 30 | 30 | 4.81 | 4.87 | 4.9 | 4.53 | 4.77 | re7 un9 ap8 an6 | 29 | 0.97 | 1 | 10175 | 168 |
+```
+| system | n | mean flaws | acceptable (<2) % | all_or_none_of_the_above | absolute_terms | vague_terms | negative_stem | longest_option_correct | word_repeat | convergence | lost_sequence | duplicate_options | answer_in_stem |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| multi-agent (ours) | 29 | 0.97 | 69 | 0 | 17 | 3 | 7 | 0 | 45 | 24 | 0 | 0 | 0 |
+| single agent + RAG | 30 | 1.17 | 60 | 0 | 17 | 7 | 3 | 10 | 57 | 23 | 0 | 0 | 0 |
+| single agent, no RAG | 30 | 1.63 | 50 | 0 | 27 | 0 | 0 | 47 | 63 | 27 | 0 | 0 | 0 |
+| multi-agent + IWF critic | 30 | 0.60 | 83 | 0 | 3 | 3 | 3 | 0 | 27 | 23 | 0 | 0 | 0 |
+
+Flaw columns are % of questions with that flaw.
+
+mean flaws: multi-agent (ours) - single agent + RAG = -0.20  95% CI [-0.61, +0.21]
+mean flaws: multi-agent (ours) - single agent, no RAG = -0.67  95% CI [-1.15, -0.20]
+mean flaws: multi-agent (ours) - multi-agent + IWF critic = +0.37  95% CI [-0.07, +0.77]
+
+```
+
+## Single agent + RAG + IWF critic (srag_iwf1, srag_iwf2) on the blueprints of final1, final2
+| system | requested | delivered | mean_score | grounded | correct_answer | distractors | bloom_match | bloom_mix | topics | pass_rate | llm_calls | tokens | seconds |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single agent + RAG + IWF critic | 30 | 30 | 4.37 | 4.43 | 4.37 | 3.77 | 4.83 | re5 un7 ap11 an7 | 17 | 0.8 | 45 | 128122 | 236 |
+| single agent + RAG + IWF critic | 30 | 30 | 4.29 | 4.47 | 4.57 | 3.67 | 4.6 | re6 un8 ap10 an6 | 14 | 0.8 | 52 | 152245 | 501 |
+
+```
+single agent + RAG {'n': 60, 'mean': 4.43, 'grounded': 4.617, 'correct_answer': 4.583, 'pass': 85.0, 'flaws': 0.633, 'acceptable': 86.667, 'calls': 30.0}
+single agent + RAG + IWF critic {'n': 60, 'mean': 4.333, 'grounded': 4.45, 'correct_answer': 4.467, 'pass': 80.0, 'flaws': 0.3, 'acceptable': 98.333, 'calls': 48.5}
+multi-agent + IWF critic {'n': 60, 'mean': 4.56, 'grounded': 4.733, 'correct_answer': 4.783, 'pass': 88.333, 'flaws': 0.183, 'acceptable': 98.333, 'calls': 93.5}
+single agent + RAG + IWF critic - single agent + RAG | mean: -0.097 [-0.357, +0.157]
+single agent + RAG + IWF critic - single agent + RAG | grounded: -0.167 [-0.583, +0.250]
+single agent + RAG + IWF critic - single agent + RAG | correct_answer: -0.117 [-0.533, +0.300]
+single agent + RAG + IWF critic - single agent + RAG | flaws: -0.333 [-0.567, -0.117]
+multi-agent + IWF critic - single agent + RAG + IWF critic | mean: +0.227 [+0.007, +0.467]
+multi-agent + IWF critic - single agent + RAG + IWF critic | grounded: +0.283 [-0.100, +0.700]
+multi-agent + IWF critic - single agent + RAG + IWF critic | correct_answer: +0.317 [-0.033, +0.683]
+multi-agent + IWF critic - single agent + RAG + IWF critic | flaws: -0.117 [-0.283, +0.050]
+```

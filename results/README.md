@@ -22,6 +22,8 @@ Confidence intervals: `python scripts/bootstrap_ci.py results/rescore1_rescore_s
 | `final/final_pooled_scores.json` | Qwen scores of both final runs, keyed `<run>/<system>`. |
 | `final/pairwise_final/` | Order-swapped pairwise comparison on final1 + final2 (3 systems). |
 | `final/rescore_gemma/` | The same final exams re-scored by the second evaluator (Gemma 4 26B). |
+| `final/swap1/` | Model swap: every agent Qwen3.8 27B, evaluator Gemma 4 26B (1 run, 4 systems). |
+| `final/srag_iwf1/`, `final/srag_iwf2/` | Single agent + RAG + rule-based critic (no LLM judge) on the blueprints of final1 / final2. |
 | `final/iwf/` | Rule-based flaw counts of the final runs. |
 | `final/analysis.md` | Printed output of every analysis script for the final runs. |
 | `final/examples.md` | Six real examples, copied verbatim (with every revision attempt). |

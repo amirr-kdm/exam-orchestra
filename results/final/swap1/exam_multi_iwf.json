@@ -1,0 +1,565 @@
+[
+ {
+  "id": "67d1078b",
+  "topic": "Demosaicing and Bayer Filter Interpolation",
+  "bloom": "understand",
+  "stem": "According to the lecture, what is a characteristic of the errors produced by demosaicing?",
+  "options": [
+   "Errors occur around edges where pixel values change rapidly.",
+   "Demosaicing produces perfect RGB images without any artifacts or errors.",
+   "The resulting color errors are uniformly distributed across all image regions.",
+   "Interpolation in single-chip cameras results in higher quality than three-chip cameras."
+  ],
+  "answer_index": 0,
+  "explanation": "The lecture explicitly states that errors from demosaicing occur around edges (1- Camera Basics and Light Propagation, p.16). The claim that demosaicing produces perfect images is incorrect because interpolating missing values inherently leads to errors (1- Camera Basics and Light Propagation, p.16). The assertion that errors are uniformly distributed contradicts the specific localization of these artifacts at edges (1- Camera Basics and Light Propagation, p.16). Finally, single-chip cameras do not result in higher quality; the text notes that interpolation leads to lower quality compared to three-chip designs (1- Camera Basics and Light Propagation, p.11).",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #4",
+   "1- Camera Basics and Light Propagation #3"
+  ],
+  "revisions": 1
+ },
+ {
+  "id": "50a6894c",
+  "topic": "Demosaicing and Bayer Filter Interpolation",
+  "bloom": "understand",
+  "stem": "Why do artifacts appear in images processed using demosaicing?",
+  "options": [
+   "Demosaicing replaces missing pixels with a global average of the entire image to prevent noise.",
+   "The primary goal of demosaicing is to increase the spatial resolution of the sensor array.",
+   "Errors from demosaicing are uniformly distributed across the image regardless of texture or structure.",
+   "Interpolating color values leads to errors that occur around edges."
+  ],
+  "answer_index": 3,
+  "explanation": "The correct answer is that interpolating color values leads to errors around edges. According to the slide 'Errors from Demosaicing', interpolating missing color values inherently leads to errors, which occur specifically around edges where sharp transitions exist (1- Camera Basics and Light Propagation , p.16). The other options are incorrect: demosaicing is defined as interpolating missing values to obtain RGB for all pixels, not using a global average or simply increasing resolution (1- Camera Basics and Light Propagation , p.15); the errors are localized around edges rather than being uniformly distributed across the image; and while single-chip cameras use interpolation which leads to lower quality compared to three-chip designs, the specific artifact mechanism described in the context of demosaicing is the error at edges (1- Camera Basics and Light Propagation , p.11).",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #4"
+  ],
+  "revisions": 1
+ },
+ {
+  "id": "12b73f78",
+  "topic": "Rolling Shutter Distortion Effects",
+  "bloom": "apply",
+  "stem": "A robot perception system requires capturing a fast-moving object for geometric reconstruction without spatial warping. Based on the characteristics of shutter mechanisms, which statement correctly describes how to avoid rolling shutter distortions?",
+  "options": [
+   "A global shutter records the whole image at exactly the same time, avoiding rolling shutter distortions",
+   "An object moving horizontally across the sensor will not be distorted because all pixels capture light simultaneously",
+   "Rolling shutter sensors record every pixel in the image at exactly the same moment",
+   "The 'jello effect' is caused by barrel distortion from wide-angle lenses rather than temporal exposure differences"
+  ],
+  "answer_index": 0,
+  "explanation": "The correct statement is that a global shutter records the whole image at exactly the same time. This simultaneous capture ensures there are no temporal differences between pixels, which prevents the geometric warping (often called the 'jello effect') seen in rolling shutters when capturing fast motion or moving cameras; this makes it preferable for geometric reconstruction tasks as noted in (1- Camera Basics and Light Propagation , p.23). The option claiming an object moving horizontally will not be distorted because all pixels capture light simultaneously is incorrect; while a global shutter does avoid distortion, the phrasing implies a specific scenario where rolling shutters would fail due to line-by-line scanning (1- Camera Basics and Light Propagation , p.20). The statement that rolling shutter sensors record every pixel at exactly the same moment is factually false; they scan line-by-line, with pixels on the same line recorded simultaneously but different lines at different times (1- Camera Basics and Light Propagation , p.20). Finally, attributing the 'jello effect' to barrel distortion from wide-angle lenses is incorrect; the jello effect is a temporal distortion caused by rolling shutters capturing fast-moving objects or cameras at different times across the sensor (1- Camera Basics and Light Propagation , p.22).",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #7",
+   "1- Camera Basics and Light Propagation #6"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "e39e904b",
+  "topic": "Models for Light Propagation (Ray, Wave, Quantum)",
+  "bloom": "remember",
+  "stem": "Which of the following is explicitly listed in the course material as one of the three standard models for light propagation?",
+  "options": [
+   "Geometric or ray optics",
+   "Wave mechanics based on Schrödinger's equation",
+   "Thermodynamic equilibrium optics",
+   "Acoustic wave propagation"
+  ],
+  "answer_index": 0,
+  "explanation": "The course material explicitly lists three models for light propagation: Geometric (or ray) optics, Wave optics based on Maxwell’s equations, and Particle/quantum optics. The option describing geometric or ray optics is one of these standard models. The other options are incorrect because wave mechanics based on Schrödinger's equation is not listed as a model for light propagation in this context (Maxwell's equations are cited instead), and while the other two valid models exist, they are not the specific answer selected here; however, since the question asks to identify one of them, the geometric optics option is factually supported by the text.",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #9"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "8cb97dd3",
+  "topic": "Pinhole Camera Model and Similarity Triangles",
+  "bloom": "understand",
+  "stem": "How does the propagation of light in the idealized Pinhole Camera Model differ from that in a real optical system regarding ray behavior?",
+  "options": [
+   "The model assumes light travels in a straight line, whereas real optical systems introduce errors that increase with distance from the center of the lens",
+   "Real lenses ensure all rays intersect at a single point more accurately than a pinhole because they bend light parallel to the optical axis",
+   "The ray from an object point to its image point is typically curved in reality, while the model assumes it is straight for simplification",
+   "The distance between the camera center and the image plane varies with object distance in real lenses but remains fixed in the model"
+  ],
+  "answer_index": 0,
+  "explanation": "The pinhole camera model is based on the assumption that light travels in a straight line from an object point to its corresponding image point (1- Camera Basics and Light Propagation, p.41). In contrast, real optical systems use lenses which are approximations of this ideal model; specifically, errors increase as light rays pass further from the center of the lens due to aberrations (1- Camera Basics and Light Propagation, p.39). Therefore, the option describing straight-line propagation in the model versus distance-dependent errors in real systems is correct. The option claiming that real lenses ensure all rays intersect at a single point more accurately than a pinhole is incorrect because the slides state that a lens is only an approximation with increasing error away from the center, whereas the pinhole represents the ideal case of perfect intersection (1- Camera Basics and Light Propagation, p.39). The option stating that rays are curves in reality is factually incorrect according to geometric optics principles described in the text, which treat light propagation via straight-line rays even when discussing deviations from the ideal model (1- Camera Basics and Light Propagation, p.54). Finally, the camera constant (focal length) is a fixed property of the lens system, not something that varies with object distance to maintain focus in the way described; rather, the image position changes based on the thin lens law (1- Camera Basics and Light Propagation, p.38).",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #12",
+   "1- Camera Basics and Light Propagation #15"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "a7b86b03",
+  "topic": "Aperture Size and Depth of Field Relationship",
+  "bloom": "apply",
+  "stem": "Which statement correctly describes how changing the physical diameter of a camera's aperture affects lens error?",
+  "options": [
+   "A larger physical aperture diameter allows light beams to pass further from the optical axis, which increases lens error and reduces the depth-of-field.",
+   "Reducing the physical opening of the aperture limits how far light beams can pass from the optical axis, thereby reducing lens error.",
+   "The physical diameter of the aperture has no effect on the depth-of-field, as this parameter is determined exclusively by the focal length of the lens.",
+   "Increasing the f-number increases the amount of light reaching the sensor while simultaneously decreasing the depth-of-field."
+  ],
+  "answer_index": 1,
+  "explanation": "The correct answer is the statement that reducing the physical opening limits how far light beams can pass from the optical axis, thereby reducing lens error. According to (1- Camera Basics and Light Propagation , p.45), lens error increases with distance from the optical axis, and the aperture limits this maximum distance; therefore, a smaller aperture restricts rays to those closer to the axis, reducing error. The option claiming that a larger diameter reduces depth-of-field is incorrect because the provided text does not establish a relationship between aperture size and depth-of-field reduction (it only states the aperture controls DoF). The option stating no effect on depth-of-field is incorrect because (1- Camera Basics and Light Propagation , p.46) explicitly states that the aperture controls depth-of-field. Finally, the option regarding f-numbers is factually wrong: as shown in (1- Camera Basics and Light Propagation , p.43), increasing the f-number corresponds to a smaller physical diameter, which reduces the amount of light reaching the sensor.",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #14",
+   "1- Camera Basics and Light Propagation #13"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "38eabdc6",
+  "topic": "Optical Aberrations (Coma, Vignetting)",
+  "bloom": "analyze",
+  "stem": "Based on the definitions provided for optical imperfections, which statement correctly analyzes the specific mechanism that produces Comatic Aberration (Coma) compared to other types of image defects?",
+  "options": [
+   "It arises from the combination of spherical aberration and astigmatism specifically when incoming rays strike the lens at an angle to the optical axis.",
+   "It is a brightness fall-off towards the edge of the image caused by the physical obstruction or angle of the lens elements, compensated electronically by the camera.",
+   "It occurs because the index of refraction for glass varies slightly as a function of wavelength, causing light of different colors to be projected to different points with different focal lengths.",
+   "It is caused by a difference in focus point between vertical and horizontal directions due to the lens treating meridional and sagittal rays differently."
+  ],
+  "answer_index": 0,
+  "explanation": "The correct option describes Comatic Aberration (Coma) as the combination of spherical aberration and astigmatism occurring when incoming rays strike the lens at an angle to the optical axis, which matches the definition in (1- Camera Basics and Light Propagation, p.59). The other options are incorrect because: Vignetting is defined as a brightness fall-off towards the edge of the image, not a geometric distortion caused by ray angles; Chromatic Aberration arises from the index of refraction varying with wavelength, causing different colors to focus at different points, which is distinct from the geometric combination described for Coma; Astigmatism involves a difference in focus point between vertical and horizontal directions due to the lens treating meridional and sagittal rays differently, but it does not inherently involve the specific off-axis ray angle mechanism that defines Coma.",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #15",
+   "1- Camera Basics and Light Propagation #16"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "77e806d6",
+  "topic": "Infrared Reflectivity and Hyperspectral Imaging",
+  "bloom": "remember",
+  "stem": "According to the course material on light propagation, why is infrared light often used for monitoring vegetation?",
+  "options": [
+   "It is strongly reflected by chlorophyll",
+   "Hyperspectral images are three-dimensional data cubes defined by spatial and spectral dimensions",
+   "Albedo measures the diffuse reflection of solar radiation from a surface",
+   "Light can be described as particles to explain interactions between light and matter"
+  ],
+  "answer_index": 0,
+  "explanation": "According to the slide 'Near the Visible Spectrum' in (1- Camera Basics and Light Propagation, p.66), infrared light is described as being strongly reflected by chlorophyll, which makes it suitable for monitoring vegetation. The other options are incorrect because they describe different concepts: hyperspectral images are defined as 3D data cubes, albedo measures diffuse reflection of solar radiation, and the particle model explains interactions between light and matter; none of these explain why infrared is used for vegetation monitoring.",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #18"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "aaf38e11",
+  "topic": "Albedo and Lighting Reflectivity Properties",
+  "bloom": "understand",
+  "stem": "How is albedo defined and what do its extreme values represent?",
+  "options": [
+   "It describes how light of specific wavelengths scatters in different directions based on incident geometry.",
+   "It determines the total intensity of light reaching a sensor solely by isolating it from the effects of source position.",
+   "It quantifies diffuse reflection, ranging from 0 (a black body) to 1 (reflecting all radiation).",
+   "It measures the strong reflection of infrared light specifically caused by chlorophyll in vegetation."
+  ],
+  "answer_index": 2,
+  "explanation": "According to (1- Camera Basics and Light Propagation, p.76), albedo is defined as the measure of diffuse reflection with a value range of [0,1], where 1 indicates that the material reflects all radiation and 0 represents a black body. The other options are incorrect because BRDF describes scattering for specific wavelengths and directions rather than just diffuse reflection (p.77); light intensity depends on source properties and location, not solely on albedo (p.75); and while infrared is reflected by chlorophyll, this fact does not define the general property of albedo (1- Camera Basics and Light Propagation, p.66).",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #20"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "9708ff13",
+  "topic": "Vanishing Points in Projective Geometry",
+  "bloom": "apply",
+  "stem": "In the context of perspective projection using homogeneous coordinates, what does the vanishing point physically represent for a set of parallel lines in 3D space?",
+  "options": [
+   "It indicates that parallel lines remain strictly parallel and do not intersect within Euclidean geometry.",
+   "It represents the location where projected parallel lines converge on the image plane.",
+   "It is the geometric center or centroid of the object being observed by the camera.",
+   "It represents the horizon line, which is a single straight line containing all points at infinity."
+  ],
+  "answer_index": 1,
+  "explanation": "The correct answer is that the vanishing point represents the intersection of parallel lines after projection. The slides explicitly state that 'All mapped parallel lines intersect in a vanishing point' and define it as the 'point at infinity' for those lines (2- Homogeneous Coordinates, p.9). The option stating that parallel lines remain strictly parallel is incorrect because perspective projection causes them to converge; the slides note that 'Parallel lines may not remain parallel' (2- Homogeneous Coordinates, p.7) and 'Parallel lines are not parallel anymore' in the image plane (2- Homogeneous Coordinates, p.9). The option referring to the geometric center or centroid is incorrect because a vanishing point corresponds to a specific direction ('Every direction has exactly one vanishing point'), not the object's center (2- Homogeneous Coordinates, p.9). Finally, the option identifying it as the horizon line is incorrect; while the 'ideal line' can be interpreted as the horizon and contains vanishing points for horizontal directions, the vanishing point itself is a specific intersection point for lines in a particular direction, not the entire line (2- Homogeneous Coordinates, p.60).",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#2",
+   "2- Homogeneous Coordinates#1"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "0b2695dc",
+  "topic": "Conversion Between Homogeneous and Euclidean Coordinates",
+  "bloom": "remember",
+  "stem": "What is the mathematical procedure to convert a 3-element homogeneous coordinate vector \\(\\begin{bmatrix} u \\\\ v \\\\ w \\end{bmatrix}\\) into its corresponding 2D Euclidean coordinates?",
+  "options": [
+   "Divide the first two components by the third component (w) to obtain the Euclidean coordinates \\((u/w, v/w)\\).",
+   "Multiply the first two components by the third component (w) to scale the vector into Euclidean space.",
+   "Discard the third component (w) and retain the first two values as they are already in Euclidean form.",
+   "Sum all three components of the homogeneous vector to calculate a single scalar coordinate value."
+  ],
+  "answer_index": 0,
+  "explanation": "According to the slide 'From Homogeneous to Euclidean Coordinates' (2- Homogeneous Coordinates, p.18), a homogeneous vector is converted to its normalized form by dividing each component by the last element (w). The resulting first two components correspond to the Euclidean coordinates. Option A correctly describes this division process. Option B suggests multiplication, which contradicts the normalization formula shown in the slides. Option C incorrectly assumes the third component can be ignored without performing the necessary division to normalize the vector. Option D proposes summing components, which is not a valid transformation for converting coordinate systems.",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#3",
+   "2- Homogeneous Coordinates#4"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "a5d84563",
+  "topic": "Fundamental Theorem of Projective Geometry",
+  "bloom": "analyze",
+  "stem": "Based on the Fundamental Theorem of Projective Geometry, which statement correctly analyzes the mathematical properties and implications of mappings that preserve straight lines?",
+  "options": [
+   "It restricts geometric mappings to Euclidean affine transformations, such as rotation and translation",
+   "It implies that all one-to-one, straight-line preserving transformations are linear when expressed using projective coordinates",
+   "It is valid only for projective spaces of dimension n = 1, such as a single line",
+   "It guarantees that parallel lines in the source space must remain parallel in the target space"
+  ],
+  "answer_index": 1,
+  "explanation": "The Fundamental Theorem of Projective Geometry states that every one-to-one mapping that preserves straight lines is a homography (projectivity) for dimensions n ≥ 2. A key implication stated in the lecture notes is that these transformations are linear when expressed using projective coordinates; therefore, the option asserting linearity in this coordinate system is correct. The claim restricting mappings to Euclidean affine transformations is incorrect because homographies include perspective effects which are not affine (2- Homogeneous Coordinates, p.24). The claim about dimension n=1 is false as the theorem applies for 2 ≤ n ≤ ∞ (2- Homogeneous Coordinates, p.24). Finally, the claim that parallel lines must remain parallel is incorrect; in projective geometry and perspective projection, parallel lines can intersect at a vanishing point (2- Homogeneous Coordinates, p.9).",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#6",
+   "2- Homogeneous Coordinates#1"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "33a96dae",
+  "topic": "2D Transformation Hierarchies (Affine vs Projective)",
+  "bloom": "apply",
+  "stem": "Consider a geometric transformation in 2D space. It is known that under this mapping, any set of initially parallel lines remains parallel after the transformation is applied. Additionally, the mapping does not guarantee that angles between intersecting lines are preserved. Based on the hierarchy and properties of 2D transformations described in the lecture materials, which classification best describes the maximum generality of this transformation?",
+  "options": [
+   "An affine transformation",
+   "A projective transformation",
+   "A similarity transformation",
+   "A rigid body motion"
+  ],
+  "answer_index": 0,
+  "explanation": "(2- Homogeneous Coordinates, p.30) defines an affine transformation as one that is \"not angle-preserving but parallel lines remain parallel.\" The hierarchy shown in (2- Homogeneous Coordinates, p.33) establishes that similarity transformations and rigid body motions are subsets of affine transformations with stricter constraints; specifically, they preserve angles. Since the described mapping preserves parallelism but does not guarantee angle preservation, it fits the definition of an affine transformation. It is more general than a similarity or rigid body motion because those would require angle preservation, and less general than a projective transformation, which allows parallel lines to converge.",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#7",
+   "2- Homogeneous Coordinates#8"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "2af2eb84",
+  "topic": "Line Equations in Homogeneous Coordinates",
+  "bloom": "understand",
+  "stem": "Which vector correctly represents a line in Hesse normal form within homogeneous coordinates?",
+  "options": [
+   "$[a, b, c]^T$, where $a$ and $b$ are direction coefficients",
+   "$[\\cos \\phi, \\sin \\phi, -d]^T$, where $\\phi$ is the angle and $d$ is the distance",
+   "$[1/x_0, 1/y_0, -1]^T$, where $x_0$ and $y_0$ are the intercepts",
+   "$[x, y, 1]^T$, where $x$ and $y$ are Euclidean coordinates"
+  ],
+  "answer_index": 1,
+  "explanation": "According to (2- Homogeneous Coordinates, p.39), the Hesse normal form of a line vector is defined by the column vector $[\\cos \\phi, \\sin \\phi, -d]^T$, where $\\phi$ is the angle and $d$ is the distance parameter. The other options correspond to different forms: the standard form uses coefficients $a, b, c$; the intercept form uses reciprocals of the x and y intercepts; and the vector $[x, y, 1]^T$ represents a point in homogeneous coordinates (2- Homogeneous Coordinates, p.42), not a line.",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#9"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "ab5e80ea",
+  "topic": "Intersection of Lines using Cramer's Rule and Cross Product",
+  "bloom": "apply",
+  "stem": "When applying Cramer's Rule to determine the line connecting two points $(x_1, y_1)$ and $(x_2, y_2)$ in homogeneous coordinates, how is the denominator determinant ($D_3$) defined?",
+  "options": [
+   "The determinant is calculated as $x_1y_2 - x_2y_1$.",
+   "The determinant is calculated as $x_1y_1 - x_2y_2$.",
+   "The determinant is calculated as $l_1m_2 - l_2m_1$.",
+   "The determinant is calculated as $x_2y_1 - x_1y_2$."
+  ],
+  "answer_index": 0,
+  "explanation": "The correct option is the first one. According to (2- Homogeneous Coordinates, p.52), when finding the line connecting two points using Cramer's rule, the determinant $D_3$ is defined as $x_1y_2 - x_2y_1$. The other options incorrectly swap indices or signs based on determinants for different contexts (like intersecting lines where coefficients are $l_i, m_i$) or do not match the specific formula provided in the slides.",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#13",
+   "2- Homogeneous Coordinates#11"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "65cdde31",
+  "topic": "Points and Lines at Infinity (Ideal Line)",
+  "bloom": "remember",
+  "stem": "What does the ideal line represent in the context of homogeneous coordinates?",
+  "options": [
+   "The set of all points at infinity that forms the horizon",
+   "A specific vanishing point created by the intersection of two parallel lines",
+   "Any line in Euclidean space that remains parallel to another line",
+   "The boundary between finite and infinite coordinate values"
+  ],
+  "answer_index": 0,
+  "explanation": "According to the slides, all points at infinity lie on a specific line known as the ideal line, which can be interpreted as the horizon. The other options are incorrect because the ideal line is not defined by the vanishing point (which is where parallel lines meet), nor does it represent Euclidean parallel lines or finite distances.",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#16",
+   "2- Homogeneous Coordinates#15"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "9838b247",
+  "topic": "3D Homogeneous Coordinates and Points at Infinity",
+  "bloom": "understand",
+  "stem": "In 3D homogeneous coordinates, how is a point at infinity represented?",
+  "options": [
+   "The fourth component is zero (w = 0), and the first three components represent the direction vector",
+   "The fourth component is one (w = 1), and the first three components represent the Euclidean coordinates",
+   "All four components must be non-zero to ensure the point exists in projective space",
+   "The first three components are zero, and the fourth component represents the distance from the origin"
+  ],
+  "answer_index": 0,
+  "explanation": "According to the slide on 3D objects at infinity (2- Homogeneous Coordinates, p.64), a 3D point at infinity is represented by a homogeneous vector where the last component (w) is set to 0, while U, V, and W are non-zero values that determine the direction. The slides also explain that this representation allows us to model infinitely distant points using finite coordinates and maintain their direction, which is particularly useful for bearing-only sensors like cameras (2- Homogeneous Coordinates, p.55). Options suggesting w=1 correspond to finite Euclidean points, while setting all components to 0 or non-zero values without the specific constraint of w=0 does not correctly define a point at infinity in this context.",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#17",
+   "2- Homogeneous Coordinates#14"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "a547e879",
+  "topic": "Decomposition of Camera Mapping into Extrinsics and Intrinsics",
+  "bloom": "analyze",
+  "stem": "Based on the decomposition of the camera mapping into a three-step process (ideal perspective projection, mapping to sensor coordinates, and compensation), how does the scope of intrinsic parameters compare to that of extrinsic parameters?",
+  "options": [
+   "Intrinsic parameters encompass the central projection and sensor mapping stages, while extrinsic parameters define the rigid body transformation from world to camera coordinates",
+   "Extrinsic parameters cover a broader scope by including both the rigid body transformation and the compensation for lens distortion in the pipeline",
+   "Both intrinsic and extrinsic parameters correspond to exactly one distinct step each in the three-step mapping process, making their scopes equivalent",
+   "Intrinsic parameters are limited to the initial ideal perspective projection, whereas extrinsic parameters handle the sensor coordinate mapping and distortion correction"
+  ],
+  "answer_index": 0,
+  "explanation": "According to (3- Camera Parameters Extrinsics and Intrinsic, p.20), the mapping process is divided into a rigid body transformation (extrinsics) and central projection/intrinsics. Furthermore, (3- Camera Parameters Extrinsics and Intrinsic, p.19) details that intrinsics cover ideal perspective projection, sensor coordinate mapping, and compensation for idealization, while extrinsics handle the pose. Thus, intrinsic parameters govern multiple internal steps of the pipeline, whereas extrinsic parameters manage the external spatial transformation.",
+  "evidence_chunk_ids": [
+   "3- Camera Parameters Extrinsics and Intrinsic#4",
+   "3- Camera Parameters Extrinsics and Intrinsic#1"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "06e0ac7d",
+  "topic": "Collinearity Equations in Euclidean Coordinates",
+  "bloom": "apply",
+  "stem": "When using homogeneous coordinates in the context of camera projection, how is the final 2D image position $(x,y)$ typically obtained from a 3D homogeneous vector $[u, v, w]^T$?",
+  "options": [
+   "The image coordinates are obtained by simply adding the $u$ and $v$ components of the homogeneous vector without any further processing",
+   "The final 2D position is calculated by dividing the first two components of the projected vector by its third component (the scale factor)",
+   "The collinearity equation requires converting the world point to polar coordinates before applying the intrinsic matrix",
+   "Image coordinates are identical to the raw sensor pixel indices without any scaling or principal point compensation"
+  ],
+  "answer_index": 1,
+  "explanation": "According to (2- Homogeneous Coordinates, p.18) and (p.19), the conversion from a homogeneous vector $[u, v, w]^T$ to its corresponding Euclidean coordinates involves normalizing by the third component $w$. The slides explicitly show that $\\begin{bmatrix} u \\\\ v \\\\ w \\end{bmatrix}$ is equivalent to $\\begin{bmatrix} u/w \\\\ v/w \\\\ 1 \\end{bmatrix}$, which maps to the final coordinates $(x, y) = (u/w, v/w)$. Therefore, dividing the first two components by the third component is the standard method for recovering the image position from the homogeneous projection vector. The other options are incorrect because adding components has no geometric basis in this context, converting to polar coordinates is not part of the collinearity equation derivation shown, and raw pixel indices require scaling and principal point compensation which are handled within the intrinsic matrix but do not negate the need for the homogeneous-to-Euclidean normalization step described.",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#3",
+   "2- Homogeneous Coordinates#4"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "44253274",
+  "topic": "Non-Linear Lens Distortion Corrections",
+  "bloom": "remember",
+  "stem": "In the context of camera optics, what is the specific term used to describe a deviation from the ideal mapping produced by a thin lens?",
+  "options": [
+   "Aberration",
+   "Affine transformation",
+   "Rigid body motion",
+   "Vignetting"
+  ],
+  "answer_index": 0,
+  "explanation": "According to the slide on Aberrations (1- Camera Basics and Light Propagation, p.54), a deviation from the ideal mapping with a thin lens is explicitly called an aberration. While non-linear errors can also stem from sensor planarity defects as noted in other slides (3- Camera Parameters Extrinsics and Intrinsic, p.47), 'aberration' is the specific term defined for optical deviations from the pinhole/thin lens model.",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #15",
+   "3- Camera Parameters Extrinsics and Intrinsic#9"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "8e9944d0",
+  "topic": "Inversion of Camera Mapping (Image to World)",
+  "bloom": "analyze",
+  "stem": "When inverting the projection to estimate scene geometry from pixel coordinates, what specific geometric entity can be derived for a given pixel if only intrinsic and extrinsic parameters are known?",
+  "options": [
+   "A ray through the camera origin can be determined, as the full 3D point cannot be reconstructed from a single image view",
+   "The exact 3D world coordinates are recovered in the first inversion step by reversing the affine transformation",
+   "The depth of the point is calculated directly using the inverse of the intrinsic matrix without needing extrinsic parameters",
+   "The mapping is inverted via a single linear matrix multiplication that yields the unique 3D position"
+  ],
+  "answer_index": 0,
+  "explanation": "According to the slide on 'Inversion Step 2' (3- Camera Parameters Extrinsics and Intrinsic, p.60), when inverting the mapping from image coordinates back to world coordinates, it is explicitly stated that we cannot reconstruct the full 3D point directly because depth information is lost during projection. Instead, we can determine the ray passing through the camera origin towards the scene. The other options are incorrect: the first step does not recover depth (it maps within the sensor/image plane context), and the process is not a simple single-step linear transformation but involves iterative solutions or factorizing homogeneous coordinates to find the ray direction.",
+  "evidence_chunk_ids": [
+   "3- Camera Parameters Extrinsics and Intrinsic#12"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "1c0a88ce",
+  "topic": "Homogeneous Transform Composition (APBORG Rule)",
+  "bloom": "understand",
+  "stem": "When composing a homogeneous transformation matrix from frame C to frame A via an intermediate frame B (i.e., ${}_C^A T = {}_B^A T \\cdot {}_C^B T$), how is the translational component of the resulting matrix determined according to the APBORG rule?",
+  "options": [
+   "The rotated position vector of frame C's origin relative to B, plus the translation offset from A to B",
+   "The sum of the rotation matrices of frames B and C, concatenated with their respective origins",
+   "The difference between the global coordinates of frame C's origin and frame A's origin",
+   "The scalar product of the vectors defining the axes of frames B and C"
+  ],
+  "answer_index": 0,
+  "explanation": "(Lecture-Slides (1), p.111) explicitly states that the translation component of the composed transformation matrix ${}_C^A T$ is calculated as ${}_B^A R \\cdot P_{Corg} + {}^A P_{Borg}$, which matches the APBORG rule described in the stem. The rotation component involves a product of matrices (Lecture-Slides (1), p.111) rather than a sum of position vectors. The other options either omit necessary terms or use incorrect operations for homogeneous transformation composition.",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#31",
+   "Lecture-Slides (1)#27"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "92fd710f",
+  "topic": "Denavit-Hartenberg Parameters for Robot Kinematics",
+  "bloom": "apply",
+  "stem": "Consider a 3-DOF robotic manipulator with revolute joints $q_1, q_2, q_3$ and link lengths $l_1, l_2, l_3$, where the base joint axis is perpendicular to the plane of motion. Based on the DH parameters for Example 2 provided in the slides, which set of parameters correctly describes Link 1?",
+  "options": [
+   "For Link 1, the link length ($a_1$) is 0, the link twist ($\\alpha_1$) is -\\pi/2, and the joint offset ($d_1$) is $l_1$.",
+   "For Link 1, the link length ($a_1$) is $l_1$, the link twist ($\\alpha_1$) is 0, and the joint offset ($d_1$) is 0.",
+   "For Link 2, the link length ($a_2$) is 0, the link twist ($\\alpha_2$) is -\\pi/2, and the joint offset ($d_2$) is $l_2$.",
+   "For Link 3, the link length ($a_3$) is $l_3$, the link twist ($\\alpha_3$) is \\pi/2, and the joint offset ($d_3$) is 0."
+  ],
+  "answer_index": 0,
+  "explanation": "The correct DH table for the manipulator in Example 2 shows that the link twist ($\\alpha$) and joint angle offset are assigned to specific links to account for the geometry, resulting in $a_1=0$, $\\alpha_1=-\\pi/2$, $d_1=l_1$. The other options incorrectly assign these geometric offsets or use parameters from different examples (like Example 1 where all $\\alpha$ and $d$ are zero).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#52",
+   "Lecture-Slides (1)#48"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "cfd48d55",
+  "topic": "Criticality-Based Discretization for Motion Planning",
+  "bloom": "understand",
+  "stem": "What is the primary advantage and specific scaling limitation of criticality-based discretization compared to grid-based methods?",
+  "options": [
+   "It divides the space into equivalent regions to reduce search nodes, but it fails to scale in high dimensions because defining and computing these regions becomes prohibitively complex",
+   "It uses a uniform grid that expands exponentially with dimensionality, making it unsuitable for any robotic system regardless of geometry",
+   "It relies on random sampling of continuous states, which cannot guarantee collision-free paths in constrained environments",
+   "It creates a tree structure from the root goal to start, ensuring that all equivalent positions are explored simultaneously"
+  ],
+  "answer_index": 0,
+  "explanation": "The slides explain that criticality-based discretization divides the configuration space into regions of 'equivalent' positions, allowing a single representative point per region to be used for planning. While this method works for simple examples, the text explicitly states that it does not scale well in practice when dimensionality increases because defining and computing these regions becomes 'prohibitively complex.' In contrast, grid-based discretization is described as having an exponential growth problem with state count, but its complexity is defined by the grid structure rather than geometric computation.",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#107",
+   "Lecture-Slides (1)#110",
+   "Lecture-Slides (1)#113"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "f6d5a760",
+  "topic": "Multi-Step Planning Problems (Legged Robots and Manipulation)",
+  "bloom": "remember",
+  "stem": "What characteristic of the configuration space makes the one-step planner for legged robots suitable for using PRM planning?",
+  "options": [
+   "The contact constraints define a complex C-space that is difficult to sample at random",
+   "Hierarchical collision checking simplifies the sampling process within the one-step planner",
+   "The contact constraints define a specific C-space that is easy to sample, and constraint testing is straightforward",
+   "A PRM planner cannot detect if a query is infeasible, so random sampling is avoided"
+  ],
+  "answer_index": 2,
+  "explanation": "The slide on One-Step Planning explicitly states that contact constraints define a specific C-space that is easy to sample at random, and that testing self-collision avoidance and equilibrium constraints at these sampled configurations is also easy; this combination makes PRM planning suitable for the one-step planner (Lecture-Slides (1), p.374). The option regarding hierarchical collision checking refers to the broader multi-step search context shown on a different slide, not the specific properties of the one-step sampling space (Lecture-Slides (1), p.375). The option claiming PRM cannot detect infeasibility is true but describes a dilemma for the planner's runtime management rather than the characteristic that makes the C-space suitable for random sampling (Lecture-Slides (1), p.376). The option stating the space is difficult to sample contradicts the slide text which says it is easy.",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#131",
+   "Lecture-Slides (1)#132"
+  ],
+  "revisions": 1
+ },
+ {
+  "id": "259be027",
+  "topic": "Functional Architecture of Autonomous Mobile Robots",
+  "bloom": "apply",
+  "stem": "In the functional architecture of an autonomous mobile robot, assume a failure occurs such that the Localization module fails to transmit its output data. Which specific downstream consequence is guaranteed by this failure?",
+  "options": [
+   "Perception will stop generating the Environment Model",
+   "The Real World Environment will no longer interact with Motion Control",
+   "Cognition will not be able to generate a Path for Motion Control",
+   "Motion Control will receive a Global Map directly from Localization"
+  ],
+  "answer_index": 2,
+  "explanation": "According to the functional architecture diagrams, the Localization module outputs 'Position' and a 'Global Map,' which are sent directly to the Cognition module. The Cognition module then generates a 'Path' that is sent to Motion Control. Therefore, if Position is not transmitted from Localization, Cognition cannot receive its input and consequently cannot generate the Path for Motion Control. Options suggesting that Perception or Environment Model issues block this specific step are incorrect because those data flows occur upstream of the Localization-Cognition link.",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#160",
+   "Lecture-Slides (1)#166",
+   "Lecture-Slides (1)#200"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "8c99fdc3",
+  "topic": "Laser Range Sensor Operating Principles (Time of Flight vs Phase)",
+  "bloom": "understand",
+  "stem": "Which statement correctly describes the technical characteristics and limitations of Laser Range Sensors using Time of Flight versus Phase-Shift principles?",
+  "options": [
+   "The phase-shift method is considered technically easier to implement than directly measuring the elapsed time of a pulsed laser signal.",
+   "The uncertainty in range estimation for phase-shift sensors decreases as the amplitude of the received signal decreases.",
+   "A target at a range of 5 meters would be theoretically ambiguous with a target at a range of 25 meters if the wavelength is 60 meters.",
+   "Measuring the time of flight for electromagnetic signals requires resolving nanoseconds, which is technically easier than resolving picoseconds for pulsed lasers."
+  ],
+  "answer_index": 0,
+  "explanation": "The phase-shift method is explicitly described as 'technically easier' than the direct measurement of elapsed time for pulsed lasers, which requires resolving picoseconds (Lecture-Slides (1), p.542). The statement regarding uncertainty is incorrect because the slides state that uncertainty is inversely proportional to the square of the received signal amplitude; therefore, as amplitude decreases, uncertainty increases, not decreases (Lecture-Slides (1), p.545). The ambiguity example is incorrect: with a wavelength of 60 meters, a target at 5 meters is ambiguous with one at 35 meters (a difference of half the wavelength, or 30m), not 25 meters (Lecture-Slides (1), p.544). Finally, resolving picoseconds for pulsed lasers is described as technically demanding, whereas electromagnetic signals generally require nanosecond resolution; however, the specific comparison in option D misrepresents the difficulty hierarchy or lacks direct textual support compared to the explicit statement about phase-shift ease (Lecture-Slides (1), p.534, p.542).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#187",
+   "Lecture-Slides (1)#186"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "55bc4cc1",
+  "topic": "Feature Extraction Hierarchies for Object Recognition",
+  "bloom": "analyze",
+  "stem": "In a Bag of Words (BOW) approach for object recognition, why might two distinct scenes containing the same visual features but arranged differently be incorrectly classified as the same scene?",
+  "options": [
+   "The method discards spatial relationships between features, so images with identical feature sets are treated as a complete match regardless of their arrangement",
+   "The system automatically applies RANSAC during the initial matching phase to verify if feature orientations align with the model",
+   "Image histograms require exact matching of Hue and Saturation distributions, causing immediate rejection if they differ",
+   "Global shutter timing synchronization is required between images for a partial match to occur"
+  ],
+  "answer_index": 0,
+  "explanation": "The Bag of Words approach uses a visual vocabulary that captures appearance information but explicitly discards the spatial relationships between features. As stated in the lecture slides, two images with the same features shuffled around will be considered a 100% match by this technique because the layout is ignored (Lecture-Slides (1), p.612). The option regarding RANSAC describes a subsequent geometric verification step used to resolve such ambiguities when necessary, not the inherent behavior of the basic BOW matching (Lecture-Slides (1), p.612). Image histograms rely on color components like Hue and Saturation rather than feature vocabulary (Lecture-Slides (1), p.613), and global shutter timing is unrelated to the spatial arrangement of visual features in this context.",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#214"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "53187da3",
+  "topic": "Topological Map Decomposition and Representation",
+  "bloom": "remember",
+  "stem": "In the context of topological map decomposition, what do the nodes and edges primarily represent?",
+  "options": [
+   "Nodes specify exact x,y coordinates and edges define geometric line segments",
+   "Nodes correspond to locations in the environment, while edges indicate the connectivity between them",
+   "Cells store occupancy probabilities ranging from 0 to 1 based on laser strikes",
+   "Nodes store high-level semantic features like doors or cars while edges are omitted"
+  ],
+  "answer_index": 1,
+  "explanation": "In topological map decomposition, nodes represent specific locations in the environment, while edges indicate the connectivity or paths between these locations. The option describing exact coordinates and geometric line segments refers to metric representations, not topological ones. The option regarding occupancy probabilities describes grid-based maps (occupancy grids), where cells store values based on sensor strikes. The option claiming nodes store high-level semantic features like doors or cars while edges are omitted is incorrect because topological maps explicitly use edges to define connectivity between nodes.",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#240"
+  ],
+  "revisions": 2
+ },
+ {
+  "id": "7339f7d9",
+  "topic": "Jacobian Matrix Vector Representation in a Frame",
+  "bloom": "apply",
+  "stem": "When constructing the Jacobian matrix $^0J$ in frame $\\boldsymbol{\\{0\\}}$ for a robot with $n$ joints, what is the mathematical expression for the elements in the bottom row (angular velocity part) corresponding to joint $i$?",
+  "options": [
+   "The projection of the position vector derivative onto the Z-axis: $\\frac{\\partial \\mathbf{x}_P}{\\partial q_i} \\cdot \\hat{k}$",
+   "The dot product of the joint axis unit vector with the global Z-axis directly in frame $\\boldsymbol{\\{i\\}}$: $\\bar{\\epsilon}_i \\cdot ^iZ_i$ without rotation to frame $\\boldsymbol{\\{0\\}}$",
+   "The projection of the transformed Z-axis of frame $\\boldsymbol{\\{i\\}}$ onto the joint axis direction: $\\bar{\\epsilon}_i \\cdot ({}^iR \\cdot Z)$ where $Z = [0\\ 0\\ 1]^T$",
+   "The partial derivative of the position vector component corresponding to the Z-axis: $\\frac{\\partial z_P}{\\partial q_i}$"
+  ],
+  "answer_index": 2,
+  "explanation": "According to slide p.236, the elements in the bottom row of the Jacobian matrix $^0J$ in frame $\\boldsymbol{\\{0\\}}$ are defined as the projection of the transformed Z-axes: $\\bar{\\epsilon}_i \\cdot ({}^iR \\cdot Z)$. Here, $Z = [0\\ 0\\ 1]^T$ is the constant unit vector for the Z-axis in the local frame, and ${}^iR$ transforms it to frame $\\boldsymbol{\\{0\\}}$. This corresponds to the third option. The first option incorrectly suggests using a general coordinate transformation without specifying the Z-axis projection context of the bottom row (angular part). The second option omits the necessary rotation matrix ${}^iR$, which is required to express the axis in frame $\\boldsymbol{\\{0\\}}$ as shown by the formula $^0Z_i = {}^iR \\, ^iZ_i$. The fourth option describes the top row (linear part), not the bottom row.",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#80"
+  ],
+  "revisions": 0
+ }
+]

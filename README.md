@@ -19,6 +19,7 @@ LangGraph orchestration · hybrid RAG · local open-weight LLMs (Gemma 4, Qwen 3
 - **Retrieval gives the clear gain.** Pooled over 4 runs (120 questions per system), multi-agent − no-RAG = +0.17 [+0.03, +0.31] (significant), with the largest gaps in grounding +0.31 [+0.08, +0.54] and Bloom match +0.21 [+0.03, +0.39]; single+RAG − no-RAG = +0.11 [-0.04, +0.27] (not significant).
 - **Orchestration on top of the same retrieval is not measurably better.** Multi-agent − single+RAG = +0.06 [-0.08, +0.20] (not significant, 120 vs 120 questions); pairwise (final1 + final2) 8 wins / 40 ties / 8 losses, net +0.00 [-0.14, +0.14] (not significant). In the final runs, multi-agent + critic − single+RAG = +0.13 [-0.06, +0.33] (not significant).
 - **The rule-based critic removes item-writing flaws without hurting quality.** Over 4 paired runs (119 vs 118 questions), flaws per question 0.62 → 0.18 (difference -0.44 [-0.60, -0.29], significant), questions with fewer than 2 flaws 88% → 99%, while the evaluator's mean moves by +0.01 [-0.10, +0.13] (not significant).
+- **The critic needs the judge.** Added to single agent + RAG without an LLM judge (60 questions, same blueprints), the critic still cuts flaws (-0.33 [-0.57, -0.12], significant) but the mean moves by -0.10 [-0.36, +0.16] (not significant), and multi-agent + critic scores +0.23 [+0.01, +0.47] higher (significant), a sign that rewrites without a judge introduce errors nobody catches.
 - **Final runs, four systems on one blueprint** (2 runs, 30 questions per system per run): best mean *multi-agent + IWF critic* 4.56 (pass 88%); no-RAG 4.28 (pass 73%).
 - **Second evaluator (Gemma)** on 240 shared questions: Spearman ρ = 0.27 on the mean score, pass/fail agreement 85% (Cohen's κ = 0.22); system ranking Qwen multi-agent + IWF critic > multi-agent (ours) > single agent + RAG > single agent, no RAG; Gemma multi-agent (ours) > multi-agent + IWF critic > single agent + RAG > single agent, no RAG (Gemma means 4.94, 4.94, 4.90, 4.78).
 - **Bottom line:** retrieval is what makes LLM-written questions grounded; the judge/revise loop catches wrong and double answers that would otherwise reach students (visible in the traces), and the rule-based critic removes give-aways, but on average scores these extra agents do not beat a single agent with the same retrieval, at 2.3-3.1× its LLM calls.
@@ -146,6 +147,21 @@ Runs abl1, abl2, final1, final2; with and without the critic on the same bluepri
 
 Rule-based flaws per question: 0.62 → 0.18 (difference -0.44 [-0.60, -0.29]); questions with fewer than 2 flaws: 88% → 99%.
 
+### 2b. Does the critic need the multi-agent loop? (60 questions)
+
+Single agent + RAG + the same rule-based critic, with no LLM judge: a flagged question goes to the reviser. Run on the blueprints of final1 + final2 and compared with the systems of those runs.
+
+| System | n | mean | grounded | correct answer | pass rate | flaws / question | acceptable (<2 flaws) | LLM calls / run |
+|---|---|---|---|---|---|---|---|---|
+| single agent + RAG | 60 | 4.43 | 4.62 | 4.58 | 85% | 0.63 | 87% | 30 |
+| single agent + RAG + IWF critic | 60 | 4.33 | 4.45 | 4.47 | 80% | 0.30 | 98% | 48 |
+| multi-agent + IWF critic | 60 | 4.56 | 4.73 | 4.78 | 88% | 0.18 | 98% | 94 |
+
+| Difference (95% CI) | mean | grounded | correct answer | flaws / question |
+|---|---|---|---|---|
+| single agent + RAG + IWF critic − single agent + RAG | -0.10 [-0.36, +0.16] | -0.17 [-0.58, +0.25] | -0.12 [-0.53, +0.30] | **-0.33 [-0.57, -0.12]** |
+| multi-agent + IWF critic − single agent + RAG + IWF critic | **+0.23 [+0.01, +0.47]** | +0.28 [-0.10, +0.70] | +0.32 [-0.03, +0.68] | -0.12 [-0.28, +0.05] |
+
 ### 3. Final run: four systems on one blueprint (2 runs × 30 questions)
 
 Bold = best in column.
@@ -218,6 +234,19 @@ The same 240 questions re-scored by Gemma 4 26B:
 Pass/fail agreement 85%, Cohen's κ = 0.22.
 
 <p align="center"><img src="docs/img/agreement.png" width="620" alt="Mean score per system by two evaluators"></p>
+
+### Model swap: Qwen writes, Gemma evaluates (1 run)
+
+Every agent uses Qwen3.8 27B and the evaluator is Gemma 4 26B, so the evaluator is again a different model family than the writer.
+
+| System | delivered | mean (Gemma) | grounded | correct answer | distractors | pass rate | flaws / question | acceptable (<2 flaws) |
+|---|---|---|---|---|---|---|---|---|
+| multi-agent (ours) | 29 | 4.90 | 5.00 | 4.90 | 4.66 | 97% | 0.97 | 69% |
+| multi-agent + IWF critic | 30 | 4.89 | 5.00 | 4.90 | 4.60 | 97% | 0.60 | 83% |
+| single agent + RAG | 30 | 4.87 | 5.00 | 4.87 | 4.50 | 97% | 1.17 | 60% |
+| single agent, no RAG | 30 | 4.81 | 4.87 | 4.90 | 4.53 | 97% | 1.63 | 50% |
+
+Mean differences (95% CI): multi-agent (ours) - single agent + RAG: +0.02 [-0.09, +0.13]; multi-agent (ours) - single agent, no RAG: +0.08 [-0.05, +0.23]; multi-agent + IWF critic - single agent + RAG: +0.02 [-0.06, +0.11]; multi-agent + IWF critic - single agent, no RAG: +0.08 [-0.02, +0.21]; multi-agent + IWF critic - multi-agent (ours): +0.00 [-0.09, +0.11]; single agent + RAG - single agent, no RAG: +0.06 [-0.06, +0.20].
 
 ### 6. Revision rounds and run-to-run noise
 
