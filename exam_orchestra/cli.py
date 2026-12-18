@@ -177,7 +177,8 @@ def cmd_experiment(a, s):
 
 
 SYSTEMS = {"exam_multi": "multi-agent (ours)", "exam_single_rag": "single agent + RAG",
-           "exam_single": "single agent, no RAG", "exam_multi_iwf": "multi-agent + IWF critic"}
+           "exam_single": "single agent, no RAG", "exam_multi_iwf": "multi-agent + IWF critic",
+           "exam_single_rag_iwf": "single agent + RAG + IWF critic"}
 
 
 def cmd_rescore(a, s):
@@ -251,6 +252,31 @@ def cmd_ablation(a, s):
     write_results(results, out)
 
 
+def cmd_critic_single(a, s):
+    """single agent + RAG + rule-based critic, on the blueprint of an earlier run (rebuilt from its single+RAG
+    exam), scored by the frozen evaluator: compare with that run's single+RAG and multi-agent + critic."""
+    from .baselines import blueprint_from_questions, single_rag_iwf
+    chunks = load_chunks(a.chunks)
+    out = Path(a.out)
+    by_id = {c.id: c for c in chunks}
+    base = [Question.model_validate(x) for x in
+            json.loads((Path(a.like) / "exam_single_rag.json").read_text(encoding="utf-8"))]
+    bp = blueprint_from_questions(base)
+    llm = LLM(s.llm)
+    _, gen, _, rev, _, _ = build(s, chunks, llm)
+    t0 = time.perf_counter()
+    qs, trace = single_rag_iwf(gen, rev, bp, s.pipeline.max_revisions)
+    secs = time.perf_counter() - t0
+    write_exam(qs, out, "exam_single_rag_iwf", by_id)
+    (out / "trace_single_rag_iwf.json").write_text(json.dumps(trace, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"single+RAG+critic on the blueprint of {a.like}: {len(qs)} questions, {llm.usage.calls} calls, {secs:.0f}s", flush=True)
+    print(f"evaluating with {s.llm.model_for('evaluator')} ...", flush=True)
+    name = SYSTEMS["exam_single_rag_iwf"]
+    rows = evaluate(s, chunks, qs, by_id)
+    (out / "scores.json").write_text(json.dumps({name: rows}, indent=1), encoding="utf-8")
+    write_results([summarize(name, sum(t.n_questions for t in bp.topics), qs, rows, llm.usage, secs)], out)
+
+
 def cmd_pairwise(a, s):
     from .pairwise import run_pairwise
     run_pairwise(s, load_chunks(a.chunks), a.runs, Path(a.out), a.systems)
@@ -267,12 +293,14 @@ def main(argv=None):
             p.add_argument("--with-critic", action="store_true", help="also run multi-agent + IWF critic (4 systems)")
     p = sub.add_parser("rescore"); p.add_argument("chunks"); p.add_argument("--runs", nargs="+", required=True); p.add_argument("--out", required=True)
     p = sub.add_parser("ablation"); p.add_argument("chunks"); p.add_argument("--n", type=int, default=30); p.add_argument("--out", required=True)
+    p = sub.add_parser("critic-single"); p.add_argument("chunks"); p.add_argument("--like", required=True, help="earlier run whose blueprint to reuse"); p.add_argument("--out", required=True)
     p = sub.add_parser("pairwise"); p.add_argument("chunks"); p.add_argument("--runs", nargs="+", required=True); p.add_argument("--out", required=True)
     p.add_argument("--systems", nargs="+", default=["exam_multi", "exam_single_rag", "exam_single"])
     a = ap.parse_args(argv)
     s = load_settings(a.config)
     {"ingest": cmd_ingest, "generate": cmd_generate, "experiment": cmd_experiment, "rescore": cmd_rescore,
-     "ablation": cmd_ablation, "pairwise": cmd_pairwise}[a.cmd](a, s)
+     "ablation": cmd_ablation, "pairwise": cmd_pairwise,
+     "critic-single": cmd_critic_single}[a.cmd](a, s)
 
 
 if __name__ == "__main__":
