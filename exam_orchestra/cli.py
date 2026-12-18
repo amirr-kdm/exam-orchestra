@@ -131,11 +131,18 @@ def cmd_experiment(a, s):
     write_trace(state, out)
     runs.append(("multi-agent (ours)", qs, usage, secs))
     print(f"multi-agent: {len(qs)} questions, {usage.calls} calls, {secs:.0f}s", flush=True)
+    blueprint = state.get("first_blueprint") or state["blueprint"]  # same plan for every system
+
+    if getattr(a, "with_critic", False):
+        qs, usage, secs, st2 = run_multi(s, chunks, a.n, iwf_critic=True, first_blueprint=blueprint)
+        write_exam(qs, out, "exam_multi_iwf", by_id)
+        write_trace(st2, out, "multi_iwf")
+        runs.append(("multi-agent + IWF critic", qs, usage, secs))
+        print(f"multi-agent + IWF critic: {len(qs)} questions, {usage.calls} calls, {secs:.0f}s", flush=True)
 
     llm = LLM(s.llm)
     _, gen, _, _, _, _ = build(s, chunks, llm)
     t0 = time.perf_counter()
-    blueprint = state.get("first_blueprint") or state["blueprint"]  # same plan for every system
     qs = single_rag(gen, blueprint)
     write_exam(qs, out, "exam_single_rag", by_id)
     runs.append(("single agent + RAG", qs, llm.usage, time.perf_counter() - t0))
@@ -256,6 +263,8 @@ def main(argv=None):
     p = sub.add_parser("ingest"); p.add_argument("slides"); p.add_argument("--out", required=True); p.add_argument("--vision", action="store_true")
     for name in ("generate", "experiment"):
         p = sub.add_parser(name); p.add_argument("chunks"); p.add_argument("--n", type=int, default=10); p.add_argument("--out", required=True)
+        if name == "experiment":
+            p.add_argument("--with-critic", action="store_true", help="also run multi-agent + IWF critic (4 systems)")
     p = sub.add_parser("rescore"); p.add_argument("chunks"); p.add_argument("--runs", nargs="+", required=True); p.add_argument("--out", required=True)
     p = sub.add_parser("ablation"); p.add_argument("chunks"); p.add_argument("--n", type=int, default=30); p.add_argument("--out", required=True)
     p = sub.add_parser("pairwise"); p.add_argument("chunks"); p.add_argument("--runs", nargs="+", required=True); p.add_argument("--out", required=True)

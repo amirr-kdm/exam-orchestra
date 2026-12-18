@@ -1,0 +1,47 @@
+# Same as default.yaml, but the evaluator is Gemma (used with `rescore` to measure evaluator agreement).
+# Which LLM server to talk to. Ollama exposes an OpenAI-compatible API at /v1.
+# Default = SSH tunnel from the laptop: ssh -N -L 11435:127.0.0.1:11434 <server>
+# (on the server itself use http://127.0.0.1:11434/v1)
+llm:
+  base_url: "http://127.0.0.1:11435/v1"
+  api_key: "ollama"          # Ollama ignores the key, but the client needs one
+  # One model per agent role. On a 24 GB GPU we use the same model for all
+  # roles (only one large model fits in memory); roles differ by prompt and temperature.
+  models:
+    planner: "gemma4:26b"
+    generator: "gemma4:26b"
+    judge: "gemma4:26b"
+    reviser: "gemma4:26b"
+    pairwise: "gemma4:26b"   # evaluation only: "which of two questions is better?"
+    evaluator: "gemma4:26b"   # SECOND evaluator (same family as the generator: a check of evaluator agreement only)
+  temperature:
+    planner: 0.2
+    generator: 0.7    # some creativity for diverse questions
+    judge: 0.0        # the judge must be deterministic
+    reviser: 0.3
+    evaluator: 0.0
+    pairwise: 0.0
+  timeout_s: 180            # seconds per request
+  max_retries: 0            # no silent client retries (a stuck request would wait 3x)
+  max_tokens: 2048          # cap per reply (one question is ~400 tokens)
+  structured_output: true   # server forces every reply to match the expected JSON (no broken/copied schemas)
+  reasoning_effort: "none"  # turn off hidden "thinking": it can run for minutes and eat the cap
+
+vision:
+  # Describe picture-only slides with a vision model (GPU server only). false = skip them.
+  enabled: false
+  model: "gemma4:26b"
+
+embeddings:
+  # "bm25": keywords, no model. "dense": embedding model on the server.
+  # "hybrid": both, fused (best on slides: exact terms + paraphrases).
+  backend: "hybrid"
+  model: "embeddinggemma"
+
+pipeline:
+  questions_total: 10       # size of the exam
+  max_revisions: 2          # how many times the judge may send a question back
+  pass_threshold: 4.0       # mean rubric score (1-5) needed to accept a question
+  top_k: 4                  # chunks retrieved per question
+  chunk_chars: 1200
+  max_concurrency: 2        # parallel question workers (one GPU: keep small)

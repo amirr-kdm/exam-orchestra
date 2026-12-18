@@ -57,3 +57,13 @@ def test_pairwise_offline_position_bias_gives_ties(tmp_path):
                       "--out", str(tmp_path / "pw")])
     res = json.loads((tmp_path / "pw" / "pairwise_results.json").read_text())
     assert res["summary"] and all(s["ties"] == s["n"] for s in res["summary"])
+
+
+def test_experiment_with_critic_four_systems(tmp_path):
+    cfg = _setup(tmp_path)
+    with patch.object(cli, "LLM", lambda c: FlawedGenLLM()):
+        cli.main(["--config", str(cfg), "experiment", str(tmp_path / "chunks.json"), "--n", "3",
+                  "--out", str(tmp_path), "--with-critic"])
+    md = (tmp_path / "results.md").read_text()
+    for name in ("multi-agent (ours)", "multi-agent + IWF critic", "single agent + RAG", "single agent, no RAG"):
+        assert name in md
