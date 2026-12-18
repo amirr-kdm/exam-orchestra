@@ -1,0 +1,2307 @@
+{
+ "summary": [
+  {
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "n": 57,
+   "a_wins": 8,
+   "ties": 35,
+   "b_wins": 14,
+   "net": -0.10526315789473684,
+   "ci": [
+    -0.2631578947368421,
+    0.05263157894736842
+   ]
+  },
+  {
+   "a": "exam_multi",
+   "b": "exam_single",
+   "n": 57,
+   "a_wins": 34,
+   "ties": 21,
+   "b_wins": 2,
+   "net": 0.5614035087719298,
+   "ci": [
+    0.42105263157894735,
+    0.7017543859649122
+   ]
+  },
+  {
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "n": 60,
+   "a_wins": 40,
+   "ties": 17,
+   "b_wins": 3,
+   "net": 0.6166666666666667,
+   "ci": [
+    0.4666666666666667,
+    0.75
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "camera parameters (extrinsics vs intrinsics)",
+    "apply",
+    0
+   ],
+   "result": "tie",
+   "a_id": "8db86ce1",
+   "b_id": "a4d77856"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "camera parameters (extrinsics vs intrinsics)",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "5381ae6d",
+   "b_id": "48388d1c"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "camera sensor & light properties",
+    "remember",
+    0
+   ],
+   "result": "b",
+   "a_id": "a0f6ffd3",
+   "b_id": "84d2abd1"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "homogeneous coordinates & conversions",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "d4a74e80",
+   "b_id": "73a70fac"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "homogeneous coordinates & conversions",
+    "apply",
+    0
+   ],
+   "result": "b",
+   "a_id": "00897afc",
+   "b_id": "f2b5446d"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "hyperspectral & reflectivity (albedo)",
+    "understand",
+    0
+   ],
+   "result": "b",
+   "a_id": "71a19a42",
+   "b_id": "2849e76a"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "image formation (demosaicing & rolling shutter)",
+    "apply",
+    0
+   ],
+   "result": "tie",
+   "a_id": "39d34a9e",
+   "b_id": "cb4aaf87"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "image formation (demosaicing & rolling shutter)",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "8b8830da",
+   "b_id": "388b1fcb"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "jacobians & motion control",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "3c2ee139",
+   "b_id": "9e537997"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "jacobians & motion control",
+    "apply",
+    0
+   ],
+   "result": "tie",
+   "a_id": "62b48959",
+   "b_id": "b22f3a0c"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "line equations & intersections in h.c.",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "9b55c54b",
+   "b_id": "f23c7109"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "line equations & intersections in h.c.",
+    "apply",
+    0
+   ],
+   "result": "b",
+   "a_id": "68e38cdf",
+   "b_id": "08a84729"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "map representation & feature extraction",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "77f9a3db",
+   "b_id": "3e3c094e"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "map representation & feature extraction",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "a2b93ad8",
+   "b_id": "ba20571a"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "models of light propagation",
+    "remember",
+    0
+   ],
+   "result": "tie",
+   "a_id": "42f583b0",
+   "b_id": "9721b5be"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "non-linear errors & inversion of mapping",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "f5fbd025",
+   "b_id": "5a1f8cf7"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "optical aberrations (coma & vignetting)",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "2da90026",
+   "b_id": "13ffa792"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "optical aberrations (coma & vignetting)",
+    "remember",
+    0
+   ],
+   "result": "tie",
+   "a_id": "749e9e46",
+   "b_id": "4722021c"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "pinhole camera & aperture",
+    "apply",
+    0
+   ],
+   "result": "tie",
+   "a_id": "f07a0a03",
+   "b_id": "05a452f7"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "pinhole camera & aperture",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "1869c567",
+   "b_id": "6f1708cf"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "projection pipeline & calibration matrix",
+    "analyze",
+    0
+   ],
+   "result": "b",
+   "a_id": "8ac7051d",
+   "b_id": "9475a271"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "projection pipeline & calibration matrix",
+    "apply",
+    0
+   ],
+   "result": "b",
+   "a_id": "a82fb30b",
+   "b_id": "a8727160"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "projective transformations & 2d geometry",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "24db1691",
+   "b_id": "89efbc58"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "projective transformations & 2d geometry",
+    "apply",
+    0
+   ],
+   "result": "b",
+   "a_id": "74bc74ac",
+   "b_id": "81a083da"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "robot navigation & planning",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "26d9b353",
+   "b_id": "75ad2f89"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "robotic kinematics (dh parameters & transforms)",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "732b7bd9",
+   "b_id": "839ae9a8"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "robotic kinematics (dh parameters & transforms)",
+    "apply",
+    0
+   ],
+   "result": "b",
+   "a_id": "8e2bcc63",
+   "b_id": "5f8fdc93"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "sensors (laser range/tof)",
+    "remember",
+    0
+   ],
+   "result": "tie",
+   "a_id": "f6317559",
+   "b_id": "4ef4aa18"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "vanishing points & infinity in projective geometry",
+    "analyze",
+    0
+   ],
+   "result": "b",
+   "a_id": "6741beeb",
+   "b_id": "32b7684a"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "vanishing points & infinity in projective geometry",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "4e75f0bb",
+   "b_id": "7fd0d987"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "camera parameters (extrinsics vs intrinsics)",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "8db86ce1",
+   "b_id": "880c71d5"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "camera parameters (extrinsics vs intrinsics)",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "5381ae6d",
+   "b_id": "9576045b"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "camera sensor & light properties",
+    "remember",
+    0
+   ],
+   "result": "tie",
+   "a_id": "a0f6ffd3",
+   "b_id": "8755e9c3"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "homogeneous coordinates & conversions",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "d4a74e80",
+   "b_id": "24823389"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "homogeneous coordinates & conversions",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "00897afc",
+   "b_id": "900db171"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "hyperspectral & reflectivity (albedo)",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "71a19a42",
+   "b_id": "33a44d1d"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "image formation (demosaicing & rolling shutter)",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "39d34a9e",
+   "b_id": "9bc9331f"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "image formation (demosaicing & rolling shutter)",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "8b8830da",
+   "b_id": "874c02a0"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "jacobians & motion control",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "3c2ee139",
+   "b_id": "52836d52"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "jacobians & motion control",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "62b48959",
+   "b_id": "a5d954fc"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "line equations & intersections in h.c.",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "9b55c54b",
+   "b_id": "d699b686"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "line equations & intersections in h.c.",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "68e38cdf",
+   "b_id": "8edb99fa"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "map representation & feature extraction",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "77f9a3db",
+   "b_id": "f694b7f2"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "map representation & feature extraction",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "a2b93ad8",
+   "b_id": "94f752be"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "models of light propagation",
+    "remember",
+    0
+   ],
+   "result": "tie",
+   "a_id": "42f583b0",
+   "b_id": "292f6903"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "non-linear errors & inversion of mapping",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "f5fbd025",
+   "b_id": "e9f16cc8"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "optical aberrations (coma & vignetting)",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "2da90026",
+   "b_id": "da8ea139"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "optical aberrations (coma & vignetting)",
+    "remember",
+    0
+   ],
+   "result": "tie",
+   "a_id": "749e9e46",
+   "b_id": "12825edc"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "pinhole camera & aperture",
+    "apply",
+    0
+   ],
+   "result": "tie",
+   "a_id": "f07a0a03",
+   "b_id": "5e3c8be9"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "pinhole camera & aperture",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "1869c567",
+   "b_id": "272d13aa"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "projection pipeline & calibration matrix",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "8ac7051d",
+   "b_id": "cbc625b5"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "projection pipeline & calibration matrix",
+    "apply",
+    0
+   ],
+   "result": "tie",
+   "a_id": "a82fb30b",
+   "b_id": "9626427a"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "projective transformations & 2d geometry",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "24db1691",
+   "b_id": "e5bf56ab"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "projective transformations & 2d geometry",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "74bc74ac",
+   "b_id": "395a0a02"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "robot navigation & planning",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "26d9b353",
+   "b_id": "7eca2713"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "robotic kinematics (dh parameters & transforms)",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "732b7bd9",
+   "b_id": "791faeca"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "robotic kinematics (dh parameters & transforms)",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "8e2bcc63",
+   "b_id": "79b632b7"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "sensors (laser range/tof)",
+    "remember",
+    0
+   ],
+   "result": "a",
+   "a_id": "f6317559",
+   "b_id": "51b195ba"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "vanishing points & infinity in projective geometry",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "6741beeb",
+   "b_id": "809aad85"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "vanishing points & infinity in projective geometry",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "4e75f0bb",
+   "b_id": "baece9c4"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "camera parameters (extrinsics vs intrinsics)",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "a4d77856",
+   "b_id": "880c71d5"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "camera parameters (extrinsics vs intrinsics)",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "48388d1c",
+   "b_id": "9576045b"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "camera sensor & light properties",
+    "remember",
+    0
+   ],
+   "result": "tie",
+   "a_id": "84d2abd1",
+   "b_id": "8755e9c3"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "homogeneous coordinates & conversions",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "73a70fac",
+   "b_id": "24823389"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "homogeneous coordinates & conversions",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "f2b5446d",
+   "b_id": "900db171"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "hyperspectral & reflectivity (albedo)",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "2849e76a",
+   "b_id": "33a44d1d"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "image formation (demosaicing & rolling shutter)",
+    "apply",
+    0
+   ],
+   "result": "tie",
+   "a_id": "cb4aaf87",
+   "b_id": "9bc9331f"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "image formation (demosaicing & rolling shutter)",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "388b1fcb",
+   "b_id": "874c02a0"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "jacobians & motion control",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "9e537997",
+   "b_id": "52836d52"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "jacobians & motion control",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "b22f3a0c",
+   "b_id": "a5d954fc"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "line equations & intersections in h.c.",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "f23c7109",
+   "b_id": "d699b686"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "line equations & intersections in h.c.",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "08a84729",
+   "b_id": "8edb99fa"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "map representation & feature extraction",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "3e3c094e",
+   "b_id": "f694b7f2"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "map representation & feature extraction",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "ba20571a",
+   "b_id": "94f752be"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "models of light propagation",
+    "remember",
+    0
+   ],
+   "result": "tie",
+   "a_id": "9721b5be",
+   "b_id": "292f6903"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "non-linear errors & inversion of mapping",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "5a1f8cf7",
+   "b_id": "e9f16cc8"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "optical aberrations (coma & vignetting)",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "13ffa792",
+   "b_id": "da8ea139"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "optical aberrations (coma & vignetting)",
+    "remember",
+    0
+   ],
+   "result": "a",
+   "a_id": "4722021c",
+   "b_id": "12825edc"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "pinhole camera & aperture",
+    "apply",
+    0
+   ],
+   "result": "tie",
+   "a_id": "05a452f7",
+   "b_id": "5e3c8be9"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "pinhole camera & aperture",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "6f1708cf",
+   "b_id": "272d13aa"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "projection pipeline & calibration matrix",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "9475a271",
+   "b_id": "cbc625b5"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "projection pipeline & calibration matrix",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "a8727160",
+   "b_id": "9626427a"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "projective transformations & 2d geometry",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "89efbc58",
+   "b_id": "e5bf56ab"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "projective transformations & 2d geometry",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "81a083da",
+   "b_id": "395a0a02"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "robot navigation & planning",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "75ad2f89",
+   "b_id": "7eca2713"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "robotic kinematics (dh parameters & transforms)",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "839ae9a8",
+   "b_id": "791faeca"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "robotic kinematics (dh parameters & transforms)",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "5f8fdc93",
+   "b_id": "79b632b7"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "sensors (laser range/tof)",
+    "remember",
+    0
+   ],
+   "result": "a",
+   "a_id": "4ef4aa18",
+   "b_id": "51b195ba"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "vanishing points & infinity in projective geometry",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "32b7684a",
+   "b_id": "809aad85"
+  },
+  {
+   "run": "exp30",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "vanishing points & infinity in projective geometry",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "7fd0d987",
+   "b_id": "baece9c4"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "2d/3d transformations and line equations",
+    "analyze",
+    0
+   ],
+   "result": "b",
+   "a_id": "6e1eee79",
+   "b_id": "55516674"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "camera calibration and dlt",
+    "analyze",
+    0
+   ],
+   "result": "b",
+   "a_id": "dfcfb855",
+   "b_id": "10d45f90"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "camera calibration and dlt",
+    "apply",
+    0
+   ],
+   "result": "tie",
+   "a_id": "0ff0bd6f",
+   "b_id": "ef320775"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "camera intrinsic and extrinsic parameters",
+    "understand",
+    0
+   ],
+   "result": "b",
+   "a_id": "7e07b08a",
+   "b_id": "86a00685"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "camera optics and light propagation",
+    "remember",
+    0
+   ],
+   "result": "tie",
+   "a_id": "5ee5a959",
+   "b_id": "78827bab"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "camera optics and light propagation",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "a6c3bd78",
+   "b_id": "8296a914"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "homogeneous coordinates and conversions",
+    "apply",
+    0
+   ],
+   "result": "tie",
+   "a_id": "71fbe4b5",
+   "b_id": "2224feda"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "homogeneous coordinates and conversions",
+    "remember",
+    0
+   ],
+   "result": "a",
+   "a_id": "488e9759",
+   "b_id": "d14e13ff"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "homogeneous transformations in robotics",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "5b9fc00a",
+   "b_id": "efdb0c0b"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "homogeneous transformations in robotics",
+    "apply",
+    0
+   ],
+   "result": "tie",
+   "a_id": "3f35e8f4",
+   "b_id": "48ff7ba0"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "jacobian matrices and robot motion",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "5763ff55",
+   "b_id": "9ae01d30"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "jacobian matrices and robot motion",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "b6ec8759",
+   "b_id": "513af453"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "lens aberrations and artifacts",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "f55634ef",
+   "b_id": "77732dea"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "lens aberrations and artifacts",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "ef6b09db",
+   "b_id": "d87ce102"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "map representation and feature extraction",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "4aaf2cd4",
+   "b_id": "47d5856e"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "map representation and feature extraction",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "869c564c",
+   "b_id": "250b53eb"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "pinhole camera model and projection mapping",
+    "apply",
+    0
+   ],
+   "result": "b",
+   "a_id": "0073fa34",
+   "b_id": "912ff81f"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "pinhole camera model and projection mapping",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "3f886254",
+   "b_id": "1f6436bc"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "projective geometry and vanishing points",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "4ac9f21a",
+   "b_id": "7fff0f9a"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "projective geometry and vanishing points",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "33b0cd09",
+   "b_id": "7b927588"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "robot navigation and path planning",
+    "apply",
+    0
+   ],
+   "result": "tie",
+   "a_id": "bff80fd6",
+   "b_id": "f45aadb8"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "robot navigation and path planning",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "d555ea34",
+   "b_id": "b9b902f5"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "robotic kinematics and dh parameters",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "b24dea5c",
+   "b_id": "8bb012ba"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "robotic kinematics and dh parameters",
+    "remember",
+    0
+   ],
+   "result": "tie",
+   "a_id": "e619027d",
+   "b_id": "3bf377d9"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "sensor characteristics and demosaicing",
+    "apply",
+    0
+   ],
+   "result": "b",
+   "a_id": "ad2c5598",
+   "b_id": "0b2757ea"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "sensor technologies (laser/lidar)",
+    "remember",
+    0
+   ],
+   "result": "tie",
+   "a_id": "80b153dc",
+   "b_id": "c2f9b2e1"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single_rag",
+   "slot": [
+    "sensor technologies (laser/lidar)",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "767eaae7",
+   "b_id": "44e6f21e"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "2d/3d transformations and line equations",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "6e1eee79",
+   "b_id": "35a9ddd0"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "camera calibration and dlt",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "dfcfb855",
+   "b_id": "d3ddade1"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "camera calibration and dlt",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "0ff0bd6f",
+   "b_id": "6c7a8059"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "camera intrinsic and extrinsic parameters",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "7e07b08a",
+   "b_id": "b4851e4f"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "camera optics and light propagation",
+    "remember",
+    0
+   ],
+   "result": "tie",
+   "a_id": "5ee5a959",
+   "b_id": "764ba48d"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "camera optics and light propagation",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "a6c3bd78",
+   "b_id": "784ec8ca"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "homogeneous coordinates and conversions",
+    "apply",
+    0
+   ],
+   "result": "tie",
+   "a_id": "71fbe4b5",
+   "b_id": "4d78054e"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "homogeneous coordinates and conversions",
+    "remember",
+    0
+   ],
+   "result": "b",
+   "a_id": "488e9759",
+   "b_id": "dad18a48"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "homogeneous transformations in robotics",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "5b9fc00a",
+   "b_id": "571b9b32"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "homogeneous transformations in robotics",
+    "apply",
+    0
+   ],
+   "result": "b",
+   "a_id": "3f35e8f4",
+   "b_id": "1cdda0cb"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "jacobian matrices and robot motion",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "5763ff55",
+   "b_id": "bc46e0d7"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "jacobian matrices and robot motion",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "b6ec8759",
+   "b_id": "a5b7803e"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "lens aberrations and artifacts",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "f55634ef",
+   "b_id": "a21d5f66"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "lens aberrations and artifacts",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "ef6b09db",
+   "b_id": "8a968939"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "map representation and feature extraction",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "4aaf2cd4",
+   "b_id": "56977c02"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "map representation and feature extraction",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "869c564c",
+   "b_id": "23eefdeb"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "pinhole camera model and projection mapping",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "0073fa34",
+   "b_id": "64249bae"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "pinhole camera model and projection mapping",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "3f886254",
+   "b_id": "936160a8"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "projective geometry and vanishing points",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "4ac9f21a",
+   "b_id": "7f621f6d"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "projective geometry and vanishing points",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "33b0cd09",
+   "b_id": "99070707"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "robot navigation and path planning",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "bff80fd6",
+   "b_id": "6f832401"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "robot navigation and path planning",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "d555ea34",
+   "b_id": "9aa1093b"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "robotic kinematics and dh parameters",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "b24dea5c",
+   "b_id": "24bd9252"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "robotic kinematics and dh parameters",
+    "remember",
+    0
+   ],
+   "result": "a",
+   "a_id": "e619027d",
+   "b_id": "9e7fc27d"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "sensor characteristics and demosaicing",
+    "apply",
+    0
+   ],
+   "result": "tie",
+   "a_id": "ad2c5598",
+   "b_id": "09203c90"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "sensor technologies (laser/lidar)",
+    "remember",
+    0
+   ],
+   "result": "a",
+   "a_id": "80b153dc",
+   "b_id": "bf762baa"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_multi",
+   "b": "exam_single",
+   "slot": [
+    "sensor technologies (laser/lidar)",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "767eaae7",
+   "b_id": "e4293d30"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "2d/3d transformations and line equations",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "55516674",
+   "b_id": "35a9ddd0"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "2d/3d transformations and line equations",
+    "apply",
+    0
+   ],
+   "result": "tie",
+   "a_id": "da5f915b",
+   "b_id": "ea4731b1"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "camera calibration and dlt",
+    "analyze",
+    0
+   ],
+   "result": "tie",
+   "a_id": "10d45f90",
+   "b_id": "d3ddade1"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "camera calibration and dlt",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "ef320775",
+   "b_id": "6c7a8059"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "camera intrinsic and extrinsic parameters",
+    "remember",
+    0
+   ],
+   "result": "a",
+   "a_id": "2a9c4e12",
+   "b_id": "1243a5ac"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "camera intrinsic and extrinsic parameters",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "86a00685",
+   "b_id": "b4851e4f"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "camera optics and light propagation",
+    "remember",
+    0
+   ],
+   "result": "tie",
+   "a_id": "78827bab",
+   "b_id": "764ba48d"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "camera optics and light propagation",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "8296a914",
+   "b_id": "784ec8ca"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "homogeneous coordinates and conversions",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "2224feda",
+   "b_id": "4d78054e"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "homogeneous coordinates and conversions",
+    "remember",
+    0
+   ],
+   "result": "b",
+   "a_id": "d14e13ff",
+   "b_id": "dad18a48"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "homogeneous transformations in robotics",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "efdb0c0b",
+   "b_id": "571b9b32"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "homogeneous transformations in robotics",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "48ff7ba0",
+   "b_id": "1cdda0cb"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "jacobian matrices and robot motion",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "9ae01d30",
+   "b_id": "bc46e0d7"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "jacobian matrices and robot motion",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "513af453",
+   "b_id": "a5b7803e"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "lens aberrations and artifacts",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "77732dea",
+   "b_id": "a21d5f66"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "lens aberrations and artifacts",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "d87ce102",
+   "b_id": "8a968939"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "map representation and feature extraction",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "47d5856e",
+   "b_id": "56977c02"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "map representation and feature extraction",
+    "understand",
+    0
+   ],
+   "result": "tie",
+   "a_id": "250b53eb",
+   "b_id": "23eefdeb"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "pinhole camera model and projection mapping",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "912ff81f",
+   "b_id": "64249bae"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "pinhole camera model and projection mapping",
+    "understand",
+    0
+   ],
+   "result": "b",
+   "a_id": "1f6436bc",
+   "b_id": "936160a8"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "projective geometry and vanishing points",
+    "analyze",
+    0
+   ],
+   "result": "a",
+   "a_id": "7fff0f9a",
+   "b_id": "7f621f6d"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "projective geometry and vanishing points",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "7b927588",
+   "b_id": "99070707"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "robot navigation and path planning",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "f45aadb8",
+   "b_id": "6f832401"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "robot navigation and path planning",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "b9b902f5",
+   "b_id": "9aa1093b"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "robotic kinematics and dh parameters",
+    "apply",
+    0
+   ],
+   "result": "b",
+   "a_id": "8bb012ba",
+   "b_id": "24bd9252"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "robotic kinematics and dh parameters",
+    "remember",
+    0
+   ],
+   "result": "a",
+   "a_id": "3bf377d9",
+   "b_id": "9e7fc27d"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "sensor characteristics and demosaicing",
+    "apply",
+    0
+   ],
+   "result": "a",
+   "a_id": "0b2757ea",
+   "b_id": "09203c90"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "sensor characteristics and demosaicing",
+    "remember",
+    0
+   ],
+   "result": "a",
+   "a_id": "fe422a66",
+   "b_id": "1095c691"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "sensor technologies (laser/lidar)",
+    "remember",
+    0
+   ],
+   "result": "a",
+   "a_id": "c2f9b2e1",
+   "b_id": "bf762baa"
+  },
+  {
+   "run": "exp30c",
+   "a": "exam_single_rag",
+   "b": "exam_single",
+   "slot": [
+    "sensor technologies (laser/lidar)",
+    "understand",
+    0
+   ],
+   "result": "a",
+   "a_id": "44e6f21e",
+   "b_id": "e4293d30"
+  }
+ ]
+}

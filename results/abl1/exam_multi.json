@@ -1,0 +1,561 @@
+[
+ {
+  "id": "327250bf",
+  "topic": "Camera Sensor & Light Physics",
+  "bloom": "remember",
+  "stem": "In the context of how a camera sensor operates, which of the following best describes the relationship between light intensity and photons?",
+  "options": [
+   "Intensity is proportional to the number of photons reaching the sensor pixel",
+   "Each photon is converted into multiple electric charges by the sensor element",
+   "The energy of a photon is determined by the aperture size",
+   "Intensity is determined solely by the amount of light reflected from the scene"
+  ],
+  "answer_index": 0,
+  "explanation": "The correct answer is that intensity is proportional to the number of photons reaching the sensor pixel (1- Camera Basics and Light Propagation , p.71). The other options are incorrect because: each sensor element turns photons into electric charge, not multiple charges per photon (1- Camera Basics and Light Propagation , p.71); the energy of a photon is determined by the Planck constant and frequency/wavelength, not aperture size (1- Camera Basics and Light Propagation , p.70); and while reflected light is an external factor for intensity, camera-side factors like exposure time and aperture also determine intensity (1- Camera Basics and Light Propagation , p.72).",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #19"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "d0cb10a6",
+  "topic": "Image Formation & Artifacts",
+  "bloom": "understand",
+  "stem": "When performing demosaicing to obtain RGB values for all pixels in an image, where are errors most likely to manifest?",
+  "options": [
+   "around edges",
+   "in uniform areas of constant color",
+   "only in the black and white luminance channel",
+   "at the center of the sensor"
+  ],
+  "answer_index": 0,
+  "explanation": "Demosaicing is the process of interpolating missing color values to obtain RGB values for all pixels. This interpolation process inherently leads to errors, which typically occur around edges (1- Camera Basics and Light Propagation , p.16).",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #4"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "0f656d7b",
+  "topic": "Light Propagation Models",
+  "bloom": "remember",
+  "stem": "Which of the following is one of the three physical models used to describe light propagation?",
+  "options": [
+   "Wave optics based on Maxwell’s equations",
+   "Refractive index-based ray modeling",
+   "Pinhole camera approximation",
+   "Photon energy quantization"
+  ],
+  "answer_index": 0,
+  "explanation": "The provided text explicitly states that there are three models to describe light propagation in physics: Geometric or ray optics, Wave optics based on Maxwell’s equations, and Particle/quantum optics based on the wave–particle duality (1- Camera Basics and Light Propagation , p.27). The other options refer to specific concepts like the pinhole model (1- Camera Basics and Light Propagation , p.40), photon energy (1- Camera Basics and Light Propagation , p.70), or refractive index (1- Camera Basics and Light Propagation , p.64), but they are not the names of the three fundamental light propagation models.",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #9"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "7702d20b",
+  "topic": "Pinhole Camera Model & Aperture",
+  "bloom": "understand",
+  "stem": "In a lens-based camera system, how does the position of a light beam relative to the center of the lens affect the accuracy of the pinhole camera model approximation?",
+  "options": [
+   "The error increases as the beam passes further away from the center of the lens.",
+   "The error decreases as the beam passes further away from the center of the lens.",
+   "The error remains constant regardless of where the beam passes through the lens.",
+   "The error depends only on the focal length and not the beam's path through the lens."
+  ],
+  "answer_index": 0,
+  "explanation": "The lens is considered an approximation of the pinhole model, and specifically, the further away a beam passes from the center of the lens, the larger the error in this approximation (1- Camera Basics and Light Propagation , p.39).",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #12"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "f919c77f",
+  "topic": "Pinhole Camera Model & Aperture",
+  "bloom": "apply",
+  "stem": "A photographer decides to change the aperture setting on their lens from f/4.0 to f/11. According to the principles of aperture and light propagation, which of the following describes the most likely outcome for the image?",
+  "options": [
+   "The physical diameter of the opening will increase, resulting in much more light reaching the sensor.",
+   "The image will become sharper because a smaller aperture reduces the error caused by rays passing far from the lens center.",
+   "The exposure time required will decrease because the f/11 setting allows more light to pass through the lens.",
+   "The camera will transition from an approximation of a pinhole model back to a true camera obscura."
+  ],
+  "answer_index": 1,
+  "explanation": "Increasing the f-stop value from f/4.0 to f/11 means the aperture diameter decreases (the aperture is the 'pinhole size') (1- Camera Basics and Light Propagation , p.43). Using a smaller aperture helps limit the error in the lens approximation, as rays passing further from the center of the lens create larger errors (1- Camera Basics and Light Propagation , p.39). Therefore, a smaller opening (f/11) is more likely to produce a sharper image by reducing this error. The other options are incorrect because: increasing the f-number decreases the diameter (1- Camera Basics and Light Propagation , p.43); a smaller aperture results in less light, meaning exposure time must increase, not decrease (1- Camera Basics and Light Propagation , p.44); and the lens is always an approximation of the pinhole model regardless of the aperture size (1- Camera Basics and Light Propagation , p.39).",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #12",
+   "1- Camera Basics and Light Propagation #13"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "8023c3f4",
+  "topic": "Optical Aberrations & Vignetting",
+  "bloom": "remember",
+  "stem": "Which of the following best describes the phenomenon known as vignetting?",
+  "options": [
+   "The brightness of an image decreases towards its edges",
+   "A different focus point occurs in the vertical and horizontal directions",
+   "Light at different wavelengths are projected to different points",
+   "Straight lines in a scene appear curved in the resulting image"
+  ],
+  "answer_index": 0,
+  "explanation": "Vignetting is defined as the phenomenon where the brightness of the image falls off towards the edge of the image (1- Camera Basics and Light Propagation , p.60). Other options describe different aberrations: different focus points in vertical/horizontal directions describes astigmatism (1- Camera Basics and Light Propagation , p.58); light at different wavelengths being projected to different points describes chromatic aberration (1- Camera Basics and Light Propagation , p.57); and the deviation of straight lines from rectilinear projection describes distortion (1- Camera Basics and Light Propagation , p.55).",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #15",
+   "1- Camera Basics and Light Propagation #16"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "ab42097a",
+  "topic": "Optical Aberrations & Vignetting",
+  "bloom": "analyze",
+  "stem": "If an imaging system experiences a phenomenon where light rays striking the lens at an angle to the optical axis result in a combination of both astigmatism and spherical aberration, which aberration is being observed?",
+  "options": [
+   "Comatic aberration",
+   "Chromatic aberration",
+   "Distortion",
+   "Vignetting"
+  ],
+  "answer_index": 0,
+  "explanation": "Comatic aberration (or coma) is specifically defined as the combination of spherical aberration and astigmatism when incoming rays strike the lens at an angle to the optical axis (1- Camera Basics and Light Propagation , p.59). Chromatic aberration relates to wavelength-dependent refraction (1- Camera Basics and Light Propagation , p.57), distortion refers to deviations from rectilinear projection (1- Camera Basics and Light Propagation , p.55), and vignetting describes the falloff of brightness towards the image edges (1- Camera Basics and Light Propagation , p.60).",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #15",
+   "1- Camera Basics and Light Propagation #16"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "92e07536",
+  "topic": "Spectral Properties & Reflectivity",
+  "bloom": "remember",
+  "stem": "In the context of albedo, what does an albedo value of 1 represent?",
+  "options": [
+   "The material acts as a black body",
+   "The material reflects all radiation",
+   "The material absorbs all radiation",
+   "The material reflects no radiation"
+  ],
+  "answer_index": 1,
+  "explanation": "An albedo value of 1 signifies that the material reflects all radiation (1- Camera Basics and Light Propagation , p.76), whereas a value of 0 represents a black body which does not reflect radiation (1- Camera Basics and Light Propagation , p.76).",
+  "evidence_chunk_ids": [
+   "1- Camera Basics and Light Propagation #20"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "9d02abf4",
+  "topic": "Homogeneous Coordinates & Conversion",
+  "bloom": "understand",
+  "stem": "How are homogeneous coordinates used to represent an $n$-dimensional Euclidean point?",
+  "options": [
+   "By using a vector with $n-1$ dimensions",
+   "By using an $n+1$ dimensional vector",
+   "By using a vector where all elements must be set to 1",
+   "By using a vector that only contains the origin offset"
+  ],
+  "answer_index": 1,
+  "explanation": "Homogeneous coordinates (H.C.) use an $n+1$ dimensional vector to represent an $n$-dimensional Euclidean point (2- Homogeneous Coordinates, p.14).",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#3"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "2889e112",
+  "topic": "Homogeneous Coordinates & Conversion",
+  "bloom": "apply",
+  "stem": "Given a point in 3D homogeneous coordinates represented by the vector $\\mathbf{X} = [12, -6, 4, 2]^T$, what is its corresponding representation in Euclidean 3D space?",
+  "options": [
+   "[12, -6, 4]",
+   "[6, -3, 2]",
+   "[6, -3, 2, 1]",
+   "[12, -6, 4, 1]"
+  ],
+  "answer_index": 1,
+  "explanation": "To convert from 3D homogeneous coordinates $[U, V, W, T]^T$ to Euclidean coordinates, one must first normalize the vector by dividing the components $U, V,$ and $W$ by the fourth component $T$, which results in a 3-element vector $[U/T, V/T, W/T]^T$ (2- Homogeneous Coordinates, p.20). In this case, dividing each of the first three components by 2 gives: $12/2 = 6$, $-6/2 = -3$, and $4/2 = 2$. Thus, the Euclidean vector is $[6, -3, 2]^T$ (2- Homogeneous Coordinates, p.20).",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#4"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "90bacda0",
+  "topic": "Projective Geometry & Vanishing Points",
+  "bloom": "analyze",
+  "stem": "In a pinhole camera model using perspective projection, what can be inferred about how the properties of parallel lines in 3D space are transformed during the mapping process?",
+  "options": [
+   "Parallel lines remain parallel in the projected image because the transformation is line-preserving.",
+   "The angles between sets of parallel lines are preserved, even if their lengths change.",
+   "Lines that are parallel in 3D space may no longer appear parallel and instead intersect at a specific vanishing point.",
+   "Each set of parallel lines will map to multiple distinct points at infinity depending on their distance from the camera."
+  ],
+  "answer_index": 2,
+  "explanation": "In perspective projection (such as a pinhole camera), while straight lines are mapped to straight lines (line-preserving), parallel lines may not remain parallel and can instead intersect at a vanishing point, which represents their 'point at infinity' (2- Homogeneous Coordinates, p.6; 2- Homogeneous Coordinates, p.7; 2- Homogeneous Coordinates, p.9). The other options are incorrect because: the transformation is not length-preserving or angle-preserving (2- Homogeneous Coordinates, p.6); and every direction has exactly one vanishing point, rather than multiple points for a single set of parallel lines (2- Homogeneous Coordinates, p.9).",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#1",
+   "2- Homogeneous Coordinates#2"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "7716afa5",
+  "topic": "Projective Geometry & Vanishing Points",
+  "bloom": "apply",
+  "stem": "In a perspective projection through a pinhole camera, what happens to a set of lines that are parallel in the 3D scene?",
+  "options": [
+   "They remain parallel in the projected image.",
+   "They converge at a single vanishing point.",
+   "they maintain their original angle relative to each other.",
+   "They are mapped to straight lines that never intersect."
+  ],
+  "answer_index": 1,
+  "explanation": "In a perspective projection (such as that of a pinhole camera), parallel lines are no longer parallel in the projected image; instead, all mapped parallel lines intersect at a specific vanishing point, which represents their 'point at infinity' (2- Homogeneous Coordinates, p.7, p.8, p.9). While straight lines stay straight (line-preserving property), their parallelism is not preserved (2- Homogeneous Coordinates, p.6, p.7).",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#1",
+   "2- Homogeneous Coordinates#2"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "3f213a0d",
+  "topic": "2D/3D Transformations & Line Equations",
+  "bloom": "apply",
+  "stem": "A robotics engineer is modeling a transformation that includes rotation, translation, and scaling for a 3D object. How many total parameters are required to fully define this similarity transformation?",
+  "options": [
+   "6 parameters",
+   "7 parameters",
+   "12 parameters",
+   "15 parameters"
+  ],
+  "answer_index": 1,
+  "explanation": "A similarity transformation in 3D is defined by 7 parameters, which consist of 3 for translation, 3 for rotation, and 1 for scale (2- Homogeneous Coordinates, p.30). A 6-parameter transformation describes a rigid body transformation (2- Homogeneous Coordinates, p.29), a 12-parameter transformation describes an affine transformation (2- Homogeneous Coordinates, p.30), and a 15-parameter transformation describes a general projective transformation (2- Homogeneous Coordinates, p.31).",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#7"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "fe92a883",
+  "topic": "2D/3D Transformations & Line Equations",
+  "bloom": "analyze",
+  "stem": "When analyzing the relationship between different types of transformations in 3D space, which statement correctly describes how the addition of specific parameters changes the geometric properties of the mapping?",
+  "options": [
+   "Adding 3 parameters to a similarity transformation results in an affine transformation where parallel lines are no longer preserved.",
+   "Adding 3 parameters to an affine transformation creates a projective transformation that allows parallel lines to intersect at vanishing points.",
+   "Adding 1 parameter to a rigid-body transformation creates a similarity transformation that maintains the property of angle preservation.",
+   "Adding 3 parameters to a rotation matrix results in a translation-only mapping that preserves all geometric properties."
+  ],
+  "answer_index": 1,
+  "explanation": "An affine transformation has 12 parameters (3 translation, 3 rotation, 3 scale, and 3 shear) and maintains the property that parallel lines remain parallel (2- Homogeneous Coordinates, p.30). A projective transformation adds 3 additional parameters to the affine model, totaling 15 parameters, and these specific parameters are the reason why parallel lines may no longer stay parallel, instead intersecting at vanishing points (2- Homogeneous Coordinates, p.31). The other options are incorrect because: adding 3 parameters to a similarity transformation (7 params) results in an affine transformation (12 params), but affine transformations *do* preserve parallel lines (2- Homogeneous Coordinates, p.30); adding 1 parameter to a rigid-body transformation (6 params) creates a similarity transformation (7 params) which is angle-preserving, but the question asks about the change in properties relative to the provided hierarchy; and adding parameters to a rotation matrix does not result in a translation-only mapping.",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#7"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "2bb3781e",
+  "topic": "Points and Lines at Infinity",
+  "bloom": "understand",
+  "stem": "In the context of projective geometry and homogeneous coordinates, which of the following best describes the relationship between parallel lines and points at infinity?",
+  "options": [
+   "Parallel lines remain equidistant and never intersect in the homogeneous coordinate system.",
+   "All parallel lines meet at a single point at infinity.",
+   "Each pair of parallel lines intersects at a unique finite vanishing point.",
+   "Parallel lines only meet at infinity if they are perpendicular to the horizon line."
+  ],
+  "answer_index": 1,
+  "explanation": "In projective geometry using homogeneous coordinates, all parallel lines are represented as meeting at one point at infinity (2- Homogeneous Coordinates, p.57; 2- Homogeneous Coordinates, p.58). The vanishing point for a set of parallel lines is specifically identified as this 'point at infinity' (2- Homogeneous Coordinates, p.9).",
+  "evidence_chunk_ids": [
+   "2- Homogeneous Coordinates#14",
+   "2- Homogeneous Coordinates#15",
+   "2- Homogeneous Coordinates#2"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "6c96bfbc",
+  "topic": "Camera Parameters: Extrinsics & Intrinsics",
+  "bloom": "remember",
+  "stem": "Which of the following best describes the role of extrinsic parameters in a camera system?",
+  "options": [
+   "They describe the mapping of the scene in front of the camera to the pixels on the sensor.",
+   "They define the transformation between the origin of the world coordinate system and the camera coordinate system.",
+   "They account for the deviation from the linear model during projection.",
+   "They represent the process of projecting points from the camera coordinate system to the sensor."
+  ],
+  "answer_index": 1,
+  "explanation": "Extrinsic parameters describe the pose of the camera in the world, specifically involving the translation between the origin of the world coordinate system and the camera coordinate system (3- Camera Parameters Extrinsics and Intrinsic, p.15) and defining the center of projection/origin of the camera coordinate system (3- Camera Parameters Extrinsics and Intrinsic, p.14). The other options describe intrinsic parameters or modeling deviations: mapping scene to pixels is a function of intrinsic parameters (3- Camera Parameters Extrinsict and Intrinsic, p.10), deviation from the linear model refers to intrinsic properties (3- Camera Parameters Extrinsics and Intrinsic, p.9), and projecting points from camera coordinates to the sensor is part of the intrinsic process (3- Camera Parameters Extrinsics and Intrinsic, p.18).",
+  "evidence_chunk_ids": [
+   "3- Camera Parameters Extrinsics and Intrinsic#3",
+   "3- Camera Parameters Extrinsics and Intrinsic#1"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "677e50c4",
+  "topic": "Camera Parameters: Extrinsics & Intrinsics",
+  "bloom": "understand",
+  "stem": "Which of the following best describes the nature of intrinsic parameters in a camera system?",
+  "options": [
+   "They describe the rotation and translation between the world coordinate system and the camera coordinate system.",
+   "They represent the process of projecting points from the camera coordinate system to the sensor.",
+   "They define the pose and orientation of the camera within the global world frame.",
+   "They are used to transform coordinates from the camera coordinate system back into the world coordinate system."
+  ],
+  "answer_index": 1,
+  "explanation": "Intrinsic parameters describe the mapping of the scene in front of the camera to the pixels on the sensor (3- Camera Parameters Extrinsics and Intrinsic, p.10), specifically involving the process of projecting points from the camera coordinate system to the sensor (3- Camera Parameters Extrinsics and Intrinsic, p.18). Options describing rotation/translation or the pose of the camera in the world refer to extrinsic parameters (3- Camera Parameters Extrinsics and Intrinsic, p.10, p.11).",
+  "evidence_chunk_ids": [
+   "3- Camera Parameters Extrinsics and Intrinsic#1"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "43214308",
+  "topic": "Camera Calibration & DLT",
+  "bloom": "analyze",
+  "stem": "When analyzing the parameters required for an affine camera model using the Direct Linear Transform (DLT), which of the following best describes the distribution of parameters within the homogeneous projection matrix?",
+  "options": [
+   "The matrix contains 11 parameters in total, consisting of 6 extrinsic parameters and 5 intrinsic parameters.",
+   "The matrix contains 11 parameters in total, consisting of 5 intrinsic parameters and 6 extrinsic parameters.",
+   "The matrix contains 9 parameters in total, where 6 are extrinsic and 3 are intrinsic.",
+   "The matrix contains 11 parameters in total, all of which are intrinsic parameters."
+  ],
+  "answer_index": 0,
+  "explanation": "For an affine camera model using the Direct Linear Transform (DLT), the homogeneous projection matrix contains 11 parameters in total. These are divided into 6 extrinsic parameters and 5 intrinsic parameters (3- Camera Parameters Extrinsics and Intrinsic, p.42; 3- Camera Parameters Extrinsics and Intrinsic, p.43). This is also reflected in the parameter count for the affine calibration matrix, which shows 11 parameters as 6 + 5 (3- Camera Parameters Extrinsics and Intrinsic, p.69).",
+  "evidence_chunk_ids": [
+   "3- Camera Parameters Extrinsics and Intrinsic#14",
+   "3- Camera Parameters Extrinsics and Intrinsic#8"
+  ],
+  "revisions": 1
+ },
+ {
+  "id": "11ad0650",
+  "topic": "Camera Calibration & DLT",
+  "bloom": "apply",
+  "stem": "A researcher is modeling an affine camera using the Direct Linear Transform (DLT) and needs to determine the total number of parameters required for the homogeneous projection matrix.",
+  "options": [
+   "6 parameters",
+   "7 parameters",
+   "11 parameters",
+   "9 parameters"
+  ],
+  "answer_index": 2,
+  "explanation": "The homogeneous projection matrix for an affine camera contains a total of 11 parameters. This is composed of 6 extrinsic parameters and 5 intrinsic parameters (3- Camera Parameters Extrinsics and Intrinsic, p.42; 3- Camera Parameters Extrinsics and Intrinsic, p.43). Specifically, the affine calibration matrix $\\text{K}$ contains 5 parameters (3- Camera Parameters Extrinsics and Intrinsic, p.69).",
+  "evidence_chunk_ids": [
+   "3- Camera Parameters Extrinsics and Intrinsic#8",
+   "3- Camera Parameters Extrinsics and Intrinsic#15"
+  ],
+  "revisions": 1
+ },
+ {
+  "id": "b4cc95a4",
+  "topic": "Coordinate Mapping & Inversion",
+  "bloom": "apply",
+  "stem": "If you are performing the inversion of a mapping to reconstruct a point from its sensor coordinates, what is the correct sequence of steps to map from the sensor coordinate system $^a\\textbf{X}$ back to the original world coordinate system $\\textbf{X}$?",
+  "options": [
+   "First, map from the sensor coordinate system to the camera coordinate system ($^s\\textbf{X}$), and then map from the camera coordinate system back to the original object coordinate system ($\\textbf{X}$)",
+   "First, map from the camera coordinate system to the sensor coordinate system, and then map from the sensor coordinate system to the world coordinate system",
+   "First, apply the projection of the affine camera, and then consider non-linear effects",
+   "First, map from the object coordinate system to the camera coordinate to determine the ray, and then back to the sensor system"
+  ],
+  "answer_index": 0,
+  "explanation": "To invert the mapping from the sensor/image system ($^a\\textbf{X}$) back to the world/object system ($\\textbf{X}$), the process must follow two specific steps: first, mapping from coordinate system $a$ to coordinate system $s$ ($^a\\textbf{X} \\rightarrow ^s\\textbf{X}$), and second, mapping from coordinate system $s$ back to the original coordinate system $\\textbf{X}$ ($^s\\textbf{X} \\rightarrow \\textbf{X}$) (3- Camera Parameters Extrinsics and Intrinsic, p.57).",
+  "evidence_chunk_ids": [
+   "3- Camera Parameters Extrinsics and Intrinsic#11"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "b660880e",
+  "topic": "Coordinate Mapping & Inversion",
+  "bloom": "analyze",
+  "stem": "When performing the inversion of the mapping to reconstruct a point from its image coordinates, which of the following best describes the nature and procedure of the process?",
+  "options": [
+   "The inversion is a direct calculation that does not depend on the specific coordinate of the point being transformed.",
+   "The second step involves inverting the projective mapping, which allows for the full reconstruction of the 3D point's exact position.",
+   "The inversion requires an iterative solution because the transformation depends on the coordinates of the point to be transformed.",
+   "The first step of the inversion process is to map from the sensor coordinate system directly back to the original object coordinate system."
+  ],
+  "answer_index": 2,
+  "explanation": "The inversion of the mapping is a complex process where the general nature of the inversion requires an iterative solution because it depends on the coordinate of the point being transformed (3- Camera Parameters Extrins and Intrinsic, p.58). The first step involves mapping from the sensor system to the camera system ($^a\\mathbf{X} \\rightarrow ^s\\mathbf{X}$), not directly back to the object system (3- Camera Parameters Extrins and Intrinsic, p.57). Furthermore, in the second step of the inversion (inverting the projective mapping), we cannot reconstruct the full 3D point, but only the ray passing through that 3D point (3- Camera Parameters Extrins and Intrinsic, p.60).",
+  "evidence_chunk_ids": [
+   "3- Camera Parameters Extrinsics and Intrinsic#12",
+   "3- Camera Parameters Extrinsics and Intrinsic#11"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "fada9630",
+  "topic": "Robotic Kinematics & DH Parameters",
+  "bloom": "understand",
+  "stem": "In the Denavit-Hartenberg parameterization of a robotic manipulator, which parameter is considered a joint parameter that varies when a prismatic joint is used?",
+  "options": [
+   "link twist ($\\alpha_i$)",
+   "joint angle ($\\theta_i$)",
+   "link offset ($d_i$)",
+   "link length ($a_i$)"
+  ],
+  "answer_index": 2,
+  "explanation": "In DH parameterization, the parameters are divided into link parameters (length $a_i$ and twist $\\alpha_i$) and joint parameters (offset $d_i$ and angle $\\theta_i$). For a prismatic joint, the variable parameter is the link offset $d_i$, whereas for a revolute joint, the variable parameter is the joint angle $\\theta_i$.",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#43"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "ded42e97",
+  "topic": "Robotic Kinematics & DH Parameters",
+  "bloom": "apply",
+  "stem": "In a robotic manipulator chain where the fourth joint is a prismatic joint with translation along the $x_2$ axis, which Denavit-Hartenberg parameter is the variable component for this specific joint?",
+  "options": [
+   "the link twist $\\alpha_4$",
+   "the link offset $d_4$",
+   "the link length $a_4$",
+   "the joint angle $\\theta_4$"
+  ],
+  "answer_index": 1,
+  "explanation": "For a prismatic joint, the variable parameter is the link offset $d_i$ (Lecture-Slides (1), p.143). In Example 3, which describes a manipulator with a prismatic joint $q_4$ translating along the $x_2$ axis, the DH parameter table explicitly shows that $d_4 = q_4$, making it the variable component (Lecture-Slides (1), p.169). The other parameters like $\\alpha_4$ and $\\theta_4$ are listed as constants (0) in this specific example (Lecture-Slides (1), p.170).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#43",
+   "Lecture-Slides (1)#52",
+   "Lecture-Slides (1)#53"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "1d43c51d",
+  "topic": "Homogeneous Transformations in Robotics",
+  "bloom": "apply",
+  "stem": "A robotic manipulator consists of three successive links where the transformation from frame 0 to frame 1 is ${}^0T_1$, from frame 1 to frame 2 is ${}^1T_2$, and from frame 2 to frame 3 is ${}^2T_3$. Which expression correctly represents the total transformation from the base (frame 0) to the end-effector (frame 3)?",
+  "options": [
+   "${}^0T_3 = {}^0T_1 \\times {}^1T_2 \\times {}^2T_3$",
+   "${}^0T_3 = {}^3T_2 \\times {}^2T_1 \\times {}^1T_0$",
+   "${}^0T_3 = {}^3T_0 \\times {}^2T_1 \\times {}^1T_2$",
+   "${}^0T_3 = {}^0T_3 \\times {}^1T_2 \\times {}^2T_1$"
+  ],
+  "answer_index": 0,
+  "explanation": "The transformation from the base to the end-effector is found by composing the individual transformations of each link in sequence. According to the composition rule for homogeneous transforms, ${}^0T_3 = {}^0T_1 \\times {}^1T_2 \\times {}^2T_3$ (Lecture-Slides (1), p.137; Lecture-Slides (1), p.138). The other options represent incorrect orders of multiplication or incorrect frame relationships.",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#41"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "4d3495cf",
+  "topic": "Homogeneous Transformations in Robotics",
+  "bloom": "analyze",
+  "stem": "A robotic manipulator consists of a chain of three links where each link's frame is transformed relative to the previous one. If we are given the individual transformation matrices $^0T_1$, $^1T_2$, and $^2T_3$ representing the relationship between successive joints, which mathematical operation correctly determines the end-effector position relative to the base frame ($^0T_3$)?",
+  "options": [
+   "The sum of the individual transformations: $^0T_1 + ^1T_2 + ^2T_3$",
+   "The product of the transformations in sequential order: $^0T_1 \\times ^1T_2 \\times ^2T_3$",
+   "The inverse of the sum of the transformation matrices",
+   "The difference between the first and last transformation matrices"
+  ],
+  "answer_index": 1,
+  "explanation": "To find the transformation from the base frame to the end-effector (frame 3) in a multi-link chain, one must perform the composition of the individual homogeneous transforms. According to the principles of forward kinematics, this is achieved by multiplying the matrices representing each successive link: $^0T_3 = ^0T_1 \\times ^1T_2 \\times ^2T_3$ (Lecture-Slides (1), p.137; Lecture-Slides (1), p.138). Summing or subtracting the matrices does not represent the physical composition of coordinate frame transformations.",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#41"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "df40b036",
+  "topic": "Jacobians & Motion Control",
+  "bloom": "apply",
+  "stem": "A designer is implementing an open-loop motion control strategy for a mobile robot using pre-computed segments of straight lines and circles. Which of the following is a potential drawback of this specific approach?",
+  "options": [
+   "The controller will fail to adapt if the environment undergoes dynamical changes.",
+   "The trajectory computation requires solving complex MIMO state feedback equations.",
+   "The system cannot represent non-holonomic constraints during motion.",
+   "The control law must be recalculated using a matrix K to drive error to zero."
+  ],
+  "answer_index": 0,
+  "explanation": "In open-loop motion control where trajectories are pre-computed (e.g., using straight lines or circles), the primary disadvantage is that the system does not adapt or correct the trajectory if dynamical changes occur in the environment (Lecture-Slides (1), p.463). The other options describe features of feedback control (driving error to zero with matrix K, Lecture-Slides (1), p.464) or general characteristics of mobile robots (non-holonomic systems, Lecture-Slides (1), p.462).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#161",
+   "Lecture-Slides (1)#160"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "fd59c2b0",
+  "topic": "Jacobians & Motion Control",
+  "bloom": "analyze",
+  "stem": "When evaluating different strategies for mobile robot motion control, what is a primary reason why open-loop control using pre-computed trajectories might fail in dynamic environments?",
+  "options": [
+   "It does not possess the ability to adapt or correct the trajectory if dynamical changes occur in the environment",
+   "The pre-computation of smooth segments like clothoids and circles is mathematically impossible for non-holonomic systems",
+   "The controller cannot account for the velocity and acceleration constraints of the robot",
+   "The control law lacks a feedback matrix K to drive the error to zero"
+  ],
+  "answer_index": 0,
+  "explanation": "Open-loop control relies on pre-computed trajectories (such as straight lines or circular segments); however, a significant disadvantage is that it does not adapt or correct the trajectory if dynamical changes in the environment occur (Lecture-Slides (1), p.463). While limitations in velocity/acceleration are also disadvantages of open-loop control (Lecture-Slides (1), p.463), and feedback control specifically uses a matrix K to drive error to zero (Lecture-Slides (1), p.464), the lack of adaptation to environmental changes is the specific reason it fails in dynamic settings.",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#161"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "c3076712",
+  "topic": "Robot Navigation & Planning",
+  "bloom": "understand",
+  "stem": "In the context of motion planning, how does C-space (configuration space) simplify the process of finding a path for a robot?",
+  "options": [
+   "It allows the robot to navigate without needing to know its position through behavior-based methods.",
+   "It reduces the complex problem of moving a robot to the simpler task of finding a path for a single point.",
+   "It eliminates the need to discretize the state space when dealing with high-dimensional robots.",
+   "It enables the use of grid-based discretization even when the dimensionality exceeds 6."
+  ],
+  "answer_index": 1,
+  "explanation": "The concept of C-space is used to reduce motion planning to finding a path for a single point (Lecture-Slides (1), p.324). Behavior-based navigation is an alternative approach that does not necessarily require localization (Lecture-Slides (1), p.662), but it is not how C-space simplifies the problem. Discretizing the state space is still necessary because each position in a continuous space has infinite successors (Lecture-Slides (1), p.301), and grid-based discretization specifically faces impracticality issues when the dimension of the C-space is greater than 6 due to exponential growth (Lecture-Slides (1), p.302).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#112",
+   "Lecture-Slides (1)#231",
+   "Lecture-Slides (1)#105"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "e13bb974",
+  "topic": "Sensors: Laser Range & LiDAR",
+  "bloom": "remember",
+  "stem": "Which of the following best describes a key characteristic of LiDAR (Laser Detection and Ranging) compared to ultrasonic sensors?",
+  "options": [
+   "It utilizes the propagation of acoustic waves for distance measurement.",
+   "It uses electromagnetic waves and typically operates at a medium range.",
+   "It is primarily used for sensing soft surfaces that absorb energy.",
+   "It relies on the speed of sound to calculate the time of flight."
+  ],
+  "answer_index": 1,
+  "explanation": "LiDAR (Light Detection and Ranging) uses electromagnetic waves (specifically laser pulses/phase modulation) and is characterized as having a medium range (Lecture-Slides (1), p.479). In contrast, ultrasonic sensors use the propagation of sound/acoustic waves (Lecture-Slides (1), p.533) and are often used for short-range sensing or can face issues with soft surfaces that absorb sound energy (Lecture-Slides (1), p.538).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#164",
+   "Lecture-Slides (1)#186",
+   "Lecture-Slides (1)#184",
+   "Lecture-Slides (1)#188"
+  ],
+  "revisions": 0
+ },
+ {
+  "id": "7b63db09",
+  "topic": "Map Representation & Topology",
+  "bloom": "understand",
+  "stem": "In a topological decomposition of an environment, what do the nodes and edges specifically represent?",
+  "options": [
+   "The metric distances and orientation between landmarks",
+   "The connectivity between locations and the specific locations themselves",
+   "The occupancy probabilities of a discretized grid",
+   "The geometric lines that define the boundaries of polygons"
+  ],
+  "answer_index": 1,
+  "explanation": "In topological decomposition, nodes represent locations (or entities) and edges represent connectivity (the relationship/connection between those locations) (Lecture-Slides (1), p.694). The other options describe different map representations: metric distances/orientation refer to continuous metric maps (Lecture-Slides (1), p.688); occupancy probabilities refer to occupancy grids (Lecture-Slides (1), p.693); and geometric lines defining polygons refer to exact cell decomposition (Lecture-Slides (1), p.690).",
+  "evidence_chunk_ids": [
+   "Lecture-Slides (1)#240"
+  ],
+  "revisions": 0
+ }
+]

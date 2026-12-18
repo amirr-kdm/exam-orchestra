@@ -1,0 +1,11 @@
+trace: {'accepted': 32, 'rejected': 1, 'error': 0} -> runs/abl2/trace_multi.json
+multi-agent: 29 questions, 74 calls, 488s
+trace: {'accepted': 32, 'rejected': 0, 'error': 0} -> runs/abl2/trace_multi_iwf.json
+multi-agent + IWF critic: 29 questions, 107 calls, 418s
+evaluating with Qwen3.8:27b ...
+{'system': 'multi-agent (ours)', 'requested': 30, 'delivered': 29, 'mean_score': 4.55, 'grounded': 4.83, 'correct_answer': 4.69, 'distractors': 3.79, 'bloom_match': 4.83, 'bloom_mix': 're5 un8 ap9 an7', 'topics': 20, 'pass_rate': 0.9, 'llm_calls': 74, 'tokens': 175894, 'seconds': 488}
+{'system': 'multi-agent + IWF critic', 'requested': 30, 'delivered': 29, 'mean_score': 4.63, 'grounded': 4.93, 'correct_answer': 4.9, 'distractors': 4.0, 'bloom_match': 4.72, 'bloom_mix': 're5 un8 ap9 an7', 'topics': 19, 'pass_rate': 0.93, 'llm_calls': 107, 'tokens': 252047, 'seconds': 418}
+| system | requested | delivered | mean_score | grounded | correct_answer | distractors | bloom_match | bloom_mix | topics | pass_rate | llm_calls | tokens | seconds |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| multi-agent (ours) | 30 | 29 | 4.55 | 4.83 | 4.69 | 3.79 | 4.83 | re5 un8 ap9 an7 | 20 | 0.9 | 74 | 175894 | 488 |
+| multi-agent + IWF critic | 30 | 29 | 4.63 | 4.93 | 4.9 | 4.0 | 4.72 | re5 un8 ap9 an7 | 19 | 0.93 | 107 | 252047 | 418 |

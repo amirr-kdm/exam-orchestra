@@ -1,0 +1,34 @@
+[
+ {
+  "system": "multi-agent (ours)",
+  "requested": 30,
+  "delivered": 30,
+  "mean_score": 4.69,
+  "grounded": 5.0,
+  "correct_answer": 4.93,
+  "distractors": 4.03,
+  "bloom_match": 4.8,
+  "bloom_mix": "re6 un8 ap9 an7",
+  "topics": 19,
+  "pass_rate": 0.97,
+  "llm_calls": 65,
+  "tokens": 150633,
+  "seconds": 249
+ },
+ {
+  "system": "multi-agent + IWF critic",
+  "requested": 30,
+  "delivered": 29,
+  "mean_score": 4.59,
+  "grounded": 5.0,
+  "correct_answer": 4.86,
+  "distractors": 3.76,
+  "bloom_match": 4.69,
+  "bloom_mix": "re6 un8 ap10 an5",
+  "topics": 20,
+  "pass_rate": 0.93,
+  "llm_calls": 113,
+  "tokens": 266526,
+  "seconds": 437
+ }
+]

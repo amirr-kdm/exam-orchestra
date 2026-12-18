@@ -1,0 +1,182 @@
+exp30 exam_multi vs exam_single_rag ('camera parameters (extrinsics vs intrinsics)', 'apply', 0): tie
+exp30 exam_multi vs exam_single_rag ('camera parameters (extrinsics vs intrinsics)', 'understand', 0): a
+exp30 exam_multi vs exam_single_rag ('camera sensor & light properties', 'remember', 0): b
+exp30 exam_multi vs exam_single_rag ('homogeneous coordinates & conversions', 'analyze', 0): tie
+exp30 exam_multi vs exam_single_rag ('homogeneous coordinates & conversions', 'apply', 0): b
+exp30 exam_multi vs exam_single_rag ('hyperspectral & reflectivity (albedo)', 'understand', 0): b
+exp30 exam_multi vs exam_single_rag ('image formation (demosaicing & rolling shutter)', 'apply', 0): tie
+exp30 exam_multi vs exam_single_rag ('image formation (demosaicing & rolling shutter)', 'understand', 0): tie
+exp30 exam_multi vs exam_single_rag ('jacobians & motion control', 'analyze', 0): tie
+exp30 exam_multi vs exam_single_rag ('jacobians & motion control', 'apply', 0): tie
+exp30 exam_multi vs exam_single_rag ('line equations & intersections in h.c.', 'analyze', 0): tie
+exp30 exam_multi vs exam_single_rag ('line equations & intersections in h.c.', 'apply', 0): b
+exp30 exam_multi vs exam_single_rag ('map representation & feature extraction', 'analyze', 0): tie
+exp30 exam_multi vs exam_single_rag ('map representation & feature extraction', 'understand', 0): tie
+exp30 exam_multi vs exam_single_rag ('models of light propagation', 'remember', 0): tie
+exp30 exam_multi vs exam_single_rag ('non-linear errors & inversion of mapping', 'analyze', 0): tie
+exp30 exam_multi vs exam_single_rag ('optical aberrations (coma & vignetting)', 'analyze', 0): tie
+exp30 exam_multi vs exam_single_rag ('optical aberrations (coma & vignetting)', 'remember', 0): tie
+exp30 exam_multi vs exam_single_rag ('pinhole camera & aperture', 'apply', 0): tie
+exp30 exam_multi vs exam_single_rag ('pinhole camera & aperture', 'understand', 0): tie
+exp30 exam_multi vs exam_single_rag ('projection pipeline & calibration matrix', 'analyze', 0): b
+exp30 exam_multi vs exam_single_rag ('projection pipeline & calibration matrix', 'apply', 0): b
+exp30 exam_multi vs exam_single_rag ('projective transformations & 2d geometry', 'analyze', 0): a
+exp30 exam_multi vs exam_single_rag ('projective transformations & 2d geometry', 'apply', 0): b
+exp30 exam_multi vs exam_single_rag ('robot navigation & planning', 'understand', 0): tie
+exp30 exam_multi vs exam_single_rag ('robotic kinematics (dh parameters & transforms)', 'analyze', 0): a
+exp30 exam_multi vs exam_single_rag ('robotic kinematics (dh parameters & transforms)', 'apply', 0): b
+exp30 exam_multi vs exam_single_rag ('sensors (laser range/tof)', 'remember', 0): tie
+exp30 exam_multi vs exam_single_rag ('vanishing points & infinity in projective geometry', 'analyze', 0): b
+exp30 exam_multi vs exam_single_rag ('vanishing points & infinity in projective geometry', 'understand', 0): tie
+exp30 exam_multi vs exam_single ('camera parameters (extrinsics vs intrinsics)', 'apply', 0): a
+exp30 exam_multi vs exam_single ('camera parameters (extrinsics vs intrinsics)', 'understand', 0): tie
+exp30 exam_multi vs exam_single ('camera sensor & light properties', 'remember', 0): tie
+exp30 exam_multi vs exam_single ('homogeneous coordinates & conversions', 'analyze', 0): tie
+exp30 exam_multi vs exam_single ('homogeneous coordinates & conversions', 'apply', 0): a
+exp30 exam_multi vs exam_single ('hyperspectral & reflectivity (albedo)', 'understand', 0): a
+exp30 exam_multi vs exam_single ('image formation (demosaicing & rolling shutter)', 'apply', 0): a
+exp30 exam_multi vs exam_single ('image formation (demosaicing & rolling shutter)', 'understand', 0): a
+exp30 exam_multi vs exam_single ('jacobians & motion control', 'analyze', 0): a
+exp30 exam_multi vs exam_single ('jacobians & motion control', 'apply', 0): a
+exp30 exam_multi vs exam_single ('line equations & intersections in h.c.', 'analyze', 0): tie
+exp30 exam_multi vs exam_single ('line equations & intersections in h.c.', 'apply', 0): a
+exp30 exam_multi vs exam_single ('map representation & feature extraction', 'analyze', 0): a
+exp30 exam_multi vs exam_single ('map representation & feature extraction', 'understand', 0): tie
+exp30 exam_multi vs exam_single ('models of light propagation', 'remember', 0): tie
+exp30 exam_multi vs exam_single ('non-linear errors & inversion of mapping', 'analyze', 0): tie
+exp30 exam_multi vs exam_single ('optical aberrations (coma & vignetting)', 'analyze', 0): tie
+exp30 exam_multi vs exam_single ('optical aberrations (coma & vignetting)', 'remember', 0): tie
+exp30 exam_multi vs exam_single ('pinhole camera & aperture', 'apply', 0): tie
+exp30 exam_multi vs exam_single ('pinhole camera & aperture', 'understand', 0): tie
+exp30 exam_multi vs exam_single ('projection pipeline & calibration matrix', 'analyze', 0): a
+exp30 exam_multi vs exam_single ('projection pipeline & calibration matrix', 'apply', 0): tie
+exp30 exam_multi vs exam_single ('projective transformations & 2d geometry', 'analyze', 0): a
+exp30 exam_multi vs exam_single ('projective transformations & 2d geometry', 'apply', 0): a
+exp30 exam_multi vs exam_single ('robot navigation & planning', 'understand', 0): a
+exp30 exam_multi vs exam_single ('robotic kinematics (dh parameters & transforms)', 'analyze', 0): a
+exp30 exam_multi vs exam_single ('robotic kinematics (dh parameters & transforms)', 'apply', 0): a
+exp30 exam_multi vs exam_single ('sensors (laser range/tof)', 'remember', 0): a
+exp30 exam_multi vs exam_single ('vanishing points & infinity in projective geometry', 'analyze', 0): a
+exp30 exam_multi vs exam_single ('vanishing points & infinity in projective geometry', 'understand', 0): a
+exp30 exam_single_rag vs exam_single ('camera parameters (extrinsics vs intrinsics)', 'apply', 0): a
+exp30 exam_single_rag vs exam_single ('camera parameters (extrinsics vs intrinsics)', 'understand', 0): tie
+exp30 exam_single_rag vs exam_single ('camera sensor & light properties', 'remember', 0): tie
+exp30 exam_single_rag vs exam_single ('homogeneous coordinates & conversions', 'analyze', 0): a
+exp30 exam_single_rag vs exam_single ('homogeneous coordinates & conversions', 'apply', 0): a
+exp30 exam_single_rag vs exam_single ('hyperspectral & reflectivity (albedo)', 'understand', 0): a
+exp30 exam_single_rag vs exam_single ('image formation (demosaicing & rolling shutter)', 'apply', 0): tie
+exp30 exam_single_rag vs exam_single ('image formation (demosaicing & rolling shutter)', 'understand', 0): a
+exp30 exam_single_rag vs exam_single ('jacobians & motion control', 'analyze', 0): tie
+exp30 exam_single_rag vs exam_single ('jacobians & motion control', 'apply', 0): a
+exp30 exam_single_rag vs exam_single ('line equations & intersections in h.c.', 'analyze', 0): tie
+exp30 exam_single_rag vs exam_single ('line equations & intersections in h.c.', 'apply', 0): a
+exp30 exam_single_rag vs exam_single ('map representation & feature extraction', 'analyze', 0): a
+exp30 exam_single_rag vs exam_single ('map representation & feature extraction', 'understand', 0): tie
+exp30 exam_single_rag vs exam_single ('models of light propagation', 'remember', 0): tie
+exp30 exam_single_rag vs exam_single ('non-linear errors & inversion of mapping', 'analyze', 0): a
+exp30 exam_single_rag vs exam_single ('optical aberrations (coma & vignetting)', 'analyze', 0): tie
+exp30 exam_single_rag vs exam_single ('optical aberrations (coma & vignetting)', 'remember', 0): a
+exp30 exam_single_rag vs exam_single ('pinhole camera & aperture', 'apply', 0): tie
+exp30 exam_single_rag vs exam_single ('pinhole camera & aperture', 'understand', 0): a
+exp30 exam_single_rag vs exam_single ('projection pipeline & calibration matrix', 'analyze', 0): a
+exp30 exam_single_rag vs exam_single ('projection pipeline & calibration matrix', 'apply', 0): a
+exp30 exam_single_rag vs exam_single ('projective transformations & 2d geometry', 'analyze', 0): tie
+exp30 exam_single_rag vs exam_single ('projective transformations & 2d geometry', 'apply', 0): a
+exp30 exam_single_rag vs exam_single ('robot navigation & planning', 'understand', 0): a
+exp30 exam_single_rag vs exam_single ('robotic kinematics (dh parameters & transforms)', 'analyze', 0): a
+exp30 exam_single_rag vs exam_single ('robotic kinematics (dh parameters & transforms)', 'apply', 0): a
+exp30 exam_single_rag vs exam_single ('sensors (laser range/tof)', 'remember', 0): a
+exp30 exam_single_rag vs exam_single ('vanishing points & infinity in projective geometry', 'analyze', 0): a
+exp30 exam_single_rag vs exam_single ('vanishing points & infinity in projective geometry', 'understand', 0): a
+exp30c exam_multi vs exam_single_rag ('2d/3d transformations and line equations', 'analyze', 0): b
+exp30c exam_multi vs exam_single_rag ('camera calibration and dlt', 'analyze', 0): b
+exp30c exam_multi vs exam_single_rag ('camera calibration and dlt', 'apply', 0): tie
+exp30c exam_multi vs exam_single_rag ('camera intrinsic and extrinsic parameters', 'understand', 0): b
+exp30c exam_multi vs exam_single_rag ('camera optics and light propagation', 'remember', 0): tie
+exp30c exam_multi vs exam_single_rag ('camera optics and light propagation', 'understand', 0): tie
+exp30c exam_multi vs exam_single_rag ('homogeneous coordinates and conversions', 'apply', 0): tie
+exp30c exam_multi vs exam_single_rag ('homogeneous coordinates and conversions', 'remember', 0): a
+exp30c exam_multi vs exam_single_rag ('homogeneous transformations in robotics', 'analyze', 0): tie
+exp30c exam_multi vs exam_single_rag ('homogeneous transformations in robotics', 'apply', 0): tie
+exp30c exam_multi vs exam_single_rag ('jacobian matrices and robot motion', 'analyze', 0): a
+exp30c exam_multi vs exam_single_rag ('jacobian matrices and robot motion', 'understand', 0): tie
+exp30c exam_multi vs exam_single_rag ('lens aberrations and artifacts', 'analyze', 0): tie
+exp30c exam_multi vs exam_single_rag ('lens aberrations and artifacts', 'understand', 0): tie
+exp30c exam_multi vs exam_single_rag ('map representation and feature extraction', 'analyze', 0): tie
+exp30c exam_multi vs exam_single_rag ('map representation and feature extraction', 'understand', 0): tie
+exp30c exam_multi vs exam_single_rag ('pinhole camera model and projection mapping', 'apply', 0): b
+exp30c exam_multi vs exam_single_rag ('pinhole camera model and projection mapping', 'understand', 0): a
+exp30c exam_multi vs exam_single_rag ('projective geometry and vanishing points', 'analyze', 0): tie
+exp30c exam_multi vs exam_single_rag ('projective geometry and vanishing points', 'understand', 0): a
+exp30c exam_multi vs exam_single_rag ('robot navigation and path planning', 'apply', 0): tie
+exp30c exam_multi vs exam_single_rag ('robot navigation and path planning', 'understand', 0): tie
+exp30c exam_multi vs exam_single_rag ('robotic kinematics and dh parameters', 'apply', 0): a
+exp30c exam_multi vs exam_single_rag ('robotic kinematics and dh parameters', 'remember', 0): tie
+exp30c exam_multi vs exam_single_rag ('sensor characteristics and demosaicing', 'apply', 0): b
+exp30c exam_multi vs exam_single_rag ('sensor technologies (laser/lidar)', 'remember', 0): tie
+exp30c exam_multi vs exam_single_rag ('sensor technologies (laser/lidar)', 'understand', 0): tie
+exp30c exam_multi vs exam_single ('2d/3d transformations and line equations', 'analyze', 0): tie
+exp30c exam_multi vs exam_single ('camera calibration and dlt', 'analyze', 0): tie
+exp30c exam_multi vs exam_single ('camera calibration and dlt', 'apply', 0): a
+exp30c exam_multi vs exam_single ('camera intrinsic and extrinsic parameters', 'understand', 0): tie
+exp30c exam_multi vs exam_single ('camera optics and light propagation', 'remember', 0): tie
+exp30c exam_multi vs exam_single ('camera optics and light propagation', 'understand', 0): tie
+exp30c exam_multi vs exam_single ('homogeneous coordinates and conversions', 'apply', 0): tie
+exp30c exam_multi vs exam_single ('homogeneous coordinates and conversions', 'remember', 0): b
+exp30c exam_multi vs exam_single ('homogeneous transformations in robotics', 'analyze', 0): a
+exp30c exam_multi vs exam_single ('homogeneous transformations in robotics', 'apply', 0): b
+exp30c exam_multi vs exam_single ('jacobian matrices and robot motion', 'analyze', 0): a
+exp30c exam_multi vs exam_single ('jacobian matrices and robot motion', 'understand', 0): a
+exp30c exam_multi vs exam_single ('lens aberrations and artifacts', 'analyze', 0): a
+exp30c exam_multi vs exam_single ('lens aberrations and artifacts', 'understand', 0): a
+exp30c exam_multi vs exam_single ('map representation and feature extraction', 'analyze', 0): a
+exp30c exam_multi vs exam_single ('map representation and feature extraction', 'understand', 0): a
+exp30c exam_multi vs exam_single ('pinhole camera model and projection mapping', 'apply', 0): a
+exp30c exam_multi vs exam_single ('pinhole camera model and projection mapping', 'understand', 0): tie
+exp30c exam_multi vs exam_single ('projective geometry and vanishing points', 'analyze', 0): tie
+exp30c exam_multi vs exam_single ('projective geometry and vanishing points', 'understand', 0): a
+exp30c exam_multi vs exam_single ('robot navigation and path planning', 'apply', 0): a
+exp30c exam_multi vs exam_single ('robot navigation and path planning', 'understand', 0): a
+exp30c exam_multi vs exam_single ('robotic kinematics and dh parameters', 'apply', 0): a
+exp30c exam_multi vs exam_single ('robotic kinematics and dh parameters', 'remember', 0): a
+exp30c exam_multi vs exam_single ('sensor characteristics and demosaicing', 'apply', 0): tie
+exp30c exam_multi vs exam_single ('sensor technologies (laser/lidar)', 'remember', 0): a
+exp30c exam_multi vs exam_single ('sensor technologies (laser/lidar)', 'understand', 0): a
+exp30c exam_single_rag vs exam_single ('2d/3d transformations and line equations', 'analyze', 0): a
+exp30c exam_single_rag vs exam_single ('2d/3d transformations and line equations', 'apply', 0): tie
+exp30c exam_single_rag vs exam_single ('camera calibration and dlt', 'analyze', 0): tie
+exp30c exam_single_rag vs exam_single ('camera calibration and dlt', 'apply', 0): a
+exp30c exam_single_rag vs exam_single ('camera intrinsic and extrinsic parameters', 'remember', 0): a
+exp30c exam_single_rag vs exam_single ('camera intrinsic and extrinsic parameters', 'understand', 0): tie
+exp30c exam_single_rag vs exam_single ('camera optics and light propagation', 'remember', 0): tie
+exp30c exam_single_rag vs exam_single ('camera optics and light propagation', 'understand', 0): tie
+exp30c exam_single_rag vs exam_single ('homogeneous coordinates and conversions', 'apply', 0): a
+exp30c exam_single_rag vs exam_single ('homogeneous coordinates and conversions', 'remember', 0): b
+exp30c exam_single_rag vs exam_single ('homogeneous transformations in robotics', 'analyze', 0): a
+exp30c exam_single_rag vs exam_single ('homogeneous transformations in robotics', 'apply', 0): a
+exp30c exam_single_rag vs exam_single ('jacobian matrices and robot motion', 'analyze', 0): a
+exp30c exam_single_rag vs exam_single ('jacobian matrices and robot motion', 'understand', 0): a
+exp30c exam_single_rag vs exam_single ('lens aberrations and artifacts', 'analyze', 0): a
+exp30c exam_single_rag vs exam_single ('lens aberrations and artifacts', 'understand', 0): tie
+exp30c exam_single_rag vs exam_single ('map representation and feature extraction', 'analyze', 0): a
+exp30c exam_single_rag vs exam_single ('map representation and feature extraction', 'understand', 0): tie
+exp30c exam_single_rag vs exam_single ('pinhole camera model and projection mapping', 'apply', 0): a
+exp30c exam_single_rag vs exam_single ('pinhole camera model and projection mapping', 'understand', 0): b
+exp30c exam_single_rag vs exam_single ('projective geometry and vanishing points', 'analyze', 0): a
+exp30c exam_single_rag vs exam_single ('projective geometry and vanishing points', 'understand', 0): a
+exp30c exam_single_rag vs exam_single ('robot navigation and path planning', 'apply', 0): a
+exp30c exam_single_rag vs exam_single ('robot navigation and path planning', 'understand', 0): a
+exp30c exam_single_rag vs exam_single ('robotic kinematics and dh parameters', 'apply', 0): b
+exp30c exam_single_rag vs exam_single ('robotic kinematics and dh parameters', 'remember', 0): a
+exp30c exam_single_rag vs exam_single ('sensor characteristics and demosaicing', 'apply', 0): a
+exp30c exam_single_rag vs exam_single ('sensor characteristics and demosaicing', 'remember', 0): a
+exp30c exam_single_rag vs exam_single ('sensor technologies (laser/lidar)', 'remember', 0): a
+exp30c exam_single_rag vs exam_single ('sensor technologies (laser/lidar)', 'understand', 0): a
+| A | B | slots | A wins | ties | B wins | win - loss rate (95% CI) |
+|---|---|---|---|---|---|---|
+| multi-agent (ours) | single agent + RAG | 57 | 8 | 35 | 14 | -0.11 [-0.26, +0.05] |
+| multi-agent (ours) | single agent, no RAG | 57 | 34 | 21 | 2 | +0.56 [+0.42, +0.70] |
+| single agent + RAG | single agent, no RAG | 60 | 40 | 17 | 3 | +0.62 [+0.47, +0.75] |
+
+A system wins a slot only if it wins with both orders; otherwise tie.
+

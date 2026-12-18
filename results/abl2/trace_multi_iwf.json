@@ -1,0 +1,2335 @@
+[
+ {
+  "topic": "Camera Sensor & Light Properties",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following best describes the relationship between light intensity and photons at the camera sensor?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "None. The question is well-constructed and directly supported by the provided text.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states 'Intensity is proportional to the number of photons reaching the sensor (pixel)'."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "While aperture size affects intensity, it does not define the relationship between intensity and photon count as stated in the question."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states intensity is proportional, not inversely proportional, to the number of photons."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The energy of a single photon involves the Planck constant (E=hf), but this does not describe the relationship between light intensity and photons at the sensor level as requested."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the evidence in chunk 1, 'Intensity is proportional to the number of photons reaching the sensor (pixel)'. Therefore, option A correctly describes the relationship.",
+    "stem": "Which of the following best describes the relationship between light intensity and photons at the camera sensor?"
+   }
+  ]
+ },
+ {
+  "topic": "Image Formation & Artifacts",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When performing demosaicing to obtain RGB values for all pixels in an image, where are errors most likely to occur?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms"
+    ],
+    "critic_fired": true,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- Remove absolute words (only) from the options; a test-wise student rules such options out.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states errors typically occur around edges, implying uniform regions are less prone to these specific interpolation errors."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states 'Errors typically occur around edges'."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "There is no mention in the evidence that errors are restricted to the center of the image."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence does not link demosaicing errors to the camera aperture location."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the provided text, demosaicing involves interpolating missing color values. The text explicitly states that 'Errors typically occur around edges'.",
+    "stem": "When performing demosaicing to obtain RGB values for all pixels in an image, where are errors most likely to occur?"
+   },
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 1,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states errors occur around edges, implying uniform regions are less likely to have interpolation errors."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states 'Errors typically occur around edges'."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence does not mention the camera aperture in relation to demosaicing errors."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence does not state that error location is dependent on the position (center) of the image."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the provided text, demosaicing involves interpolating missing color values. The text explicitly states that 'Errors typically occur around edges'.",
+    "stem": "When performing demosaicing to obtain RGB values for all pixels in an image, where are errors most likely to occur?"
+   }
+  ]
+ },
+ {
+  "topic": "Pinhole Camera Model & Optics",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following is one of the three fundamental assumptions made in the pinhole camera and thin lens model?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms"
+    ],
+    "critic_fired": true,
+    "revision": 0,
+    "mean": 5.0,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- Remove absolute words (all, every) from the options; a test-wise student rules such options out.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states light travels at different speeds in different materials, making this option incorrect."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly lists 'All image points lie on a plane' as the second assumption of the pinhole camera model."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states light travels along the fastest path, not the maximum time path."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "While true that sensor elements convert photons to charge, this is a description of sensor operation, not one of the three geometric assumptions listed in the model."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "The pinhole camera and thin lens model relies on three specific geometric assumptions: 1) All rays from an object point intersect at a single point, 2) All image points lie on a plane, and 3) The ray from the object point to the image point is a straight line. Option B directly matches the second assumption.",
+    "stem": "Which of the following is one of the three fundamental assumptions made in the pinhole camera and thin lens model?"
+   },
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 1,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states light travels at different speeds in different materials, so this is not an assumption of the model."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly lists 'All image points lie on a plane' as one of the three assumptions."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states light travels along the fastest path, not the maximum time path."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "While true in sensor technology, this is not listed as one of the three fundamental geometric assumptions of the pinhole/thin lens model in the text."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "The provided evidence (p.41) explicitly lists the three fundamental assumptions for the Pinhole Camera/Thin Lenses model: 1) All rays from the object point intersect in a single point, 2) All image points lie on a plane, and 3) The ray from the object point to the image point is a straight line. Therefore, option B is the only correct answer.",
+    "stem": "Which of the following is one of the three fundamental assumptions made in the pinhole camera and thin lens model?"
+   }
+  ]
+ },
+ {
+  "topic": "Pinhole Camera Model & Optics",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When using a lens to approximate a pinhole camera model, what is the primary consequence of allowing light rays to pass further away from the center of the lens?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "None. The question is well-grounded in the provided text and directly tests the specific relationship mentioned in the evidence.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "While increasing the aperture might increase photons, the question asks for the consequence of rays passing further from the center, which the text specifically links to error."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states 'The further away a beam passes the center of the lens, the larger the error'."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "While aperture size affects FOV in some contexts, the text does not state that rays passing further from the center increases the field of view."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence does not discuss exposure time in relation to ray distance from the lens center."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the provided evidence (p.39), a lens is an approximation of a pinhole camera model. The text explicitly states that 'the further away a beam passes the center of the lens, the larger the error'. Therefore, allowing rays to pass further from the center increases the error of the approximation.",
+    "stem": "When using a lens to approximate a pinhole camera model, what is the primary consequence of allowing light rays to pass further away from the center of the lens?"
+   }
+  ]
+ },
+ {
+  "topic": "Light Propagation Models",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following is one of the three models used in physics to describe light propagation?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "Option A is explicitly listed as one of the three models in the provided text."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "Snell's law is an axiom/phenomenon within geometric optics, not one of the three fundamental models itself."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Thermal radiation modeling is not mentioned as one of the three models in the text."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Ray tracing is a technique/application, and electromagnetic field modeling (Wave optics) is listed separately from ray tracing in the text's classification of models."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The provided text explicitly lists three models for light propagation: Geometric or ray optics, Wave optics based on Maxwell’s equations, and Particle/quantum optics based on the wave–particle duality. Option A matches the third model exactly.",
+    "stem": "Which of the following is one of the three models used in physics to describe light propagation?"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Coordinates Conversion",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A point in 3D space is represented by the homogeneous coordinate vector $\\mathbf{X} = [4, 8, 12, 2]^T$. What are its corresponding Euclidean coordinates?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "This option represents the first three components without performing the required division by the fourth component."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "Dividing each of the first three components (4, 8, 12) by the fourth component (2) results in [2, 4, 6]."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "This option represents the result of multiplying the first three components by the fourth component instead of dividing."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This option represents the result of dividing the fourth component by the first three components (2/4, 2/8, 2/12)."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "To convert a homogeneous coordinate vector $[U, V, W, T]^T$ to Euclidean coordinates, one must divide the first three components by the fourth component $T$. Given $\\mathbf{X} = [4, 8, 12, 2]^T$, we calculate $[4/2, 8/2, 12/2]^T$, which equals $[2, 4, 6]^T$.",
+    "stem": "A point in 3D space is represented by the homogeneous coordinate vector $\\mathbf{X} = [4, 8, 12, 2]^T$. What are its corresponding Euclidean coordinates?"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Coordinates Conversion",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A point is represented in 3D homogeneous coordinates by the vector $\\mathbf{X} = [12, -6, 4, 2]^T$. What are its corresponding Euclidean coordinates?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "This option fails to divide by the fourth component (T=2)."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "Dividing each of the first three components [12, -6, 4] by the fourth component 2 results in [6, -3, 2]."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "This option only provides two coordinates instead of the required three for a 3D Euclidean point."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This option multiplies by the fourth component instead of dividing."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "To convert from homogeneous coordinates $[U, V, W, T]^T$ to Euclidean coordinates, one must divide the first three components by the fourth component $T$. Given $\\mathbf{X} = [12, -6, 4, 2]^T$, we calculate $12/2=6$, $-6/2=-3$, and $4/2=2$. Thus, the Euclidean coordinates are $[6, -3, 2]$.",
+    "stem": "A point is represented in 3D homogeneous coordinates by the vector $\\mathbf{X} = [12, -6, 4, 2]^T$. What are its corresponding Euclidean coordinates?"
+   }
+  ]
+ },
+ {
+  "topic": "Projective Geometry & Vanishing Points",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the context of perspective projection, which of the following best describes how parallel lines are represented in an image?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- Remove absolute words (all, always) from the options; a test-wise student rules such options out.\n- The word(s) vanishing appear in the stem and only in the correct option, which gives the answer away; rephrase the correct option or use them in distractors too.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states that pinhole cameras are not length-preserving and parallel lines may not remain parallel, implying they do not maintain equidistant spacing."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states 'All mapped parallel lines intersect in a vanishing point'."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states that pinhole cameras are not angle-preserving, so they do not transform parallel lines into perpendicular ones."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence states that every direction has exactly one vanishing point where the lines meet, meaning the direction is represented by a specific point rather than being lost."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the provided text on Vanishing Points (p.9), in perspective projection, parallel lines are no longer parallel in the image; instead, all mapped parallel lines intersect at a specific vanishing point, which represents the 'point at infinity' for those lines.",
+    "stem": "In the context of perspective projection and vanishing points, which of the following best describes the relationship between parallel lines?"
+   },
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 1,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "None. The question is well-constructed, the distractors are plausible based on common misconceptions about projection (e.g., assuming properties like perpendicularity or distance preservation), and it is directly supported by the evidence.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states that pinhole cameras are not length-preserving and parallel lines may not remain parallel, implying they do not maintain equidistant spacing."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states 'All mapped parallel lines intersect in a vanishing point'."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states that pinhole cameras are not angle-preserving, but it does not state they transform parallel lines into perpendicular ones."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence states that every direction has exactly one vanishing point where the lines meet, meaning the direction is captured by the intersection point rather than being lost."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the provided text on perspective projection (pinhole camera), parallel lines are not necessarily parallel in the image; instead, all mapped parallel lines intersect at a specific point known as the vanishing point. This vanishing point represents the 'point at infinity' for those lines.",
+    "stem": "In the context of perspective projection, which of the following best describes how parallel lines are represented in an image?"
+   }
+  ]
+ },
+ {
+  "topic": "Projective Geometry & Vanishing Points",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In a pinhole camera model performing perspective projection, which of the following best describes the relationship between parallel lines in the scene and their representation on the image plane?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states that the pinhole camera is not angle-preserving and parallel lines may not remain parallel."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that all mapped parallel lines intersect in a vanishing point."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states the transformation is not length-preserving."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence implies distance changes as size is inversely proportional to distance, and parallel lines converge at a vanishing point rather than maintaining Euclidean distance."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the provided evidence, in a pinhole camera model, straight lines are mapped to straight lines (line-preserving), but parallel lines do not remain parallel; instead, they intersect at a single vanishing point, which represents the 'point at infinity' for those lines.",
+    "stem": "In a pinhole camera model performing perspective projection, which of the following best describes the relationship between parallel lines in the scene and their representation on the image plane?"
+   }
+  ]
+ },
+ {
+  "topic": "2D/3D Transformations & Matrices",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following correctly identifies the number of parameters required for an affine transformation, which preserves parallel lines but does not necessarily preserve angles?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "negative_stem"
+    ],
+    "critic_fired": true,
+    "revision": 0,
+    "mean": 5.0,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- Rewrite the stem positively (avoid NOT/EXCEPT/LEAST); ask for the correct statement instead.",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "6 parameters define a rigid body transformation, which preserves both angles and parallel lines."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "7 parameters define a similarity transformation, which also preserves angles."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence states an affine transformation (which keeps parallel lines parallel but not necessarily angles) requires 12 parameters."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "15 parameters define a projective transformation, where parallel lines may not stay parallel."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "The problem describes an affine transformation because it specifies that parallel lines remain parallel while angles are not necessarily preserved. According to the provided evidence (p.30), an affine transformation in 3D requires 12 parameters.",
+    "stem": "A researcher is analyzing a sequence of transformations applied to a 3D object. If the transformation must be constrained such that parallel lines remain parallel but angles are not necessarily preserved, how many parameters are required to fully define this specific type of transformation?"
+   },
+   {
+    "iwf_flaws": [
+     "negative_stem"
+    ],
+    "critic_fired": true,
+    "revision": 1,
+    "mean": 5.0,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- Rewrite the stem positively (avoid NOT/EXCEPT/LEAST); ask for the correct statement instead.",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "6 parameters define a rigid body transformation, not an affine transformation."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "7 parameters define a similarity transformation, not an affine transformation."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that an affine transformation requires 12 parameters."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "15 parameters define a projective transformation, not an affine transformation."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "According to the provided evidence (p.30 and p.33), an affine transformation is characterized by preserving parallel lines but not necessarily angles, and it requires 12 parameters (consisting of translation, rotation, scale, and shear).",
+    "stem": "A researcher is analyzing a sequence of 3D transformations. Which of the following correctly identifies the number of parameters required for an affine transformation, which preserves parallel lines but does not necessarily preserve angles?"
+   },
+   {
+    "iwf_flaws": [
+     "negative_stem"
+    ],
+    "critic_fired": false,
+    "revision": 2,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "6 parameters define a rigid body transformation, not an affine transformation."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "7 parameters define a similarity transformation, not an affine transformation."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that an affine transformation requires 12 parameters."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "15 parameters define a projective transformation, not an affine transformation."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "According to the provided evidence (p.30 and p.33), an affine transformation is characterized by preserving parallel lines but not necessarily angles, and it requires 12 parameters (consisting of translation, rotation, scale, and shear).",
+    "stem": "Which of the following correctly identifies the number of parameters required for an affine transformation, which preserves parallel lines but does not necessarily preserve angles?"
+   }
+  ]
+ },
+ {
+  "topic": "2D/3D Transformations & Matrices",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following statements correctly describes an affine transformation?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "negative_stem"
+    ],
+    "critic_fired": true,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- Rewrite the stem positively (avoid NOT/EXCEPT/LEAST); ask for the correct statement instead.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "A similarity transformation preserves angles, whereas the stem describes a transformation where angles are not necessarily preserved."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence states that an affine transformation preserves parallelism but not angles, and a projective transformation is 'affine transformation + 3 parameters'."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "While the description in the stem matches an affine transformation, the question asks for its relationship to an affine transformation, making this option redundant/tautological rather than a comparative relationship."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "A rigid body transformation is a subset of similarity transformations and therefore preserves angles, which contradicts the stem."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "The stem describes an affine transformation (parallel lines remain parallel but angles are not necessarily preserved). According to the evidence, a projective transformation is defined as an 'affine transformation + 3 parameters'. Therefore, the relationship between the described transformation and a projective transformation involves those 3 additional parameters.",
+    "stem": "If a transformation is characterized by the property that parallel lines remain parallel but angles are not necessarily preserved, which of the following describes its relationship to an affine transformation?"
+   },
+   {
+    "iwf_flaws": [
+     "negative_stem"
+    ],
+    "critic_fired": false,
+    "revision": 1,
+    "mean": 3.4,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 1,
+     "clarity": 4,
+     "distractor_quality": 3,
+     "bloom_match": 4
+    },
+    "feedback": "Solving from the evidence gives D, not the marked A: The question asks for a transformation that preserves parallel lines but does not necessarily preserve angles. According to the evidence (p.30), this describes an affine transformation. Option D correctly identifies this as an affine transformation. Option A is incorrect because it describes a projective transformation, which specifically allows parallel lines to *not* stay parallel due to 3 additional parameters. Options judged true from the evidence: ['D'], but exactly one (the marked A) must be true. A: The transformation described (parallel lines preserved, angles not necessarily) is an affine transformation, but the option claims it 'is a projective transformation with 3 additional parameters', which describes the relationship between projective and affine, not the identity of the transformation itself.; D: The evidence states an affine transformation is one where parallel lines remain parallel but angles are not necessarily preserved, and it contains no additional parameters beyond its 12 defined ones. The marked answer (A) is incorrect. The question asks 'Which of the following statements correctly describes a transformation...'. The description provided in the stem matches the definition of an affine transformation exactly. Option A describes a projective transformation, which is explicitly noted in the evidence as being the type where parallel lines *may not* stay parallel. Option D is the only correct answer because it identifies the described transformation as an affine transformation. The explanation also contains a logical error: it correctly identifies that the description refers to an affine transformation but then concludes that 'the transformation described is... [a] projective transformation'.",
+    "judge_answer": "D",
+    "true_options": "D",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The transformation described (parallel lines preserved, angles not necessarily) is an affine transformation, but the option claims it 'is a projective transformation with 3 additional parameters', which describes the relationship between projective and affine, not the identity of the transformation itself."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "A similarity transformation preserves angles, whereas the question asks for one that does not necessarily preserve them."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "A rigid body transformation is a subset of similarity transformations and thus preserves angles."
+     },
+     "D": {
+      "verdict": "true",
+      "reason": "The evidence states an affine transformation is one where parallel lines remain parallel but angles are not necessarily preserved, and it contains no additional parameters beyond its 12 defined ones."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The question asks for a transformation that preserves parallel lines but does not necessarily preserve angles. According to the evidence (p.30), this describes an affine transformation. Option D correctly identifies this as an affine transformation. Option A is incorrect because it describes a projective transformation, which specifically allows parallel lines to *not* stay parallel due to 3 additional parameters.",
+    "stem": "Which of the following statements correctly describes a transformation that preserves parallel lines but does not necessarily preserve angles, in relation to an affine transformation?"
+   },
+   {
+    "iwf_flaws": [
+     "longest_option_correct"
+    ],
+    "critic_fired": false,
+    "revision": 2,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "None. The question is well-constructed and the distractors are based on related concepts mentioned in the text (similarity and projective transformations).",
+    "judge_answer": "D",
+    "true_options": "D",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states a projective transformation is an affine transformation plus 3 parameters, not that an affine transformation is a projective transformation with additional parameters."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "Similarity transformations are angle-preserving, whereas affine transformations are explicitly noted as 'not angle-preserving'."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "A rigid body transformation is a subset of affine transformations (6 params vs 12), but the statement does not correctly describe what an affine transformation *is* in terms of its defining properties."
+     },
+     "D": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that for affine transformations, parallel lines remain parallel but they are not angle-preserving."
+     }
+    },
+    "marked_answer": "D",
+    "judge_solution": "According to the provided text, an affine transformation is characterized by the property that 'parallel lines remain parallel' but it is 'not angle-preserving'. This distinguishes it from similarity transformations (which preserve angles) and projective transformations (where parallel lines may no longer stay parallel).",
+    "stem": "Which of the following statements correctly describes an affine transformation?"
+   }
+  ]
+ },
+ {
+  "topic": "Line Equations & Intersections",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Given a point $\\mathbf{x} = [x, y, 1]^T$ and a line $\\mathbf{l} = [l_1, l_2, l_3]^T$, which condition defines the incidence of the point on the line?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "convergence"
+    ],
+    "critic_fired": true,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- Remove absolute words (must) from the options; a test-wise student rules such options out.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that a point x lies on a line l if and only if their dot product equals zero."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The determinant of two vectors is not defined unless they form a square matrix, and the condition for incidence is specifically the dot product."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "While the cross product being zero implies the vectors are collinear (which is not what point-on-line incidence means), it does not define the incidence of a point on a line."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The sum of products equaling one is not the condition for incidence provided in the evidence; the required value is zero."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the provided evidence (Slide 42), a point $\\mathbf{x}$ lies on a line $\\mathbf{l}$ if and only if their dot product equals zero ($\\mathbf{x} \\cdot \\mathbf{l} = 0$). This directly matches option A.",
+    "stem": "Given a point $\\mathbf{x} = [x, y, 1]^T$ and a line $\\mathbf{l} = [l_1, l_2, l_3]^T$, which condition must be satisfied for the point to lie on the line?"
+   },
+   {
+    "iwf_flaws": [
+     "convergence"
+    ],
+    "critic_fired": false,
+    "revision": 1,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "None.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that a point lies on a line if and only if their dot product equals zero."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The determinant of a matrix formed by two vectors is not defined unless the matrix is square, and even then, it does not represent incidence in this context."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "While the cross product being zero implies collinearity (which for a point and line vector means the point is at the origin or the line is undefined), it is not the standard definition of incidence provided in the text."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The sum of products equaling one is not mentioned as a condition for incidence in the evidence."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the provided evidence (Slide 42), a point $\\mathbf{x}$ lies on a line $\\mathbf{l}$ if and only if their dot product equals zero ($\\mathbf{x} \\cdot \\mathbf{l} = 0$). This mathematical condition defines the incidence of the point on the line in homogeneous coordinates.",
+    "stem": "Given a point $\\mathbf{x} = [x, y, 1]^T$ and a line $\\mathbf{l} = [l_1, l_2, l_3]^T$, which condition defines the incidence of the point on the line?"
+   }
+  ]
+ },
+ {
+  "topic": "Line Equations & Intersections",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When finding the intersection point $\\mathbf{x} = [x, y, 1]^T$ of two lines $l_1$ and $l_2$ using Cramer's rule, which of the following correctly describes the relationship between the Euclidean coordinates $(x, y)$ and the determinants derived from the system?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states $x = D_1/D_3$."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence states $y = D_2/D_3$, not $D_2/D_1$."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states $x = D_1/D_3$, not $D_3/D_1$."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence states $y = D_2/D_3$, not $D_3/D_2$."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "Based on the provided slides (p.46 and p.47), when solving for the intersection of two lines using Cramer's rule, the Cartesian coordinates are given by $x = D_1/D_3$ and $y = D_2/D_3$. Therefore, option A correctly identifies that $x$ is the ratio of $D_1$ to $D_3$.",
+    "stem": "When finding the intersection point $\\mathbf{x} = [x, y, 1]^T$ of two lines $l_1$ and $l_2$ using Cramer's rule, which of the following correctly describes the relationship between the Euclidean coordinates $(x, y)$ and the determinants derived from the system?"
+   }
+  ]
+ },
+ {
+  "topic": "Points and Lines at Infinity",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the context of projective geometry and homogeneous coordinates, which of the following best describes the relationship between parallel lines and points at infinity?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms"
+    ],
+    "critic_fired": true,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- Remove absolute words (every, never, only) from the options; a test-wise student rules such options out.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence states 'Parallel lines are not parallel anymore' because they intersect at a vanishing point (p.9)."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence explicitly states that all parallel lines meet at one point at infinity, contradicting the idea that they never meet."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states 'All parallel lines meet at one point at infinity', implying a single point, not multiple different points."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "While cameras are bearing-only sensors (p.55), the convergence of parallel lines is described as a geometric property of projective geometry/vanishing points, not an error due to sensor limitations."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "In projective geometry using homogeneous coordinates, all parallel lines meet at a single point at infinity, which is referred to as a vanishing point. Because these lines intersect in this system, they are no longer considered 'parallel' in the Euclidean sense where they would never meet.",
+    "stem": "In the context of projective geometry and homogeneous coordinates, which of the following best describes the relationship between parallel lines and points at infinity?"
+   },
+   {
+    "iwf_flaws": [
+     "absolute_terms"
+    ],
+    "critic_fired": true,
+    "revision": 1,
+    "mean": 4.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- Remove absolute words (only) from the options; a test-wise student rules such options out.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence states 'Parallel lines are not parallel anymore' because they intersect at a vanishing point (p.9)."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence explicitly states that all parallel lines meet at one point at infinity, contradicting the idea that they are prevented from meeting."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states 'Every direction has exactly one vanishing point' and 'All parallel lines meet at one point at infinity', implying a single intersection point per set of parallel lines, not multiple different points."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "While the evidence mentions cameras are bearing-only sensors, it does not state that the convergence of parallel lines is due to sensor limitations; rather, it is a property of projective geometry."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "In projective geometry using homogeneous coordinates, parallel lines are treated as intersecting at a specific 'point at infinity' known as a vanishing point. The evidence explicitly states that because of this intersection, 'parallel lines are not parallel anymore'.",
+    "stem": "In the context of projective geometry and homogeneous coordinates, which of the following best describes the relationship between parallel lines and points at infinity?"
+   },
+   {
+    "iwf_flaws": [
+     "absolute_terms"
+    ],
+    "critic_fired": false,
+    "revision": 2,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "None. The question is well-constructed and directly supported by the provided text.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states 'Parallel lines are not parallel anymore' because they intersect in a vanishing point (p.9)."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence states that parallel lines meet at a single point at infinity, contradicting the idea that they are prevented from meeting."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states all parallel lines meet at 'one point' at infinity (p.57/58), not multiple different points."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "While the evidence mentions cameras are bearing-only sensors, it does not attribute the convergence of parallel lines to sensor limitations, but rather to the geometry of projection itself."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "In projective geometry using homogeneous coordinates, parallel lines are no longer considered non-intersecting; instead, they intersect at a specific 'point at infinity' known as a vanishing point (p.9). This concept allows for the mathematical representation of infinitely distant points using finite coordinates (p.55).",
+    "stem": "In the context of projective geometry and homogeneous coordinates, which of the following best describes the relationship between parallel lines and points at infinity?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Extrinsics & Intrinsics",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In a pinhole camera model where the principal point is the origin of the image coordinate system and the x- and y-axes of the image coordinate system are aligned with the x- and y-axes of the world coordinate system, what is the distance between the origin and the image plane?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.6,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 3,
+     "bloom_match": 5
+    },
+    "feedback": "The question is well-grounded in the provided text. However, it is important to note that this 'fact' is only true for a specific 'Example' case mentioned in the slides, not as a general rule for all pinhole cameras. The distractors are somewhat weak as they are just other terms found on the same slide, but they serve to test if the student can distinguish between different camera parameters.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that in this specific example configuration, the distance is 1."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence states the distance is 1, not 0."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "While 'c' is mentioned as a scaling factor in the intrinsic parameters section, it is not identified as the distance between the origin and image plane in this specific example."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Rotation matrix components are part of extrinsic parameters, not the distance to the image plane in this context."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "The provided evidence (p.63) describes a specific example of a pinhole camera where the principal point is at the origin, axes are aligned with the world coordinate system, and explicitly states that 'the distance between the origin and the image plane is 1'.",
+    "stem": "In a pinhole camera model where the principal point is the origin of the image coordinate system and the x- and y-axes of the image coordinate system are aligned with the x- and y-axes of the world coordinate system, what is the distance between the origin and the image plane?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Extrinsics & Intrinsics",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A researcher is analyzing a camera model that includes extrinsic parameters $X_0$ and $R$, and intrinsic parameters consisting of a scaling factor $c$ and the coordinates $(x_H, y_H)$, but excludes the parameters $m$ and $s$. Which specific camera type from the classification is being used?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 1.8,
+    "passed": false,
+    "scores": {
+     "grounded": 1,
+     "correct_answer": 1,
+     "clarity": 3,
+     "distractor_quality": 3,
+     "bloom_match": 1
+    },
+    "feedback": "Options judged true from the evidence: none, but exactly one (the marked B) must be true. B: The provided evidence does not mention a 'unit camera' or the specific parameter set ($c, x_H, y_H$). The question is impossible to answer using the provided evidence. The evidence chunks only cover general definitions of extrinsic and intrinsic parameters but lack the specific camera classifications (unit, ideal, affine, Euclidian) and their associated parameter sets mentioned in the stem and explanation. While the question itself is well-structured for an exam, it fails the 'grounded' requirement because the necessary information is missing from the context.",
+    "judge_answer": "B",
+    "true_options": "",
+    "option_checks": {
+     "A": {
+      "verdict": "unsupported",
+      "reason": "The provided evidence does not define a 'Euclidian camera' or its parameters."
+     },
+     "B": {
+      "verdict": "unsupported",
+      "reason": "The provided evidence does not mention a 'unit camera' or the specific parameter set ($c, x_H, y_H$)."
+     },
+     "C": {
+      "verdict": "unsupported",
+      "reason": "The provided evidence does not define an 'ideal camera'."
+     },
+     "D": {
+      "verdict": "unsupported",
+      "reason": "The provided evidence does not define an 'affine camera'."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "I cannot solve this question using only the provided evidence, as the evidence chunks do not contain the definitions for Euclidian, unit, ideal, or affine cameras, nor do they mention the parameters $c$, $x_H$, or $y_H$.",
+    "stem": "A researcher is analyzing a camera model that includes extrinsic parameters ($X_0$ and $R$) and intrinsic parameters consisting of a scaling factor $c$ and the coordinates $(x_H, y_H)$. Which specific camera type from the classification is being used?"
+   },
+   {
+    "iwf_flaws": [
+     "negative_stem"
+    ],
+    "critic_fired": true,
+    "revision": 1,
+    "mean": 5.0,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- Rewrite the stem positively (avoid NOT/EXCEPT/LEAST); ask for the correct statement instead.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The affine camera excludes $c$ and $(x_H, y_H)$, which contradicts the question's premise."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "According to the evidence, a unit camera includes $X_0$, $R$, $c$, and $(x_H, y_H)$ but excludes $m$ and $s$."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The ideal camera includes $m$ and $s$, which contradicts the question's premise."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The Euclidian camera includes $m$ and $s$, which contradicts the question's premise."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "Based on the provided classification table, a camera that includes extrinsic parameters $X_0$ and $R$, and intrinsic parameters $c$ and $(x_H, y_H)$, but excludes $m$ and $s$, is defined as a 'unit camera'.",
+    "stem": "A researcher is analyzing a camera model that includes extrinsic parameters $X_0$ and $R$, and intrinsic parameters consisting of a scaling factor $c$ and the coordinates $(x_H, y_H)$, but does not include the parameters $m$ and $s$. Which specific camera type from the classification is being used?"
+   },
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 2,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The affine camera excludes $c$ and $(x_H, y_H)$, which contradicts the stem's inclusion of them."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The unit camera is defined as including $X_0$, $R$, $c$, and $(x_H, y_H)$ but not $m$ and $s$ according to the evidence."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The ideal camera includes $m$ and $s$, which are excluded in the stem."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The Euclidian camera includes $m$ and $s$, which are excluded in the stem."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "Based on the provided classification table, a unit camera is defined by the presence of extrinsic parameters $X_0$ and $R$, and intrinsic parameters $c$ and $(x_H, y_H)$, while specifically excluding $m$ and $s$. Other models like ideal or Euclidian include $m$ and $s$, and the affine model excludes $c$ and $(x_H, y_H)$.",
+    "stem": "A researcher is analyzing a camera model that includes extrinsic parameters $X_0$ and $R$, and intrinsic parameters consisting of a scaling factor $c$ and the coordinates $(x_H, y_H)$, but excludes the parameters $m$ and $s$. Which specific camera type from the classification is being used?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Calibration & Projection Mapping",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When decomposing the camera mapping process into its constituent stages, which of the following best describes the relationship between the ideal perspective projection and the final sensor-based image?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "convergence"
+    ],
+    "critic_fired": true,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- Remove absolute words (all) from the options; a test-wise student rules such options out.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "This option accurately reflects the three-step process described in the evidence."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The ideal projection is the first step, not a compensation step for extrinsics."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The process begins with projection, not sensor mapping, and ends with compensation."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The final stage is compensation for distortions, not the application of ideal projection itself."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the evidence (p.19), the camera mapping process consists of three steps: 1) Ideal perspective projection to the image plane, 2) Mapping to the sensor coordinate system, and 3) Compensation for the fact that the previous two mappings are idealized. Option A correctly sequences these stages.",
+    "stem": "When decomposing the camera mapping process into its constituent stages, which of the following best describes the relationship between the ideal perspective projection and the final sensor-based image?"
+   },
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "convergence"
+    ],
+    "critic_fired": true,
+    "revision": 1,
+    "mean": 4.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- Remove absolute words (all) from the options; a test-wise student rules such options out.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "This option accurately reflects the three-step process described in the evidence."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The ideal perspective projection is the first step, not a compensation step for extrinsics."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The process begins with projection, not sensor mapping, and ends with compensation."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The final stage is compensation for distortions, not the application of ideal projection itself."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the evidence (p.19), camera mapping is a three-step process: 1) Ideal perspective projection to the image plane, 2) Mapping to the sensor coordinate system, and 3) Compensation for the fact that the previous two mappings are idealized. Option A correctly identifies this sequence.",
+    "stem": "When decomposing the camera mapping process into its constituent stages, which of the following best describes the relationship between the ideal perspective projection and the final sensor-based image?"
+   },
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "convergence"
+    ],
+    "critic_fired": false,
+    "revision": 2,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "This option accurately reflects the three-step process described in the evidence."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The ideal projection is the first step, not a compensation step for extrinsics."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The process begins with perspective projection, not sensor mapping."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The final stage is compensation for distortions, not the application of ideal projection (which is the first stage)."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the evidence on page 19, camera mapping is a three-step process: 1) Ideal perspective projection to the image plane, 2) Mapping to the sensor coordinate system, and 3) Compensation for the fact that the previous two mappings are idealized. Option A correctly identifies this sequence.",
+    "stem": "When decomposing the camera mapping process into its constituent stages, which of the following best describes the relationship between the ideal perspective projection and the final sensor-based image?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Calibration & Projection Mapping",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In a camera calibration process, if you are analyzing the mapping from the image plane to the sensor coordinate system, which of the following represents a linear error that must be accounted for?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence explicitly states that lens distortion is a non-linear error (p.44), not a linear one."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence (p.36, p.38) explicitly lists scale difference in x and y as a linear error in the mapping to the sensor."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Camera rotation is part of the extrinsic parameters/rigid body transformation, not the mapping from image plane to sensor (p.20)."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The displacement of the camera center ($X_O, Y_O, Z_O$) is an extrinsic parameter (p.31)."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the provided lecture notes, the mapping from the image plane to the sensor coordinate system involves compensating for linear errors. These specifically include scale differences in x and y due to chip design, shear compensation, and the shift of the principal point (p.36, p.38). In contrast, lens distortion is categorized as a non-linear error (p.44), and rotation/displacement are extrinsic parameters (p.20, p.31).",
+    "stem": "In a camera calibration process, if you are analyzing the mapping from the image plane to the sensor coordinate system, which of the following represents a linear error that must be accounted for?"
+   }
+  ]
+ },
+ {
+  "topic": "Robotic Kinematics & DH Parameters",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the Denavit-Hartenberg parameterization of a robotic manipulator, which parameter is considered variable for a prismatic joint?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The joint angle is the variable for a revolute joint, not a prismatic joint."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "Link twist is a fixed link parameter, not the variable for a prismatic joint."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that for a prismatic joint, $d_i$ (offset) is the variable parameter."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Link length is a fixed link parameter, not the variable for a prismatic joint."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "According to the provided lecture slides, DH parameters are divided into link parameters and joint parameters. For a prismatic joint, the joint parameter $d_i$ (link offset) is explicitly identified as the variable parameter.",
+    "stem": "In the Denavit-Hartenberg parameterization of a robotic manipulator, which parameter is considered variable for a prismatic joint?"
+   }
+  ]
+ },
+ {
+  "topic": "Robotic Kinematics & DH Parameters",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A robotic manipulator consists of a sequence of joints where the fourth joint is prismatic and the third joint is revolute. If the motion for this prismatic joint occurs along the $x_2$ axis, which parameter in the DH table will be the variable representing this joint's motion?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence states that for a prismatic joint, the variable parameter is the link offset $d_i$."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence states $\\theta_i$ is the variable parameter for revolute joints, not prismatic joints."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Link length $a_i$ is a link parameter, not a joint parameter that varies with motion in a prismatic joint."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Link twist $\\alpha_i$ is a link parameter, not a joint parameter that varies with motion in a prismatic joint."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the lecture slides, for a prismatic joint, the variable parameter is the link offset $d_i$. The question specifies that the fourth joint is prismatic. Therefore, the parameter representing this joint's motion is the link offset $d_4$.",
+    "stem": "A robotic manipulator consists of a sequence of joints where the fourth joint is prismatic and the third joint is revolute. If the motion for this prismatic joint occurs along the $x_2$ axis, which parameter in the DH table will be the variable representing this joint's motion?"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Transformations in Robotics",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Given a robotic arm where frame 0 is the base and there are three successive links, which matrix multiplication correctly represents the forward kinematics to find the transformation from the base frame (0) to the end-effector frame (3)?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "This is the correct sequence for composing transformations from frame 0 to frame 3 as stated in the evidence."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "This represents a reverse composition (from frame 3 back to 0) and does not result in $^0T_3$."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The indices are incorrect for a forward chain from base to end-effector."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This represents the inverse composition (from frame 3 back to 0) written in reverse order."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the provided evidence, the forward kinematics for a multi-link robotic arm is achieved by composing homogeneous transforms. Specifically, the transformation from the base frame (0) to the end-effector frame (3) is given by the formula $^0T_3 = ^0T_1 \\times ^1T_2 \\times ^2T_3$.",
+    "stem": "Given a robotic arm where frame 0 is the base and there are three successive links, which matrix multiplication correctly represents the forward kinematics to find the transformation from the base frame (0) to the end-effector frame (3)?"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Transformations in Robotics",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A robotic arm consists of a chain of links where frame 0 is the base, and frames 1, 2, and 3 represent subsequent joints/links. If you are given the individual transformation matrices $^0T_1$, $^1T_2$, and $^2T_3$ representing the relationship between each successive pair of frames, how would you mathematically determine the transformation from the base frame (0) to the end-effector frame (3)?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The order of multiplication for homogeneous transformations must follow the chain from base to end-effector, not reverse."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "This correctly represents the composition of successive transformation matrices as stated in the evidence."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Transformation composition is performed via matrix multiplication, not addition."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This represents the reverse chain from end-effector to base, which is mathematically incorrect for finding $^0T_3$ given these specific matrices."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "To find the transformation from the base frame (0) to the end-effector frame (3), one must compose the individual transformations along the kinematic chain. According to the provided evidence, the composition equation is $^0T_3 = ^0T_1 \\times ^1T_2 \\times ^2T_3$.",
+    "stem": "A robotic arm consists of a chain of links where frame 0 is the base, and frames 1, 2, and 3 represent subsequent joints/links. If you are given the individual transformation matrices $^0T_1$, $^1T_2$, and $^2T_3$ representing the relationship between each successive pair of frames, how would you mathematically determine the transformation from the base frame (0) to the end-effector frame (3)?"
+   }
+  ]
+ },
+ {
+  "topic": "Jacobian Matrices & Vector Representation",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Suppose you are given a representation vector $x = [x_P, x_R]^T$, where $x_P$ is a position component and $x_R$ is an orientation component. If the relationship between the derivative of this representation $\\dot{x}$ and the generalized velocities $\\dot{q}$ is expressed as $\\dot{x} = J_x(q) \\dot{q}$, and you know that the Jacobian can be decomposed into a transformation matrix $E(x)$ and a base Jacobian $J_0(q)$, how would you calculate the full Jacobian $J_x(q)$?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states the Jacobian is the product, not the sum, of the matrices."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states $J_x(q) = E(x) J_0(q)$, which is a product (multiplication)."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The relationship is defined as a product, not a partial derivative."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The relationship is defined as a product, not a division."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the provided evidence (Lecture-Slides (1), p.208), the Jacobian $J_x(q)$ for a given representation can be expressed as the product of an error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$, formulated as $J_x(q) = E(x) J_0(q)$. Therefore, to calculate the full Jacobian, one must multiply the transformation matrix by the base Jacobian.",
+    "stem": "Suppose you are given a representation vector $x = [x_P, x_R]^T$, where $x_P$ is a position component and $x_R$ is an orientation component. If the relationship between the derivative of this representation $\\dot{x}$ and the generalized velocities $\\dot{q}$ is expressed as $\\dot{x} = J_x(q) \\dot{q}$, and you know that the Jacobian can be decomposed into a transformation matrix $E(x)$ and a base Jacobian $J_0(q)$, how would you calculate the full Jacobian $J_x(q)$?"
+   }
+  ]
+ },
+ {
+  "topic": "Jacobian Matrices & Vector Representation",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Given a representation $x$ composed of components $x_P$ and $x_R$, which of the following correctly describes how the Jacobian matrix $J_x(q)$ can be decomposed when relating the derivative $\\dot{x}$ to the generalized velocities $\\dot{q}$?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The Jacobian depends on both the transformation matrix and the base Jacobian, not just partial derivatives of $x_P$."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that $J_x(q) = E(x) J_0(q)$, which is a product of an error/transformation matrix and a base Jacobian."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The decomposition is defined as a product, not a sum of components and derivatives."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The relationship is the product $E(x) J_0(q)$, not the inverse of that product."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the provided lecture slides (p. 202 and p. 208), when a representation $x$ is composed of components $x_P$ and $x_R$, the Jacobian matrix $J_x(q)$ relating $\\dot{x}$ to $\\dot{q}$ can be decomposed into the product of an error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$, expressed as $J_x(q) = E(x) J_0(q)$.",
+    "stem": "Given a representation $x$ composed of components $x_P$ and $x_R$, which of the following correctly describes how the Jacobian matrix $J_x(q)$ can be decomposed when relating the derivative $\\dot{x}$ to the generalized velocities $\\dot{q}$?"
+   }
+  ]
+ },
+ {
+  "topic": "Robot Motion Control & Architecture",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In the functional architecture of an autonomous mobile robot, which module is responsible for receiving a path from the cognition module and executing physical action in the real world environment?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that Motion Control receives a Path from Cognition and sends an arrow to the Real World Environment representing physical action."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "Localization receives data from Perception and outputs position/maps to Cognition, but does not execute physical action."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Perception receives input from the environment to create models for localization, but does not receive a path from cognition or execute physical action."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "Cognition receives data from Localization and outputs a Path to Motion Control, but it is not the module that executes physical action in the real world."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the functional architecture described in the lecture slides, the Cognition module outputs a 'Path' to the Motion Control module. The Motion Control module then receives this path and sends an arrow back to the Real World Environment, which represents physical action or movement.",
+    "stem": "In the functional architecture of an autonomous mobile robot, which module is responsible for receiving a path from the cognition module and executing physical action in the real world environment?"
+   }
+  ]
+ },
+ {
+  "topic": "Robot Motion Control & Architecture",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "An engineer is designing a system for a robot to execute a specific path by following predefined trajectories. Which of the following best describes the primary objective and a characteristic difficulty of the kinematic controller being implemented?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "vague_terms",
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- Remove absolute words (must) from the options; a test-wise student rules such options out.\n- Remove vague frequency words (typically) from the options; make each option precise.\n- The word(s) follow, mobile, profiles, time, trajectory, velocity appear in the stem and only in the correct option, which gives the answer away; rephrase the correct option or use them in distractors too.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states that most controllers do not consider the dynamics of the system, making this description inaccurate for the specific controller type discussed."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "This matches the evidence stating the objective is to follow position/velocity profiles and the difficulty arises from being MIMO and non-holonomic."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence does not mention minimizing energy as the primary objective, nor does it describe mobile robots as having fixed bases."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The output of localization to cognition is a map/position, and the controller's output is physical action, not a global map."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the lecture slides, the objective of a kinematic controller is to follow a trajectory defined by position and/or velocity profiles as a function of time. The difficulty in motion control arises because mobile robots are typically MIMO (Multiple-Input Multiple-Output) and non-holonomic systems.",
+    "stem": "A mobile robot engineer is designing a system to follow a specific trajectory defined by velocity profiles over time. Which of the following best describes the primary objective and a characteristic difficulty of the controller being implemented?"
+   },
+   {
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "revision": 1,
+    "mean": 4.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- The word(s) control, follow, motion, profiles, time, velocity appear in the stem and only in the correct option, which gives the answer away; rephrase the correct option or use them in distractors too.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "This option correctly identifies both the objective (following position/velocity profiles) and the difficulty (MIMO and non-holonomic) as stated in the evidence."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence explicitly states that most controllers do not consider the dynamics of the system, making this description incorrect."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence does not mention energy minimization or fixed bases as the primary objective/difficulty for this controller context."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence states that localization outputs a map to cognition, not the motion controller, and mentions nothing about load capacity/speed difficulties."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the lecture slides, the objective of a kinematic controller is to follow a trajectory defined by position and/or velocity profiles over time. The difficulty arises because mobile robots are typically MIMO (Multiple-Input Multiple-Output) and non-holonomic systems.",
+    "stem": "An engineer is designing a motion control system for a robot to follow a specific path defined by velocity profiles over time. Which of the following best describes the primary objective and a characteristic difficulty of the controller being implemented?"
+   },
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 2,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The objective and difficulty match exactly with the text in Lecture-Slides (1), p.462."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "The evidence states that most kinematic controllers do not consider system dynamics."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "Minimizing energy is listed as a challenge for manipulators, and fixed bases refer to industrial robots, not the mobile robot controller in question."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The output of localization to cognition is a global map, not the output of a controller, and high load/speed are characteristics, not the primary difficulty described for the controller."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to Lecture-Slides (1) p.462, the objective of a kinematic controller is to follow a trajectory defined by position and/or velocity profiles as a function of time. The difficulty arises because mobile robots are typically MIMO and non-holonomic systems.",
+    "stem": "An engineer is designing a system for a robot to execute a specific path by following predefined trajectories. Which of the following best describes the primary objective and a characteristic difficulty of the kinematic controller being implemented?"
+   }
+  ]
+ },
+ {
+  "topic": "Laser Range Sensors & TOF",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "Which of the following statements regarding the uncertainty of range estimates in laser range sensors is correct?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "None. The question is well-constructed and directly supported by the provided evidence.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The evidence states uncertainty is inversely proportional to the square of amplitude, meaning it decreases as amplitude increases."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "This is explicitly stated in the evidence (Lecture-Slides (1), p.545)."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states dark, distant objects produce less accurate estimates than closer, brighter objects."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence links uncertainty to the received signal amplitude, not solely to propagation speed (though speed is a parameter in the measurement)."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the lecture slides (p.545), the uncertainty of the range estimate is inversely proportional to the square of the received signal amplitude. This implies that higher amplitudes lead to lower uncertainty and that dark or distant objects result in less accurate estimates.",
+    "stem": "Which of the following statements regarding the uncertainty of range estimates in laser range sensors is correct?"
+   }
+  ]
+ },
+ {
+  "topic": "Map Representation & Topological Decomposition",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "In a topological decomposition of an environment, what do the nodes and edges represent?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "This is the inverse of the correct definition provided in the evidence."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states nodes represent location and edges represent connectivity."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "While one slide shows edges with distances, the fundamental definition of topological decomposition given is nodes as locations and edges as connectivity."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This describes a different type of map representation (like occupancy grids) rather than topological decomposition nodes/edges as defined in the text."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the lecture slides (p. 694), in a topological decomposition, a node represents a location and an edge represents connectivity.",
+    "stem": "In a topological decomposition of an environment, what do the nodes and edges represent?"
+   }
+  ]
+ },
+ {
+  "topic": "Feature Extraction & Object Recognition",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When using an Inverted File system to enable efficient object or scene recognition, how is the relationship between the vocabulary tree and the database maintained?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- Remove absolute words (all, every) from the options; a test-wise student rules such options out.\n- The word(s) images, tree appear in the stem and only in the correct option, which gives the answer away; rephrase the correct option or use them in distractors too.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that in an Inverted File system, each node in the tree is associated with a list of images containing an instance of this node (p.589)."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "While the explanation mentions this is an earlier approach, the provided evidence does not contain information about smoothed RGB histograms to verify if this option is false."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The provided evidence does not mention RANSAC or geometric verification in relation to the Inverted File system structure."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence describes mapping points/keypoints to a descriptor space, but it does not state that every pixel is mapped directly into this space as the definition of how the inverted file maintains relationships."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the lecture slides (p.589), an Inverted File system used for efficient recognition works by associating each node in a hierarchical vocabulary tree with a list of images that contain an instance of that specific node.",
+    "stem": "In the context of building a vocabulary tree for efficient object or scene recognition, how is the relationship between nodes and images maintained in an Inverted File system?"
+   },
+   {
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "revision": 1,
+    "mean": 4.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- The word(s) hierarchy appear in the stem and only in the correct option, which gives the answer away; rephrase the correct option or use them in distractors too.",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "While this describes feature extraction (p.590), it does not answer how the relationship between the hierarchy tree and database is maintained in an Inverted File system."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that in an Inverted File system, each node in the tree is associated with a list of images containing an instance of this node (p.589)."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "This describes a different approach to place recognition and does not describe the relationship between the hierarchy tree and database."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "RANSAC is used for geometric verification, which is a separate step from defining the Inverted File system structure (p.612/613 context)."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the lecture slides (p.589), an Inverted File system is used for efficient recognition by building a vocabulary tree via hierarchical clustering, where each node in that tree is associated with a list of images containing an instance of that specific node.",
+    "stem": "When using an Inverted File system to enable efficient object or scene recognition, how is the relationship between the hierarchy tree and the database maintained?"
+   },
+   {
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 2,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "While true according to p.590, it describes feature extraction, not how the relationship between the vocabulary tree and database is maintained."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "This directly answers the question by describing the Inverted File system mechanism as stated in p.589."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "This describes an earlier approach to place recognition (p.613), not the Inverted File system relationship."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "RANSAC is used for geometric verification (p.612), not for maintaining the tree-database relationship in the inverted file structure."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "According to the lecture slides (p.589), an Inverted File system is used for efficient recognition by associating each node in a hierarchical vocabulary tree with a list of images that contain an instance of that specific node. This allows for efficient database lookups.",
+    "stem": "When using an Inverted File system to enable efficient object or scene recognition, how is the relationship between the vocabulary tree and the database maintained?"
+   }
+  ]
+ },
+ {
+  "topic": "Feature Extraction & Object Recognition",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When performing object recognition using a 'Bag of Words' approach, what is a significant limitation regarding how features are organized within the image?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- The word(s) spatial appear in the stem and only in the correct option, which gives the answer away; rephrase the correct option or use them in distractors too.",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The technique is specifically used to find if keypoints from an object are present in a scene, so it can identify shared features."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "While 1D histograms are mentioned in the context of image histograms, this is not described as the primary limitation of BoW regarding spatial structure."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that the visual vocabulary holds appearance information but discards the spatial relationships between features."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence (via explanation) notes that scaling techniques like inverted files allow handling large databases, so this is not a fundamental limitation of the approach itself in the context of spatial structure questions."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "According to the lecture slides (p. 612), the 'Bag of Words' visual vocabulary holds appearance information but discards the spatial relationships between features. This means that if features are shuffled, the technique still considers them a match, demonstrating the lack of spatial structure awareness.",
+    "stem": "When performing object recognition using a 'Bag of Words' approach, what is a significant limitation regarding the spatial structure of the detected features?"
+   },
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 1,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "C",
+    "true_options": "C",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "The technique is specifically used to find if keypoints from an object are present in a scene (p.582-583)."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "While 1D histograms are mentioned, the limitation of BoW described in the text refers to spatial relationships, not color information."
+     },
+     "C": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that Visual Vocabulary holds appearance information but discards spatial relationships (p.612)."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "The evidence states that large databases can be handled using hierarchical clustering and Inverted Files (p.589)."
+     }
+    },
+    "marked_answer": "C",
+    "judge_solution": "According to the lecture slides, the 'Bag of Words' approach uses a visual vocabulary that captures appearance information but discards the spatial relationships between features (p.612). This means that two images with the same features in different arrangements would be considered a 100% match, which is the significant limitation regarding feature organization.",
+    "stem": "When performing object recognition using a 'Bag of Words' approach, what is a significant limitation regarding how features are organized within the image?"
+   }
+  ]
+ },
+ {
+  "topic": "Camera Models and Light Propagation",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "When using a lens to approximate the pinhole camera model, how does the deviation from the ideal model behave as a beam passes further from the optical center?",
+  "attempts": [
+   {
+    "iwf_flaws": [
+     "absolute_terms",
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "revision": 0,
+    "mean": 4.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- Remove absolute words (all, every, must) from the options; a test-wise student rules such options out.\n- The word(s) approximation, lens appear in the stem and only in the correct option, which gives the answer away; rephrase the correct option or use them in distractors too.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states 'The further away a beam passes the center of the lens, the larger the error'."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "While the pinhole model assumes straight lines, the question asks for the relationship between rays and the center in the context of the approximation error; B is an assumption of the model being approximated, not the description of the error/relationship requested."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "The evidence states this is one of the assumptions made in the pinhole camera model, but it does not describe the relationship between rays and the center regarding the lens approximation error."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This is a true statement about apertures from the text, but it does not answer the specific question about the relationship between light rays and the center of the lens in the approximation."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the evidence, a lens is an approximation of the pinhole camera model where the object point, image point, and lens center should lie on one line. Crucially, the error in this approximation increases as the beam passes further from the center of the lens.",
+    "stem": "When considering a lens as an approximation of the pinhole camera model, which statement best describes the relationship between light rays and the center of the lens?"
+   },
+   {
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": true,
+    "revision": 1,
+    "mean": 4.8,
+    "passed": false,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "Item-writing flaws to fix (keep the same correct answer and evidence):\n- The word(s) error, lens appear in the stem and only in the correct option, which gives the answer away; rephrase the correct option or use them in distractors too.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states 'The further away a beam passes the center of the lens, the larger the error'."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "While this describes an aberration, it does not describe how the error behaves relative to the center of the lens as requested by the stem."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "This is one of the assumptions of the pinhole model, but the question asks about the error in the lens approximation."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This is a true statement regarding aperture use, but it does not answer how the error behaves relative to the center of the lens."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the provided evidence (p.39), when using a lens as an approximation for the pinhole model, the error increases as the beam passes further from the center of the lens. Therefore, option A is the correct description of the error behavior.",
+    "stem": "When using a lens to approximate the pinhole camera model, which statement best describes how the error in this approximation behaves relative to the center of the lens?"
+   },
+   {
+    "iwf_flaws": [
+     "word_repeat"
+    ],
+    "critic_fired": false,
+    "revision": 2,
+    "mean": 4.8,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 4,
+     "bloom_match": 5
+    },
+    "feedback": "None. The question is well-constructed and directly supported by the text.",
+    "judge_answer": "A",
+    "true_options": "A",
+    "option_checks": {
+     "A": {
+      "verdict": "true",
+      "reason": "The evidence explicitly states that 'the further away a beam passes the center of the lens, the larger the error'."
+     },
+     "B": {
+      "verdict": "false",
+      "reason": "While this describes a characteristic of light propagation in lenses, it does not answer how the deviation behaves relative to distance from the optical center."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "This is an assumption of the pinhole model, but it does not describe the behavior of the deviation in the lens approximation."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This is a factual statement about apertures but does not answer the question regarding the behavior of the deviation."
+     }
+    },
+    "marked_answer": "A",
+    "judge_solution": "According to the provided evidence (p.39), when using a lens as an approximation for the pinhole model, the error or deviation from the ideal model increases as the beam passes further away from the center of the lens.",
+    "stem": "When using a lens to approximate the pinhole camera model, how does the deviation from the ideal model behave as a beam passes further from the optical center?"
+   }
+  ]
+ },
+ {
+  "topic": "Homogeneous Coordinates and Transformations",
+  "status": "accepted",
+  "error": null,
+  "final_stem": "A point in 3D space is represented by the homogeneous vector $[4, 8, 12, 2]^T$. What are its corresponding Euclidean coordinates?",
+  "attempts": [
+   {
+    "iwf_flaws": [],
+    "critic_fired": false,
+    "revision": 0,
+    "mean": 5.0,
+    "passed": true,
+    "scores": {
+     "grounded": 5,
+     "correct_answer": 5,
+     "clarity": 5,
+     "distractor_quality": 5,
+     "bloom_match": 5
+    },
+    "feedback": "none",
+    "judge_answer": "B",
+    "true_options": "B",
+    "option_checks": {
+     "A": {
+      "verdict": "false",
+      "reason": "This option fails to divide by the fourth component $T=2$."
+     },
+     "B": {
+      "verdict": "true",
+      "reason": "Dividing each of the first three components [4, 8, 12] by the fourth component 2 yields [2, 4, 6]."
+     },
+     "C": {
+      "verdict": "false",
+      "reason": "This option results from dividing $T$ by the other components, which is the inverse of the required operation."
+     },
+     "D": {
+      "verdict": "false",
+      "reason": "This option results from multiplying the components by $T$ instead of dividing."
+     }
+    },
+    "marked_answer": "B",
+    "judge_solution": "To convert a 3D homogeneous vector $[U, V, W, T]^T$ to Euclidean coordinates, one must divide the first three components by the fourth component ($T$). Given the vector $[4, 8, 12, 2]^T$, we calculate $4/2 = 2$, $8/2 = 4$, and $12/2 = 6$. Thus, the Euclidean coordinates are $[2, 4, 6]^T$.",
+    "stem": "A point in 3D space is represented by the homogeneous vector $[4, 8, 12, 2]^T$. What are its corresponding Euclidean coordinates?"
+   }
+  ]
+ }
+]

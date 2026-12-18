@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="multichoice"><name><text>Camera Sensor &amp; Light Properties e6c5a029</text></name>
+<questiontext format="html"><text>Which of the following best describes the relationship between light intensity and photons at the camera sensor?</text></questiontext>
+<generalfeedback format="html"><text>Intensity is directly proportional to the number of photons that reach the sensor (pixel) (1- Camera Basics and Light Propagation , p.71). The other options are incorrect because: the aperture size affects intensity but does not define the relationship with photon count (1- Camera Basics and Light Propagation , p.72), intensity is not inversely proportional to photon count (1- Camera Basics and Light Propagation , p.71), and while energy involves the Planck constant, intensity depends on the quantity of photons reaching the sensor (1- Camera Basics and Light Propagation , p.70, p.71).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>Intensity is proportional to the number of photons reaching the pixel</text></answer>
+<answer fraction="0" format="html"><text>Intensity is determined solely by the aperture size regardless of photon count</text></answer>
+<answer fraction="0" format="html"><text>Intensity is inversely proportional to the number of photons reaching the pixel</text></answer>
+<answer fraction="0" format="html"><text>Intensity represents the energy of a single photon multiplied by the Planck constant</text></answer>
+</question>
+<question type="multichoice"><name><text>Image Formation &amp; Artifacts c794ec5c</text></name>
+<questiontext format="html"><text>When performing demosaicing to obtain RGB values for all pixels in an image, where are errors most likely to occur?</text></questiontext>
+<generalfeedback format="html"><text>Demosaicing is the process of interpolating missing color values to obtain RGB values for all pixels. This interpolation process inherently leads to errors, which typically occur around edges (1- Camera Basics and Light Propagation, p.16).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>In regions of uniform color</text></answer>
+<answer fraction="100" format="html"><text>Around edges</text></answer>
+<answer fraction="0" format="html"><text>Within the camera aperture</text></answer>
+<answer fraction="0" format="html"><text>In the center of the image</text></answer>
+</question>
+<question type="multichoice"><name><text>Pinhole Camera Model &amp; Optics 6ca0fb66</text></name>
+<questiontext format="html"><text>Which of the following is one of the three fundamental assumptions made in the pinhole camera and thin lens model?</text></questiontext>
+<generalfeedback format="html"><text>According to the pinhole camera model assumptions, it is assumed that image points lie on a plane (1- Camera Basics and Light Propagation , p.41). The other options are incorrect because: light travels at different speeds in different materials (1- Camera Basics and Light Propagation , p.30); light travels along the fastest path, not the maximum time path (1- Camera Basics and Light Propagation , p.30); and while sensor elements do convert photons to charge, this is a description of how sensors work rather than one of the specific geometric assumptions of the pinhole/thin lens model (1- Camera Basics and Light Propagation , p.71).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The speed of light remains constant across different materials</text></answer>
+<answer fraction="100" format="html"><text>Image points lie on a plane</text></answer>
+<answer fraction="0" format="html"><text>Light travels along the path that maximizes travel time</text></answer>
+<answer fraction="0" format="html"><text>Sensor elements convert photons into electric charge</text></answer>
+</question>
+<question type="multichoice"><name><text>Pinhole Camera Model &amp; Optics e769cf90</text></name>
+<questiontext format="html"><text>When using a lens to approximate a pinhole camera model, what is the primary consequence of allowing light rays to pass further away from the center of the lens?</text></questiontext>
+<generalfeedback format="html"><text>According to the principles of lens approximation, while a lens acts as an approximation of a pinhole, the further away a beam passes from the center of the lens, the larger the error becomes (1- Camera Basics and Light Propagation , p.39). Allowing more rays through (larger aperture) might increase light but specifically increases this approximation error.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>A reduction in the total number of photons reaching the sensor</text></answer>
+<answer fraction="100" format="html"><text>An increase in the error of the approximation</text></answer>
+<answer fraction="0" format="html"><text>The creation of a larger field of view</text></answer>
+<answer fraction="0" format="html"><text>A decrease in the exposure time required</text></answer>
+</question>
+<question type="multichoice"><name><text>Light Propagation Models 2ac9eddb</text></name>
+<questiontext format="html"><text>Which of the following is one of the three models used in physics to describe light propagation?</text></questiontext>
+<generalfeedback format="html"><text>According to the physics models for light propagation, there are three specific models: Geometric or ray optics, Wave optics based on Maxwell’s equations, and Particle/quantum optics based on the wave–particle duality (1- Camera Basics and Light Propagation , p.27). The other options describe concepts related to light (like Snell's law or ray tracing) but are not listed as one of the three fundamental models for describing propagation in the provided text.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>Particle/quantum optics based on the wave–particle duality</text></answer>
+<answer fraction="0" format="html"><text>Refraction-based modeling using Snell's law</text></answer>
+<answer fraction="0" format="html"><text>Thermal radiation modeling via blackbody temperature</text></answer>
+<answer fraction="0" format="html"><text>Electromagnetic field modeling via ray tracing</text></answer>
+</question>
+<question type="multichoice"><name><text>Homogeneous Coordinates Conversion de4ee25d</text></name>
+<questiontext format="html"><text>A point in 3D space is represented by the homogeneous coordinate vector $\mathbf{X} = [4, 8, 12, 2]^T$. What are its corresponding Euclidean coordinates?</text></questiontext>
+<generalfeedback format="html"><text>To convert from a 4-element homogeneous vector $[U, V, W, T]^T$ to its 3D Euclidean representation, one must divide the first three components by the fourth component ($T$), resulting in $[U/T, V/T, W/T]^T$ (2- Homogeneous Coordinates, p.20). In this case, dividing each component of $[4, 8, 12, 2]^T$ by $2$ yields $[4/2, 8/2, 12/2]^T = [2, 4, 6]^T$. The option [4, 8, 12] is incorrect as it fails to perform the division. The option [8, 16, 24] is incorrect because it multiplies by $T$ instead of dividing. The option [0.5, 1, 1.5] is incorrect as it represents the result of dividing $T$ by the other components.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>[4, 8, 12]</text></answer>
+<answer fraction="100" format="html"><text>[2, 4, 6]</text></answer>
+<answer fraction="0" format="html"><text>[8, 16, 24]</text></answer>
+<answer fraction="0" format="html"><text>[0.5, 1, 1.5]</text></answer>
+</question>
+<question type="multichoice"><name><text>Projective Geometry &amp; Vanishing Points 115db3ca</text></name>
+<questiontext format="html"><text>In the context of perspective projection, which of the following best describes how parallel lines are represented in an image?</text></questiontext>
+<generalfeedback format="html"><text>In perspective projection, while straight lines remain straight, parallel lines may not remain parallel in the image; instead, mapped parallel lines intersect at a vanishing point, which serves as the 'point at infinity' for those lines (2- Homogeneous Coordinates, p.7, p.8, p.9). The other options are incorrect because: pinhole cameras are not length-preserving and do not preserve the equidistant property of parallel lines (2- Homogeneous Coordinates, p.6); they do not necessarily become perpendicular (2- Homogeneous Coordinates, p.6); and every direction has exactly one vanishing point where the lines meet (2- Homogeneous Coordinates, p.9).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Parallel lines maintain equidistant spacing in a pinhole camera projection.</text></answer>
+<answer fraction="100" format="html"><text>Mapped parallel lines intersect at a specific vanishing point.</text></answer>
+<answer fraction="0" format="html"><text>Parallel lines are transformed into perpendicular lines during central projection.</text></answer>
+<answer fraction="0" format="html"><text>The direction of parallel lines is lost because they no longer share a common intersection.</text></answer>
+</question>
+<question type="multichoice"><name><text>Projective Geometry &amp; Vanishing Points 6961046a</text></name>
+<questiontext format="html"><text>In a pinhole camera model performing perspective projection, which of the following best describes the relationship between parallel lines in the scene and their representation on the image plane?</text></questiontext>
+<generalfeedback format="html"><text>In a pinhole camera model, while straight lines are mapped to straight lines (line-preserving), parallel lines in the scene may not remain parallel in the projection; instead, all mapped parallel lines intersect at a vanishing point, which represents the 'point at infinity' for those lines (2- Homogeneous Coordinates, p.6; 2- Homogeneous Coordinates, p.7; 2- Homogeneous Coordinates, p.9). The transformation is not angle-preserving, so angles between lines can change (2- Homogeneous Coordinates, p.6), and it is not length-preserving as the size of objects is inversely proportional to distance (2- Homogeneous Coordinates, p.6).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The angles between the parallel lines are preserved, so they remain parallel in the projection.</text></answer>
+<answer fraction="100" format="html"><text>The lines are mapped to straight lines that intersect at a single vanishing point.</text></answer>
+<answer fraction="0" format="html"><text>The transformation is length-preserving, meaning the distance between the lines remains constant.</text></answer>
+<answer fraction="0" format="html"><text>The lines maintain their original Euclidean distance from each other regardless of depth.</text></answer>
+</question>
+<question type="multichoice"><name><text>2D/3D Transformations &amp; Matrices 06358b7d</text></name>
+<questiontext format="html"><text>Which of the following correctly identifies the number of parameters required for an affine transformation, which preserves parallel lines but does not necessarily preserve angles?</text></questiontext>
+<generalfeedback format="html"><text>An affine transformation is characterized by the property that parallel lines remain parallel, though angles are not necessarily preserved (2- Homogeneous Coordinates, p.30). This specific type of transformation requires 12 parameters, consisting of 3 translation, 3 rotation, 3 scale, and 3 shear components (2- Homogeneous Coordinates, p.30). The other options are incorrect because: 6 parameters define a rigid body transformation (2- Homogeneous Coordinates, p.29); 7 parameters define a similarity transformation (2- Homogeneous Coordinates, p.30); and 15 parameters define a projective transformation (2- Homogeneous Coordinates, p.31).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>6 parameters</text></answer>
+<answer fraction="0" format="html"><text>7 parameters</text></answer>
+<answer fraction="100" format="html"><text>12 parameters</text></answer>
+<answer fraction="0" format="html"><text>15 parameters</text></answer>
+</question>
+<question type="multichoice"><name><text>Line Equations &amp; Intersections b016ebc8</text></name>
+<questiontext format="html"><text>Given a point $\mathbf{x} = [x, y, 1]^T$ and a line $\mathbf{l} = [l_1, l_2, l_3]^T$, which condition defines the incidence of the point on the line?</text></questiontext>
+<generalfeedback format="html"><text>A point lies on a line in homogeneous coordinates if and only if their dot product equals zero ($\mathbf{x} \cdot \mathbf{l} = 0$) (2- Homogeneous Coordinates, p.42). The other options describe different mathematical relationships that do not define the incidence of a point on a line.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>The dot product of the point and the line vector is zero ($\mathbf{x} \cdot \mathbf{l} = 0$)</text></answer>
+<answer fraction="0" format="html"><text>The determinant of the matrix formed by $\mathbf{x}$ and $\mathbf{l}$ is zero</text></answer>
+<answer fraction="0" format="html"><text>The cross product of the point and the line vector is zero</text></answer>
+<answer fraction="0" format="html"><text>The sum of the products of their corresponding components is one</text></answer>
+</question>
+<question type="multichoice"><name><text>Line Equations &amp; Intersections 46cec1e0</text></name>
+<questiontext format="html"><text>When finding the intersection point $\mathbf{x} = [x, y, 1]^T$ of two lines $l_1$ and $l_2$ using Cramer's rule, which of the following correctly describes the relationship between the Euclidean coordinates $(x, y)$ and the determinants derived from the system?</text></questiontext>
+<generalfeedback format="html"><text>According to the derivation using Cramer's rule for intersecting lines, the coordinates are found as $x = D_1/D_3$ and $y = D_2/D_3$. Therefore, $x$ is the ratio of $D_1$ to $D_3$ (2- Homogeneous Coordinates, p.46). The other options incorrectly pair the determinants for the calculation of $x$ or $y$ (2- Homogeneous Coordinates, p.46, p.47).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>The Cartesian coordinate $x$ is calculated by the ratio of the determinant $D_1$ to the determinant $D_3$.</text></answer>
+<answer fraction="0" format="html"><text>The Cartesian coordinate $y$ is calculated by the ratio of the determinant $D_2$ to the determinant $D_1$.</text></answer>
+<answer fraction="0" format="html"><text>The Cartesian coordinate $x$ is calculated by the ratio of the determinant $D_3$ to the determinant $D_1$.</text></answer>
+<answer fraction="0" format="html"><text>The Cartesian coordinate $y$ is calculated by the ratio of the determinant $D_3$ to the determinant $D_2$.</text></answer>
+</question>
+<question type="multichoice"><name><text>Points and Lines at Infinity d68ae360</text></name>
+<questiontext format="html"><text>In the context of projective geometry and homogeneous coordinates, which of the following best describes the relationship between parallel lines and points at infinity?</text></questiontext>
+<generalfeedback format="html"><text>In projective geometry, all parallel lines meet at a single point at infinity, which is also known as a vanishing point (2- Homogeneous Coordinates, p.57; 2- Homogeneous Coordinates, p.58; 2- Homogeneous Coordinates, p.59). The concept of the vanishing point implies that 'parallel lines are not parallel anymore' because they intersect at this specific point (2- Homogeneous and Euclidean Coordinates, p.9).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>Parallel lines are no longer considered parallel because they intersect at a vanishing point.</text></answer>
+<answer fraction="0" format="html"><text>Parallel lines have distinct direction vectors in the homogeneous coordinate system that prevent them from meeting.</text></answer>
+<answer fraction="0" format="html"><text>A set of parallel lines is characterized by having multiple different points of intersection at infinity.</text></answer>
+<answer fraction="0" format="html"><text>Parallel lines appear to converge due to the limitations of bearing-only sensors.</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Extrinsics &amp; Intrinsics 2d1893b3</text></name>
+<questiontext format="html"><text>In a pinhole camera model where the principal point is the origin of the image coordinate system and the x- and y-axes of the image coordinate system are aligned with the x- and y-axes of the world coordinate system, what is the distance between the origin and the image plane?</text></questiontext>
+<generalfeedback format="html"><text>According to the example provided for a specific pinhole camera configuration where the principal point is at the origin and the axes are aligned with the world coordinate system, the distance between the origin and the image plane is 1 (3- Camera Parameters Extrinsics and Intrinsic, p.63).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>1</text></answer>
+<answer fraction="0" format="html"><text>0</text></answer>
+<answer fraction="0" format="html"><text>The scaling factor c</text></answer>
+<answer fraction="0" format="html"><text>The rotation matrix components</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Extrinsics &amp; Intrinsics 9d5ca337</text></name>
+<questiontext format="html"><text>A researcher is analyzing a camera model that includes extrinsic parameters $X_0$ and $R$, and intrinsic parameters consisting of a scaling factor $c$ and the coordinates $(x_H, y_H)$, but excludes the parameters $m$ and $s$. Which specific camera type from the classification is being used?</text></questiontext>
+<generalfeedback format="html"><text>The camera model includes extrinsic parameters $X_0$ and $R$, and intrinsic parameters $c$ and $(x_H, y_H)$, but excludes $m$ and $s$. According to the classification of cameras, a unit camera is specifically defined by including $X_0$, $R$, $c$, and $(x_H, y_H)$ (3- Camera Parameters Extrinsics and Intrinsic, p.68). An ideal camera includes these parameters plus $m$ and $s$ (3- Camera Parameters Extrinsics and Intrinsic, p.68). A Euclidian camera also includes $m$ and $s$ (3- Camera Parameters Extrinsics and Intrinsic, p.68). An affine camera excludes both $c$ and $(x_H, y_H)$, instead including $m$ and $s$ (3- Camera Parameters Extrinsics and Intrinsic, p.68).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>affine camera</text></answer>
+<answer fraction="100" format="html"><text>unit camera</text></answer>
+<answer fraction="0" format="html"><text>ideal camera</text></answer>
+<answer fraction="0" format="html"><text>Euclidian camera</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Calibration &amp; Projection Mapping 14671e15</text></name>
+<questiontext format="html"><text>When decomposing the camera mapping process into its constituent stages, which of the following best describes the relationship between the ideal perspective projection and the final sensor-based image?</text></questiontext>
+<generalfeedback format="html"><text>The camera mapping is defined as a three-step process: first, the ideal perspective projection to the image plane; second, mapping to the sensor coordinate system (the location of the pixels); and third, compensation for the fact that the previous two mappings are idealized (3- Camera Parameters Extrinsics and Intrinsic, p.19). Therefore, the ideal projection is the initial step, followed by sensor mapping and error compensation.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>The ideal perspective projection represents the first step, which is then followed by mapping to the sensor coordinate system and finally compensating for non-ideal distortions.</text></answer>
+<answer fraction="0" format="html"><text>The ideal perspective projection serves as a compensation step to correct for errors introduced during the rigid body transformation of the camera extrinsically.</text></answer>
+<answer fraction="0" format="html"><text>The process begins with mapping to the sensor coordinates and concludes with an idealized central projection to ensure all rays are straight lines.</text></answer>
+<answer fraction="0" format="html"><text>The final stage of the mapping process is the application of the ideal perspective projection to account for lens distortion and pixel placement.</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Calibration &amp; Projection Mapping 197fba1e</text></name>
+<questiontext format="html"><text>In a camera calibration process, if you are analyzing the mapping from the image plane to the sensor coordinate system, which of the following represents a linear error that must be accounted for?</text></questiontext>
+<generalfeedback format="html"><text>The mapping from the image plane to the sensor involves compensating for linear errors. These include scale differences in x and y based on chip design, shear compensation, and the location/shift of the principal point (3- Camera Parameters Extrinsics and Intrinsic, p.36, p.37, p.38). Lens distortion is considered a non-linear error (3- Camera Parameters Extrinsics and Intrinsic, p.44), camera rotation is part of the extrinsic parameters/rigid body transformation (3- Camera Parameters Extrinsics and Intrinsic, p.20), and the camera center displacement is related to the extrinsic parameters ($X_O, Y_O, Z_O$) (3- Camera Parameters Extrinsics and Intrinsic, p.31).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The distortion of rays caused by a non-ideal lens</text></answer>
+<answer fraction="100" format="html"><text>A scale difference between the x and y axes due to chip design</text></answer>
+<answer fraction="0" format="html"><text>The rotation of the camera relative to the world coordinate system</text></answer>
+<answer fraction="0" format="html"><text>The displacement of the camera center from the origin</text></answer>
+</question>
+<question type="multichoice"><name><text>Robotic Kinematics &amp; DH Parameters e654bb55</text></name>
+<questiontext format="html"><text>In the Denavit-Hartenberg parameterization of a robotic manipulator, which parameter is considered variable for a prismatic joint?</text></questiontext>
+<generalfeedback format="html"><text>For a prismatic joint, the link offset ($d_i$) is the variable parameter. In contrast, for a revolute joint, the joint angle ($\theta_i$) is the variable parameter.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>joint angle ($\theta_i$)</text></answer>
+<answer fraction="0" format="html"><text>link twist ($\alpha_i$)</text></answer>
+<answer fraction="100" format="html"><text>link offset ($d_i$)</text></answer>
+<answer fraction="0" format="html"><text>link length ($a_i$)</text></answer>
+</question>
+<question type="multichoice"><name><text>Robotic Kinematics &amp; DH Parameters d92580b6</text></name>
+<questiontext format="html"><text>A robotic manipulator consists of a sequence of joints where the fourth joint is prismatic and the third joint is revolute. If the motion for this prismatic joint occurs along the $x_2$ axis, which parameter in the DH table will be the variable representing this joint's motion?</text></questiontext>
+<generalfeedback format="html"><text>According to the provided lecture slides, for a prismatic joint, the variable parameter is the link offset $d_i$ (Lecture-Slides (1), p.143). In Example 3, it is explicitly shown that for a prismatic joint $q_4$ with translation along the $x_2$ axis, the parameter $d_4$ is equal to the variable $q_4$ (Lecture-Slides (1), p.169). The other parameters ($a_i$, $\alpha_i$, and $\theta_i$) are not the variable components for a prismatic joint's translation.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>the link offset $d_4$</text></answer>
+<answer fraction="0" format="html"><text>the joint angle $\theta_4$</text></answer>
+<answer fraction="0" format="html"><text>the link length $a_4$</text></answer>
+<answer fraction="0" format="html"><text>the link twist $\alpha_4$</text></answer>
+</question>
+<question type="multichoice"><name><text>Homogeneous Transformations in Robotics edd2a86d</text></name>
+<questiontext format="html"><text>Given a robotic arm where frame 0 is the base and there are three successive links, which matrix multiplication correctly represents the forward kinematics to find the transformation from the base frame (0) to the end-effector frame (3)?</text></questiontext>
+<generalfeedback format="html"><text>The forward kinematics for a multi-link robotic arm is achieved through the composition of homogeneous transforms. To find the transformation from the base frame (frame 0) to the end-effector (frame 3), one must multiply the sequence of transformations associated with each link: $^0T_3 = ^0T_1 \times ^1T_2 \times ^2T_3$ (Lecture-Slides (1), p.137; Lecture-Slides (1), p.138).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>$^0T_1 \times ^1T_2 \times ^2T_3$</text></answer>
+<answer fraction="0" format="html"><text>$^3T_2 \times ^2T_1 \times ^1T_0$</text></answer>
+<answer fraction="0" format="html"><text>$^0T_3 \times ^3T_2 \times ^2T_1$</text></answer>
+<answer fraction="0" format="html"><text>$^1T_0 \times ^2T_1 \times ^3T_2$</text></answer>
+</question>
+<question type="multichoice"><name><text>Homogeneous Transformations in Robotics 5b01abf8</text></name>
+<questiontext format="html"><text>A robotic arm consists of a chain of links where frame 0 is the base, and frames 1, 2, and 3 represent subsequent joints/links. If you are given the individual transformation matrices $^0T_1$, $^1T_2$, and $^2T_3$ representing the relationship between each successive pair of frames, how would you mathematically determine the transformation from the base frame (0) to the end-effector frame (3)?</text></questiontext>
+<generalfeedback format="html"><text>The transformation from the base frame to the end-effector is found through the composition of homogeneous transforms. According to the provided materials, the forward kinematics for a multi-link arm is calculated by multiplying the successive transformation matrices in order: $^0T_3 = ^0T_1 \times ^1T_2 \times ^2T_3$ (Lecture-Slides (1), p.137; Lecture-Slides (1), p.138). The other options represent incorrect mathematical operations like addition or incorrect ordering of the transformation chain.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>By calculating the product of the matrices in reverse order: $^2T_3 \times ^1T_2 \times ^0T_1$</text></answer>
+<answer fraction="100" format="html"><text>$^0T_3 = ^0T_1 \times ^1T_2 \times ^2T_3$</text></answer>
+<answer fraction="0" format="html"><text>$^0T_3 = ^0T_1 + ^1T_2 + ^2T_3$</text></answer>
+<answer fraction="0" format="html"><text>$^0T_3 = ^3T_2 \times ^2T_1 \times ^1T_0$</text></answer>
+</question>
+<question type="multichoice"><name><text>Jacobian Matrices &amp; Vector Representation 80474ea1</text></name>
+<questiontext format="html"><text>Suppose you are given a representation vector $x = [x_P, x_R]^T$, where $x_P$ is a position component and $x_R$ is an orientation component. If the relationship between the derivative of this representation $\dot{x}$ and the generalized velocities $\dot{q}$ is expressed as $\dot{x} = J_x(q) \dot{q}$, and you know that the Jacobian can be decomposed into a transformation matrix $E(x)$ and a base Jacobian $J_0(q)$, how would you calculate the full Jacobian $J_x(q)$?</text></questiontext>
+<generalfeedback format="html"><text>The Jacobian $J_x(q)$ for a given representation can be decomposed into the product of an error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$, following the formula $J_x(q) = E(x) J_0(q)$ (Lecture-Slides (1), p.202; Lecture-Slides (1), p.208).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>By calculating the sum of the transformation matrix $E(x)$ and the base Jacobian $J_0(q)$</text></answer>
+<answer fraction="100" format="html"><text>By multiplying the transformation matrix $E(x)$ by the base Jacobian $J_0(q)$</text></answer>
+<answer fraction="0" format="html"><text>By taking the partial derivative of $E(x)$ with respect to $J_0(q)$</text></answer>
+<answer fraction="0" format="html"><text>By dividing the transformation matrix $E(x)$ by the base Jacobian $J_0(q)$</text></answer>
+</question>
+<question type="multichoice"><name><text>Jacobian Matrices &amp; Vector Representation b7a0edce</text></name>
+<questiontext format="html"><text>Given a representation $x$ composed of components $x_P$ and $x_R$, which of the following correctly describes how the Jacobian matrix $J_x(q)$ can be decomposed when relating the derivative $\dot{x}$ to the generalized velocities $\dot{q}$?</text></questiontext>
+<generalfeedback format="html"><text>According to the provided material, when a representation $x$ is composed of components $x_P$ and $x_R$, the relationship between the derivative of the representation ($\dot{x}$) and the derivative of the generalized coordinates ($\dot{q}$) is $\dot{x} = J_x(q) \dot{q}$. This Jacobian matrix $J_x(q)$ can be decomposed into the product of an error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$, formulated as $J_x(q) = E(x) J_0(q)$ (Lecture-Slides (1), p.202; Lecture-Slides (1), p.208). The other options are incorrect because the decomposition is a product, not an inverse or a sum, and it involves both $E(x)$ and $J_0(q)$, not just the partial derivatives of $x_P$.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The Jacobian $J_x(q)$ is determined solely by the partial derivatives of $x_P$ with respect to the generalized coordinates $q$.</text></answer>
+<answer fraction="100" format="html"><text>The Jacobian $J_x(q)$ can be expressed as the product of an error/transformation matrix $E(x)$ and a base Jacobian $J_0(q)$.</text></answer>
+<answer fraction="0" format="html"><text>The Jacobian $J_x(q)$ is calculated by summing the individual components of the transformation matrix $E(x)$ with the derivatives of $q$.</text></answer>
+<answer fraction="0" format="html"><text>The Jacobian $J_x(q)$ is defined as the inverse of the product between the transformation matrix $E(x)$ and the base Jacobian $J_0(q)$.</text></answer>
+</question>
+<question type="multichoice"><name><text>Robot Motion Control &amp; Architecture 57e122fd</text></name>
+<questiontext format="html"><text>In the functional architecture of an autonomous mobile robot, which module is responsible for receiving a path from the cognition module and executing physical action in the real world environment?</text></questiontext>
+<generalfeedback format="html"><text>The Motion Control module receives a 'Path' from the Cognition module and sends an arrow back to the Real World Environment, representing physical action or movement (Lecture-Slides (1), p.461; Lecture-Slides (1), p.579). Localization receives data from Perception to provide position information (Lecture-Slides (1), p.461), and Perception receives input from the environment to create models for localization (Lecture-Slides (1), p.461). Cognition is the module that outputs the path to the control module (Lecture-Slides (1), p.461).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>Motion Control</text></answer>
+<answer fraction="0" format="html"><text>Localization</text></answer>
+<answer fraction="0" format="html"><text>Perception</text></answer>
+<answer fraction="0" format="html"><text>Cognition</text></answer>
+</question>
+<question type="multichoice"><name><text>Robot Motion Control &amp; Architecture 0015dcb4</text></name>
+<questiontext format="html"><text>An engineer is designing a system for a robot to execute a specific path by following predefined trajectories. Which of the following best describes the primary objective and a characteristic difficulty of the kinematic controller being implemented?</text></questiontext>
+<generalfeedback format="html"><text>The objective of a kinematic controller is to follow a trajectory described by its position and/or velocity profiles as a function of time (Lecture-Slides (1), p.462). However, motion control is not straightforward because mobile robots are typically non-holonomic and MIMO systems (Lecture-Slides (1), p.462). The other options are incorrect because: most controllers do not consider the dynamics of the system (Lecture-Slides (1), p.462); industrial robots have fixed bases, whereas mobile robots are being discussed here (Lecture-Slides (1), p.10); and the output of localization to cognition is a position/global map, not a controller output (Lecture-Slides (1), p.461).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>The controller aims to follow a trajectory described by its position and/or velocity profiles as a function of time, though the execution is difficult because mobile robots are MIMO and non-holonomic systems.</text></answer>
+<answer fraction="0" format="html"><text>The controller accounts for system dynamics to ensure the position profile is followed, but it faces challenges due to the non-holonomic nature of the robot.</text></answer>
+<answer fraction="0" format="html"><text>The controller focuses on minimizing energy during path execution while managing the difficulty of the robot's fixed base and structured environment.</text></answer>
+<answer fraction="0" format="html"><text>The controller outputs a global map to the cognition module, despite the difficulty arising from the robot's high load capacity and speed.</text></answer>
+</question>
+<question type="multichoice"><name><text>Laser Range Sensors &amp; TOF b24b5454</text></name>
+<questiontext format="html"><text>Which of the following statements regarding the uncertainty of range estimates in laser range sensors is correct?</text></questiontext>
+<generalfeedback format="html"><text>The uncertainty of the range estimate (phase/time estimate) is inversely proportional to the square of the received signal amplitude. This means that as the signal amplitude increases, the uncertainty decreases; conversely, dark or distant objects produce less accurate estimates because they do not produce such good signals (Lecture-Slides (1), p.545).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The uncertainty increases as the received signal amplitude increases.</text></answer>
+<answer fraction="100" format="html"><text>The uncertainty is inversely proportional to the square of the received signal amplitude.</text></answer>
+<answer fraction="0" format="html"><text>Dark, distant objects provide more accurate range estimates than closer, brighter objects.</text></answer>
+<answer fraction="0" format="html"><text>The uncertainty depends solely on the propagation speed of the electromagnetic wave.</text></answer>
+</question>
+<question type="multichoice"><name><text>Map Representation &amp; Topological Decomposition ed9f2a09</text></name>
+<questiontext format="html"><text>In a topological decomposition of an environment, what do the nodes and edges represent?</text></questiontext>
+<generalfeedback format="html"><text>In topological decomposition, nodes are used to represent specific locations, while edges are used to represent the connectivity between those locations (Lecture-Slides (1), p.694).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>nodes represent connectivity and edges represent locations</text></answer>
+<answer fraction="100" format="html"><text>nodes represent locations and edges represent connectivity</text></answer>
+<answer fraction="0" format="html"><text>nodes represent geometric boundaries and edges represent distances</text></answer>
+<answer fraction="0" format="html"><text>nodes represent obstacles and edges represent free space</text></answer>
+</question>
+<question type="multichoice"><name><text>Feature Extraction &amp; Object Recognition 27b5ccdc</text></name>
+<questiontext format="html"><text>When using an Inverted File system to enable efficient object or scene recognition, how is the relationship between the vocabulary tree and the database maintained?</text></questiontext>
+<generalfeedback format="html"><text>In an Inverted File system used for efficient recognition, each node within the tree is associated with a list of images that contain an instance of that particular node (Lecture-Slides (1), p.589). The other options are incorrect because: mapping points into a descriptors space refers to the transformation of keypoints into numerical descriptors (Lecture-Slides (1), p.590); comparing smoothed histograms is an earlier approach to place recognition (Lecture-Slides (1), p.613); and RANSAC is used for geometric verification when spatial relationships are needed, not for defining the Inverted File system structure (Lecture-Slides (1), p.612).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The feature extraction process maps points from an image into a high-dimensional descriptors space</text></answer>
+<answer fraction="100" format="html"><text>Each node in the tree is associated with a list of images containing an instance of that node</text></answer>
+<answer fraction="0" format="html"><text>The system compares smoothed RGB histograms against a database for place recognition</text></answer>
+<answer fraction="0" format="html"><text>Geometric verification via RANSAC is used to check if features are spatially consistent</text></answer>
+</question>
+<question type="multichoice"><name><text>Feature Extraction &amp; Object Recognition 85a69837</text></name>
+<questiontext format="html"><text>When performing object recognition using a 'Bag of Words' approach, what is a significant limitation regarding how features are organized within the image?</text></questiontext>
+<generalfeedback format="html"><text>The 'Bag of Words' technique uses a visual vocabulary that holds appearance information (the presence of certain visual words) but discenders the spatial relationships between those features. This means two images with the same features shuffled around in the image will be considered a 100% match (Lecture-Slides (1), p.612). The other options are incorrect because: the technique is specifically used to find if keypoints from an object are present in a scene (Lecture-Slides (1), p.582); color information like Hue/Saturation is part of image histogram approaches, not necessarily the limitation of BoW itself (Lecture-Slides (1), p.613); and the system can be scaled using techniques like hierarchical clustering and Inverted Files to handle millions of images (Lecture-Slides (1), p.589).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The technique cannot identify if the same features are present in both the scene and the object.</text></answer>
+<answer fraction="0" format="html"><text>The method relies on 1D histograms that fail to capture color information like Hue or Saturation.</text></answer>
+<answer fraction="100" format="html"><text>The visual vocabulary captures appearance but ignores the spatial relationships between the features.</text></answer>
+<answer fraction="0" format="html"><text>The approach is unable to handle large databases containing millions of images.</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Models and Light Propagation 8d1dcb84</text></name>
+<questiontext format="html"><text>When using a lens to approximate the pinhole camera model, how does the deviation from the ideal model behave as a beam passes further from the optical center?</text></questiontext>
+<generalfeedback format="html"><text>The lens model is an approximation where the corresponding point on the object, the image, and the center of the lens should lie on one line; however, the further a beam passes from the center of the lens, the larger the error becomes (1- Camera Basics and Light Propagation, p.39). The other options are incorrect because: while the pinhole model assumes rays are straight lines (1- Camera Basics and Light Propagation, p.41), the deviation increases with distance from the center; the lens approximation does not require rays from an object point to intersect at a single point in practice, though it is an assumption of the pinhole model (1- Camera Basics and Light Propagation, p.41); and while an aperture is used, its use involves a trade-off where it limits the usable light to reduce error (1- Camera Basics and Light Propagation, p.39).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="100" format="html"><text>The deviation increases as a beam passes further from the optical center.</text></answer>
+<answer fraction="0" format="html"><text>The ray from the object point to the image point is not necessarily a straight line.</text></answer>
+<answer fraction="0" format="html"><text>Rays from an object point intersect at a single point regardless of their distance from the center.</text></answer>
+<answer fraction="0" format="html"><text>An aperture is used to increase the amount of usable light reaching the sensor.</text></answer>
+</question>
+</quiz>
