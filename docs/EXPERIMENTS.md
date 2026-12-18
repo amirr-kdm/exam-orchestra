@@ -66,3 +66,29 @@ single+RAG 4.58 / 92%, no-RAG 4.50 / 88%; no significant difference.
 | v3 | 2/5 delivered: model copied the JSON schema back; LaTeX backslashes broke JSON | server-side structured output; show a shape example instead of the raw schema; general escape repair |
 | v4 | a wrong marked answer passed the judge | judge must solve the question first; disagreement caps correct_answer at 2 |
 | v5 | 5/5 delivered, all answers correct against the slides | - |
+
+## IWF critic ablation: abl1 + abl2, 17-18 Dec 2026
+Multi-agent with and without the rule-based IWF critic on the same blueprint (2 runs). Critic: flaws per question
+0.85 → 0.22, evaluator mean unchanged (4.62 vs 4.61). One critic fix removed "all" from a correct definition,
+so all/every/must were dropped from the absolute-terms rule. Pairwise on exp30 + exp30c (pairwise1): multi-agent vs
+single+RAG 8 / 35 / 14 (net -0.11 [-0.26, +0.05]); both beat no-RAG clearly.
+
+## Final experiment: final1, 18 Dec 2026 (night run)
+Four systems on one shared blueprint (`experiment --with-critic`), 30 questions each, all delivered, no errors:
+
+| system | mean | grounded | correct | distractors | Bloom | pass | calls | s |
+|---|---|---|---|---|---|---|---|---|
+| multi-agent | 4.62 | 4.87 | 4.90 | 3.87 | 4.80 | 93% | 72 | 449 |
+| multi-agent + IWF critic | 4.66 | 4.87 | 5.00 | 4.07 | 4.80 | 97% | 95 | 388 |
+| single + RAG | 4.53 | 4.73 | 4.73 | 3.77 | 4.87 | 90% | 30 | 156 |
+| single, no RAG | 4.21 | 4.40 | 4.53 | 3.67 | 4.13 | 70% | 1 | 35 |
+
+Generation took ~18 minutes and the Qwen evaluation ~50 minutes (about 25 s per question).
+
+**final2 lost.** The SSH tunnel to the GPU server dropped during final2 (02:3x UTC, after the multi-agent part):
+`openai.APIConnectionError` in the planner. The partial run, the failed downstream logs and the script that waits for
+the tunnel are kept in `runs/tunnel_lost_2026-12-18/` (not committed). The final pairwise run, the Gemma second
+evaluator and the model swap therefore did not run. To still rest the conclusions on more than 30 questions per system,
+the README pools every run scored by the same frozen evaluator: exp30 + exp30c + final1 (90 per system, three systems)
+and abl1 + abl2 + final1 for the critic (89 vs 88). All tables and figures are built by `scripts/make_report_assets.py`
+and verified by `scripts/check_numbers.py`.

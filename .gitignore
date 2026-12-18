@@ -10,3 +10,11 @@ data/slides/*
 
 # human evaluation forms and the private answer key (never commit the key)
 human_eval/
+
+# LaTeX build files
+docs/report_fa/*.aux
+docs/report_fa/*.log
+docs/report_fa/*.toc
+docs/report_fa/*.out
+docs/figures/figures.pdf
+.DS_Store

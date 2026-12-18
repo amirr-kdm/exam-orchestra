@@ -1,0 +1,482 @@
+[
+ {
+  "id": "3bea4914",
+  "topic": "Camera Sensor & Light Properties",
+  "bloom": "remember",
+  "stem": "What does a camera measure for each pixel?",
+  "options": [
+   "Color temperature",
+   "Light intensity",
+   "Depth information",
+   "Pixel frequency"
+  ],
+  "answer_index": 1,
+  "explanation": "According to the course material, cameras measure the light intensity for each pixel.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "2932a135",
+  "topic": "Image Formation & Artifacts",
+  "bloom": "understand",
+  "stem": "What is a likely consequence of using a very long exposure time in a camera?",
+  "options": [
+   "Increased sharpness",
+   "Motion blur",
+   "Reduced brightness",
+   "Loss of color information"
+  ],
+  "answer_index": 1,
+  "explanation": "The material states that a long exposure time leads to motion blur.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "98011dd8",
+  "topic": "Image Formation & Artifacts",
+  "bloom": "apply",
+  "stem": "In a single-chip camera, how are the final RGB values for a pixel obtained from the raw sensor data?",
+  "options": [
+   "By using three separate filters and a beam splitter",
+   "Through demosaicing via interpolation of missing color values",
+   "By increasing the shutter speed during capture",
+   "By applying geometric ray optics to each photon"
+  ],
+  "answer_index": 1,
+  "explanation": "Single-chip cameras require demosaicing, which is the process of interpolating missing color values to obtain RGB values.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "899bc337",
+  "topic": "Pinhole Camera Model & Optics",
+  "bloom": "remember",
+  "stem": "Which property describes how a pinhole camera affects straight lines?",
+  "options": [
+   "It is length-preserving",
+   "It is line-preserving",
+   "It is scale-preserving",
+   "It is rotation-preserving"
+  ],
+  "answer_index": 1,
+  "explanation": "The pinhole camera model is described as being line-preserving (straight lines are mapped to straight lines).",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "db2d40b3",
+  "topic": "Pinhole Camera Model & Optics",
+  "bloom": "analyze",
+  "stem": "How does the aperture size affect the quality of an image in terms of lens errors?",
+  "options": [
+   "A larger aperture increases the distance from the optical axis, increasing error",
+   "A smaller aperture increases the maximum distance from the optical axis",
+   "The aperture limits the maximum distance from the optical axis to reduce lens error",
+   "The aperture has no effect on spherical aberration or lens error"
+  ],
+  "answer_index": 2,
+  "explanation": "The material states that the error of a lens increases with the distance from the optical axis and the aperture limits this maximum distance.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "22e4a438",
+  "topic": "Light Propagation Models",
+  "bloom": "remember",
+  "stem": "Which model describes light propagation using rays from light sources?",
+  "options": [
+   "Wave optics",
+   "Particle/quantum optics",
+   "Geometric or ray optics",
+   "Maxwell's equations"
+  ],
+  "answer_index": 2,
+  "explanation": "In geometric optics, light propagation is described by rays from the light sources.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "22625d7a",
+  "topic": "Homogeneous Coordinates Conversion",
+  "bloom": "apply",
+  "stem": "If a 2D Euclidean point is represented as (x, y), how would it be represented in Homogeneous Coordinates (H.C.) with the last coordinate set to 1?",
+  "options": [
+   "(x, y)",
+   "(x, y, 0)",
+   "(x, y, 1)",
+   "(1, x, y)"
+  ],
+  "answer_index": 2,
+  "explanation": "To represent an n-dimensional Euclidean point in H.C., you set the (n+1)-th dimension to 1.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "7c1dc885",
+  "topic": "Homogeneous Coordinates Conversion",
+  "bloom": "analyze",
+  "stem": "Given a homogeneous vector [x, y, w], what is the corresponding Euclidean coordinate in the 2D plane?",
+  "options": [
+   "(x, y)",
+   "(x/w, y/w)",
+   "(x*w, y*w)",
+   "(x+w, y+w)"
+  ],
+  "answer_index": 1,
+  "explanation": "The conversion from homogeneous to Euclidean coordinates involves dividing by the weight component (w).",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "6683d924",
+  "topic": "Projective Geometry & Vanishing Points",
+  "bloom": "understand",
+  "stem": "What is a characteristic property of the pinhole camera model regarding object size?",
+  "options": [
+   "It is length-preserving",
+   "Size is inversely proportional to distance",
+   "Objects at infinity appear larger",
+   "It preserves the absolute scale of objects"
+  ],
+  "answer_index": 1,
+  "explanation": "The pinhole camera model is not length-preserving; the size of objects is inversely proportional to the distance.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "e1ddc50e",
+  "topic": "Projective Geometry & Vanishing Points",
+  "bloom": "apply",
+  "stem": "If multiple lines in a 3D scene are parallel to each other, where do they meet in the projective plane?",
+  "options": [
+   "At the origin of the camera coordinate system",
+   "At a point at infinity",
+   "They never meet even in H.C.",
+   "At the principal point"
+  ],
+  "answer_index": 1,
+  "explanation": "All parallel lines meet at one point at infinity in the context of homogeneous coordinates.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "b8fdbd44",
+  "topic": "2D Transformations & Line Equations",
+  "bloom": "apply",
+  "stem": "How can a line equation in a 2D plane be expressed using a dot product?",
+  "options": [
+   "Using only the intercept method",
+   "As a standard Hesse form",
+   "By the product of two points",
+   "Through the scale and shear parameters"
+  ],
+  "answer_index": 1,
+  "explanation": "The material states that a line equation can be expressed by the Dot Product, standard Hesse, intercept, or point forms.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "fb349932",
+  "topic": "2D Transformations & Line Equations",
+  "bloom": "analyze",
+  "stem": "In the context of 2D transformations, what is the effect of 'shear' on a geometric shape?",
+  "options": [
+   "It changes the scale of the object uniformly",
+   "It compensates for digital camera sensor alignment",
+   "It distorts the shape by shifting points proportional to their distance from an axis",
+   "It rotates the object around the origin"
+  ],
+  "answer_index": 2,
+  "explanation": "Shear compensation is mentioned in the context of calibration matrices, implying shear is a transformation that affects coordinates based on position.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "0cd66b64",
+  "topic": "Points and Lines at Infinity",
+  "bloom": "understand",
+  "stem": "What does it mean for a line to pass through the point at infinity [0, 0, 1] in H.C.?",
+  "options": [
+   "The line is vertical",
+   "The line passes through the camera origin",
+   "The line is parallel to the y-axis",
+   "The line has no slope"
+  ],
+  "answer_index": 2,
+  "explanation": "A line passing through a point at infinity corresponds to lines in a specific direction (e.g., parallel to an axis).",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "e875c75c",
+  "topic": "Camera Extrinsics & Intrinsics",
+  "bloom": "remember",
+  "stem": "Which parameter set describes the transformation from the world coordinate system to the camera coordinate system?",
+  "options": [
+   "Intrinsic parameters",
+   "Extrinsic parameters",
+   "Calibration matrix",
+   "Aperture settings"
+  ],
+  "answer_index": 1,
+  "explanation": "Extrinsics represent the mapping from world coordinates to the camera coordinate system.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "0213bfd0",
+  "topic": "Camera Extrinsics & Intrinsics",
+  "bloom": "apply",
+  "stem": "If you are given a point in the camera coordinate system and need to find its location in the world coordinate system, which parameters must be used?",
+  "options": [
+   "Intrinsic parameters only",
+   "Extrinsic parameters only",
+   "Both Intrinsic and Extrinsic parameters",
+   "Only the focal length"
+  ],
+  "answer_index": 2,
+  "explanation": "To map between world and sensor/pixel coordinates, one needs both extrinsic (world to camera) and intrinsic (camera to sensor) parameters.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "cd4f422b",
+  "topic": "Camera Calibration & Mapping",
+  "bloom": "understand",
+  "stem": "What is the purpose of the calibration matrix in an ideal camera model?",
+  "options": [
+   "To adjust the exposure time",
+   "To map a 3D point to the image plane",
+   "To define the rotation of the robot arm",
+   "To calculate the light intensity of pixels"
+  ],
+  "answer_index": 1,
+  "explanation": "The calibration matrix is defined to handle the projection that maps a point to the image plane.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "4bec77dc",
+  "topic": "Camera Calibration & Mapping",
+  "bloom": "apply",
+  "stem": "In a camera calibration matrix, what does the parameter 's' typically represent in modern digital cameras?",
+  "options": [
+   "Scale difference between x and y",
+   "Shear compensation",
+   "The focal length",
+   "The principal point offset"
+  ],
+  "answer_index": 1,
+  "explanation": "The material notes that for digital cameras, we typically assume shear s ≈ 0.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "c65fa3b6",
+  "topic": "Robotic Kinematics & DH Parameters",
+  "bloom": "apply",
+  "stem": "Using the provided link formula structure, how is the transformation of Link i calculated?",
+  "options": [
+   "By adding all previous transformations",
+   "By multiplying the sequence of transformations from 0 to i-1",
+   "By subtracting the origin of the world frame",
+   "By calculating the Jacobian determinant"
+  ],
+  "answer_index": 1,
+  "explanation": "The material shows $T^i = T^{i-1} \\times ... \\times T^0$, representing a chain of transformations.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "e3129158",
+  "topic": "Robotic Kinematics & DH Parameters",
+  "bloom": "analyze",
+  "stem": "What occurs when the determinant of the Jacobian matrix becomes zero?",
+  "options": [
+   "The robot reaches its goal point",
+   "A kinematic singularity is reached",
+   "The robot moves with maximum velocity",
+   "The transformation becomes an identity matrix"
+  ],
+  "answer_index": 1,
+  "explanation": "A kinematic singularity occurs when the determinant of the Jacobian is 0, causing the effector to lose the ability to move in certain directions.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "4af473cd",
+  "topic": "Homogeneous Transformations in Robotics",
+  "bloom": "apply",
+  "stem": "If a transformation matrix $T$ represents the movement from Frame A to Frame C, and another matrix $T'$ represents the movement from Frame C to Frame B, how is the transformation from A to B found?",
+  "options": [
+   "$T + T'$",
+   "$T \\times T'$",
+   "$T / T'$",
+   "$T^{-1} \\times T'$"
+  ],
+  "answer_index": 1,
+  "explanation": "In robotics/homogeneous transformations, sequential frames are combined via matrix multiplication.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "5e24cfd7",
+  "topic": "Homogeneous Transformations in Robotics",
+  "bloom": "analyze",
+  "stem": "How does the presence of a singularity affect the motion of a robot near that point?",
+  "options": [
+   "The robot moves faster than intended",
+   "Joint velocities may cause deviations or become unmanageable",
+   "The robot's path becomes perfectly straight",
+   "The transformation matrix becomes non-invertible but easy to solve"
+  ],
+  "answer_index": 1,
+  "explanation": "Approaching singularities can cause joint velocities to lead to deviations in the desired path.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "97d91ef8",
+  "topic": "Jacobian Matrices & Differential Motion",
+  "bloom": "apply",
+  "stem": "What two types of velocities are associated with a rotating object in the context of kinematics?",
+  "options": [
+   "Radial and Tangential",
+   "Linear and Angular",
+   "Horizontal and Vertical",
+   "Constant and Variable"
+  ],
+  "answer_index": 1,
+  "explanation": "The material specifically mentions 'Linear & Angular Velocities' as quantities associated with a rotating object.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "fd4e9bb1",
+  "topic": "Jacobian Matrices & Differential Motion",
+  "bloom": "analyze",
+  "stem": "If the Jacobian matrix $J$ relates joint velocities to end-effector velocities, what does $\\text{det}(J) = 0$ imply?",
+  "options": [
+   "The robot is at its target position",
+   "The robot is in a singular configuration",
+   "The robot is moving at constant speed",
+   "The mapping is perfectly linear"
+  ],
+  "answer_index": 1,
+  "explanation": "When the determinant of the Jacobian is zero, the robot is in a kinematic singularity.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "389a9b28",
+  "topic": "Robot Control & Navigation",
+  "bloom": "understand",
+  "stem": "What is a potential difficulty in Cartesian planning for robots?",
+  "options": [
+   "The robot moves too slowly",
+   "Intermediate points (C) might be unreachable",
+   "The sensors provide too much data",
+   "The transformation matrices are too large"
+  ],
+  "answer_index": 1,
+  "explanation": "The material notes that in Cartesian planning, difficulties arise if intermediate points are unreachable.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "9e45afc4",
+  "topic": "Robot Control & Navigation",
+  "bloom": "apply",
+  "stem": "Why does the Probabilistic Roadmap (PRM) algorithm work effectively for many feasible spaces?",
+  "options": [
+   "It uses only a single fixed path",
+   "Every configuration 'sees' a significant fraction of the feasible space",
+   "It avoids all singularities automatically",
+   "It relies on the determinant of the Jacobian"
+  ],
+  "answer_index": 1,
+  "explanation": "PRM works because most feasible spaces have good visibility properties where every configuration sees much of the space.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "22e45ae2",
+  "topic": "Sensors (Laser/Lidar)",
+  "bloom": "remember",
+  "stem": "In the context of robot perception, which sensor data is compared alongside camera video?",
+  "options": [
+   "Acoustic sensors",
+   "Thermal imaging",
+   "Visual Data Panels (e.g., different perspectives)",
+   "Pressure sensors"
+  ],
+  "answer_index": 2,
+  "explanation": "The course material shows a comparison of sensor data including 'Camera Panel' and other visual perspectives.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "63dd928c",
+  "topic": "Map Representation & Topology",
+  "bloom": "understand",
+  "stem": "In a topological decomposition of a map, what do the 'nodes' and 'edges' represent?",
+  "options": [
+   "Pixels and colors",
+   "Location and connectivity",
+   "Distance and speed",
+   "Light intensity and frequency"
+  ],
+  "answer_index": 1,
+  "explanation": "Topological decomposition uses nodes to represent location and edges to represent connectivity.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "621bd081",
+  "topic": "Map Representation & Topology",
+  "bloom": "analyze",
+  "stem": "How can a topological map be automatically built using vision?",
+  "options": [
+   "By calculating the Jacobian",
+   "By using SIFT features",
+   "By measuring photon energy",
+   "By adjusting the aperture size"
+  ],
+  "answer_index": 1,
+  "explanation": "The material mentions that automatic map building of a topological map can use SIFT features.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "c110b375",
+  "topic": "Feature Extraction & Recognition",
+  "bloom": "understand",
+  "stem": "What is the purpose of the RANSAC algorithm as described in the lecture slides?",
+  "options": [
+   "To calculate the rotation matrix",
+   "For line extraction from 2D range data",
+   "To interpolate missing color values",
+   "To determine the focal length"
+  ],
+  "answer_index": 1,
+  "explanation": "RANSAC is used for line extraction from 2D range data according to the provided algorithm description.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ },
+ {
+  "id": "ff3c0943",
+  "topic": "Feature Extraction & Recognition",
+  "bloom": "apply",
+  "stem": "In the context of image processing, what process is used to fill in missing color values?",
+  "options": [
+   "Vignetting",
+   "Demosaicing via interpolation",
+   "Calibration",
+   "Projective transformation"
+  ],
+  "answer_index": 1,
+  "explanation": "Demosaicing is the process of interpolating the missing color values to obtain RGB values for all pixels.",
+  "evidence_chunk_ids": [],
+  "revisions": 0
+ }
+]

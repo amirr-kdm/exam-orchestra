@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question type="multichoice"><name><text>Camera Sensor &amp; Light Properties 3bea4914</text></name>
+<questiontext format="html"><text>What does a camera measure for each pixel?</text></questiontext>
+<generalfeedback format="html"><text>According to the course material, cameras measure the light intensity for each pixel.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Color temperature</text></answer>
+<answer fraction="100" format="html"><text>Light intensity</text></answer>
+<answer fraction="0" format="html"><text>Depth information</text></answer>
+<answer fraction="0" format="html"><text>Pixel frequency</text></answer>
+</question>
+<question type="multichoice"><name><text>Image Formation &amp; Artifacts 2932a135</text></name>
+<questiontext format="html"><text>What is a likely consequence of using a very long exposure time in a camera?</text></questiontext>
+<generalfeedback format="html"><text>The material states that a long exposure time leads to motion blur.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Increased sharpness</text></answer>
+<answer fraction="100" format="html"><text>Motion blur</text></answer>
+<answer fraction="0" format="html"><text>Reduced brightness</text></answer>
+<answer fraction="0" format="html"><text>Loss of color information</text></answer>
+</question>
+<question type="multichoice"><name><text>Image Formation &amp; Artifacts 98011dd8</text></name>
+<questiontext format="html"><text>In a single-chip camera, how are the final RGB values for a pixel obtained from the raw sensor data?</text></questiontext>
+<generalfeedback format="html"><text>Single-chip cameras require demosaicing, which is the process of interpolating missing color values to obtain RGB values.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>By using three separate filters and a beam splitter</text></answer>
+<answer fraction="100" format="html"><text>Through demosaicing via interpolation of missing color values</text></answer>
+<answer fraction="0" format="html"><text>By increasing the shutter speed during capture</text></answer>
+<answer fraction="0" format="html"><text>By applying geometric ray optics to each photon</text></answer>
+</question>
+<question type="multichoice"><name><text>Pinhole Camera Model &amp; Optics 899bc337</text></name>
+<questiontext format="html"><text>Which property describes how a pinhole camera affects straight lines?</text></questiontext>
+<generalfeedback format="html"><text>The pinhole camera model is described as being line-preserving (straight lines are mapped to straight lines).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>It is length-preserving</text></answer>
+<answer fraction="100" format="html"><text>It is line-preserving</text></answer>
+<answer fraction="0" format="html"><text>It is scale-preserving</text></answer>
+<answer fraction="0" format="html"><text>It is rotation-preserving</text></answer>
+</question>
+<question type="multichoice"><name><text>Pinhole Camera Model &amp; Optics db2d40b3</text></name>
+<questiontext format="html"><text>How does the aperture size affect the quality of an image in terms of lens errors?</text></questiontext>
+<generalfeedback format="html"><text>The material states that the error of a lens increases with the distance from the optical axis and the aperture limits this maximum distance.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>A larger aperture increases the distance from the optical axis, increasing error</text></answer>
+<answer fraction="0" format="html"><text>A smaller aperture increases the maximum distance from the optical axis</text></answer>
+<answer fraction="100" format="html"><text>The aperture limits the maximum distance from the optical axis to reduce lens error</text></answer>
+<answer fraction="0" format="html"><text>The aperture has no effect on spherical aberration or lens error</text></answer>
+</question>
+<question type="multichoice"><name><text>Light Propagation Models 22e4a438</text></name>
+<questiontext format="html"><text>Which model describes light propagation using rays from light sources?</text></questiontext>
+<generalfeedback format="html"><text>In geometric optics, light propagation is described by rays from the light sources.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Wave optics</text></answer>
+<answer fraction="0" format="html"><text>Particle/quantum optics</text></answer>
+<answer fraction="100" format="html"><text>Geometric or ray optics</text></answer>
+<answer fraction="0" format="html"><text>Maxwell's equations</text></answer>
+</question>
+<question type="multichoice"><name><text>Homogeneous Coordinates Conversion 22625d7a</text></name>
+<questiontext format="html"><text>If a 2D Euclidean point is represented as (x, y), how would it be represented in Homogeneous Coordinates (H.C.) with the last coordinate set to 1?</text></questiontext>
+<generalfeedback format="html"><text>To represent an n-dimensional Euclidean point in H.C., you set the (n+1)-th dimension to 1.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>(x, y)</text></answer>
+<answer fraction="0" format="html"><text>(x, y, 0)</text></answer>
+<answer fraction="100" format="html"><text>(x, y, 1)</text></answer>
+<answer fraction="0" format="html"><text>(1, x, y)</text></answer>
+</question>
+<question type="multichoice"><name><text>Homogeneous Coordinates Conversion 7c1dc885</text></name>
+<questiontext format="html"><text>Given a homogeneous vector [x, y, w], what is the corresponding Euclidean coordinate in the 2D plane?</text></questiontext>
+<generalfeedback format="html"><text>The conversion from homogeneous to Euclidean coordinates involves dividing by the weight component (w).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>(x, y)</text></answer>
+<answer fraction="100" format="html"><text>(x/w, y/w)</text></answer>
+<answer fraction="0" format="html"><text>(x*w, y*w)</text></answer>
+<answer fraction="0" format="html"><text>(x+w, y+w)</text></answer>
+</question>
+<question type="multichoice"><name><text>Projective Geometry &amp; Vanishing Points 6683d924</text></name>
+<questiontext format="html"><text>What is a characteristic property of the pinhole camera model regarding object size?</text></questiontext>
+<generalfeedback format="html"><text>The pinhole camera model is not length-preserving; the size of objects is inversely proportional to the distance.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>It is length-preserving</text></answer>
+<answer fraction="100" format="html"><text>Size is inversely proportional to distance</text></answer>
+<answer fraction="0" format="html"><text>Objects at infinity appear larger</text></answer>
+<answer fraction="0" format="html"><text>It preserves the absolute scale of objects</text></answer>
+</question>
+<question type="multichoice"><name><text>Projective Geometry &amp; Vanishing Points e1ddc50e</text></name>
+<questiontext format="html"><text>If multiple lines in a 3D scene are parallel to each other, where do they meet in the projective plane?</text></questiontext>
+<generalfeedback format="html"><text>All parallel lines meet at one point at infinity in the context of homogeneous coordinates.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>At the origin of the camera coordinate system</text></answer>
+<answer fraction="100" format="html"><text>At a point at infinity</text></answer>
+<answer fraction="0" format="html"><text>They never meet even in H.C.</text></answer>
+<answer fraction="0" format="html"><text>At the principal point</text></answer>
+</question>
+<question type="multichoice"><name><text>2D Transformations &amp; Line Equations b8fdbd44</text></name>
+<questiontext format="html"><text>How can a line equation in a 2D plane be expressed using a dot product?</text></questiontext>
+<generalfeedback format="html"><text>The material states that a line equation can be expressed by the Dot Product, standard Hesse, intercept, or point forms.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Using only the intercept method</text></answer>
+<answer fraction="100" format="html"><text>As a standard Hesse form</text></answer>
+<answer fraction="0" format="html"><text>By the product of two points</text></answer>
+<answer fraction="0" format="html"><text>Through the scale and shear parameters</text></answer>
+</question>
+<question type="multichoice"><name><text>2D Transformations &amp; Line Equations fb349932</text></name>
+<questiontext format="html"><text>In the context of 2D transformations, what is the effect of 'shear' on a geometric shape?</text></questiontext>
+<generalfeedback format="html"><text>Shear compensation is mentioned in the context of calibration matrices, implying shear is a transformation that affects coordinates based on position.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>It changes the scale of the object uniformly</text></answer>
+<answer fraction="0" format="html"><text>It compensates for digital camera sensor alignment</text></answer>
+<answer fraction="100" format="html"><text>It distorts the shape by shifting points proportional to their distance from an axis</text></answer>
+<answer fraction="0" format="html"><text>It rotates the object around the origin</text></answer>
+</question>
+<question type="multichoice"><name><text>Points and Lines at Infinity 0cd66b64</text></name>
+<questiontext format="html"><text>What does it mean for a line to pass through the point at infinity [0, 0, 1] in H.C.?</text></questiontext>
+<generalfeedback format="html"><text>A line passing through a point at infinity corresponds to lines in a specific direction (e.g., parallel to an axis).</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The line is vertical</text></answer>
+<answer fraction="0" format="html"><text>The line passes through the camera origin</text></answer>
+<answer fraction="100" format="html"><text>The line is parallel to the y-axis</text></answer>
+<answer fraction="0" format="html"><text>The line has no slope</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Extrinsics &amp; Intrinsics e875c75c</text></name>
+<questiontext format="html"><text>Which parameter set describes the transformation from the world coordinate system to the camera coordinate system?</text></questiontext>
+<generalfeedback format="html"><text>Extrinsics represent the mapping from world coordinates to the camera coordinate system.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Intrinsic parameters</text></answer>
+<answer fraction="100" format="html"><text>Extrinsic parameters</text></answer>
+<answer fraction="0" format="html"><text>Calibration matrix</text></answer>
+<answer fraction="0" format="html"><text>Aperture settings</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Extrinsics &amp; Intrinsics 0213bfd0</text></name>
+<questiontext format="html"><text>If you are given a point in the camera coordinate system and need to find its location in the world coordinate system, which parameters must be used?</text></questiontext>
+<generalfeedback format="html"><text>To map between world and sensor/pixel coordinates, one needs both extrinsic (world to camera) and intrinsic (camera to sensor) parameters.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Intrinsic parameters only</text></answer>
+<answer fraction="0" format="html"><text>Extrinsic parameters only</text></answer>
+<answer fraction="100" format="html"><text>Both Intrinsic and Extrinsic parameters</text></answer>
+<answer fraction="0" format="html"><text>Only the focal length</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Calibration &amp; Mapping cd4f422b</text></name>
+<questiontext format="html"><text>What is the purpose of the calibration matrix in an ideal camera model?</text></questiontext>
+<generalfeedback format="html"><text>The calibration matrix is defined to handle the projection that maps a point to the image plane.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>To adjust the exposure time</text></answer>
+<answer fraction="100" format="html"><text>To map a 3D point to the image plane</text></answer>
+<answer fraction="0" format="html"><text>To define the rotation of the robot arm</text></answer>
+<answer fraction="0" format="html"><text>To calculate the light intensity of pixels</text></answer>
+</question>
+<question type="multichoice"><name><text>Camera Calibration &amp; Mapping 4bec77dc</text></name>
+<questiontext format="html"><text>In a camera calibration matrix, what does the parameter 's' typically represent in modern digital cameras?</text></questiontext>
+<generalfeedback format="html"><text>The material notes that for digital cameras, we typically assume shear s ≈ 0.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Scale difference between x and y</text></answer>
+<answer fraction="100" format="html"><text>Shear compensation</text></answer>
+<answer fraction="0" format="html"><text>The focal length</text></answer>
+<answer fraction="0" format="html"><text>The principal point offset</text></answer>
+</question>
+<question type="multichoice"><name><text>Robotic Kinematics &amp; DH Parameters c65fa3b6</text></name>
+<questiontext format="html"><text>Using the provided link formula structure, how is the transformation of Link i calculated?</text></questiontext>
+<generalfeedback format="html"><text>The material shows $T^i = T^{i-1} \times ... \times T^0$, representing a chain of transformations.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>By adding all previous transformations</text></answer>
+<answer fraction="100" format="html"><text>By multiplying the sequence of transformations from 0 to i-1</text></answer>
+<answer fraction="0" format="html"><text>By subtracting the origin of the world frame</text></answer>
+<answer fraction="0" format="html"><text>By calculating the Jacobian determinant</text></answer>
+</question>
+<question type="multichoice"><name><text>Robotic Kinematics &amp; DH Parameters e3129158</text></name>
+<questiontext format="html"><text>What occurs when the determinant of the Jacobian matrix becomes zero?</text></questiontext>
+<generalfeedback format="html"><text>A kinematic singularity occurs when the determinant of the Jacobian is 0, causing the effector to lose the ability to move in certain directions.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The robot reaches its goal point</text></answer>
+<answer fraction="100" format="html"><text>A kinematic singularity is reached</text></answer>
+<answer fraction="0" format="html"><text>The robot moves with maximum velocity</text></answer>
+<answer fraction="0" format="html"><text>The transformation becomes an identity matrix</text></answer>
+</question>
+<question type="multichoice"><name><text>Homogeneous Transformations in Robotics 4af473cd</text></name>
+<questiontext format="html"><text>If a transformation matrix $T$ represents the movement from Frame A to Frame C, and another matrix $T'$ represents the movement from Frame C to Frame B, how is the transformation from A to B found?</text></questiontext>
+<generalfeedback format="html"><text>In robotics/homogeneous transformations, sequential frames are combined via matrix multiplication.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>$T + T'$</text></answer>
+<answer fraction="100" format="html"><text>$T \times T'$</text></answer>
+<answer fraction="0" format="html"><text>$T / T'$</text></answer>
+<answer fraction="0" format="html"><text>$T^{-1} \times T'$</text></answer>
+</question>
+<question type="multichoice"><name><text>Homogeneous Transformations in Robotics 5e24cfd7</text></name>
+<questiontext format="html"><text>How does the presence of a singularity affect the motion of a robot near that point?</text></questiontext>
+<generalfeedback format="html"><text>Approaching singularities can cause joint velocities to lead to deviations in the desired path.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The robot moves faster than intended</text></answer>
+<answer fraction="100" format="html"><text>Joint velocities may cause deviations or become unmanageable</text></answer>
+<answer fraction="0" format="html"><text>The robot's path becomes perfectly straight</text></answer>
+<answer fraction="0" format="html"><text>The transformation matrix becomes non-invertible but easy to solve</text></answer>
+</question>
+<question type="multichoice"><name><text>Jacobian Matrices &amp; Differential Motion 97d91ef8</text></name>
+<questiontext format="html"><text>What two types of velocities are associated with a rotating object in the context of kinematics?</text></questiontext>
+<generalfeedback format="html"><text>The material specifically mentions 'Linear &amp; Angular Velocities' as quantities associated with a rotating object.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Radial and Tangential</text></answer>
+<answer fraction="100" format="html"><text>Linear and Angular</text></answer>
+<answer fraction="0" format="html"><text>Horizontal and Vertical</text></answer>
+<answer fraction="0" format="html"><text>Constant and Variable</text></answer>
+</question>
+<question type="multichoice"><name><text>Jacobian Matrices &amp; Differential Motion fd4e9bb1</text></name>
+<questiontext format="html"><text>If the Jacobian matrix $J$ relates joint velocities to end-effector velocities, what does $\text{det}(J) = 0$ imply?</text></questiontext>
+<generalfeedback format="html"><text>When the determinant of the Jacobian is zero, the robot is in a kinematic singularity.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The robot is at its target position</text></answer>
+<answer fraction="100" format="html"><text>The robot is in a singular configuration</text></answer>
+<answer fraction="0" format="html"><text>The robot is moving at constant speed</text></answer>
+<answer fraction="0" format="html"><text>The mapping is perfectly linear</text></answer>
+</question>
+<question type="multichoice"><name><text>Robot Control &amp; Navigation 389a9b28</text></name>
+<questiontext format="html"><text>What is a potential difficulty in Cartesian planning for robots?</text></questiontext>
+<generalfeedback format="html"><text>The material notes that in Cartesian planning, difficulties arise if intermediate points are unreachable.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>The robot moves too slowly</text></answer>
+<answer fraction="100" format="html"><text>Intermediate points (C) might be unreachable</text></answer>
+<answer fraction="0" format="html"><text>The sensors provide too much data</text></answer>
+<answer fraction="0" format="html"><text>The transformation matrices are too large</text></answer>
+</question>
+<question type="multichoice"><name><text>Robot Control &amp; Navigation 9e45afc4</text></name>
+<questiontext format="html"><text>Why does the Probabilistic Roadmap (PRM) algorithm work effectively for many feasible spaces?</text></questiontext>
+<generalfeedback format="html"><text>PRM works because most feasible spaces have good visibility properties where every configuration sees much of the space.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>It uses only a single fixed path</text></answer>
+<answer fraction="100" format="html"><text>Every configuration 'sees' a significant fraction of the feasible space</text></answer>
+<answer fraction="0" format="html"><text>It avoids all singularities automatically</text></answer>
+<answer fraction="0" format="html"><text>It relies on the determinant of the Jacobian</text></answer>
+</question>
+<question type="multichoice"><name><text>Sensors (Laser/Lidar) 22e45ae2</text></name>
+<questiontext format="html"><text>In the context of robot perception, which sensor data is compared alongside camera video?</text></questiontext>
+<generalfeedback format="html"><text>The course material shows a comparison of sensor data including 'Camera Panel' and other visual perspectives.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Acoustic sensors</text></answer>
+<answer fraction="0" format="html"><text>Thermal imaging</text></answer>
+<answer fraction="100" format="html"><text>Visual Data Panels (e.g., different perspectives)</text></answer>
+<answer fraction="0" format="html"><text>Pressure sensors</text></answer>
+</question>
+<question type="multichoice"><name><text>Map Representation &amp; Topology 63dd928c</text></name>
+<questiontext format="html"><text>In a topological decomposition of a map, what do the 'nodes' and 'edges' represent?</text></questiontext>
+<generalfeedback format="html"><text>Topological decomposition uses nodes to represent location and edges to represent connectivity.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Pixels and colors</text></answer>
+<answer fraction="100" format="html"><text>Location and connectivity</text></answer>
+<answer fraction="0" format="html"><text>Distance and speed</text></answer>
+<answer fraction="0" format="html"><text>Light intensity and frequency</text></answer>
+</question>
+<question type="multichoice"><name><text>Map Representation &amp; Topology 621bd081</text></name>
+<questiontext format="html"><text>How can a topological map be automatically built using vision?</text></questiontext>
+<generalfeedback format="html"><text>The material mentions that automatic map building of a topological map can use SIFT features.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>By calculating the Jacobian</text></answer>
+<answer fraction="100" format="html"><text>By using SIFT features</text></answer>
+<answer fraction="0" format="html"><text>By measuring photon energy</text></answer>
+<answer fraction="0" format="html"><text>By adjusting the aperture size</text></answer>
+</question>
+<question type="multichoice"><name><text>Feature Extraction &amp; Recognition c110b375</text></name>
+<questiontext format="html"><text>What is the purpose of the RANSAC algorithm as described in the lecture slides?</text></questiontext>
+<generalfeedback format="html"><text>RANSAC is used for line extraction from 2D range data according to the provided algorithm description.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>To calculate the rotation matrix</text></answer>
+<answer fraction="100" format="html"><text>For line extraction from 2D range data</text></answer>
+<answer fraction="0" format="html"><text>To interpolate missing color values</text></answer>
+<answer fraction="0" format="html"><text>To determine the focal length</text></answer>
+</question>
+<question type="multichoice"><name><text>Feature Extraction &amp; Recognition ff3c0943</text></name>
+<questiontext format="html"><text>In the context of image processing, what process is used to fill in missing color values?</text></questiontext>
+<generalfeedback format="html"><text>Demosaicing is the process of interpolating the missing color values to obtain RGB values for all pixels.</text></generalfeedback>
+<single>true</single><shuffleanswers>true</shuffleanswers>
+<answer fraction="0" format="html"><text>Vignetting</text></answer>
+<answer fraction="100" format="html"><text>Demosaicing via interpolation</text></answer>
+<answer fraction="0" format="html"><text>Calibration</text></answer>
+<answer fraction="0" format="html"><text>Projective transformation</text></answer>
+</question>
+</quiz>

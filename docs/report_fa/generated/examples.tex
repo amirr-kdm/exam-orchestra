@@ -1,0 +1,160 @@
+\subsection{منتقد دو سرنخ را برمی‌دارد}
+\noindent سیستم: \en{multi-agent + IWF critic}، اجرا: \en{final1}، شناسه: \code{ff334be9}، مبحث: \en{2D Transformations \& Line Equations}، سطح بلوم: \en{analyze}\par
+داور سؤال را بار اول قبول کرد، ولی منتقد دید گزینهٔ درست بلندترین است و کلمه‌های صورت سؤال فقط در آن تکرار شده‌اند. دو بار برگرداند تا سرنخ‌ها برداشته شد؛ جواب درست همان ماند.\par
+\begin{latin}\small
+\noindent\textbf{Attempt 1} --- judge mean 5.0, sent back; correct options found by the judge: C (marked C); flaws: longest\_option\_correct, word\_repeat, convergence; critic fired\\[2pt]
+\textit{If a transformation is applied to a set of parallel lines such that they no longer remain parallel and instead intersect at a specific vanishing point, which of the following best describes the nature of this transformation?}\\[-4pt]
+\begin{enumerate}[label=\Alph*.,nosep]
+\item It is an affine transformation because it is not angle-preserving.
+\item It is a similarity transformation due to the presence of scaling parameters.
+\item \textbf{It is a projective transformation because it contains the three specific parameters that allow parallel lines to intersect.}
+\item It is a rigid body transformation because it preserves the distance between points.
+\end{enumerate}
+{\footnotesize Feedback: Item-writing flaws to fix (keep the same correct answer and evidence):
+- The correct option is much longer than the others; shorten it or make the distractors equally detailed so length does not give the answer away.
+- The word(s) intersect, lines, parallel, specific appear in the stem and only in the correct option, which gives the answer away; rephrase the correct option or use them in distractors too.}\par\medskip
+\noindent\textbf{Attempt 2} --- judge mean 5.0, sent back; correct options found by the judge: C (marked C); flaws: word\_repeat, convergence; critic fired\\[2pt]
+\textit{If a transformation is applied to a set of parallel lines such that they no longer remain parallel and instead intersect at a specific vanishing point, which of the following best describes the nature of this transformation?}\\[-4pt]
+\begin{enumerate}[label=\Alph*.,nosep]
+\item It is an affine transformation because it is not angle-preserving.
+\item It is a similarity transformation due to the presence of scaling parameters.
+\item \textbf{It is a projective transformation because of its three specific parameters.}
+\item It is a rigid body transformation because it preserves the distance between points.
+\end{enumerate}
+{\footnotesize Feedback: Item-writing flaws to fix (keep the same correct answer and evidence):
+- The word(s) specific appear in the stem and only in the correct option, which gives the answer away; rephrase the correct option or use them in distractors too.}\par\medskip
+\noindent\textbf{Attempt 3} --- judge mean 5.0, passed; correct options found by the judge: C (marked C); flaws: convergence\\[2pt]
+\textit{If a transformation is applied to a set of parallel lines such that they no longer remain parallel and instead intersect at a vanishing point, which of the following best describes the nature of this transformation?}\\[-4pt]
+\begin{enumerate}[label=\Alph*.,nosep]
+\item It is an affine transformation because it is not angle-preserving.
+\item It is a similarity transformation due to the presence of scaling parameters.
+\item \textbf{It is a projective transformation because of its three additional parameters.}
+\item It is a rigid body transformation because it preserves the distance between points.
+\end{enumerate}
+{\footnotesize Feedback: none}\par\medskip
+\noindent{\footnotesize Final marked answer: C. Explanation: A projective transformation is characterized by the fact that parallel lines may not stay parallel; this behavior is caused by the 3 parameters that constitute the 'projective part' of the transformation (2- Homogeneous Coordinates, p.31). An affine transformation preserves parallelism even if it is not angle-preserving (2- Homogeneous Coordinates, p.30). A similarity transformation includes scaling but still maintains properties like angle preservation or parallel line preservation depending on context, but specifically, it is the projective part that leads to the loss of parallelism (2- Homogeneous Coordinates, p.30, p.31). A rigid body transformation only involves translation and rotation, which does not account for the convergence of parallel lines at a vanishing point (2- Homogeneous Coordinates, p.29).\\ Frozen evaluator (Qwen): mean 4.6, grounded 5, correct\_answer 5, clarity 4, distractor\_quality 4, bloom\_match 5, passed. Flaws of the final version: convergence.}
+\end{latin}
+\medskip
+\subsection{منتقد سرنخ کلمه‌ای را برمی‌دارد}
+\noindent سیستم: \en{multi-agent + IWF critic}، اجرا: \en{final1}، شناسه: \code{a1823923}، مبحث: \en{Jacobian Matrices \& Differential Motion}، سطح بلوم: \en{apply}\par
+صورت سؤال از «سطر» ماتریس ژاکوبین می‌پرسید و جواب درست «بردار سطری» بود؛ همین کلمه جواب را لو می‌داد. منتقد این را گرفت و ویراستار صورت سؤال را خنثی کرد. گزینه‌ها دست نخوردند. (فرمول‌ها همان‌طور که مدل نوشته، با علامت دلار، آمده‌اند.)\par
+\begin{latin}\small
+\noindent\textbf{Attempt 1} --- judge mean 4.8, sent back; correct options found by the judge: B (marked B); flaws: word\_repeat; critic fired\\[2pt]
+\textit{A robotic manipulator has its end effector position defined by the functions \$x = f\_1(q\_1, \textbackslash\{\}text\{...\}, q\_n)\$ and \$y = f\_2(q\_1, \textbackslash\{\}text\{...\}, q\_n)\$. If you are calculating the differential change in the vertical position \$\textbackslash\{\}delta y\$ using a Jacobian matrix approach, which of the following correctly represents the structure of the row in the Jacobian matrix corresponding to the \$y\$ component?}\\[-4pt]
+\begin{enumerate}[label=\Alph*.,nosep]
+\item A column vector containing the partial derivatives \$\textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_1\}, \textbackslash\{\}dots, \textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_n\}\$
+\item \textbf{A row vector containing the partial derivatives \$\textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_1\}, \textbackslash\{\}dots, \textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_n\}\$}
+\item A scalar value representing the sum of all partial derivatives \$\textbackslash\{\}sum \textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_i\}\$
+\item A single derivative component \$\textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_i\}\$ for a specific joint \$i\$
+\end{enumerate}
+{\footnotesize Feedback: Item-writing flaws to fix (keep the same correct answer and evidence):
+- The word(s) row appear in the stem and only in the correct option, which gives the answer away; rephrase the correct option or use them in distractors too.}\par\medskip
+\noindent\textbf{Attempt 2} --- judge mean 4.8, passed; correct options found by the judge: B (marked B); flaws: none\\[2pt]
+\textit{A robotic manipulator has its end effector position defined by the functions \$x = f\_1(q\_1, \textbackslash\{\}text\{...\}, q\_n)\$ and \$y = f\_2(q\_1, \textbackslash\{\}text\{...\}, q\_n)\$. If you are calculating the differential change in the vertical position \$\textbackslash\{\}delta y\$ using a Jacobian matrix approach, which of the following correctly represents the structure of the partial derivatives for the \$y\$ component?}\\[-4pt]
+\begin{enumerate}[label=\Alph*.,nosep]
+\item A column vector containing the partial derivatives \$\textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_1\}, \textbackslash\{\}dots, \textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_n\}\$
+\item \textbf{A row vector containing the partial derivatives \$\textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_1\}, \textbackslash\{\}dots, \textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_n\}\$}
+\item A scalar value representing the sum of all partial derivatives \$\textbackslash\{\}sum \textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_i\}\$
+\item A single derivative component \$\textbackslash\{\}frac\{\textbackslash\{\}partial y\}\{\textbackslash\{\}partial q\_i\}\$ for a specific joint \$i\$
+\end{enumerate}
+{\footnotesize Feedback: none}\par\medskip
+\noindent{\footnotesize Final marked answer: B. Explanation: The Jacobian matrix relates variations in generalized coordinates \$\textbackslash\{\}delta q\$ to variations in the output vector \$\textbackslash\{\}delta x\$. For any component of the output (such as \$y\$), the corresponding row in the Jacobian matrix is a row vector composed of the partial derivatives of that component with respect to each generalized coordinate: \$J\_v = [\textbackslash\{\}frac\{\textbackslash\{\}partial x\_P\}\{\textbackslash\{\}partial q\_1\} \textbackslash\{\}dots \textbackslash\{\}frac\{\textbackslash\{\}partial x\_P\}\{\textbackslash\{\}partial q\_n\}]\$ (Lecture-Slides (1), p.234). Therefore, the entry for \$\textbackslash\{\}delta y\$ is a row vector of its partial derivatives with respect to all \$q\_i\$. The other options are incorrect because the Jacobian component for a single output dimension is not a column vector (which would imply a different dimensionality for \$\textbackslash\{\}delta x\$), not a simple sum, and not limited to just one specific joint.\\ Frozen evaluator (Qwen): mean 4.6, grounded 5, correct\_answer 5, clarity 4, distractor\_quality 4, bloom\_match 5, passed. Flaws of the final version: none.}
+\end{latin}
+\medskip
+\subsection{اصلاحِ منتقد جواب دوم درست می‌سازد و داور آن را می‌گیرد}
+\noindent سیستم: \en{multi-agent + IWF critic}، اجرا: \en{final1}، شناسه: \code{c4b64e00}، مبحث: \en{Camera Calibration \& Mapping}، سطح بلوم: \en{understand}\par
+منتقد فقط خواست کلمهٔ مطلق \en{only} برداشته شود. ویراستار در همان بازنویسی گزینهٔ \en{A} را به یک جملهٔ درست تبدیل کرد و سؤال دو جواب پیدا کرد. داور این را دید و در دور سوم درست شد. یعنی منتقد خودش می‌تواند خطا وارد کند و بدون داور خطرناک است.\par
+\begin{latin}\small
+\noindent\textbf{Attempt 1} --- judge mean 5.0, sent back; correct options found by the judge: B (marked B); flaws: absolute\_terms; critic fired\\[2pt]
+\textit{In the context of camera calibration matrices, which of the following best describes the relationship between a camera's intrinsic parameters and its classification?}\\[-4pt]
+\begin{enumerate}[label=\Alph*.,nosep]
+\item A camera is considered uncalibrated if its intrinsic parameters are known but do not change.
+\item \textbf{A camera is considered metric if its intrinsic parameters are known and remain constant.}
+\item The process of camera calibration is specifically used to determine only the extrinsic parameters.
+\item An ideal camera model is characterized by having more parameters than a Euclidean camera model.
+\end{enumerate}
+{\footnotesize Feedback: Item-writing flaws to fix (keep the same correct answer and evidence):
+- Remove absolute words (only) from the options; a test-wise student rules such options out.}\par\medskip
+\noindent\textbf{Attempt 2} --- judge mean 4.0, sent back; correct options found by the judge: AB (marked B); flaws: none\\[2pt]
+\textit{In the context of camera calibration matrices, which of the following best describes the relationship between a camera's intrinsic parameters and its classification?}\\[-4pt]
+\begin{enumerate}[label=\Alph*.,nosep]
+\item A camera is considered uncalibrated if its intrinsic parameters are unknown
+\item \textbf{A camera is considered metric if its intrinsic parameters are known and remain constant}
+\item The process of camera calibration is used to determine the extrinsic parameters
+\item An ideal camera model is characterized by having more parameters than a Euclidean camera model
+\end{enumerate}
+{\footnotesize Feedback: Options judged true from the evidence: ['A', 'B'], but exactly one (the marked B) must be true. A: The evidence states 'If the intrinsics are unknown, we call the camera uncalibrated'. The question has two correct options (A and B) based on the provided evidence. Both 'uncalibrated' (intrinsics unknown) and 'metric' (intrinsics known and constant) are explicitly defined in the text. To fix this, you should rephrase option A to be clearly false (e.g., 'A camera is considered calibrated if its intrinsic parameters are unknown') so that B is the only correct answer.}\par\medskip
+\noindent\textbf{Attempt 3} --- judge mean 5.0, passed; correct options found by the judge: B (marked B); flaws: none\\[2pt]
+\textit{In the context of camera calibration matrices, which of the following best describes the relationship between a camera's intrinsic parameters and its classification?}\\[-4pt]
+\begin{enumerate}[label=\Alph*.,nosep]
+\item A camera is considered calibrated if its intrinsic parameters are unknown
+\item \textbf{A camera is considered metric if its intrinsic parameters are known and remain constant}
+\item The process of camera calibration is used to determine the extrinsic parameters
+\item An ideal camera model is characterized by having more parameters than a Euclidean camera model
+\end{enumerate}
+{\footnotesize Feedback: none}\par\medskip
+\noindent{\footnotesize Final marked answer: B. Explanation: A camera is called metric if its intrinsics are known and do not change (3- Camera Parameters Extrinsics and Intrinsic, p.70). The other options are incorrect because: a camera is considered calibrated if the intrinsics are known, whereas it is uncalibrated if they are unknown (3- Camera Parameters Extrinsics and Intrinsic, p.70); the process of camera calibration is specifically the process of obtaining the intrinsics (3- Camera Parameters Extrinsics and Intrinsic, p.70); and an ideal camera model has 7 parameters, whereas a Euclidean camera model has 9 parameters (3- Camera Parameters Extrinsics and Intrinsic, p.69).\\ Frozen evaluator (Qwen): mean 4.4, grounded 5, correct\_answer 5, clarity 3, distractor\_quality 4, bloom\_match 5, passed. Flaws of the final version: none.}
+\end{latin}
+\medskip
+\subsection{داور دو جواب درست را دو بار می‌گیرد}
+\noindent سیستم: \en{multi-agent + IWF critic}، اجرا: \en{final1}، شناسه: \code{af9f757b}، مبحث: \en{Points and Lines at Infinity}، سطح بلوم: \en{understand}\par
+داور در هر دو نسخهٔ اول دو گزینهٔ درست پیدا کرد (یک جملهٔ درست هندسهٔ اقلیدسی که جواب سؤال نیست). ویراستار در آخرین فرصت جواب را عوض کرد. نسخهٔ نهایی هنوز کلمهٔ مطلق دارد و به نظر ما گزینهٔ درستش هم دقیق نیست (همهٔ خطوط موازی، با هر جهتی، در یک نقطه به هم نمی‌رسند): نمونه‌ای از اینکه داور و ارزیاب مدل زبانی هم خطا را از دست می‌دهند.\par
+\begin{latin}\small
+\noindent\textbf{Attempt 1} --- judge mean 4.2, sent back; correct options found by the judge: AB (marked B); flaws: absolute\_terms\\[2pt]
+\textit{In the context of projective geometry and homogeneous coordinates, what is true regarding parallel lines?}\\[-4pt]
+\begin{enumerate}[label=\Alph*.,nosep]
+\item Parallel lines have no intersection point in the Euclidean plane.
+\item \textbf{All parallel lines meet at a single point at infinity.}
+\item Every pair of parallel lines intersects at a unique vanishing point that depends on the line's position.
+\item Parallel lines can only be represented using infinite coordinates.
+\end{enumerate}
+{\footnotesize Feedback: Options judged true from the evidence: ['A', 'B'], but exactly one (the marked B) must be true. A: This is a true statement in Euclidean geometry, but it does not address the context of projective geometry requested by the stem. None. The question is well-constructed and directly tests the core concept of the provided material.}\par\medskip
+\noindent\textbf{Attempt 2} --- judge mean 4.2, sent back; correct options found by the judge: BD (marked B); flaws: absolute\_terms\\[2pt]
+\textit{In the context of projective geometry and homogeneous coordinates, which of the following is true regarding parallel lines?}\\[-4pt]
+\begin{enumerate}[label=\Alph*.,nosep]
+\item Parallel lines can only be represented using infinite coordinates.
+\item \textbf{All parallel lines meet at a single point at infinity.}
+\item Every pair of parallel lines intersects at a unique vanishing point that depends on the line's position.
+\item In Euclidean geometry, parallel lines have no intersection point.
+\end{enumerate}
+{\footnotesize Feedback: Options judged true from the evidence: ['B', 'D'], but exactly one (the marked B) must be true. D: This is a true statement about Euclidean geometry, but it does not describe the behavior within projective geometry as requested by the stem context. The question is well-constructed. Option D is a 'distractor' that is technically true in Euclidean geometry but irrelevant to the specific context of projective geometry requested in the stem, which makes it a good test of reading comprehension/contextual application. One minor note: Option C could be slightly more ambiguous as 'vanishing point' is often used synonymously with 'point at infinity', but B is the most direct and explicitly supported answer.}\par\medskip
+\noindent\textbf{Attempt 3} --- judge mean 4.8, passed; correct options found by the judge: C (marked C); flaws: absolute\_terms\\[2pt]
+\textit{In the context of projective geometry and homogeneous coordinates, which of the following is true regarding parallel lines?}\\[-4pt]
+\begin{enumerate}[label=\Alph*.,nosep]
+\item Parallel lines can only be represented using infinite coordinates.
+\item Every direction has exactly one vanishing point that depends on the line's position.
+\item \textbf{All parallel lines meet at a single point at infinity.}
+\item In Euclidean geometry, parallel lines have no intersection point.
+\end{enumerate}
+{\footnotesize Feedback: The question is well-constructed. Option D is a 'distractor' that is technically true in Euclidean geometry but does not address the projective geometry context requested, which is a good way to test if students understand the shift in paradigm. The explanation is thorough and uses the evidence correctly.}\par\medskip
+\noindent{\footnotesize Final marked answer: C. Explanation: In projective geometry, all parallel lines meet at one point at infinity (2- Homogeneous Coordinates, p.57; 2- Homogeneous Coordinates, p.58). While it is true that parallel lines have no intersection in the Euclidean plane, this is a property of Euclidean geometry and does not describe the specific behavior within the context of projective geometry requested. Furthermore, while every direction has exactly one vanishing point (2- Homogeneous Coordinates, p.9), the vanishing point is defined as the 'point at infinity' for those parallel lines, rather than being dependent on the line's position within that direction. Finally, points at infinity can be explicitly modeled using finite coordinates (2- Homogeneous Coordinates, p.11; 2- Homogeneous Coordinates, p.55).\\ Frozen evaluator (Qwen): mean 4.8, grounded 5, correct\_answer 5, clarity 5, distractor\_quality 4, bloom\_match 5, passed. Flaws of the final version: absolute\_terms.}
+\end{latin}
+\medskip
+\subsection{یک سؤال خوب که بار اول قبول شد}
+\noindent سیستم: \en{multi-agent + IWF critic}، اجرا: \en{final1}، شناسه: \code{33e867d6}، مبحث: \en{Homogeneous Coordinates Conversion}، سطح بلوم: \en{analyze}\par
+بدون بازنویسی، بدون خطای نگارشی، نمرهٔ کامل ارزیاب.\par
+\begin{latin}\small
+\noindent\textit{Given a point represented by the homogeneous 4D vector \$\textbackslash\{\}mathbf\{X\} = [6, 12, 18, 3]\textasciicircum{}T\$, which of the following correctly describes its transformation into Euclidean space?}\\[-4pt]
+\begin{enumerate}[label=\Alph*.,nosep]
+\item \textbf{The resulting 3D Euclidean vector is \$[2, 4, 6]\textasciicircum{}T\$.}
+\item The resulting 3D Euclidean vector is \$[6/3, 12/3, 18/3, 1]\textasciicircum{}T\$.
+\item The resulting 3D Euclidean vector is \$[6, 12, 18]\textasciicircum{}T\$.
+\item The resulting 3D Euclidean vector is \$[2, 4, 6, 1]\textasciicircum{}T\$.
+\end{enumerate}
+\noindent{\footnotesize Final marked answer: A. Explanation: To transform a 4-element homogeneous vector \$\textbackslash\{\}mathbf\{X\} = [U, V, W, T]\textasciicircum{}T\$ into its corresponding 3D Euclidean vector, one must divide the first three components by the fourth component (\$T\$) to produce a 3-element vector \$[U/T, V/T, W/T]\textasciicircum{}T\$. In this case, dividing \$6, 12,\$ and \$18\$ by \$3\$ yields \$[2, 4, 6]\textasciicircum{}T\$. The option representing the normalized homogeneous vector \$[6/3, 12/3, 18/3, 1]\textasciicircum{}T\$ is still in a 4-dimensional homogeneous form, not the final Euclidean space. The option \$[6, 12, 18]\textasciicircum{}T\$ fails to perform the necessary division by \$T\$, and \$[2, 4, 6, 1]\textasciicircum{}T\$ remains a 4-dimensional vector.\\ Frozen evaluator (Qwen): mean 5.0, grounded 5, correct\_answer 5, clarity 5, distractor\_quality 5, bloom\_match 5, passed. Flaws of the final version: none.}
+\end{latin}
+\medskip
+\subsection{سیستم پایهٔ بدون بازیابی: بلندترین گزینه جواب است}
+\noindent سیستم: \en{single agent, no RAG}، اجرا: \en{final1}، شناسه: \code{fb349932}، مبحث: \en{2D Transformations \& Line Equations}، سطح بلوم: \en{analyze}\par
+این سؤال را سیستم تک‌عامل بدون بازیابی نوشته است. گزینهٔ درست از بقیه خیلی بلندتر است و کلمه‌های صورت سؤال را تکرار می‌کند؛ دانشجوی زرنگ بدون دانستن درس جواب را پیدا می‌کند. سطح «تحلیل» خواسته شده بود ولی سؤال حفظی است، و ارزیاب نمرهٔ مستند بودن را ۱ داد چون توضیحش از اسلایدها نیست.\par
+\begin{latin}\small
+\noindent\textit{In the context of 2D transformations, what is the effect of 'shear' on a geometric shape?}\\[-4pt]
+\begin{enumerate}[label=\Alph*.,nosep]
+\item It changes the scale of the object uniformly
+\item It compensates for digital camera sensor alignment
+\item \textbf{It distorts the shape by shifting points proportional to their distance from an axis}
+\item It rotates the object around the origin
+\end{enumerate}
+\noindent{\footnotesize Final marked answer: C. Explanation: Shear compensation is mentioned in the context of calibration matrices, implying shear is a transformation that affects coordinates based on position.\\ Frozen evaluator (Qwen): mean 3.0, grounded 1, correct\_answer 2, clarity 5, distractor\_quality 4, bloom\_match 3, failed. Flaws of the final version: longest\_option\_correct, word\_repeat.}
+\end{latin}
+\medskip

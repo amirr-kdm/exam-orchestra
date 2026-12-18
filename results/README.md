@@ -14,3 +14,16 @@
 | `invalid_exp30b/` | Invalid run (judge option-parsing bug); kept only for transparency. |
 
 Confidence intervals: `python scripts/bootstrap_ci.py results/rescore1_rescore_scores.json [--metric grounded]`
+| `abl1/`, `abl2/` | IWF-critic ablation runs (multi-agent with and without the critic, same blueprint). |
+| `abl_iwf/`, `abl_iwf2/` | Rule-based flaw counts for abl1 + abl2 (`abl_iwf2` = current rules). |
+| `iwf1/`, `iwf2/` | Rule-based flaw counts for exp30 + exp30c (`iwf2` = current rules). |
+| `pairwise1/` | Order-swapped pairwise comparison on exp30 + exp30c. |
+| `final/final1/` | Final experiment run: four systems on one blueprint (exams, traces, scores, log). |
+| `final/final_pooled_scores.json` | Scores of the final run(s), keyed `<run>/<system>`. |
+| `final/iwf/` | Rule-based flaw counts of the final run. |
+| `final/analysis.md` | Printed output of every analysis script for the final run. |
+| `final/examples.md` | Six real examples, copied verbatim (with every revision attempt). |
+| `final/numbers.json` | Every number used in the README and the Persian report. |
+
+The second final run (final2), the final pairwise run, the Gemma second evaluator and the model swap did not run:
+the GPU connection was lost during the night (see docs/EXPERIMENTS.md).

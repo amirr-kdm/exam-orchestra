@@ -1,0 +1,18 @@
+trace: {'accepted': 33, 'rejected': 0, 'error': 0} -> runs/final1/trace_multi.json
+multi-agent: 30 questions, 72 calls, 449s
+trace: {'accepted': 31, 'rejected': 1, 'error': 0} -> runs/final1/trace_multi_iwf.json
+multi-agent + IWF critic: 30 questions, 95 calls, 388s
+single+RAG: 30 questions
+single agent: model wrote 30 questions, 30 valid, reply cut by max_tokens: False
+single no-RAG: 30 questions
+evaluating with Qwen3.8:27b ...
+{'system': 'multi-agent (ours)', 'requested': 30, 'delivered': 30, 'mean_score': 4.62, 'grounded': 4.87, 'correct_answer': 4.9, 'distractors': 3.87, 'bloom_match': 4.8, 'bloom_mix': 're5 un8 ap12 an5', 'topics': 20, 'pass_rate': 0.93, 'llm_calls': 72, 'tokens': 168792, 'seconds': 449}
+{'system': 'multi-agent + IWF critic', 'requested': 30, 'delivered': 30, 'mean_score': 4.66, 'grounded': 4.87, 'correct_answer': 5.0, 'distractors': 4.07, 'bloom_match': 4.8, 'bloom_mix': 're5 un8 ap10 an7', 'topics': 19, 'pass_rate': 0.97, 'llm_calls': 95, 'tokens': 225760, 'seconds': 388}
+{'system': 'single agent + RAG', 'requested': 30, 'delivered': 30, 'mean_score': 4.53, 'grounded': 4.73, 'correct_answer': 4.73, 'distractors': 3.77, 'bloom_match': 4.87, 'bloom_mix': 're5 un7 ap11 an7', 'topics': 17, 'pass_rate': 0.9, 'llm_calls': 30, 'tokens': 87920, 'seconds': 156}
+{'system': 'single agent, no RAG', 'requested': 30, 'delivered': 30, 'mean_score': 4.21, 'grounded': 4.4, 'correct_answer': 4.53, 'distractors': 3.67, 'bloom_match': 4.13, 'bloom_mix': 're5 un7 ap11 an7', 'topics': 17, 'pass_rate': 0.7, 'llm_calls': 1, 'tokens': 7326, 'seconds': 35}
+| system | requested | delivered | mean_score | grounded | correct_answer | distractors | bloom_match | bloom_mix | topics | pass_rate | llm_calls | tokens | seconds |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| multi-agent (ours) | 30 | 30 | 4.62 | 4.87 | 4.9 | 3.87 | 4.8 | re5 un8 ap12 an5 | 20 | 0.93 | 72 | 168792 | 449 |
+| multi-agent + IWF critic | 30 | 30 | 4.66 | 4.87 | 5.0 | 4.07 | 4.8 | re5 un8 ap10 an7 | 19 | 0.97 | 95 | 225760 | 388 |
+| single agent + RAG | 30 | 30 | 4.53 | 4.73 | 4.73 | 3.77 | 4.87 | re5 un7 ap11 an7 | 17 | 0.9 | 30 | 87920 | 156 |
+| single agent, no RAG | 30 | 30 | 4.21 | 4.4 | 4.53 | 3.67 | 4.13 | re5 un7 ap11 an7 | 17 | 0.7 | 1 | 7326 | 35 |

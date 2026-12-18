@@ -116,3 +116,17 @@ Idea from related work (Calgary ASEE 2026: 19-item IWF rubric; Wang et al. SIGCS
 - **Excel drop-downs split on commas**, so 'Yes, as is' became two choices. Fix: no commas in choices (asserted).
 - **Blinding:** explanations and slide citations are hidden in the form, because the no-RAG baseline has none and
   would be recognised; the target Bloom level is hidden so raters classify it themselves.
+
+## Overnight run (18 Dec)
+- **A long unattended run needs an unattended connection.** The SSH tunnel to the GPU server dropped in the middle
+  of the night and needs a password to reopen, so four hours of planned GPU work were lost. Next time: key-based
+  auth with `autossh` (or run the jobs on the server itself in `tmux`), and a health check that pauses the queue
+  instead of letting every following job fail in seconds.
+- **Make every reported number reproducible.** Tables, figures, the README results and the Persian report are now
+  generated from the result files (`scripts/make_report_assets.py`), and `scripts/check_numbers.py` recomputes the
+  key numbers independently and compares them with the README and the report. No number is typed by hand.
+- **Persian LaTeX: decimals.** With `\setdigitfont`, xepersian reversed decimal numbers (4.62 printed as 62.4).
+  Write numbers with Persian digits and the Persian decimal separator (۴٫۶۲) and do not set a digit font.
+- **The critic can introduce errors.** In final1 the reviser, asked only to remove the word "only", turned a
+  distractor into a second correct answer; the judge caught it in the next round. A rule-based critic is only
+  safe inside a loop that still has a judge.

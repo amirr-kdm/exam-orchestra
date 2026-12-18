@@ -1,0 +1,95 @@
+\documentclass{article}
+\usepackage[paperwidth=40cm,paperheight=40cm,margin=1cm]{geometry}
+\usepackage{tikz,graphicx}
+\usepackage[table]{xcolor}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{cplan}{HTML}{DBEAFE}\definecolor{cplanb}{HTML}{2563EB}
+\definecolor{cgen}{HTML}{DCFCE7}\definecolor{cgenb}{HTML}{16A34A}
+\definecolor{cjud}{HTML}{FEF9C3}\definecolor{cjudb}{HTML}{CA8A04}
+\definecolor{crev}{HTML}{FEE2E2}\definecolor{crevb}{HTML}{DC2626}
+\definecolor{ccrit}{HTML}{FFEDD5}\definecolor{ccritb}{HTML}{EA580C}
+\definecolor{cgray}{HTML}{F1F5F9}\definecolor{cgrayb}{HTML}{64748B}
+\definecolor{ceval}{HTML}{F3E8FF}\definecolor{cevalb}{HTML}{9333EA}
+\definecolor{boxbg}{HTML}{F8FAFC}
+
+\tikzset{
+  box/.style={draw=#1,very thick,rounded corners=4pt,align=center,inner sep=6pt,font=\small},
+  arr/.style={-{Stealth[length=3mm]},thick,draw=black!70},
+  lbl/.style={font=\scriptsize,text=black!70},
+}
+
+\pagestyle{empty}
+\begin{document}
+\begin{tikzpicture}[node distance=7mm and 9mm]
+\node[box=cgrayb,fill=cgray,minimum width=40mm] (slides) {\textbf{Course slides (PDF)}\\ text + vision $\rightarrow$ chunks};
+\node[box=cgrayb,fill=cgray,minimum width=40mm,left=14mm of slides] (ret) {\textbf{Hybrid retriever}\\ BM25 + embeddings (RRF)};
+\node[box=cplanb,fill=cplan,minimum width=52mm,below=of slides] (plan) {\textbf{1 Planner}\\ topics $\cdot$ \#questions $\cdot$ Bloom levels};
+\node[box=cgenb,fill=cgen,minimum width=36mm,below left=14mm and -4mm of plan] (gen) {\textbf{2 Generator}\\ retrieves, writes MCQ};
+\node[box=cjudb,fill=cjud,minimum width=36mm,right=10mm of gen] (jud) {\textbf{3 Judge}\\ checks options, solves};
+\node[box=crevb,fill=crev,minimum width=34mm,right=10mm of jud] (rev) {\textbf{4 Reviser}\\ fixes from feedback};
+\node[box=ccritb,fill=ccrit,minimum width=44mm,below=11mm of jud] (crit) {\textbf{5 IWF critic} (rules, no LLM)\\ absolute words, longest = correct, clues};
+\node[box=cgrayb,fill=cgray,minimum width=46mm,below=11mm of crit] (asm) {\textbf{Assemble (code)}\\ drop near-duplicates, max 2 per topic};
+\node[box=black,fill=black!85,text=white,minimum width=46mm,below=8mm of asm] (exam) {\textbf{Final exam}\\ JSON $\cdot$ Markdown $\cdot$ Moodle XML $\cdot$ trace};
+\node[box=cevalb,fill=ceval,dashed,minimum width=40mm,right=12mm of exam] (eval) {\textbf{Evaluator (outside)}\\ frozen rubric, other model};
+\begin{scope}[on background layer]
+\node[draw=cgrayb,dashed,rounded corners,fill=boxbg,fit=(gen)(jud)(rev)(crit),inner sep=5mm,label={[font=\scriptsize\bfseries,text=cgrayb,anchor=south west]south west:per-question loop (parallel workers, max 2 revisions)}] {};
+\end{scope}
+\draw[arr] (slides) -- (ret);
+\draw[arr] (slides) -- (plan);
+\draw[arr,dashed] (ret.south) -- node[lbl,left]{retrieval} (gen.north);
+\draw[arr] (plan.south) -- node[lbl,right,pos=0.4]{fan-out (Send)} ++(0,-0.6) -| (gen.north east);
+\draw[arr] (gen) -- (jud);
+\draw[arr,draw=crevb] (jud) -- node[lbl,above]{reject} (rev);
+\draw[arr,draw=crevb] (rev.north) to[bend right=25] node[lbl,above]{re-judge} (jud.north);
+\draw[arr] (jud) -- node[lbl,right]{accept} (crit);
+\draw[arr,draw=ccritb] (crit.east) -| node[lbl,right,pos=0.75]{flaws found} (rev.south);
+\draw[arr] (crit) -- node[lbl,right]{clean} (asm);
+\draw[arr] (asm) -- (exam);
+\draw[arr,dashed] (asm.east) -- ++(4.3,0) |- node[lbl,right,pos=0.25]{topics missing: replan} (plan.east);
+\draw[arr,dashed,draw=cevalb] (exam) -- (eval);
+\end{tikzpicture}
+\newpage
+\begin{tikzpicture}[node distance=9mm and 14mm]
+\node[box=cgenb,fill=cgen] (g) {generate};
+\node[box=cjudb,fill=cjud,right=of g] (j) {judge\\(option checks, solve, score)};
+\node[box=ccritb,fill=ccrit,right=of j] (c) {IWF critic\\(only if critic on)};
+\node[box=cplanb,fill=cplan,right=of c] (done) {accepted};
+\node[box=crevb,fill=crev,below=12mm of j] (r) {revise};
+\node[box=cgrayb,fill=cgray,left=14mm of r] (drop) {dropped\\(still failing after\\2 revisions)};
+\draw[arr] (g) -- (j);
+\draw[arr] (j) -- node[lbl,above]{pass} (c);
+\draw[arr] (c) -- node[lbl,above]{no flaw} (done);
+\draw[arr,draw=crevb] (j.south west) ++(0.3,0) -- node[lbl,left]{fail} ($(r.north west)+(0.3,0)$);
+\draw[arr,draw=ccritb] (c.south west) -- node[lbl,right,pos=0.3]{flaw} (r.north east);
+\draw[arr,draw=crevb] (r.north) -- node[lbl,right]{re-judge} (j.south);
+\draw[arr,dashed] (j.south west) -- node[lbl,left,pos=0.4]{fail, budget spent} (drop.north);
+\end{tikzpicture}
+\newpage
+\begin{tikzpicture}[node distance=6mm]
+\node[box=cgrayb,fill=cgray] (pdf) {4 PDF decks\\919 pages};
+\node[box=cgrayb,fill=cgray,right=of pdf] (ext) {text extraction\\(pdfium)};
+\node[box=cgrayb,fill=cgray,right=of ext] (cl) {cleaning\\headers, page numbers,\\formula debris, credits};
+\node[box=cevalb,fill=ceval,below=8mm of cl] (vis) {vision model describes\\358 picture slides\\(cached per page)};
+\node[box=cgenb,fill=cgen,right=of cl] (ch) {298 chunks\\(file + page)};
+\node[box=cplanb,fill=cplan,right=of ch] (idx) {hybrid index\\BM25 + embeddings};
+\draw[arr] (pdf) -- (ext); \draw[arr] (ext) -- (cl); \draw[arr] (cl) -- (ch); \draw[arr] (ch) -- (idx);
+\draw[arr] (cl) -- node[lbl,right]{little text left} (vis); \draw[arr] (vis) -| (ch);
+\end{tikzpicture}
+\newpage
+\begin{tikzpicture}[node distance=10mm]
+\node[box=cplanb,fill=cplan,minimum width=48mm] (mac) {\textbf{Laptop (macOS)}\\ code, LangGraph, retrieval,\\ tests, analysis};
+\node[box=cgrayb,fill=cgray,right=22mm of mac,minimum width=50mm] (gpu) {\textbf{Lab server}\\ RTX 3090 (24 GB)\\ Ollama: gemma4:26b, Qwen3.8:27b,\\ embeddinggemma};
+\draw[arr,<->] (mac) -- node[lbl,above]{SSH tunnel}node[lbl,below]{11435 $\rightarrow$ 11434} (gpu);
+\end{tikzpicture}
+\newpage
+\begin{tikzpicture}[node distance=5mm and 8mm]
+\node[box=cplanb,fill=cplan,minimum width=40mm] (bp) {\textbf{Planner, round 1}\\ one shared blueprint\\ (topics + Bloom levels)};
+\node[box=cgenb,fill=cgen,right=16mm of bp,yshift=21mm,minimum width=52mm] (s1) {multi-agent (ours)};
+\node[box=ccritb,fill=ccrit,below=of s1,minimum width=52mm] (s2) {multi-agent + IWF critic};
+\node[box=cjudb,fill=cjud,below=of s2,minimum width=52mm] (s3) {single agent + RAG (no judge)};
+\node[box=cgrayb,fill=cgray,below=of s3,minimum width=52mm] (s4) {single agent, no RAG (1 call)};
+\node[box=cevalb,fill=ceval,right=16mm of s2,yshift=-6mm,minimum width=44mm] (ev) {\textbf{Evaluation}\\ Qwen frozen rubric (1-5)\\ Gemma 2nd evaluator\\ pairwise (both orders)\\ rule-based flaws (IWF)};
+\foreach \s in {s1,s2,s3,s4} {\draw[arr] (bp.east) -- (\s.west); \draw[arr] (\s.east) -- (ev.west);}
+\end{tikzpicture}
+\end{document}

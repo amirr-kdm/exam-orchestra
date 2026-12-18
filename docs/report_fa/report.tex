@@ -1,0 +1,415 @@
+% گزارش فارسی پروژهٔ exam-orchestra
+% ساخت: xelatex report.tex (دو بار). عددها و نمودارها از scripts/make_report_assets.py ساخته می‌شوند.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,longtable,tabularx,array,colortbl,float,caption,fancyvrb,fancyhdr,enumitem}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\usepackage{xepersian}
+\settextfont[ItalicFont=Vazir,ItalicFeatures={FakeSlant=0.12}]{Vazir}
+\setlatintextfont{Helvetica}
+
+\definecolor{cplan}{HTML}{DBEAFE}\definecolor{cplanb}{HTML}{2563EB}
+\definecolor{cgen}{HTML}{DCFCE7}\definecolor{cgenb}{HTML}{16A34A}
+\definecolor{cjud}{HTML}{FEF9C3}\definecolor{cjudb}{HTML}{CA8A04}
+\definecolor{crev}{HTML}{FEE2E2}\definecolor{crevb}{HTML}{DC2626}
+\definecolor{ccrit}{HTML}{FFEDD5}\definecolor{ccritb}{HTML}{EA580C}
+\definecolor{cgray}{HTML}{F1F5F9}\definecolor{cgrayb}{HTML}{64748B}
+\definecolor{ceval}{HTML}{F3E8FF}\definecolor{cevalb}{HTML}{9333EA}
+\definecolor{boxbg}{HTML}{F8FAFC}
+
+\tikzset{
+  box/.style={draw=#1,very thick,rounded corners=4pt,align=center,inner sep=6pt,font=\small},
+  arr/.style={-{Stealth[length=3mm]},thick,draw=black!70},
+  lbl/.style={font=\scriptsize,text=black!70},
+}
+
+% جعبهٔ نکته بدون tcolorbox
+\newenvironment{nokte}[1]{\par\medskip\noindent\begin{tabular}{|p{0.95\linewidth}|}\hline\rowcolor{boxbg}\textbf{#1}\\\rowcolor{boxbg}}{\\\hline\end{tabular}\par\medskip}
+
+\newcommand{\en}[1]{\lr{#1}}
+\newcommand{\code}[1]{\lr{\texttt{#1}}}
+
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small گزارش پروژهٔ \en{exam-orchestra}}\fancyfoot[C]{\thepage}
+
+\input{generated/numbers.tex}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\Huge\bfseries \en{exam-orchestra}\par}
+\vspace{0.6cm}
+{\LARGE سیستم چندعاملی برای ساختن سؤال چهارگزینه‌ای مستند به اسلایدهای درس\par}
+\vspace{1.2cm}
+{\large گزارش کامل: معماری، آزمایش‌ها، مشکل‌ها و راه‌حل‌ها، نتایج و محدودیت‌ها\par}
+\vspace{2cm}
+{\large امیررضا خادم‌پیر\par}
+\vspace{0.3cm}
+{\normalsize کارشناسی مهندسی کامپیوتر، دانشگاه فردوسی مشهد\par}
+\vfill
+{\normalsize \ReportDate\par}
+\vspace{0.4cm}
+{\small مخزن کد: \url{https://github.com/amirr-kdm/exam-orchestra}\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{خلاصه}
+%=====================================================================
+\en{exam-orchestra} اسلایدهای یک درس دانشگاهی را می‌گیرد و از روی آن‌ها یک امتحان چهارگزینه‌ای می‌سازد که هر سؤالش به صفحهٔ مشخصی از اسلایدها ارجاع دارد.
+کار بین چند «عامل» (\en{agent}) تقسیم شده است: یک برنامه‌ریز نقشهٔ امتحان را می‌کشد، چند سازندهٔ موازی سؤال می‌نویسند، یک داور هر سؤال را فقط با شواهد اسلاید بررسی و حل می‌کند، یک ویراستار سؤال‌های ردشده را درست می‌کند و یک منتقد قاعده‌محور خطاهای نگارشی سؤال را می‌گیرد. همهٔ این‌ها با \en{LangGraph} هماهنگ می‌شوند و روی مدل‌های باز محلی (\en{Gemma 4 26B} و \en{Qwen3.8 27B} روی یک کارت \en{RTX 3090}) اجرا می‌شوند.
+
+سیستم روی درس «اصول طراحی ربات» (۴ فایل اسلاید، ۹۱۹ صفحه) آزمایش شد. چهار سیستم روی \emph{یک نقشهٔ امتحان مشترک} مقایسه شدند: چندعاملی، چندعاملی با منتقد، تک‌عامل با بازیابی (\en{RAG}) و تک‌عامل بدون بازیابی. ارزیابی با یک مدل از خانوادهٔ دیگر (\en{Qwen}) و با روبریک منجمد انجام شد، و برای اطمینان، مقایسهٔ دوبه‌دو و شمارش قاعده‌محور خطاهای نگارشی هم به کار رفت. \SecondEvalText
+
+\begin{nokte}{نتیجهٔ اصلی در یک نگاه}
+\FinalHeadline
+\end{nokte}
+
+%=====================================================================
+\section{مسئله و هدف}
+%=====================================================================
+مدل‌های زبانی می‌توانند سؤال امتحانی بنویسند، ولی اگر با یک دستور ساده از آن‌ها سؤال بخواهیم، این مشکل‌ها پیش می‌آید:
+\begin{itemize}
+\item سؤال از محتوای درس فاصله می‌گیرد و مدل از دانستهٔ خودش چیزی می‌سازد (\en{hallucination}).
+\item سؤال تکراری یا تقریباً تکراری زیاد است و بعضی مبحث‌ها اصلاً پوشش داده نمی‌شوند.
+\item گاهی گزینهٔ درست اشتباه علامت خورده یا دو گزینه درست‌اند.
+\item گزینه‌های غلط (\en{distractor}) ضعیف‌اند یا سرنخ می‌دهند؛ مثلاً گزینهٔ درست همیشه بلندترین است.
+\end{itemize}
+در نتیجه استاد وقت بیشتری برای چک کردن می‌گذارد تا نوشتن. هدف این پروژه سیستمی بود که (۱) فقط از اسلایدها سؤال بسازد و منبع هر سؤال را نشان دهد، (۲) پوشش مبحث‌ها و سطح شناختی بلوم را کنترل کند، (۳) سؤال‌های غلط را پیش از خروجی بگیرد و درست کند، (۴) خروجی آمادهٔ \en{Moodle} بدهد، و (۵) با آزمایش منصفانه نشان دهیم این معماری واقعاً چه چیزی اضافه می‌کند و چه چیزی نه.
+
+%=====================================================================
+\section{معماری سیستم}
+%=====================================================================
+\subsection{نمای کلی}
+شکل~\ref{fig:arch} مسیر کامل را نشان می‌دهد. نکتهٔ طراحی مهم این است که \textbf{عامل‌ها هیچ‌وقت همدیگر را صدا نمی‌زنند}؛ همهٔ تصمیم‌ها دربارهٔ اینکه چه کسی بعدی کار کند در گراف \en{LangGraph} است. هر عامل فقط یک کار دارد، یک ورودی تایپ‌دار می‌گیرد و یک خروجی تایپ‌دار (\en{Pydantic}) برمی‌گرداند.
+
+\begin{figure}[H]
+\centering
+\begin{latin}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=7mm and 9mm]
+\node[box=cgrayb,fill=cgray,minimum width=40mm] (slides) {\textbf{Course slides (PDF)}\\ text + vision $\rightarrow$ chunks};
+\node[box=cgrayb,fill=cgray,minimum width=40mm,left=14mm of slides] (ret) {\textbf{Hybrid retriever}\\ BM25 + embeddings (RRF)};
+\node[box=cplanb,fill=cplan,minimum width=52mm,below=of slides] (plan) {\textbf{1 Planner}\\ topics $\cdot$ \#questions $\cdot$ Bloom levels};
+\node[box=cgenb,fill=cgen,minimum width=36mm,below left=14mm and -4mm of plan] (gen) {\textbf{2 Generator}\\ retrieves, writes MCQ};
+\node[box=cjudb,fill=cjud,minimum width=36mm,right=10mm of gen] (jud) {\textbf{3 Judge}\\ checks options, solves};
+\node[box=crevb,fill=crev,minimum width=34mm,right=10mm of jud] (rev) {\textbf{4 Reviser}\\ fixes from feedback};
+\node[box=ccritb,fill=ccrit,minimum width=44mm,below=11mm of jud] (crit) {\textbf{5 IWF critic} (rules, no LLM)\\ absolute words, longest = correct, clues};
+\node[box=cgrayb,fill=cgray,minimum width=46mm,below=11mm of crit] (asm) {\textbf{Assemble (code)}\\ drop near-duplicates, max 2 per topic};
+\node[box=black,fill=black!85,text=white,minimum width=46mm,below=8mm of asm] (exam) {\textbf{Final exam}\\ JSON $\cdot$ Markdown $\cdot$ Moodle XML $\cdot$ trace};
+\node[box=cevalb,fill=ceval,dashed,minimum width=40mm,right=12mm of exam] (eval) {\textbf{Evaluator (outside)}\\ frozen rubric, other model};
+\begin{scope}[on background layer]
+\node[draw=cgrayb,dashed,rounded corners,fill=boxbg,fit=(gen)(jud)(rev)(crit),inner sep=5mm,label={[font=\scriptsize\bfseries,text=cgrayb,anchor=south west]south west:per-question loop (parallel workers, max 2 revisions)}] {};
+\end{scope}
+\draw[arr] (slides) -- (ret);
+\draw[arr] (slides) -- (plan);
+\draw[arr,dashed] (ret.south) -- node[lbl,left]{retrieval} (gen.north);
+\draw[arr] (plan.south) -- node[lbl,right,pos=0.4]{fan-out (Send)} ++(0,-0.6) -| (gen.north east);
+\draw[arr] (gen) -- (jud);
+\draw[arr,draw=crevb] (jud) -- node[lbl,above]{reject} (rev);
+\draw[arr,draw=crevb] (rev.north) to[bend right=25] node[lbl,above]{re-judge} (jud.north);
+\draw[arr] (jud) -- node[lbl,right]{accept} (crit);
+\draw[arr,draw=ccritb] (crit.east) -| node[lbl,right,pos=0.75]{flaws found} (rev.south);
+\draw[arr] (crit) -- node[lbl,right]{clean} (asm);
+\draw[arr] (asm) -- (exam);
+\draw[arr,dashed] (asm.east) -- ++(4.3,0) |- node[lbl,right,pos=0.25]{topics missing: replan} (plan.east);
+\draw[arr,dashed,draw=cevalb] (exam) -- (eval);
+\end{tikzpicture}}
+\end{latin}
+\caption{معماری کلی. عامل‌های ۱ تا ۴ یک مدل زبانی محلی با دستور (\en{prompt}) و دمای متفاوت‌اند؛ منتقد ۵ کد قاعده‌محور است. ارزیاب نهایی بیرون از سیستم است.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{عامل‌ها و کار هر کدام}
+\begin{longtable}{p{0.15\linewidth}p{0.42\linewidth}p{0.33\linewidth}}
+\toprule
+\textbf{عامل} & \textbf{کار} & \textbf{چه می‌بیند} \\\midrule
+برنامه‌ریز (\en{Planner}) & نقشهٔ امتحان: مبحث‌ها، تعداد سؤال هر مبحث (حداکثر ۲) و سطح بلوم؛ اگر مبحثی پوشش داده نشد دوباره برنامه می‌ریزد. & خلاصه‌ای از همهٔ فایل‌های اسلاید (از هر فایل نمونهٔ یکنواخت). \\
+سازنده (\en{Generator}) & برای هر خانهٔ نقشه یک سؤال می‌نویسد و شناسهٔ تکه‌های شاهد را ذکر می‌کند. & تکه‌هایی که خودش با بازیابی برای آن مبحث پیدا می‌کند. \\
+داور (\en{Judge}) & تک‌تک گزینه‌ها را جدا بررسی می‌کند («آیا این گزینه جواب همین سؤال است؟»)، سؤال را خودش حل می‌کند و بعد ۵ معیار را از ۱ تا ۵ نمره می‌دهد. دو گزینهٔ درست یا اختلاف با جواب علامت‌خورده یعنی رد. & \textbf{فقط} تکه‌های شاهدی که سازنده ذکر کرده؛ پس جوابی که در اسلاید نیست رد می‌شود. \\
+ویراستار (\en{Reviser}) & سؤال ردشده را با بازخورد داور (یا منتقد) دوباره می‌نویسد. & بازخورد و تکه‌های بازیابی‌شده. \\
+منتقد \en{IWF} & ۹ خطای نگارشی شناخته‌شده را با قاعده پیدا می‌کند و دستور اصلاح مشخص می‌دهد (مثلاً «کلمهٔ \en{only} را از گزینه‌ها بردار»). & فقط متن سؤال؛ بدون مدل زبانی و بدون \en{GPU}. \\
+\bottomrule
+\end{longtable}
+
+\subsection{حلقهٔ زندگی یک سؤال}
+هر سؤال در یک «کارگر» جداگانه ساخته می‌شود و کارگرها موازی اجرا می‌شوند (\en{Send} در \en{LangGraph}، الگوی \en{map-reduce}). شکل~\ref{fig:loop} حالت‌های یک سؤال را نشان می‌دهد.
+
+\begin{figure}[H]
+\centering
+\begin{latin}
+\begin{tikzpicture}[node distance=9mm and 14mm]
+\node[box=cgenb,fill=cgen] (g) {generate};
+\node[box=cjudb,fill=cjud,right=of g] (j) {judge\\(option checks, solve, score)};
+\node[box=ccritb,fill=ccrit,right=of j] (c) {IWF critic\\(only if critic on)};
+\node[box=cplanb,fill=cplan,right=of c] (done) {accepted};
+\node[box=crevb,fill=crev,below=12mm of j] (r) {revise};
+\node[box=cgrayb,fill=cgray,left=14mm of r] (drop) {dropped\\(still failing after\\2 revisions)};
+\draw[arr] (g) -- (j);
+\draw[arr] (j) -- node[lbl,above]{pass} (c);
+\draw[arr] (c) -- node[lbl,above]{no flaw} (done);
+\draw[arr,draw=crevb] (j.south west) ++(0.3,0) -- node[lbl,left]{fail} ($(r.north west)+(0.3,0)$);
+\draw[arr,draw=ccritb] (c.south west) -- node[lbl,right,pos=0.3]{flaw} (r.north east);
+\draw[arr,draw=crevb] (r.north) -- node[lbl,right]{re-judge} (j.south);
+\draw[arr,dashed] (j.south west) -- node[lbl,left,pos=0.4]{fail, budget spent} (drop.north);
+\end{tikzpicture}
+\end{latin}
+\caption{حلقهٔ هر سؤال: حداکثر دو بار بازنویسی. منتقد فقط وقتی فعال است که داور قبول کرده و هنوز بودجهٔ بازنویسی مانده باشد.}
+\label{fig:loop}
+\end{figure}
+
+\subsection{تصمیم‌های طراحی}
+\begin{itemize}
+\item \textbf{قرارداد تایپ‌دار بین عامل‌ها}: هر خروجی یک کلاس \en{Pydantic} است و سرور مدل با \en{structured output} مجبور می‌شود دقیقاً همان شکل \en{JSON} را برگرداند. جاهایی که کد باید تصمیمی را بخواند (مثلاً حکم هر گزینه) از \en{enum} و کلید ثابت استفاده شده، نه متن آزاد.
+\item \textbf{ترتیب فیلدها مهم است}: در خروجی داور اول بررسی گزینه‌ها، بعد راه‌حل، بعد جواب خودش و آخر نمره می‌آید؛ چون مدل فیلدها را به ترتیب می‌نویسد، مجبور است قبل از نمره دادن سؤال را حل کند.
+\item \textbf{هرچه کد می‌تواند، کد انجام دهد}: تعداد سؤال هر مبحث، حذف تکراری‌ها، تعمیر شناسهٔ شواهد، ساختن ارجاع (نام فایل و صفحه) و قاعدهٔ قبول/رد کد است، نه دستور به مدل.
+\item \textbf{بازیابی ترکیبی}: \en{BM25} (کلمه‌ای) و \en{embedding} (معنایی) با \en{Reciprocal Rank Fusion} ترکیب می‌شوند.
+\item \textbf{ردگیری کامل}: برای هر سؤال، هر حکم داور، نمره‌ها، بازخورد، گزینه‌های هر نسخه و خطاها ذخیره می‌شود (\code{trace\_*.json}).
+\item \textbf{مستقل از مدل}: مدل و دمای هر نقش در \code{configs/*.yaml} است؛ با یک فایل تنظیمات می‌شود جای مدل‌ها را عوض کرد.
+\end{itemize}
+
+\subsection{آماده‌سازی داده}
+\begin{figure}[H]
+\centering
+\begin{latin}
+\begin{tikzpicture}[node distance=6mm]
+\node[box=cgrayb,fill=cgray] (pdf) {4 PDF decks\\919 pages};
+\node[box=cgrayb,fill=cgray,right=of pdf] (ext) {text extraction\\(pdfium)};
+\node[box=cgrayb,fill=cgray,right=of ext] (cl) {cleaning\\headers, page numbers,\\formula debris, credits};
+\node[box=cevalb,fill=ceval,below=8mm of cl] (vis) {vision model describes\\358 picture slides\\(cached per page)};
+\node[box=cgenb,fill=cgen,right=of cl] (ch) {298 chunks\\(file + page)};
+\node[box=cplanb,fill=cplan,right=of ch] (idx) {hybrid index\\BM25 + embeddings};
+\draw[arr] (pdf) -- (ext); \draw[arr] (ext) -- (cl); \draw[arr] (cl) -- (ch); \draw[arr] (ch) -- (idx);
+\draw[arr] (cl) -- node[lbl,right]{little text left} (vis); \draw[arr] (vis) -| (ch);
+\end{tikzpicture}
+\end{latin}
+\caption{از اسلاید تا تکه‌های قابل بازیابی.}
+\end{figure}
+اسلایدهای واقعی تمیز نیستند: نام استاد و درس در هر صفحه تکرار می‌شود، شماره صفحه، تکه‌های فرمول که به حرف‌های تکی تبدیل می‌شوند، اعتبار تصویرها و خط‌های فارسی به‌هم‌ریخته. این‌ها با قاعده حذف می‌شوند. صفحه‌هایی که بعد از تمیزکاری متن کمی دارند «اسلاید تصویری» حساب می‌شوند و یک مدل بینایی برایشان توضیح می‌نویسد (۳۵۸ توضیح). توضیح‌ها صفحه‌به‌صفحه کش می‌شوند تا اگر اجرا قطع شد، از همان‌جا ادامه دهد.
+
+\subsection{زیرساخت}
+\begin{figure}[H]
+\centering
+\begin{latin}
+\begin{tikzpicture}[node distance=10mm]
+\node[box=cplanb,fill=cplan,minimum width=48mm] (mac) {\textbf{Laptop (macOS)}\\ code, LangGraph, retrieval,\\ tests, analysis};
+\node[box=cgrayb,fill=cgray,right=22mm of mac,minimum width=50mm] (gpu) {\textbf{Lab server}\\ RTX 3090 (24 GB)\\ Ollama: gemma4:26b, Qwen3.8:27b,\\ embeddinggemma};
+\draw[arr,<->] (mac) -- node[lbl,above]{SSH tunnel}node[lbl,below]{11435 $\rightarrow$ 11434} (gpu);
+\end{tikzpicture}
+\end{latin}
+\caption{کد روی لپ‌تاپ اجرا می‌شود و فقط درخواست‌های مدل از تونل \en{SSH} به سرور آزمایشگاه می‌رود.}
+\end{figure}
+فقط یک مدل بزرگ در حافظهٔ ۲۴ گیگابایتی جا می‌شود، پس در هر آزمایش اول همهٔ سیستم‌ها با مدل سازنده سؤال می‌سازند و بعد همه با مدل ارزیاب نمره می‌گیرند تا مدل‌ها مدام جابه‌جا نشوند.
+
+%=====================================================================
+\section{طراحی آزمایش}
+%=====================================================================
+\begin{figure}[H]
+\centering
+\begin{latin}
+\begin{tikzpicture}[node distance=5mm and 8mm]
+\node[box=cplanb,fill=cplan,minimum width=40mm] (bp) {\textbf{Planner, round 1}\\ one shared blueprint\\ (topics + Bloom levels)};
+\node[box=cgenb,fill=cgen,right=16mm of bp,yshift=21mm,minimum width=52mm] (s1) {multi-agent (ours)};
+\node[box=ccritb,fill=ccrit,below=of s1,minimum width=52mm] (s2) {multi-agent + IWF critic};
+\node[box=cjudb,fill=cjud,below=of s2,minimum width=52mm] (s3) {single agent + RAG (no judge)};
+\node[box=cgrayb,fill=cgray,below=of s3,minimum width=52mm] (s4) {single agent, no RAG (1 call)};
+\node[box=cevalb,fill=ceval,right=16mm of s2,yshift=-6mm,minimum width=44mm] (ev) {\textbf{Evaluation}\\ Qwen frozen rubric (1-5)\\ Gemma 2nd evaluator\\ pairwise (both orders)\\ rule-based flaws (IWF)};
+\foreach \s in {s1,s2,s3,s4} {\draw[arr] (bp.east) -- (\s.west); \draw[arr] (\s.east) -- (ev.west);}
+\end{tikzpicture}
+\end{latin}
+\caption{طرح آزمایش نهایی: هر چهار سیستم یک نقشهٔ امتحان مشترک می‌گیرند، پس موضوع و سطح دشواری یکسان است.}
+\label{fig:design}
+\end{figure}
+
+\begin{longtable}{p{0.27\linewidth}p{0.63\linewidth}}
+\toprule
+\textbf{سیستم} & \textbf{چه چیزی را حذف می‌کند} \\\midrule
+چندعاملی (سیستم ما) & هیچ؛ سیستم کامل بدون منتقد. \\
+چندعاملی + منتقد \en{IWF} & سیستم کامل به‌اضافهٔ منتقد قاعده‌محور در حلقه. \\
+تک‌عامل + \en{RAG} & داور، ویراستار و برنامه‌ریزی دوباره را حذف می‌کند؛ همان نقشه و همان سازندهٔ با بازیابی. \\
+تک‌عامل بدون \en{RAG} & همه‌چیز را حذف می‌کند؛ یک درخواست، کل امتحان را از روی خلاصهٔ اسلایدها می‌نویسد. \\
+\bottomrule
+\end{longtable}
+
+\textbf{قانون انصاف.} همهٔ سیستم‌ها نقشهٔ دور اول برنامه‌ریز را می‌گیرند و هر سؤال با سطحی که \emph{خواسته شده بود} نمره می‌گیرد. بدون این قانون، ساده‌ترین سیستم فقط سؤال‌های آسان حفظی نوشت و «برنده» شد (بخش~\ref{sec:history}).
+
+\textbf{ارزیاب‌ها.}
+\begin{itemize}
+\item \textbf{ارزیاب اصلی}: \en{Qwen3.8 27B}، یعنی خانوادهٔ دیگری غیر از سازنده (\en{Gemma})، تا مدل به سؤال‌های خودش نمرهٔ بهتر ندهد. دستور ارزیاب از ۲۳ آذر ۱۴۰۵ (۱۴ دسامبر ۲۰۲۶) \textbf{منجمد} است؛ هر تغییری در داور داخل سیستم، خط‌کش را عوض نمی‌کند.
+\item \textbf{۵ معیار} از ۱ تا ۵: مستند بودن به اسلاید (\en{grounded})، درستی و یکتایی جواب (\en{correct answer})، وضوح، کیفیت گزینه‌های غلط و تطابق با سطح بلوم. سؤال «قبول» است اگر میانگین، مستند بودن و درستی جواب هر سه دست‌کم ۴ باشند.
+\item \textbf{مقایسهٔ دوبه‌دو}: چون نمره‌ها نزدیک سقف‌اند، برای هر خانهٔ نقشه دو سؤال دو سیستم کنار هم به ارزیاب داده می‌شود و می‌پرسیم کدام بهتر است؛ دو بار با ترتیب برعکس، و فقط اگر در هر دو ترتیب برنده شود برد حساب می‌شود (برای خنثی کردن سوگیری جایگاه).
+\item \textbf{ارزیاب دوم}: همان سؤال‌ها را \en{Gemma} هم نمره می‌دهد تا ببینیم ارزیاب‌ها چقدر هم‌نظرند.
+\item \textbf{خطاهای نگارشی (\en{IWF})}: شمارش قاعده‌محور ۱۰ خطای شناخته‌شده در ادبیات طراحی سؤال، بدون مدل زبانی.
+\item \textbf{آمار}: فاصلهٔ اطمینان ۹۵٪ بوت‌استرپ با ۱۰٬۰۰۰ نمونه‌گیری برای اختلاف میانگین‌ها.
+\end{itemize}
+
+%=====================================================================
+\section{سیر کار: از اولین اجرا تا آزمایش نهایی}\label{sec:history}
+%=====================================================================
+هر اجرای کوچک یک ایراد واقعی پیدا کرد. جدول~\ref{tab:history} همهٔ اجراها را به ترتیب نشان می‌دهد.
+
+\input{history.tex}
+
+%=====================================================================
+\section{همهٔ مشکل‌ها و راه‌حل‌ها}
+%=====================================================================
+\subsection{ارزیابی و روش تحقیق}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{سطح دشواری کنترل نشده بود و ساده‌ترین سیستم «برنده» شد.} در اولین اجرای مقایسه (۱۵ سؤال) سیستم تک‌عامل بدون بازیابی خودش سطح بلوم را انتخاب کرد و فقط سؤال حفظی و درکی نوشت (۹ حفظی، ۶ درکی، صفر کاربردی/تحلیلی) و بیشترین نمره را گرفت (۴٫۷۲ در برابر ۴٫۴۴). تطابق بلوم هم با سطحی که خودش انتخاب کرده بود سنجیده شد و ۵ کامل گرفت.
+\\\textbf{راه‌حل:} نقشهٔ مشترک برای همه و نمره‌دهی با سطح خواسته‌شده.
+\item \textbf{داورهای مدل زبانی سخاوتمندند.} داور داخل سیستم ۱۶ از ۱۶ را قبول کرد و ارزیاب تقریباً به همه ۴٫۸ داد. \textbf{راه‌حل:} توصیف دقیق هر نمره («۵ یعنی بی‌نقص»، «گزینه‌های غلط معمولی ۳ تا ۴ می‌گیرند»).
+\item \textbf{سوگیری به نفع خود.} ارزیاب از خانوادهٔ دیگری انتخاب شد (\en{Qwen} در برابر \en{Gemma}) و در آزمایش جابه‌جایی مدل‌ها برعکسش هم امتحان شد.
+\item \textbf{نمونهٔ کوچک پر از نویز است.} با ۱۵ سؤال، یکی‌دو سؤال بد میانگین را بیشتر از خود سیستم جابه‌جا می‌کند. \textbf{راه‌حل:} ۳۰ سؤال در هر اجرا، تکرار اجراها، تجمیع و فاصلهٔ اطمینان بوت‌استرپ.
+\item \textbf{تکراری‌ها پشت بازنویسی پنهان می‌شوند.} سه سؤال یک واقعیت («۱۲ معادله، ۶ مجهول») را با کلمات مختلف پرسیده بودند. \textbf{راه‌حل:} حذف تکراری با هم‌پوشانی کلمه‌ها (\en{Jaccard} روی صورت سؤال و جواب) و حداکثر ۲ سؤال در هر مبحث.
+\item \textbf{داور داخل سیستم عملاً کاری نمی‌کرد.} در \en{exp30} داور ۳۰ از ۳۰ را بار اول قبول کرد، حتی سؤالی با سه جواب درست («کدام تبدیل خطوط موازی را موازی نگه می‌دارد؟» با جواب «آفین»، در حالی که تبدیل صلب و تشابه هم همین کار را می‌کنند). \textbf{راه‌حل:} داور باید هر گزینه را جدا بسنجد و اگر دقیقاً یک گزینه، همان علامت‌خورده، درست نبود سؤال رد شود.
+\item \textbf{باگ در خود راه‌حل (\en{exp30b}، نامعتبر).} بررسی گزینه‌ها یک لیست با فیلد متنی آزاد «گزینه» بود و کد حرف اولش را برمی‌داشت. مدل گاهی به‌جای حرف گزینه متنش را می‌نوشت («\en{as the ...}» شد \en{A}، «\en{The ...}» شد \en{T})، پس سؤال‌های درست رد شدند و ارزیاب هم سؤال‌های سیستم‌های پایه را اشتباه جریمه کرد (قبولی تک‌عامل + \en{RAG} از ۸۷٪ به ۷۰٪ افتاد). \textbf{راه‌حل:} کلیدهای ثابت \en{A/B/C/D} و حکم \en{enum}. \textbf{درس:} هیچ‌وقت معنی را از متن آزاد مدل بیرون نکش وقتی می‌شود با اسکیمای خروجی مجبورش کرد.
+\item \textbf{رد اشتباه: «هر گزینه یک جملهٔ درست است».} داور هر چهار گزینه را درست اعلام کرد چون هر کدام جمله‌ای درست از اسلایدها بود، هرچند فقط یکی جواب سؤال بود. \textbf{راه‌حل:} سؤال داور عوض شد به «آیا این گزینه \emph{جواب} همین سؤال است؟».
+\item \textbf{هر تغییر داور خط‌کش را هم عوض می‌کرد.} داور و ارزیاب یک دستور مشترک داشتند، پس اجراها قابل مقایسه نبودند. \textbf{راه‌حل:} دستور جدا و منجمد برای ارزیاب و فرمان \code{rescore} که امتحان‌های قدیمی را با خط‌کش ثابت دوباره نمره می‌دهد تا بشود اجراها را تجمیع کرد.
+\item \textbf{اثر سقف.} نمره‌ها بین ۴٫۵ و ۵ جمع شده‌اند و ارزیاب خوب را از خیلی خوب جدا نمی‌کند. \textbf{راه‌حل:} مقایسهٔ دوبه‌دو، شمارش قاعده‌محور خطاها و فرم ارزیابی انسانی کور.
+\item \textbf{هشدارهای اشتباه در معیار جدید.} اولین نسخهٔ قاعدهٔ «گزینهٔ تکراری» \en{[4,8]} و \en{[8,4]} یا «۱ واحد» و «۲ واحد» را تکراری حساب می‌کرد. هر ۱۵ مورد با دست چک شد و همه هشدار اشتباه بودند. \textbf{راه‌حل:} فقط گزینه‌های عیناً یکسان. \textbf{درس:} قبل از اعتماد به یک معیار خودکار جدید، نمونه‌هایش را با دست بخوان.
+\item \textbf{منتقد محتوای درست را پاک می‌کرد.} قاعدهٔ «کلمات مطلق» \en{all/every/must} را هم می‌گرفت، در حالی که در تعریف‌های فنی بخشی از جواب درست‌اند (مثلاً «آلبدوی ۱ یعنی \emph{همهٔ} تابش را بازتاب می‌دهد»). در ردگیری \en{abl1} دیده شد که ویراستار به دستور منتقد جواب درست را خراب کرده. \textbf{راه‌حل:} این سه کلمه از قاعده حذف شدند.
+\item \textbf{گزینه‌های قبلی ذخیره نمی‌شد.} در ردگیری فقط صورت سؤال هر نسخه بود، پس نمی‌شد «قبل و بعد» گزینه‌ها را نشان داد. \textbf{راه‌حل:} از این نسخه، گزینه‌های هر تلاش هم ذخیره می‌شود (مثال‌های بخش~\ref{sec:examples} از همین آمده‌اند).
+\end{enumerate}
+
+\subsection{مهندسی مدل زبانی}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{«فکر کردن» پنهان بودجه را می‌خورد.} استدلال پنهان \en{Gemma} کل سقف توکن را مصرف می‌کرد: ۸۰ از ۸۱ توضیح تصویر خالی برگشت و بعداً یک درخواست بیش از ۱۰ دقیقه گیر کرد. \textbf{راه‌حل:} خاموش کردن فکر کردن، سقف توکن، مهلت کوتاه و بدون تلاش مجدد پنهان در کلاینت.
+\item \textbf{نشان دادن اسکیمای خام باعث کپی شدنش می‌شد.} مدل خود اسکیما را برمی‌گرداند. \textbf{راه‌حل:} خروجی ساخت‌یافته در سمت سرور به‌اضافهٔ یک نمونهٔ پرشده.
+\item \textbf{لتک داخل \en{JSON}.} \code{\textbackslash text} تبدیل به \en{TAB}+\en{ext} می‌شد. \textbf{راه‌حل:} تعمیر بک‌اسلش‌هایی که فرمان لتک‌اند یا گریز معتبر \en{JSON} نیستند.
+\item \textbf{شناسه‌های اشتباه و نام فایل ساختگی.} \textbf{راه‌حل:} نگاشت هر شناسه به نزدیک‌ترین شناسه‌ای که مدل دیده، و ساختن ارجاع (فایل، صفحه) از داده نه از متن مدل.
+\item \textbf{توضیح نباید حرف گزینه را بیاورد}، چون \en{Moodle} گزینه‌ها را جابه‌جا می‌کند و «گزینهٔ ج» غلط می‌شود.
+\item \textbf{نام مدل در \en{Ollama} به حروف بزرگ و کوچک حساس است} (\code{Qwen3.8:27b}).
+\end{enumerate}
+
+\subsection{داده و بازیابی}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{بسیاری از اسلایدها تصویرند}؛ ۳۵۸ صفحه با مدل بینایی توصیف شد.
+\item \textbf{استخراج متن فاصلهٔ کلمات را از دست می‌داد} (\en{pypdf})؛ با \en{pypdfium2} درست شد.
+\item \textbf{جست‌وجوی کلمه‌ای مترادف‌ها را نمی‌فهمد} («ماتریس ذاتی» در برابر «ماتریس کالیبراسیون»). بازیابی ترکیبی ۸ از ۸ پرسش آزمایشی را درست پیدا کرد در حالی که \en{BM25} تنها ۵ از ۸.
+\item \textbf{برنامه‌ریز فقط اولین فایل را می‌دید}، چون خلاصه از اولین تکه‌ها ساخته می‌شد. \textbf{راه‌حل:} نمونه‌گیری یکنواخت از هر فایل.
+\end{enumerate}
+
+\subsection{زیرساخت}
+\begin{enumerate}[label=\arabic*.]
+\item یک \en{GPU} ۲۴ گیگابایتی فقط یک مدل بزرگ جا می‌دهد؛ اول تولید با همهٔ سیستم‌ها، بعد ارزیابی در یک دور.
+\item کارهای طولانی باید قابل ادامه باشند: یک بار ۸۴ دقیقه توصیف تصویر بدون ذخیره از بین رفت؛ حالا کش صفحه‌به‌صفحه دارد.
+\item گاهی اولین درخواست به خاطر بارگذاری سرد مدل از مهلت می‌گذشت؛ اجرا یک بار دوباره زده می‌شود.
+\item قبل از هر اجرای طولانی یک اجرای ۵ سؤالی: هر کدام یک باگ واقعی را ارزان پیدا کرد.
+\end{enumerate}
+
+%=====================================================================
+\section{نتایج نهایی}\label{sec:results}
+%=====================================================================
+\FinalSetupText
+
+\subsection{چندعاملی در برابر تک‌عامل: همهٔ اجراها با ارزیاب منجمد}\label{sec:ext}
+\input{generated/tab_ext.tex}
+
+\subsection{آزمایش حذف منتقد}\label{sec:crit}
+\input{generated/tab_crit.tex}
+
+\subsection{اجرای نهایی: چهار سیستم روی یک نقشه}
+\input{generated/tab_final.tex}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/scores.pdf}
+\caption{میانگین هر معیار برای چهار سیستم در اجرای نهایی. میله‌های خطا فاصلهٔ اطمینان ۹۵٪ بوت‌استرپ‌اند.}
+\end{figure}
+
+\subsection{فاصله‌های اطمینان اختلاف‌ها در اجرای نهایی}
+\input{generated/tab_ci.tex}
+
+\subsection{مقایسهٔ دوبه‌دو}
+\input{generated/tab_pairwise.tex}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figs/pairwise.pdf}
+\caption{نتیجهٔ مقایسهٔ دوبه‌دو (برد فقط اگر در هر دو ترتیب برنده شود).}
+\end{figure}
+
+\subsection{خطاهای نگارشی (\en{IWF}) در اجرای نهایی}
+\input{generated/tab_iwf.tex}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figs/iwf.pdf}
+\caption{درصد سؤال‌هایی که هر خطا را دارند، برای هر سیستم.}
+\end{figure}
+
+\subsection{دورهای بازنویسی}
+\input{generated/tab_rounds.tex}
+
+\subsection{توافق دو ارزیاب}
+\input{generated/tab_agree.tex}
+
+\subsection{جابه‌جایی مدل‌ها}
+\input{generated/tab_swap.tex}
+
+\subsection{هزینه و زمان}
+\input{generated/tab_cost.tex}
+
+\subsection{تفسیر}
+\input{generated/interpretation.tex}
+
+%=====================================================================
+\section{مثال‌های واقعی}\label{sec:examples}
+%=====================================================================
+همهٔ متن‌های زیر عیناً از فایل‌های خروجی کپی شده‌اند (به انگلیسی، چون اسلایدها انگلیسی‌اند).
+\input{generated/examples.tex}
+
+%=====================================================================
+\section{محدودیت‌ها}
+%=====================================================================
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{یک درس، یک زبان.} همه‌چیز روی یک درس (اصول طراحی ربات، انگلیسی) آزمایش شد. نتیجه ممکن است برای درس‌های دیگر یا فارسی فرق کند.
+\item \textbf{ارزیاب انسانی هنوز نداریم.} همهٔ نمره‌ها از مدل زبانی‌اند. فرم ارزیابی کور برای انسان آماده است (\code{human\_eval/}) ولی هنوز پر نشده.
+\item \textbf{هم‌راستایی ارزیاب و داور.} روبریک ارزیاب و داور داخل سیستم شبیه‌اند، پس سیستم چندعاملی تا حدی به سمت معیارهای ارزیاب بهینه شده است.
+\item \textbf{اثر سقف.} نمره‌های ۱ تا ۵ نزدیک ۵ جمع شده‌اند و اختلاف‌های کوچک دیده نمی‌شوند.
+\item \textbf{حجم نمونه.} ۶۰ سؤال برای هر سیستم برای دیدن اختلاف‌های کوچک (مثلاً ۰٫۱ نمره) کافی نیست.
+\item \textbf{یک \en{GPU}.} فقط یک مدل بزرگ هم‌زمان؛ مدل‌های بزرگ‌تر یا مقایسه با مدل‌های تجاری امتحان نشد.
+\item \textbf{قواعد منتقد ساده‌اند.} \en{IWF} فقط خطاهایی را می‌گیرد که با قاعده پیدا می‌شوند؛ گزینهٔ غلطِ غیرقابل‌باور یا دو جواب درست را تشخیص نمی‌دهد. کاهش خطاهای \en{IWF} با منتقد تا حدی بدیهی است، چون همان قاعده‌ها را هم اندازه می‌گیرد.
+\item \textbf{هزینه.} سیستم چندعاملی ۲ تا ۴ برابر درخواست مدل بیشتری از تک‌عامل + \en{RAG} می‌خواهد.
+\item \textbf{کارهای ناتمام امشب.} اتصال به سرور \en{GPU} (تونل \en{SSH}) نیمه‌شب قطع شد؛ اجرای دوم نهایی، مقایسهٔ دوبه‌دوی نهایی، ارزیاب دوم (\en{Gemma}) و جابه‌جایی مدل‌ها انجام نشد. به همین دلیل بخش‌هایی از نتایج روی اجراهای قبلی با همان ارزیاب منجمد تکیه دارند، که کد سیستمشان کمی قدیمی‌تر است.
+\item \textbf{تجمیع اجراهای ناهمسان.} اجراهای \en{exp30} و \en{exp30c} با نسخهٔ قدیمی‌تر داور ساخته شده‌اند و در \en{abl1} قاعدهٔ «کلمات مطلق» منتقد هنوز \en{all/every/must} را هم می‌گرفت. خط‌کش (ارزیاب منجمد) در همه یکی است، ولی سیستم‌ها دقیقاً یکی نیستند.
+\end{enumerate}
+
+%=====================================================================
+\section{کارهای بعدی}
+%=====================================================================
+\begin{itemize}
+\item ارزیابی انسانی کور با دو استاد یا دستیار آموزشی و سنجش توافقشان با ارزیاب‌های مدل زبانی.
+\item درس‌های بیشتر (و فارسی) و تعداد سؤال بیشتر برای هر سیستم.
+\item معیار سخت‌تر: مثلاً اجرای سؤال روی «دانشجوی شبیه‌سازی‌شده» با مدل کوچک و سنجش دشواری و قدرت تفکیک سؤال.
+\item منتقد مدل‌محور برای خطاهایی که قاعده نمی‌گیرد، با کنترل نوسان در بازنویسی.
+\item افزونهٔ \en{Moodle} (پروژهٔ کارشناسی) که این سیستم را پشت خود دارد.
+\end{itemize}
+
+%=====================================================================
+\appendix
+\section{نحوهٔ اجرا}
+%=====================================================================
+\begin{latin}
+\begin{Verbatim}[fontsize=\small,frame=single]
+pip install -e ".[dev,vision]"
+pytest -q
+python -m exam_orchestra ingest data/slides/robotics --out runs/robotics/chunks.json --vision
+python -m exam_orchestra experiment runs/robotics/chunks.json --n 30 --with-critic --out runs/final1
+python -m exam_orchestra pairwise runs/robotics/chunks.json --runs runs/final1 runs/final2 \
+       --out runs/pairwise_final --systems exam_multi_iwf exam_single_rag exam_multi
+python -m exam_orchestra --config configs/eval_gemma.yaml rescore runs/robotics/chunks.json \
+       --runs runs/final1 runs/final2 --out runs/rescore_gemma
+python scripts/evaluator_agreement.py A_scores.json B_scores.json
+python scripts/bootstrap_ci.py scores.json --metric mean
+python scripts/iwf_report.py runs/final1 runs/final2 --out results/final/iwf
+python scripts/make_report_assets.py      # tables and figures of this report
+\end{Verbatim}
+\end{latin}
+
+\end{document}
