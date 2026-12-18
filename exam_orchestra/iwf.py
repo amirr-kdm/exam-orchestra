@@ -20,7 +20,10 @@ WORD = re.compile(r"[a-z0-9]+")
 STOP = set("""a an the of to in on for and or is are be by with as at from that this these those it its
 which what when where who how why not no do does can could would should will may than then into
 over under between each any some such their there they them we you your our""".split())
-ABSOLUTE = re.compile(r"\b(always|never|all|none|only|every|completely|absolutely|impossible|must)\b", re.I)
+# 'all', 'every' and 'must' are left out: in technical definitions they are often part of the correct
+# statement (e.g. "albedo 1 = reflects ALL incoming radiation"); flagging them made the critic remove
+# correct content (found by hand in the abl1 traces).
+ABSOLUTE = re.compile(r"\b(always|never|only|completely|absolutely|impossible)\b", re.I)
 VAGUE = re.compile(r"\b(often|usually|frequently|occasionally|rarely|sometimes|generally|typically|commonly|seldom)\b", re.I)
 NEGATIVE_STEM = re.compile(r"\b(not|except|least|false|incorrect)\b", re.I)
 ALL_NONE = re.compile(r"\b(all|none|both|neither) of the (above|options|choices|answers)\b", re.I)
@@ -28,7 +31,7 @@ NUMBER = re.compile(r"^\s*[-+]?\$?\d+(?:[.,]\d+)?\s*\S{0,6}\s*$")
 
 FLAWS = {
     "all_or_none_of_the_above": "An option is 'all/none of the above' (or 'both/neither').",
-    "absolute_terms": "An option uses absolute words (always, never, only, ...), which test-wise students rule out.",
+    "absolute_terms": "An option uses absolute words (always, never, only, completely, ...), which test-wise students rule out.",
     "vague_terms": "An option uses vague frequency words (often, usually, ...).",
     "negative_stem": "The stem is negatively worded (NOT, EXCEPT, ...).",
     "longest_option_correct": "The correct option is clearly the longest (>=1.5x the mean of the others).",
